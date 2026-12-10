@@ -15,7 +15,7 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:studio": "drizzle-kit studio",
-    "smoke:ai": "tsx scripts/smoke-ai.ts",
+    "smoke:ai": "node --env-file-if-exists=.env.local --import tsx scripts/smoke-ai.ts",
     "eval:critic": "tsx scripts/eval-critic.ts"
   },
   "dependencies": {
