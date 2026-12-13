@@ -1,23 +1,49 @@
+"use client";
+
 import Link from "next/link";
 
 import { Badge } from "@/components/ui/badge";
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   allLessons,
-  completedLessons,
   curriculum,
+  lessonState,
   moduleProgress,
   totalLessons,
 } from "@/content/curriculum";
+import { resetProgress, useCompletedLessons } from "@/lib/progress-storage";
+
+const STATUS_SYMBOL = {
+  completed: "✓",
+  review: "!",
+  available: "→",
+  locked: "•",
+} as const;
+
+const STATUS_TONE = {
+  completed: "text-on-success-container",
+  review: "text-primary",
+  available: "text-on-surface",
+  locked: "text-on-surface-muted",
+} as const;
 
 export function ProgressOverview() {
-  const percent = Math.round((completedLessons / totalLessons) * 100);
-  const reviewLessons = allLessons.filter(
-    (lesson) => lesson.status === "review",
-  ).length;
-  const lockedLessons = allLessons.filter(
-    (lesson) => lesson.status === "locked",
-  ).length;
+  const completed = useCompletedLessons();
+  const percent = Math.round((completed.length / totalLessons) * 100);
+  const states = allLessons.map((lesson) => ({
+    lesson,
+    state: lessonState(lesson.code, completed),
+  }));
+  const reviewLessons = states.filter((item) => item.state === "review").length;
+  const lockedLessons = states.filter((item) => item.state === "locked").length;
+
+  function onReset() {
+    if (
+      window.confirm("¿Reiniciar todo el progreso guardado en este navegador?")
+    ) {
+      resetProgress();
+    }
+  }
 
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-8">
@@ -30,9 +56,17 @@ export function ProgressOverview() {
             Mi Progreso
           </h1>
         </div>
-        <Link href="/mapa" className={buttonVariants({ variant: "secondary" })}>
-          Volver al mapa
-        </Link>
+        <div className="flex flex-wrap items-center gap-3">
+          <Button variant="subtle" onClick={onReset}>
+            Reiniciar progreso
+          </Button>
+          <Link
+            href="/mapa"
+            className={buttonVariants({ variant: "secondary" })}
+          >
+            Volver al mapa
+          </Link>
+        </div>
       </header>
 
       <section className="flex flex-col gap-4 rounded-lg border border-outline bg-surface-card p-6">
@@ -42,7 +76,7 @@ export function ProgressOverview() {
               Avance total del currículo
             </span>
             <span className="font-mono text-display-md tabular-nums text-on-surface">
-              {completedLessons} / {totalLessons}
+              {completed.length} / {totalLessons}
             </span>
           </div>
           <span className="font-mono text-headline-md tabular-nums text-primary">
@@ -62,7 +96,7 @@ export function ProgressOverview() {
           />
         </div>
         <div className="flex flex-wrap gap-2 pt-1">
-          <Badge variant="success">✓ {completedLessons} completadas</Badge>
+          <Badge variant="success">✓ {completed.length} completadas</Badge>
           <Badge variant="warning">! {reviewLessons} para repasar</Badge>
           <Badge variant="neutral">{lockedLessons} bloqueadas</Badge>
         </div>
@@ -74,7 +108,7 @@ export function ProgressOverview() {
         </h2>
         <div className="grid gap-4 md:grid-cols-3">
           {curriculum.map((module) => {
-            const progress = moduleProgress(module);
+            const progress = moduleProgress(module, completed);
             const modulePercent = Math.round(
               (progress.completed / progress.total) * 100,
             );
@@ -98,29 +132,20 @@ export function ProgressOverview() {
                   />
                 </div>
                 <ul className="flex flex-col gap-1.5">
-                  {module.lessons.map((lesson) => (
-                    <li
-                      key={lesson.code}
-                      className="flex items-center justify-between gap-2 font-body text-body-sm text-on-surface-variant"
-                    >
-                      <span className="truncate">{lesson.title}</span>
-                      <span
-                        className={
-                          lesson.status === "completed"
-                            ? "text-on-success-container"
-                            : lesson.status === "review"
-                              ? "text-primary"
-                              : "text-on-surface-muted"
-                        }
+                  {module.lessons.map((lesson) => {
+                    const state = lessonState(lesson.code, completed);
+                    return (
+                      <li
+                        key={lesson.code}
+                        className="flex items-center justify-between gap-2 font-body text-body-sm text-on-surface-variant"
                       >
-                        {lesson.status === "completed"
-                          ? "✓"
-                          : lesson.status === "review"
-                            ? "!"
-                            : "•"}
-                      </span>
-                    </li>
-                  ))}
+                        <span className="truncate">{lesson.title}</span>
+                        <span className={STATUS_TONE[state]} aria-hidden="true">
+                          {STATUS_SYMBOL[state]}
+                        </span>
+                      </li>
+                    );
+                  })}
                 </ul>
               </article>
             );

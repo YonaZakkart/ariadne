@@ -1,6 +1,15 @@
 export type Confidence = "guessing" | "somewhat" | "sure";
 
-export type LessonSlug = "mutabilidad" | "tuplas-hashables" | "ambito-legb";
+export type LessonSlug =
+  | "tipos-primitivos"
+  | "mutabilidad"
+  | "tuplas-hashables"
+  | "comprensiones"
+  | "ambito-legb"
+  | "decoradores"
+  | "descriptores"
+  | "asyncio-gil"
+  | "tipado-protocol";
 
 export interface CodeSample {
   filename: string;

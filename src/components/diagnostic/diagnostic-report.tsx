@@ -12,6 +12,7 @@ import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { RichText } from "@/components/ui/rich-text";
+import { findLessonBySlug } from "@/content/curriculum";
 import {
   type DiagnosticAnswer,
   demoDiagnosticAnswers,
@@ -19,12 +20,14 @@ import {
 } from "@/content/diagnostic";
 import { summarizeDiagnostic } from "@/domain/diagnostic";
 import { readDiagnosticAnswers } from "@/lib/diagnostic-storage";
+import { useCompletedLessons } from "@/lib/progress-storage";
 import { cn } from "@/lib/utils";
 
 export function DiagnosticReport() {
   const [answers, setAnswers] = useState<DiagnosticAnswer[]>(
     demoDiagnosticAnswers,
   );
+  const completed = useCompletedLessons();
 
   useEffect(() => {
     const stored = readDiagnosticAnswers();
@@ -146,42 +149,57 @@ export function DiagnosticReport() {
         </h2>
 
         <div className="flex flex-col gap-3">
-          {summary.recommendations.map((recommendation) => (
-            <article
-              key={recommendation.slug}
-              className="flex flex-col justify-between gap-5 rounded-md border border-outline bg-surface-card p-5 sm:flex-row sm:items-center"
-            >
-              <div className="flex flex-col gap-2">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="rounded-sm border border-outline bg-surface-elevated px-2.5 py-1 font-mono text-mono-sm text-on-surface-variant">
-                    {recommendation.module}
-                  </span>
-                  <Badge
-                    variant={recommendation.priority ? "error" : "warning"}
-                  >
-                    {recommendation.priority
-                      ? "Repaso prioritario"
-                      : "Repaso sugerido"}
-                  </Badge>
-                </div>
-                <h3 className="font-title text-title-md text-on-surface">
-                  {recommendation.title}
-                </h3>
-                <p className="font-body text-body-sm text-on-surface-variant">
-                  {recommendation.description}
-                </p>
-              </div>
-              <Link
-                href={`/lecciones/${recommendation.slug}`}
-                className={cn(
-                  buttonVariants({ variant: "secondary" }),
-                  "shrink-0",
-                )}
+          {summary.recommendations.map((recommendation) => {
+            const lesson = findLessonBySlug(recommendation.slug);
+            const isCompleted = lesson
+              ? completed.includes(lesson.code)
+              : false;
+
+            return (
+              <article
+                key={recommendation.slug}
+                className="flex flex-col justify-between gap-5 rounded-md border border-outline bg-surface-card p-5 sm:flex-row sm:items-center"
               >
-                Estudiar lección →
-              </Link>
-            </article>
-          ))}
+                <div className="flex flex-col gap-2">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <span className="rounded-sm border border-outline bg-surface-elevated px-2.5 py-1 font-mono text-mono-sm text-on-surface-variant">
+                      {recommendation.module}
+                    </span>
+                    <Badge
+                      variant={
+                        isCompleted
+                          ? "success"
+                          : recommendation.priority
+                            ? "error"
+                            : "warning"
+                      }
+                    >
+                      {isCompleted
+                        ? "✓ Completada"
+                        : recommendation.priority
+                          ? "Repaso prioritario"
+                          : "Repaso sugerido"}
+                    </Badge>
+                  </div>
+                  <h3 className="font-title text-title-md text-on-surface">
+                    {recommendation.title}
+                  </h3>
+                  <p className="font-body text-body-sm text-on-surface-variant">
+                    {recommendation.description}
+                  </p>
+                </div>
+                <Link
+                  href={`/lecciones/${recommendation.slug}`}
+                  className={cn(
+                    buttonVariants({ variant: "secondary" }),
+                    "shrink-0",
+                  )}
+                >
+                  {isCompleted ? "Repasar lección →" : "Estudiar lección →"}
+                </Link>
+              </article>
+            );
+          })}
         </div>
       </section>
     </div>

@@ -1,20 +1,31 @@
-import { Lock } from "lucide-react";
+"use client";
+
+import { Check, Lock } from "lucide-react";
 import Link from "next/link";
 
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import {
   type CurriculumLesson,
-  completedLessons,
   curriculum,
+  type LessonState,
+  lessonState,
   moduleProgress,
   totalLessons,
 } from "@/content/curriculum";
+import { useCompletedLessons } from "@/lib/progress-storage";
 import { cn } from "@/lib/utils";
 
-function LessonRow({ lesson }: { lesson: CurriculumLesson }) {
-  const review = lesson.status === "review";
-  const locked = lesson.status === "locked";
+function LessonRow({
+  lesson,
+  state,
+}: {
+  lesson: CurriculumLesson;
+  state: LessonState;
+}) {
+  const review = state === "review";
+  const locked = state === "locked";
+  const completed = state === "completed";
 
   return (
     <article
@@ -31,15 +42,22 @@ function LessonRow({ lesson }: { lesson: CurriculumLesson }) {
         <span
           className={cn(
             "shrink-0 rounded-sm border px-2.5 py-1 font-mono text-mono-sm",
-            review
-              ? "border-primary/35 bg-primary/15 text-on-primary-container"
-              : "border-outline bg-surface-elevated text-on-surface-variant",
+            completed
+              ? "border-success/40 bg-success-container text-on-success-container"
+              : review
+                ? "border-primary/35 bg-primary/15 text-on-primary-container"
+                : "border-outline bg-surface-elevated text-on-surface-variant",
           )}
         >
           {lesson.code}
         </span>
         <div className="flex min-w-0 flex-col gap-0.5">
-          <h3 className="font-title text-title-md text-on-surface">
+          <h3
+            className={cn(
+              "font-title text-title-md",
+              locked ? "text-on-surface-variant" : "text-on-surface",
+            )}
+          >
             {lesson.title}
           </h3>
           <p className="font-body text-body-sm text-on-surface-variant">
@@ -49,9 +67,19 @@ function LessonRow({ lesson }: { lesson: CurriculumLesson }) {
       </div>
 
       <div className="flex shrink-0 items-center gap-4 self-end sm:self-auto">
-        {lesson.status === "completed" ? (
-          <Badge variant="success">✓ Completada</Badge>
-        ) : review && lesson.slug ? (
+        {completed ? (
+          <>
+            <Badge variant="success">
+              <Check className="size-3.5" aria-hidden="true" /> Completada
+            </Badge>
+            <Link
+              href={`/lecciones/${lesson.slug}`}
+              className="font-label text-label-lg text-on-surface-variant transition-colors hover:text-on-surface"
+            >
+              Repasar →
+            </Link>
+          </>
+        ) : review ? (
           <>
             <Badge variant="warning">! Repaso sugerido</Badge>
             <Link
@@ -61,11 +89,18 @@ function LessonRow({ lesson }: { lesson: CurriculumLesson }) {
               Disponible →
             </Link>
           </>
-        ) : (
+        ) : locked ? (
           <Lock
             className="size-[18px] text-on-surface-variant"
             aria-label="Lección bloqueada"
           />
+        ) : (
+          <Link
+            href={`/lecciones/${lesson.slug}`}
+            className="font-label text-label-lg text-primary transition-colors hover:text-primary-hover"
+          >
+            Disponible →
+          </Link>
         )}
       </div>
     </article>
@@ -73,6 +108,8 @@ function LessonRow({ lesson }: { lesson: CurriculumLesson }) {
 }
 
 export function LearningMap() {
+  const completed = useCompletedLessons();
+
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-8">
       <header className="flex flex-col items-start justify-between gap-6 border-b border-outline pb-6 sm:flex-row sm:items-end">
@@ -87,7 +124,7 @@ export function LearningMap() {
 
         <div className="flex flex-wrap items-center gap-4">
           <span className="font-mono text-mono-sm tabular-nums text-on-surface-variant">
-            {completedLessons} de {totalLessons} lecciones completadas
+            {completed.length} de {totalLessons} lecciones completadas
           </span>
           <Link
             href="/diagnostico"
@@ -100,7 +137,7 @@ export function LearningMap() {
 
       <div className="flex flex-col gap-8">
         {curriculum.map((module) => {
-          const progress = moduleProgress(module);
+          const progress = moduleProgress(module, completed);
           return (
             <section key={module.code} className="flex flex-col gap-3">
               <div className="flex items-center justify-between">
@@ -114,13 +151,23 @@ export function LearningMap() {
 
               <div className="flex flex-col gap-2.5">
                 {module.lessons.map((lesson) => (
-                  <LessonRow key={lesson.code} lesson={lesson} />
+                  <LessonRow
+                    key={lesson.code}
+                    lesson={lesson}
+                    state={lessonState(lesson.code, completed)}
+                  />
                 ))}
               </div>
             </section>
           );
         })}
       </div>
+
+      <p className="border-t border-outline pt-4 font-body text-body-sm text-on-surface-variant">
+        Las lecciones se desbloquean en orden. Completa el quiz de cada lección
+        para avanzar; las marcadas como repaso sugerido refuerzan los conceptos
+        detectados en tu diagnóstico.
+      </p>
     </div>
   );
 }

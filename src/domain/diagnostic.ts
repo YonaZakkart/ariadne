@@ -18,9 +18,15 @@ export interface DiagnosticRecommendation {
 }
 
 const TOPICS: Record<LessonSlug, string> = {
+  "tipos-primitivos": "identidad y tipos primitivos",
   mutabilidad: "mutabilidad de referencias",
   "tuplas-hashables": "elementos hashables en tuplas",
+  comprensiones: "evaluación perezosa",
   "ambito-legb": "ámbitos y cierres léxicos",
+  decoradores: "decoradores y contexto",
+  descriptores: "descriptores y metaclases",
+  "asyncio-gil": "concurrencia y GIL",
+  "tipado-protocol": "tipado estructural",
 };
 
 export interface DiagnosticSummary {
@@ -108,7 +114,7 @@ export function summarizeDiagnostic(
   // flagged fewer than three concepts.
   for (const lesson of allLessons) {
     if (recommendations.length >= 3) break;
-    if (lesson.status !== "review" || !lesson.slug) continue;
+    if (!lesson.review) continue;
     if (recommendations.some((item) => item.slug === lesson.slug)) continue;
     recommendations.push({
       slug: lesson.slug,

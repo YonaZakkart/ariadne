@@ -26,6 +26,24 @@ La raíz `/` redirige a `/mapa`. Las respuestas del diagnóstico se guardan en
 `sessionStorage` y alimentan el informe; si no hay respuestas guardadas se
 muestra el informe de ejemplo de los diseños.
 
+## Progreso
+
+El avance es real y empieza en `0 / 9`. Cada quiz finalizado marca su lección
+como completada, desbloquea la siguiente y actualiza el mapa, `/progreso` y las
+recomendaciones del informe. El estado se guarda en `localStorage` con la clave
+`ariadne.progress.v1`, por lo que se conserva entre recargas y pestañas del mismo
+navegador. El currículo incluye las nueve lecciones de los tres módulos:
+
+- `01.1` Tipos primitivos y modelo de objetos
+- `01.2` Mutabilidad y referencias en memoria
+- `01.3` Estructuras nativas, tuplas y contratos hashables
+- `02.1` Comprensiones y evaluación perezosa
+- `02.2` Ámbitos LEGB y cierres léxicos
+- `02.3` Decoradores y protocolo de contexto
+- `03.1` Descriptores, `__slots__` y metaclases
+- `03.2` Concurrencia con asyncio y el GIL
+- `03.3` Tipado estático con Protocol y TypeVar
+
 ## Desarrollo
 
 ```bash
@@ -54,5 +72,6 @@ para renderizar.
 
 - `src/content/diagnostic.ts`: banco de preguntas del diagnóstico.
 - `src/content/curriculum.ts`: módulos, lecciones y estados del mapa.
-- `src/content/lessons.ts`: teoría y quizzes de las lecciones de refuerzo.
+- `src/content/lessons.ts`: teoría y quizzes de las nueve lecciones.
 - `src/domain/diagnostic.ts`: cálculo de métricas, nivel y recomendaciones.
+- `src/lib/progress-storage.ts`: persistencia del progreso en `localStorage`.

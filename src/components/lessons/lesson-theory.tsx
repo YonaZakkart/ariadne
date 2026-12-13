@@ -5,15 +5,21 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { FocusBar } from "@/components/layout/focus-bar";
+import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { CodeBlock } from "@/components/ui/code-block";
 import { RichText } from "@/components/ui/rich-text";
+import { findLessonBySlug } from "@/content/curriculum";
 import type { LessonContent } from "@/content/lessons";
+import { useCompletedLessons } from "@/lib/progress-storage";
 import { cn } from "@/lib/utils";
 
 export function LessonTheory({ lesson }: { lesson: LessonContent }) {
   const [speaking, setSpeaking] = useState(false);
   const [readingMode, setReadingMode] = useState(false);
+  const completed = useCompletedLessons();
+  const lessonCode = findLessonBySlug(lesson.slug)?.code;
+  const isCompleted = lessonCode ? completed.includes(lessonCode) : false;
 
   function speak() {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
@@ -92,14 +98,19 @@ export function LessonTheory({ lesson }: { lesson: LessonContent }) {
           )}
         >
           <header className="flex flex-col gap-3">
-            <span className="font-mono text-mono-sm text-primary">
-              {lesson.moduleLabel}
-            </span>
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="font-mono text-mono-sm text-primary">
+                {lesson.moduleLabel}
+              </span>
+              {isCompleted ? (
+                <Badge variant="success">✓ Completada</Badge>
+              ) : null}
+            </div>
             <h1 className="text-balance font-display text-display-md-mobile text-on-surface sm:text-display-md">
               {lesson.title}
             </h1>
             <p className="max-w-prose text-pretty font-body text-body-md text-on-surface-variant">
-              {lesson.intro}
+              <RichText text={lesson.intro} />
             </p>
           </header>
 
@@ -143,7 +154,9 @@ export function LessonTheory({ lesson }: { lesson: LessonContent }) {
               href={`/lecciones/${lesson.slug}/quiz`}
               className={cn(buttonVariants({ size: "lg" }), "shrink-0")}
             >
-              Iniciar Quiz de Comprobación →
+              {isCompleted
+                ? "Repasar Quiz de Comprobación →"
+                : "Iniciar Quiz de Comprobación →"}
             </Link>
           </footer>
         </article>

@@ -2,36 +2,63 @@
 
 import { FileText } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { FocusBar } from "@/components/layout/focus-bar";
 import { Badge } from "@/components/ui/badge";
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { CodeBlock } from "@/components/ui/code-block";
 import { RichText } from "@/components/ui/rich-text";
+import { findLessonBySlug } from "@/content/curriculum";
 import type { LessonContent } from "@/content/lessons";
+import { completeLesson } from "@/lib/progress-storage";
 import { cn } from "@/lib/utils";
 
 export function LessonQuiz({ lesson }: { lesson: LessonContent }) {
+  const router = useRouter();
   const [index, setIndex] = useState(0);
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
+  const [answers, setAnswers] = useState<Record<string, boolean>>({});
 
   const question = lesson.quiz[index];
   if (!question) return null;
+  const activeQuestion = question;
 
-  const selected = question.options.find(
+  const lessonCode = findLessonBySlug(lesson.slug)?.code;
+  const selected = activeQuestion.options.find(
     (option) => option.id === selectedOptionId,
   );
   const answered = selected !== undefined;
   const isCorrect = selected?.correct ?? false;
   const isLast = index === lesson.quiz.length - 1;
   const progress = Math.round(((index + 1) / lesson.quiz.length) * 100);
+  const correctCount = Object.values(answers).filter(Boolean).length;
+  const allCorrect = correctCount === lesson.quiz.length;
+
+  function choose(optionId: string, correct: boolean) {
+    if (answered) return;
+    setSelectedOptionId(optionId);
+    setAnswers((previous) => ({ ...previous, [activeQuestion.id]: correct }));
+  }
 
   function next() {
     if (!answered || isLast) return;
     setIndex(index + 1);
     setSelectedOptionId(null);
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function restart() {
+    setIndex(0);
+    setSelectedOptionId(null);
+    setAnswers({});
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function finish() {
+    if (lessonCode) completeLesson(lessonCode);
+    router.push("/mapa");
   }
 
   return (
@@ -87,7 +114,7 @@ export function LessonQuiz({ lesson }: { lesson: LessonContent }) {
                   type="button"
                   disabled={answered}
                   aria-pressed={chosen}
-                  onClick={() => setSelectedOptionId(option.id)}
+                  onClick={() => choose(option.id, option.correct)}
                   className={cn(
                     "flex w-full items-center justify-between gap-4 rounded-md border px-5 py-4 text-left transition-colors",
                     showCorrect
@@ -146,33 +173,57 @@ export function LessonQuiz({ lesson }: { lesson: LessonContent }) {
                   ¿Por qué ocurre esto en Python?
                 </h2>
                 <p className="text-pretty font-body text-body-md text-on-surface-variant">
-                  {question.explanation}
+                  <RichText text={question.explanation} />
                 </p>
               </div>
             </section>
           ) : null}
 
-          <footer className="flex items-center justify-end pt-2">
+          {isLast && answered ? (
+            <section
+              aria-label="Resumen del quiz"
+              className={cn(
+                "flex flex-col gap-3 rounded-lg border p-6",
+                allCorrect
+                  ? "border-success/35 bg-success-container"
+                  : "border-primary/35 bg-primary-container",
+              )}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <Badge variant={allCorrect ? "success" : "warning"}>
+                  {allCorrect
+                    ? "Quiz perfecto"
+                    : `Aciertos: ${correctCount} de ${lesson.quiz.length}`}
+                </Badge>
+                <Button variant="subtle" size="sm" onClick={restart}>
+                  Repetir quiz
+                </Button>
+              </div>
+              <p className="font-body text-body-md text-on-surface-variant">
+                {allCorrect
+                  ? "Dominas los conceptos de esta lección. Al finalizar se desbloqueará la siguiente."
+                  : "Puedes repetir el quiz para consolidar los conceptos fallados. Si finalizas ahora, la lección quedará completada igualmente."}
+              </p>
+            </section>
+          ) : null}
+
+          <footer className="flex flex-wrap items-center justify-end gap-3 pt-2">
             {isLast ? (
-              <Link
-                href="/mapa"
-                aria-disabled={!answered}
-                className={cn(
-                  buttonVariants({ size: "lg" }),
-                  !answered ? "pointer-events-none opacity-50" : undefined,
-                )}
-              >
-                Finalizar y desbloquear siguiente lección
-              </Link>
+              <>
+                <Link
+                  href={`/lecciones/${lesson.slug}`}
+                  className={buttonVariants({ variant: "subtle", size: "lg" })}
+                >
+                  Repasar teoría
+                </Link>
+                <Button size="lg" onClick={finish} disabled={!answered}>
+                  Finalizar y desbloquear siguiente lección
+                </Button>
+              </>
             ) : (
-              <button
-                type="button"
-                onClick={next}
-                disabled={!answered}
-                className={buttonVariants({ size: "lg" })}
-              >
+              <Button size="lg" onClick={next} disabled={!answered}>
                 Siguiente pregunta →
-              </button>
+              </Button>
             )}
           </footer>
         </div>
