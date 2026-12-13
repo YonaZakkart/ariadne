@@ -1,0 +1,229 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1. Prueba Diagnóstica — PySistemas</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#F59E0B',
+        'on-primary': '#0B0E14',
+        'primary-hover': '#FB923C',
+        'on-primary-hover': '#0B0E14',
+        'primary-container': '#241B0D',
+        'on-primary-container': '#FCD34D',
+        'surface': '#0B0E14',
+        'on-surface': '#F1F5F9',
+        'on-surface-variant': '#94A3B8',
+        'on-surface-muted': '#64748B',
+        'surface-sidebar': '#0E121B',
+        'surface-card': '#131722',
+        'surface-elevated': '#1A202E',
+        'surface-code': '#080A0F',
+        'outline': '#232A3B',
+        'outline-strong': '#334155',
+        'success': '#22C55E',
+        'on-success': '#0B0E14',
+        'success-container': '#0E2318',
+        'on-success-container': '#4ADE80',
+        'error': '#EF4444',
+        'on-error': '#0B0E14',
+        'error-container': '#261217',
+        'on-error-container': '#F87171',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '18px', fontWeight: '500' }],
+        'mono-xs': ['11px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary/25 selection:text-on-surface">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Focus Bar -->
+    <header class="sticky top-0 z-20 bg-surface/95 border-b border-outline">
+      <div class="max-w-7xl mx-auto px-8 h-16 grid grid-cols-3 items-center">
+        <div class="flex items-center justify-start">
+          <a href="#mapa" class="inline-flex items-center gap-2 text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">← Volver al mapa</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col items-center gap-1.5">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Ítem 3 de 10</span>
+          <div class="w-64 h-1.5 rounded-full bg-surface-elevated overflow-hidden" role="progressbar" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100">
+            <div class="h-full w-3/12 rounded-full bg-primary"></div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">Diagnóstico técnico</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Centered Focus Column -->
+    <main class="flex-1 flex flex-col items-center py-10 px-8">
+      <div class="w-full max-w-[760px] flex flex-col gap-6">
+        <!-- Question Header -->
+        <section class="flex flex-col gap-3">
+          <div class="flex items-center gap-2">
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-surface-elevated text-on-surface-variant border border-outline font-mono text-mono-sm">
+              <span data-design-text-token="mono-sm">Módulo 01 · Semántica de funciones</span>
+            </span>
+          </div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">
+            ¿Cuál es la salida exacta en consola al ejecutar estas dos llamadas consecutivas?
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+            Analiza cómo Python evalúa los argumentos por defecto mutables en la definición de una función.
+          </p>
+        </section>
+
+        <!-- Recessed Code Block -->
+        <section aria-label="Código Python a analizar" class="rounded-lg bg-surface-code border border-outline overflow-hidden">
+          <div class="px-4 py-2.5 bg-surface-card border-b border-outline flex items-center justify-between">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">cola_tareas.py</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">Python 3.12</span>
+          </div>
+          <pre class="p-5 font-mono text-mono-md leading-relaxed overflow-x-auto text-on-surface"><code><span class="text-primary">def</span> <span class="text-on-primary-container">encolar_proceso</span>(pid, cola=[]):
+    cola.append(pid)
+    <span class="text-primary">return</span> cola
+
+<span class="text-on-surface-variant"># Primera ejecución</span>
+<span class="text-on-success-container">print</span>(encolar_proceso(<span class="text-primary-hover">101</span>))
+<span class="text-on-surface-variant"># Segunda ejecución</span>
+<span class="text-on-success-container">print</span>(encolar_proceso(<span class="text-primary-hover">204</span>))</code></pre>
+        </section>
+
+        <!-- Options List + Integrated Confidence Drawer -->
+        <section aria-label="Opciones de respuesta" class="flex flex-col gap-3">
+          <!-- Option A -->
+          <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="px-5 py-4 rounded-md bg-surface-card hover:bg-surface-elevated border border-outline transition-colors duration-state-change flex items-center justify-between gap-4 cursor-pointer">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface">[101] y luego [204]</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant px-2.5 py-1 rounded-sm bg-surface-elevated border border-outline">A</span>
+          </div>
+
+          <!-- Option B Selected + Integrated Confidence Drawer -->
+          <div class="rounded-md border border-primary bg-surface-card overflow-hidden shadow-[0_0_24px_rgba(245,158,11,0.08)]">
+            <!-- Selected Option Header -->
+            <div role="button" tabindex="0" aria-pressed="true" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="px-5 py-4 bg-surface-elevated flex items-center justify-between gap-4 cursor-pointer border-b border-primary/35">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface">[101] y luego [101, 204]</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary px-2.5 py-1 rounded-sm bg-primary/10 border border-primary/35">B · Seleccionada</span>
+            </div>
+
+            <!-- Integrated Warm-Tinted Confidence Drawer -->
+            <div class="p-5 bg-primary/10 flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-4">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+                  ¿Qué tan seguro estás de tu respuesta?
+                </h2>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container">
+                  Calibración diagnóstica
+                </span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5" role="radiogroup" aria-label="Nivel de certeza">
+                <button type="button" class="px-4 py-2 rounded-full bg-surface-card hover:bg-surface-elevated text-on-surface-variant border border-outline font-label text-label-sm transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm">Adivinando</span>
+                </button>
+                <button type="button" aria-checked="true" class="px-4 py-2 rounded-full bg-primary/20 text-on-primary-container border border-primary font-label text-label-sm transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm">Algo seguro</span>
+                </button>
+                <button type="button" class="px-4 py-2 rounded-full bg-surface-card hover:bg-surface-elevated text-on-surface-variant border border-outline font-label text-label-sm transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm">Muy seguro</span>
+                </button>
+              </div>
+
+              <div class="pt-2 border-t border-primary/20 flex items-center justify-between gap-4">
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                  Tu nivel de certeza ajusta las recomendaciones de repaso
+                </p>
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-label text-label-lg transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Confirmar y seguir</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Option C -->
+          <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="px-5 py-4 rounded-md bg-surface-card hover:bg-surface-elevated border border-outline transition-colors duration-state-change flex items-center justify-between gap-4 cursor-pointer">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface">TypeError: unhashable type: &#39;list&#39;</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant px-2.5 py-1 rounded-sm bg-surface-elevated border border-outline">C</span>
+          </div>
+
+          <!-- Option D -->
+          <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="px-5 py-4 rounded-md bg-surface-card hover:bg-surface-elevated border border-outline transition-colors duration-state-change flex items-center justify-between gap-4 cursor-pointer">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface">[101] y luego [None, 204]</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant px-2.5 py-1 rounded-sm bg-surface-elevated border border-outline">D</span>
+          </div>
+        </section>
+
+        <!-- Quiet Footer Note -->
+        <footer class="pt-2 text-center">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            No verás si acertaste hasta el final para mantener la precisión del diagnóstico.
+          </p>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

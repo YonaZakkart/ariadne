@@ -1,0 +1,336 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3. Mapa de Aprendizaje — PySistemas</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#F59E0B',
+        'on-primary': '#0B0E14',
+        'primary-hover': '#FB923C',
+        'on-primary-hover': '#0B0E14',
+        'primary-container': '#241B0D',
+        'on-primary-container': '#FCD34D',
+        'surface': '#0B0E14',
+        'on-surface': '#F1F5F9',
+        'on-surface-variant': '#94A3B8',
+        'on-surface-muted': '#64748B',
+        'surface-sidebar': '#0E121B',
+        'surface-card': '#131722',
+        'surface-elevated': '#1A202E',
+        'surface-code': '#080A0F',
+        'outline': '#232A3B',
+        'outline-strong': '#334155',
+        'success': '#22C55E',
+        'on-success': '#0B0E14',
+        'success-container': '#0E2318',
+        'on-success-container': '#4ADE80',
+        'error': '#EF4444',
+        'on-error': '#0B0E14',
+        'error-container': '#261217',
+        'on-error-container': '#F87171',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '18px', fontWeight: '500' }],
+        'mono-xs': ['11px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary/25 selection:text-on-surface">
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- App Shell Left Sidebar (240px) — Verbatim Parity with Screen 2 -->
+    <aside class="w-60 shrink-0 min-h-[1024px] bg-surface-sidebar border-r border-outline flex flex-col justify-between p-5" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-8">
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-3 px-2">
+          <div class="w-8 h-8 rounded-sm bg-primary/15 border border-primary/40 flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">terminal</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tracking-tight">PySistemas</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">Ing. Software</span>
+          </div>
+        </div>
+
+        <!-- 3 Navigation Links Only -->
+        <nav aria-label="Navegación principal" class="flex flex-col gap-1.5">
+          <a href="#mapa" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-primary/10 text-on-primary-container border border-primary/35 font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">map</span>
+            <span data-design-text-token="label-lg">Mapa de Ruta</span>
+          </a>
+          <a href="#diagnostico" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">fact_check</span>
+            <span data-design-text-token="label-lg">Diagnóstico</span>
+          </a>
+          <a href="#progreso" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">insights</span>
+            <span data-design-text-token="label-lg">Mi Progreso</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Subtle Level Badge at Bottom -->
+      <div class="pt-4 border-t border-outline">
+        <div class="px-3 py-2.5 rounded-md bg-surface-card border border-outline flex items-center justify-between">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Nivel: Intermedio</span>
+          <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 py-10 px-12">
+      <div class="max-w-5xl mx-auto flex flex-col gap-8">
+        <!-- Header -->
+        <header class="flex items-end justify-between gap-6 pb-6 border-b border-outline">
+          <div class="flex flex-col gap-2">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary uppercase">
+              CURRÍCULO ESTRUCTURADO · PYTHON 3.12
+            </span>
+            <h1 data-design-text-token="display-md" class="font-display text-display-md text-on-surface">
+              Mapa de Aprendizaje
+            </h1>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">
+              2 de 9 lecciones completadas
+            </span>
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-surface-card hover:bg-surface-elevated text-on-surface border border-outline font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Repetir diagnóstico</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Stacked Module Sections -->
+        <div class="flex flex-col gap-8">
+          <!-- Module 01 -->
+          <section class="flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+                01. Básico <span class="text-on-surface-variant font-normal ml-1 tabular-nums">(1 / 3 completadas)</span>
+              </h2>
+            </div>
+
+            <div class="flex flex-col gap-2.5">
+              <!-- 01.1 Completed -->
+              <article class="px-5 py-4 rounded-md bg-surface-card border border-outline flex items-center justify-between gap-4">
+                <div class="flex items-center gap-4 min-w-0">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant px-2.5 py-1 rounded-sm bg-surface-elevated border border-outline shrink-0">01.1</span>
+                  <div class="flex flex-col gap-0.5 min-w-0">
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Tipos primitivos y modelo de objetos</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Identidad, tipo y valor en tiempo de ejecución con id() e isinstance().</p>
+                  </div>
+                </div>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container border border-success/30 font-label text-label-sm">
+                  <span data-design-text-token="label-sm">✓ Completada</span>
+                </span>
+              </article>
+
+              <!-- 01.2 Flagged by Diagnostic (Warm Amber Tinted) -->
+              <article class="px-5 py-4 rounded-md bg-primary/10 border border-primary/35 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-4 min-w-0">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container px-2.5 py-1 rounded-sm bg-primary/15 border border-primary/35 shrink-0">01.2</span>
+                  <div class="flex flex-col gap-0.5 min-w-0">
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Mutabilidad y referencias en memoria en Python</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Aliasing entre variables, listas mutables y tuplas inmutables.</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-4 shrink-0">
+                  <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary-container border border-primary/35 font-label text-label-sm">
+                    <span data-design-text-token="label-sm">! Repaso sugerido</span>
+                  </span>
+                  <a href="#leccion-01-2" data-design-text-token="label-lg" class="font-label text-label-lg text-primary hover:text-primary-hover transition-colors duration-state-change">
+                    Disponible →
+                  </a>
+                </div>
+              </article>
+
+              <!-- 01.3 Flagged by Diagnostic (Warm Amber Tinted) -->
+              <article class="px-5 py-4 rounded-md bg-primary/10 border border-primary/35 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-4 min-w-0">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container px-2.5 py-1 rounded-sm bg-primary/15 border border-primary/35 shrink-0">01.3</span>
+                  <div class="flex flex-col gap-0.5 min-w-0">
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Estructuras nativas, tuplas y contratos hashables</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Tablas hash en dict/set y restricciones de inmutabilidad profunda.</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-4 shrink-0">
+                  <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary-container border border-primary/35 font-label text-label-sm">
+                    <span data-design-text-token="label-sm">! Repaso sugerido</span>
+                  </span>
+                  <a href="#leccion-01-3" data-design-text-token="label-lg" class="font-label text-label-lg text-primary hover:text-primary-hover transition-colors duration-state-change">
+                    Disponible →
+                  </a>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Module 02 -->
+          <section class="flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+                02. Intermedio <span class="text-on-surface-variant font-normal ml-1 tabular-nums">(1 / 3 completadas)</span>
+              </h2>
+            </div>
+
+            <div class="flex flex-col gap-2.5">
+              <!-- 02.1 Completed -->
+              <article class="px-5 py-4 rounded-md bg-surface-card border border-outline flex items-center justify-between gap-4">
+                <div class="flex items-center gap-4 min-w-0">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant px-2.5 py-1 rounded-sm bg-surface-elevated border border-outline shrink-0">02.1</span>
+                  <div class="flex flex-col gap-0.5 min-w-0">
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Comprensiones y evaluación perezosa</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Diferencias de memoria entre list comprehensions y expresiones generadoras.</p>
+                  </div>
+                </div>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container border border-success/30 font-label text-label-sm">
+                  <span data-design-text-token="label-sm">✓ Completada</span>
+                </span>
+              </article>
+
+              <!-- 02.2 Flagged by Diagnostic -->
+              <article class="px-5 py-4 rounded-md bg-primary/10 border border-primary/35 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-4 min-w-0">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container px-2.5 py-1 rounded-sm bg-primary/15 border border-primary/35 shrink-0">02.2</span>
+                  <div class="flex flex-col gap-0.5 min-w-0">
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Ámbitos LEGB y cierres léxicos (closures)</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Resolución de nombres en funciones anidadas y captura tardía en bucles.</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-4 shrink-0">
+                  <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary-container border border-primary/35 font-label text-label-sm">
+                    <span data-design-text-token="label-sm">! Repaso sugerido</span>
+                  </span>
+                  <a href="#leccion-02-2" data-design-text-token="label-lg" class="font-label text-label-lg text-primary hover:text-primary-hover transition-colors duration-state-change">
+                    Disponible →
+                  </a>
+                </div>
+              </article>
+
+              <!-- 02.3 Locked -->
+              <article class="px-5 py-4 rounded-md bg-surface border border-outline flex items-center justify-between gap-4">
+                <div class="flex items-center gap-4 min-w-0">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant px-2.5 py-1 rounded-sm bg-surface-elevated border border-outline shrink-0">02.3</span>
+                  <div class="flex flex-col gap-0.5 min-w-0">
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Decoradores y protocolo de contexto</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Implementación de __enter__/__exit__ y preservación de metadatos con wraps.</p>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-headline-md text-on-surface-variant shrink-0" aria-label="Lección bloqueada">lock</span>
+              </article>
+            </div>
+          </section>
+
+          <!-- Module 03 -->
+          <section class="flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+                03. Avanzado <span class="text-on-surface-variant font-normal ml-1 tabular-nums">(0 / 3 completadas)</span>
+              </h2>
+            </div>
+
+            <div class="flex flex-col gap-2.5">
+              <!-- 03.1 Locked -->
+              <article class="px-5 py-4 rounded-md bg-surface border border-outline flex items-center justify-between gap-4">
+                <div class="flex items-center gap-4 min-w-0">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant px-2.5 py-1 rounded-sm bg-surface-elevated border border-outline shrink-0">03.1</span>
+                  <div class="flex flex-col gap-0.5 min-w-0">
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Descriptores, __slots__ y metaclases</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Optimización de huella de memoria por instancia y protocolo de acceso.</p>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-headline-md text-on-surface-variant shrink-0" aria-label="Lección bloqueada">lock</span>
+              </article>
+
+              <!-- 03.2 Locked -->
+              <article class="px-5 py-4 rounded-md bg-surface border border-outline flex items-center justify-between gap-4">
+                <div class="flex items-center gap-4 min-w-0">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant px-2.5 py-1 rounded-sm bg-surface-elevated border border-outline shrink-0">03.2</span>
+                  <div class="flex flex-col gap-0.5 min-w-0">
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Concurrencia con asyncio y el GIL</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Bucle de eventos cooperativo frente a hilos del sistema operativo y procesos.</p>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-headline-md text-on-surface-variant shrink-0" aria-label="Lección bloqueada">lock</span>
+              </article>
+
+              <!-- 03.3 Locked -->
+              <article class="px-5 py-4 rounded-md bg-surface border border-outline flex items-center justify-between gap-4">
+                <div class="flex items-center gap-4 min-w-0">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant px-2.5 py-1 rounded-sm bg-surface-elevated border border-outline shrink-0">03.3</span>
+                  <div class="flex flex-col gap-0.5 min-w-0">
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Tipado estático con Protocol y TypeVar</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Polimorfismo estructural y verificación estática para sistemas robustos.</p>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-headline-md text-on-surface-variant shrink-0" aria-label="Lección bloqueada">lock</span>
+              </article>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

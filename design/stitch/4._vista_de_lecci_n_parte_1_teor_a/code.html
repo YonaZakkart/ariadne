@@ -1,0 +1,186 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4. Vista de Lección — Parte 1: Teoría — PySistemas</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#F59E0B',
+        'on-primary': '#0B0E14',
+        'primary-hover': '#FB923C',
+        'on-primary-hover': '#0B0E14',
+        'primary-container': '#241B0D',
+        'on-primary-container': '#FCD34D',
+        'surface': '#0B0E14',
+        'on-surface': '#F1F5F9',
+        'on-surface-variant': '#94A3B8',
+        'on-surface-muted': '#64748B',
+        'surface-sidebar': '#0E121B',
+        'surface-card': '#131722',
+        'surface-elevated': '#1A202E',
+        'surface-code': '#080A0F',
+        'outline': '#232A3B',
+        'outline-strong': '#334155',
+        'success': '#22C55E',
+        'on-success': '#0B0E14',
+        'success-container': '#0E2318',
+        'on-success-container': '#4ADE80',
+        'error': '#EF4444',
+        'on-error': '#0B0E14',
+        'error-container': '#261217',
+        'on-error-container': '#F87171',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '18px', fontWeight: '500' }],
+        'mono-xs': ['11px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary/25 selection:text-on-surface">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Focus Bar -->
+    <header class="sticky top-0 z-20 bg-surface/95 border-b border-outline">
+      <div class="max-w-7xl mx-auto px-8 h-16 grid grid-cols-3 items-center">
+        <div class="flex items-center justify-start">
+          <a href="#mapa" class="inline-flex items-center gap-2 text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">← Volver al mapa</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col items-center gap-1.5">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">Parte 1: Teoría</span>
+          <div class="w-64 h-1.5 rounded-full bg-surface-elevated overflow-hidden" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">
+            <div class="h-full w-1/2 rounded-full bg-primary"></div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2">
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-sm bg-surface-card hover:bg-surface-elevated text-on-surface-variant hover:text-on-surface border border-outline font-label text-label-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">volume_up</span>
+            <span data-design-text-token="label-sm">Escuchar</span>
+          </button>
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-sm bg-surface-card hover:bg-surface-elevated text-on-surface-variant hover:text-on-surface border border-outline font-label text-label-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-sm">Modo lectura</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Centered Editorial Column -->
+    <main class="flex-1 flex flex-col items-center py-12 px-8">
+      <article class="w-full max-w-[760px] flex flex-col gap-8">
+        <!-- Breadcrumb & Title -->
+        <header class="flex flex-col gap-3">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">
+            Módulo 1 / Lección 2
+          </span>
+          <h1 data-design-text-token="display-md" class="font-display text-display-md text-on-surface text-balance">
+            Mutabilidad y referencias en memoria en Python
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty max-w-prose">
+            Comprender cómo Python asigna nombres a objetos en el heap es fundamental para evitar efectos secundarios silenciosos en estructuras compartidas y firmas de funciones.
+          </p>
+        </header>
+
+        <!-- Section 1 -->
+        <section class="flex flex-col gap-4">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+            1. Nombres como etiquetas, no como cajas de memoria
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty max-w-prose">
+            A diferencia de lenguajes como C donde una variable representa una dirección fija de memoria con un tamaño asignado, en Python cada variable es una referencia vinculada a un objeto existente. Al ejecutar <code class="px-1.5 py-0.5 rounded-sm bg-surface-elevated border border-outline font-mono text-mono-sm text-on-primary-container">b = a</code>, no se copia el contenido: ambas etiquetas apuntan exactamente a la misma dirección en memoria.
+          </p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty max-w-prose">
+            Si el objeto referenciado es mutable (como una lista o un diccionario), cualquier modificación realizada mediante <code class="px-1.5 py-0.5 rounded-sm bg-surface-elevated border border-outline font-mono text-mono-sm text-on-primary-container">b.append(4)</code> será inmediatamente visible al inspeccionar <code class="px-1.5 py-0.5 rounded-sm bg-surface-elevated border border-outline font-mono text-mono-sm text-on-primary-container">a</code>.
+          </p>
+        </section>
+
+        <!-- Dark Syntax-Highlighted Python Code Card -->
+        <section aria-label="Ejemplo de código en Python" class="rounded-lg bg-surface-code border border-outline overflow-hidden">
+          <div class="px-4 py-2.5 bg-surface-card border-b border-outline flex items-center justify-between">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">referencias.py</span>
+            <span data-design-text-token="mono-sm" class="px-2.5 py-0.5 rounded-full bg-primary/10 text-on-primary-container border border-primary/35 font-mono text-mono-sm">Aliasing</span>
+          </div>
+          <pre class="p-5 font-mono text-mono-md leading-relaxed overflow-x-auto text-on-surface"><code>a = [<span class="text-primary-hover">10</span>, <span class="text-primary-hover">20</span>, <span class="text-primary-hover">30</span>]
+b = a  <span class="text-on-surface-variant"># Ambas variables apuntan al mismo objeto list</span>
+
+b.append(<span class="text-primary-hover">40</span>)
+
+<span class="text-on-success-container">print</span>(a)          <span class="text-on-surface-variant"># Salida: [10, 20, 30, 40]</span>
+<span class="text-on-success-container">print</span>(a <span class="text-primary">is</span> b)     <span class="text-on-surface-variant"># Salida: True (misma identidad en memoria)</span></code></pre>
+        </section>
+
+        <!-- Anchored Bottom CTA -->
+        <footer class="pt-6 border-t border-outline flex items-center justify-between gap-4">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            Verifica este concepto con 3 preguntas rápidas antes de avanzar.
+          </span>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Iniciar Quiz de Comprobación →</span>
+          </button>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+
+</body></html>
