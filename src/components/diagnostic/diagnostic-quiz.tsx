@@ -108,7 +108,7 @@ export function DiagnosticQuiz() {
                   className={cn(
                     "overflow-hidden rounded-md border",
                     selected
-                      ? "border-primary bg-surface-card shadow-[0_0_24px_rgba(245,158,11,0.08)]"
+                      ? "border-primary bg-surface-card shadow-glow-primary"
                       : "border-outline bg-surface-card",
                   )}
                 >

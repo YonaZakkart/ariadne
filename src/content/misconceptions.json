@@ -1,0 +1,158 @@
+[
+  {
+    "id": "m01",
+    "label": {
+      "es": "Los argumentos por defecto mutables se recrean en cada llamada",
+      "en": "Mutable default arguments are recreated on every call"
+    },
+    "description": {
+      "es": "El valor por defecto de una función se evalúa una sola vez, al definirla. Si es una lista o un diccionario, todas las llamadas comparten ese mismo objeto.",
+      "en": "A function's default value is evaluated once, when the function is defined. If it is a list or dictionary, every call shares that same object."
+    },
+    "conceptId": 4,
+    "prerequisiteConcepts": [3, 4]
+  },
+  {
+    "id": "m02",
+    "label": {
+      "es": "Asignar una lista crea una copia independiente",
+      "en": "Assigning a list creates an independent copy"
+    },
+    "description": {
+      "es": "La asignación liga otro nombre al mismo objeto; no duplica su contenido. Para obtener un contenedor independiente hay que copiar de forma explícita.",
+      "en": "Assignment binds another name to the same object; it does not duplicate its contents. To get an independent container you must copy explicitly."
+    },
+    "conceptId": 3,
+    "prerequisiteConcepts": [1, 3]
+  },
+  {
+    "id": "m03",
+    "label": {
+      "es": "Una tupla siempre es hashable, aunque contenga listas",
+      "en": "A tuple is always hashable, even if it contains lists"
+    },
+    "description": {
+      "es": "La hashabilidad de una tupla depende de todos sus elementos. Si uno de ellos es mutable y no hashable, la tupla tampoco puede usarse como clave.",
+      "en": "A tuple's hashability depends on all its elements. If one of them is mutable and unhashable, the tuple cannot be used as a key either."
+    },
+    "conceptId": 5,
+    "prerequisiteConcepts": [4, 5]
+  },
+  {
+    "id": "m04",
+    "label": {
+      "es": "Cada lambda de un bucle captura el valor de su iteración",
+      "en": "Each lambda in a loop captures its iteration value"
+    },
+    "description": {
+      "es": "Los cierres capturan la variable, no una copia del valor. Las funciones creadas en un bucle ven el último valor que la variable tuvo antes de invocarlas.",
+      "en": "Closures capture the variable, not a copy of its value. Functions created in a loop see the last value the variable held before they are invoked."
+    },
+    "conceptId": 11,
+    "prerequisiteConcepts": [10, 11]
+  },
+  {
+    "id": "m05",
+    "label": {
+      "es": "La inmutabilidad de una tupla protege a los objetos que contiene",
+      "en": "Tuple immutability protects the objects it contains"
+    },
+    "description": {
+      "es": "Una tupla no permite reasignar sus posiciones, pero los objetos mutables dentro de ella conservan su propia mutabilidad.",
+      "en": "A tuple does not allow its slots to be reassigned, but mutable objects inside it keep their own mutability."
+    },
+    "conceptId": 4,
+    "prerequisiteConcepts": [3, 4]
+  },
+  {
+    "id": "m06",
+    "label": {
+      "es": "bool es un tipo independiente de int",
+      "en": "bool is a type independent of int"
+    },
+    "description": {
+      "es": "`bool` hereda de `int`; `True` y `False` participan en operaciones aritméticas como `1` y `0`, aunque su representación textual sea distinta.",
+      "en": "`bool` inherits from `int`; `True` and `False` participate in arithmetic as `1` and `0`, even though their textual representation differs."
+    },
+    "conceptId": 2,
+    "prerequisiteConcepts": [1, 2]
+  },
+  {
+    "id": "m07",
+    "label": {
+      "es": "+= siempre crea una lista nueva",
+      "en": "+= always creates a new list"
+    },
+    "description": {
+      "es": "En una lista, `+=` muta el objeto en sitio y devuelve la misma referencia. Los alias ven el cambio porque siguen apuntando al mismo objeto.",
+      "en": "On a list, `+=` mutates the object in place and returns the same reference. Aliases see the change because they still point to the same object."
+    },
+    "conceptId": 3,
+    "prerequisiteConcepts": [3, 4]
+  },
+  {
+    "id": "m08",
+    "label": {
+      "es": "*args llega como una lista",
+      "en": "*args arrives as a list"
+    },
+    "description": {
+      "es": "`*args` empaqueta los argumentos posicionales restantes en una tupla. Si se necesita una lista, hay que convertirla explícitamente.",
+      "en": "`*args` packs the remaining positional arguments into a tuple. If a list is needed, it must be converted explicitly."
+    },
+    "conceptId": 6,
+    "prerequisiteConcepts": [1, 6]
+  },
+  {
+    "id": "m09",
+    "label": {
+      "es": "Un return en finally no puede cambiar el resultado",
+      "en": "A return in finally cannot change the result"
+    },
+    "description": {
+      "es": "El bloque `finally` se ejecuta siempre y un `return` dentro de él sustituye el valor pendiente, incluso si el `try` ya había retornado.",
+      "en": "The `finally` block always runs, and a `return` inside it replaces the pending value, even if the `try` block had already returned."
+    },
+    "conceptId": 14,
+    "prerequisiteConcepts": [13, 14]
+  },
+  {
+    "id": "m10",
+    "label": {
+      "es": "Una expresión generadora calcula todos sus elementos al crearse",
+      "en": "A generator expression computes all its elements when created"
+    },
+    "description": {
+      "es": "Las expresiones generadoras son perezosas: producen valores bajo demanda y conservan el estado. Un generador agotado no se reinicia solo.",
+      "en": "Generator expressions are lazy: they produce values on demand and preserve state. An exhausted generator does not restart by itself."
+    },
+    "conceptId": 9,
+    "prerequisiteConcepts": [7, 8, 9]
+  },
+  {
+    "id": "m11",
+    "label": {
+      "es": "__slots__ solo ahorra memoria y permite cualquier atributo nuevo",
+      "en": "__slots__ only saves memory and allows any new attribute"
+    },
+    "description": {
+      "es": "`__slots__` restringe los atributos de instancia a los nombres declarados y evita el `__dict__`; añadir otro atributo lanza `AttributeError`.",
+      "en": "`__slots__` restricts instance attributes to the declared names and avoids the `__dict__`; adding another attribute raises `AttributeError`."
+    },
+    "conceptId": 16,
+    "prerequisiteConcepts": [15, 16]
+  },
+  {
+    "id": "m12",
+    "label": {
+      "es": "Los hilos de Python ejecutan bytecode en paralelo real gracias al GIL",
+      "en": "Python threads execute bytecode in true parallel thanks to the GIL"
+    },
+    "description": {
+      "es": "El GIL permite que solo un hilo ejecute bytecode Python a la vez. Para paralelismo de CPU se usan procesos; los hilos ayudan con E/S bloqueante.",
+      "en": "The GIL allows only one thread to execute Python bytecode at a time. Use processes for CPU parallelism; threads help with blocking I/O."
+    },
+    "conceptId": 17,
+    "prerequisiteConcepts": [7, 17]
+  }
+]

@@ -1,0 +1,651 @@
+[
+  {
+    "id": 1,
+    "slug": "objetos-identidad-tipo",
+    "title": {
+      "es": "Objetos, identidad y tipo",
+      "en": "Objects, identity and type"
+    },
+    "baseExplanation": {
+      "es": "En Python todo valor es un objeto con identidad, tipo y contenido. `id()` devuelve una identidad única mientras el objeto vive, `type()` revela su tipo y el operador `is` compara identidad, no igualdad.",
+      "en": "In Python every value is an object with identity, type and value. `id()` returns an identity that is unique while the object lives, `type()` reveals its type, and `is` compares identity rather than equality."
+    },
+    "references": [
+      {
+        "title": {
+          "es": "Modelo de datos: objetos, valores y tipos",
+          "en": "Data model: objects, values and types"
+        },
+        "url": "https://docs.python.org/3/reference/datamodel.html#objects-values-and-types"
+      },
+      {
+        "title": {
+          "es": "Función incorporada id()",
+          "en": "Built-in function id()"
+        },
+        "url": "https://docs.python.org/3/library/functions.html#id"
+      },
+      {
+        "title": {
+          "es": "Función incorporada type()",
+          "en": "Built-in function type()"
+        },
+        "url": "https://docs.python.org/3/library/functions.html#type"
+      }
+    ],
+    "prerequisites": [],
+    "goalTags": ["fundamentos", "modelo-de-objetos"],
+    "lessonSlug": "tipos-primitivos"
+  },
+  {
+    "id": 2,
+    "slug": "tipos-primitivos-jerarquia",
+    "title": {
+      "es": "Tipos primitivos y jerarquía numérica",
+      "en": "Primitive types and numeric hierarchy"
+    },
+    "baseExplanation": {
+      "es": "`bool` es una subclase de `int`: `True` y `False` se comportan como `1` y `0` en operaciones aritméticas. La igualdad (`==`) compara valores, mientras que la identidad (`is`) compara si dos nombres apuntan al mismo objeto.",
+      "en": "`bool` is a subclass of `int`: `True` and `False` behave like `1` and `0` in arithmetic operations. Equality (`==`) compares values, while identity (`is`) checks whether two names point to the same object."
+    },
+    "references": [
+      {
+        "title": {
+          "es": "Tipos estándar: valores booleanos",
+          "en": "Built-in types: boolean values"
+        },
+        "url": "https://docs.python.org/3/library/stdtypes.html#boolean-values"
+      },
+      {
+        "title": {
+          "es": "Tipos numéricos int, float y complex",
+          "en": "Numeric types int, float and complex"
+        },
+        "url": "https://docs.python.org/3/library/stdtypes.html#numeric-types-int-float-complex"
+      },
+      {
+        "title": {
+          "es": "Expresiones: comparaciones",
+          "en": "Expressions: comparisons"
+        },
+        "url": "https://docs.python.org/3/reference/expressions.html#comparisons"
+      }
+    ],
+    "prerequisites": [1],
+    "goalTags": ["fundamentos", "tipos", "igualdad"],
+    "lessonSlug": "tipos-primitivos"
+  },
+  {
+    "id": 3,
+    "slug": "nombres-referencias-aliasing",
+    "title": {
+      "es": "Nombres, referencias y aliasing",
+      "en": "Names, references and aliasing"
+    },
+    "baseExplanation": {
+      "es": "Una asignación no copia el objeto: liga un nombre a una referencia. Si dos nombres apuntan al mismo objeto mutable, los cambios visibles a través de uno se reflejan en el otro; esto se conoce como aliasing.",
+      "en": "An assignment does not copy the object: it binds a name to a reference. If two names point to the same mutable object, changes made through one are visible through the other; this is called aliasing."
+    },
+    "references": [
+      {
+        "title": {
+          "es": "Modelo de ejecución: nombres y ligaduras",
+          "en": "Execution model: naming and binding"
+        },
+        "url": "https://docs.python.org/3/reference/executionmodel.html#naming-and-binding"
+      },
+      {
+        "title": {
+          "es": "Módulo copy: copia superficial y profunda",
+          "en": "copy module: shallow and deep copy"
+        },
+        "url": "https://docs.python.org/3/library/copy.html"
+      }
+    ],
+    "prerequisites": [1],
+    "goalTags": ["referencias", "memoria"],
+    "lessonSlug": "mutabilidad"
+  },
+  {
+    "id": 4,
+    "slug": "mutabilidad-inmutabilidad",
+    "title": {
+      "es": "Mutabilidad e inmutabilidad",
+      "en": "Mutability and immutability"
+    },
+    "baseExplanation": {
+      "es": "Los objetos mutables, como listas y diccionarios, pueden cambiar sin cambiar su identidad. Los inmutables, como enteros, cadenas y tuplas, no permiten modificar su contenido; una operación aparente de cambio crea otro objeto. La inmutabilidad de una tupla no alcanza a los objetos mutables que contiene.",
+      "en": "Mutable objects such as lists and dictionaries can change without changing their identity. Immutable objects such as integers, strings and tuples do not allow their contents to change; an apparent update creates another object. A tuple's immutability does not extend to the mutable objects it contains."
+    },
+    "references": [
+      {
+        "title": {
+          "es": "Modelo de datos: objetos mutables",
+          "en": "Data model: mutable objects"
+        },
+        "url": "https://docs.python.org/3/reference/datamodel.html#mutable-objects"
+      },
+      {
+        "title": {
+          "es": "Modelo de datos: objetos inmutables",
+          "en": "Data model: immutable objects"
+        },
+        "url": "https://docs.python.org/3/reference/datamodel.html#immutable-objects"
+      },
+      {
+        "title": {
+          "es": "Tipos estándar incorporados",
+          "en": "Built-in types"
+        },
+        "url": "https://docs.python.org/3/library/stdtypes.html"
+      }
+    ],
+    "prerequisites": [3],
+    "goalTags": ["mutabilidad", "memoria"],
+    "lessonSlug": "mutabilidad"
+  },
+  {
+    "id": 5,
+    "slug": "hashabilidad-contrato",
+    "title": {
+      "es": "Hashabilidad y contrato __hash__/__eq__",
+      "en": "Hashability and the __hash__/__eq__ contract"
+    },
+    "baseExplanation": {
+      "es": "Un objeto es hashable si su valor hash no cambia durante su vida y dos objetos iguales tienen el mismo hash. Las claves de un diccionario y los elementos de un conjunto deben ser hashables; una tupla solo lo es si todos sus elementos también lo son.",
+      "en": "An object is hashable if its hash value does not change during its lifetime and equal objects have the same hash. Dictionary keys and set elements must be hashable; a tuple is hashable only if every element inside it is hashable too."
+    },
+    "references": [
+      {
+        "title": {
+          "es": "Glosario: hashable",
+          "en": "Glossary: hashable"
+        },
+        "url": "https://docs.python.org/3/glossary.html#term-hashable"
+      },
+      {
+        "title": {
+          "es": "Modelo de datos: object.__hash__()",
+          "en": "Data model: object.__hash__()"
+        },
+        "url": "https://docs.python.org/3/reference/datamodel.html#object.__hash__"
+      },
+      {
+        "title": {
+          "es": "Tipos de mapeo: dict",
+          "en": "Mapping types: dict"
+        },
+        "url": "https://docs.python.org/3/library/stdtypes.html#mapping-types-dict"
+      }
+    ],
+    "prerequisites": [2, 4],
+    "goalTags": ["hash", "estructuras", "contratos"],
+    "lessonSlug": "tuplas-hashables"
+  },
+  {
+    "id": 6,
+    "slug": "estructuras-nativas-copias",
+    "title": {
+      "es": "Estructuras nativas y copias",
+      "en": "Built-in structures and copies"
+    },
+    "baseExplanation": {
+      "es": "Listas, tuplas, diccionarios y conjuntos tienen costes y garantías distintas: las listas conservan orden y permiten duplicados; los conjuntos y diccionarios usan tablas hash; las tuplas son inmutables. Una copia superficial duplica el contenedor pero comparte los objetos internos, mientras que una copia profunda los replica recursivamente.",
+      "en": "Lists, tuples, dictionaries and sets have different costs and guarantees: lists keep order and allow duplicates, sets and dictionaries use hash tables, and tuples are immutable. A shallow copy duplicates the container but shares its inner objects, while a deep copy recursively duplicates them."
+    },
+    "references": [
+      {
+        "title": {
+          "es": "Tipos de secuencia: list, tuple y range",
+          "en": "Sequence types: list, tuple and range"
+        },
+        "url": "https://docs.python.org/3/library/stdtypes.html#sequence-types-list-tuple-range"
+      },
+      {
+        "title": {
+          "es": "Tipos de conjunto: set y frozenset",
+          "en": "Set types: set and frozenset"
+        },
+        "url": "https://docs.python.org/3/library/stdtypes.html#set-types-set-frozenset"
+      },
+      {
+        "title": {
+          "es": "Operaciones de copia",
+          "en": "Copy operations"
+        },
+        "url": "https://docs.python.org/3/library/copy.html"
+      }
+    ],
+    "prerequisites": [4, 5],
+    "goalTags": ["estructuras", "copias", "datos"],
+    "lessonSlug": "tuplas-hashables"
+  },
+  {
+    "id": 7,
+    "slug": "iterables-iteradores",
+    "title": {
+      "es": "Iterables e iteradores",
+      "en": "Iterables and iterators"
+    },
+    "baseExplanation": {
+      "es": "Un iterable puede producir un iterador mediante `iter()`. El iterador implementa `__next__` y lanza `StopIteration` cuando se agota; los bucles `for` consumen ese protocolo sin mantener todos los elementos en memoria.",
+      "en": "An iterable can produce an iterator through `iter()`. The iterator implements `__next__` and raises `StopIteration` when exhausted; `for` loops consume that protocol without keeping every element in memory."
+    },
+    "references": [
+      {
+        "title": {
+          "es": "Tipos de iterador",
+          "en": "Iterator types"
+        },
+        "url": "https://docs.python.org/3/library/stdtypes.html#iterator-types"
+      },
+      {
+        "title": {
+          "es": "Glosario: iterable",
+          "en": "Glossary: iterable"
+        },
+        "url": "https://docs.python.org/3/glossary.html#term-iterable"
+      },
+      {
+        "title": {
+          "es": "Glosario: iterator",
+          "en": "Glossary: iterator"
+        },
+        "url": "https://docs.python.org/3/glossary.html#term-iterator"
+      }
+    ],
+    "prerequisites": [6],
+    "goalTags": ["iteracion", "protocolos", "memoria"],
+    "lessonSlug": "comprensiones"
+  },
+  {
+    "id": 8,
+    "slug": "comprensiones",
+    "title": {
+      "es": "Comprensiones",
+      "en": "Comprehensions"
+    },
+    "baseExplanation": {
+      "es": "Las comprensiones construyen listas, conjuntos o diccionarios a partir de un iterable con una sintaxis compacta. Se evalúan en un ámbito propio y son una forma declarativa de transformar y filtrar datos, no una simple abreviatura de bucles anidados.",
+      "en": "Comprehensions build lists, sets or dictionaries from an iterable with compact syntax. They evaluate in their own scope and are a declarative way to transform and filter data, not just a shorthand for nested loops."
+    },
+    "references": [
+      {
+        "title": {
+          "es": "Tutorial: comprensiones de listas",
+          "en": "Tutorial: list comprehensions"
+        },
+        "url": "https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions"
+      },
+      {
+        "title": {
+          "es": "Expresiones: displays de listas, conjuntos y diccionarios",
+          "en": "Expressions: displays for lists, sets and dictionaries"
+        },
+        "url": "https://docs.python.org/3/reference/expressions.html#displays-for-lists-sets-and-dictionaries"
+      }
+    ],
+    "prerequisites": [7],
+    "goalTags": ["iteracion", "transformacion"],
+    "lessonSlug": "comprensiones"
+  },
+  {
+    "id": 9,
+    "slug": "generadores-pereza",
+    "title": {
+      "es": "Generadores y evaluación perezosa",
+      "en": "Generators and lazy evaluation"
+    },
+    "baseExplanation": {
+      "es": "Una función generadora usa `yield` y produce valores bajo demanda, conservando su estado entre llamadas. Las expresiones generadoras son perezosas: no calculan todos los elementos hasta que se consumen, lo que reduce memoria pero impide reutilizar un generador agotado.",
+      "en": "A generator function uses `yield` and produces values on demand, preserving its state between calls. Generator expressions are lazy: they do not compute every element until consumed, which reduces memory but prevents reusing an exhausted generator."
+    },
+    "references": [
+      {
+        "title": {
+          "es": "Glosario: generator",
+          "en": "Glossary: generator"
+        },
+        "url": "https://docs.python.org/3/glossary.html#term-generator"
+      },
+      {
+        "title": {
+          "es": "Glosario: generator iterator",
+          "en": "Glossary: generator iterator"
+        },
+        "url": "https://docs.python.org/3/glossary.html#term-generator-iterator"
+      },
+      {
+        "title": {
+          "es": "Expresiones generadoras",
+          "en": "Generator expressions"
+        },
+        "url": "https://docs.python.org/3/reference/expressions.html#generator-expressions"
+      }
+    ],
+    "prerequisites": [8],
+    "goalTags": ["generadores", "pereza", "memoria"],
+    "lessonSlug": "comprensiones"
+  },
+  {
+    "id": 10,
+    "slug": "ambito-legb",
+    "title": {
+      "es": "Ámbito LEGB y resolución de nombres",
+      "en": "LEGB scope and name resolution"
+    },
+    "baseExplanation": {
+      "es": "Python resuelve nombres en orden local, enclosing, global y built-in (LEGB). La asignación dentro de una función crea una variable local salvo que se declare `global` o `nonlocal`; entender este orden explica muchos `UnboundLocalError` y sombras inesperadas.",
+      "en": "Python resolves names in local, enclosing, global and built-in order (LEGB). Assignment inside a function creates a local variable unless it is declared `global` or `nonlocal`; understanding this order explains many `UnboundLocalError` cases and unexpected shadowing."
+    },
+    "references": [
+      {
+        "title": {
+          "es": "Modelo de ejecución: resolución de nombres",
+          "en": "Execution model: resolution of names"
+        },
+        "url": "https://docs.python.org/3/reference/executionmodel.html#resolution-of-names"
+      },
+      {
+        "title": {
+          "es": "Tutorial: ámbitos y espacios de nombres",
+          "en": "Tutorial: Python scopes and namespaces"
+        },
+        "url": "https://docs.python.org/3/tutorial/classes.html#python-scopes-and-namespaces"
+      }
+    ],
+    "prerequisites": [3],
+    "goalTags": ["ambitos", "nombres"],
+    "lessonSlug": "ambito-legb"
+  },
+  {
+    "id": 11,
+    "slug": "cierres-late-binding",
+    "title": {
+      "es": "Cierres léxicos y late binding",
+      "en": "Lexical closures and late binding"
+    },
+    "baseExplanation": {
+      "es": "Un cierre captura variables libres del ámbito envolvente, no sus valores en el momento de definición. Por eso las funciones creadas en un bucle pueden ver el último valor de la variable; para fijar el valor actual se usa un argumento por defecto o una fábrica de funciones.",
+      "en": "A closure captures free variables from the enclosing scope, not their values at definition time. That is why functions created in a loop can see the variable's final value; to freeze the current value, use a default argument or a function factory."
+    },
+    "references": [
+      {
+        "title": {
+          "es": "Glosario: closure",
+          "en": "Glossary: closure"
+        },
+        "url": "https://docs.python.org/3/glossary.html#term-closure"
+      },
+      {
+        "title": {
+          "es": "Tutorial: ámbitos y espacios de nombres",
+          "en": "Tutorial: Python scopes and namespaces"
+        },
+        "url": "https://docs.python.org/3/tutorial/classes.html#python-scopes-and-namespaces"
+      }
+    ],
+    "prerequisites": [10],
+    "goalTags": ["cierres", "funciones", "ambitos"],
+    "lessonSlug": "ambito-legb"
+  },
+  {
+    "id": 12,
+    "slug": "funciones-orden-superior",
+    "title": {
+      "es": "Funciones de orden superior y lambda",
+      "en": "Higher-order functions and lambda"
+    },
+    "baseExplanation": {
+      "es": "En Python las funciones son objetos: se pueden pasar como argumentos, devolver desde otras funciones y guardar en estructuras. `lambda` crea funciones anónimas de una sola expresión; para lógica compleja conviene una función con nombre y documentación.",
+      "en": "In Python functions are objects: they can be passed as arguments, returned from other functions and stored in data structures. `lambda` creates anonymous single-expression functions; for complex logic, a named and documented function is preferable."
+    },
+    "references": [
+      {
+        "title": {
+          "es": "Tutorial: expresiones lambda",
+          "en": "Tutorial: lambda expressions"
+        },
+        "url": "https://docs.python.org/3/tutorial/controlflow.html#lambda-expressions"
+      },
+      {
+        "title": {
+          "es": "Expresiones: lambdas",
+          "en": "Expressions: lambdas"
+        },
+        "url": "https://docs.python.org/3/reference/expressions.html#lambda"
+      }
+    ],
+    "prerequisites": [11],
+    "goalTags": ["funciones", "composicion"],
+    "lessonSlug": "ambito-legb"
+  },
+  {
+    "id": 13,
+    "slug": "decoradores",
+    "title": {
+      "es": "Decoradores y functools.wraps",
+      "en": "Decorators and functools.wraps"
+    },
+    "baseExplanation": {
+      "es": "Un decorador es una función que recibe otra función y devuelve una versión modificada. Se aplica de abajo hacia arriba en la definición. `functools.wraps` preserva nombre, docstring y metadatos del original, lo que mantiene la introspección y la depuración.",
+      "en": "A decorator is a function that receives another function and returns a modified version. Decorators apply from the bottom up in a definition. `functools.wraps` preserves the original name, docstring and metadata, which keeps introspection and debugging useful."
+    },
+    "references": [
+      {
+        "title": {
+          "es": "Glosario: decorator",
+          "en": "Glossary: decorator"
+        },
+        "url": "https://docs.python.org/3/glossary.html#term-decorator"
+      },
+      {
+        "title": {
+          "es": "Tutorial: definir funciones",
+          "en": "Tutorial: defining functions"
+        },
+        "url": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions"
+      },
+      {
+        "title": {
+          "es": "functools.wraps",
+          "en": "functools.wraps"
+        },
+        "url": "https://docs.python.org/3/library/functools.html#functools.wraps"
+      }
+    ],
+    "prerequisites": [12],
+    "goalTags": ["decoradores", "metaprogramacion"],
+    "lessonSlug": "decoradores"
+  },
+  {
+    "id": 14,
+    "slug": "protocolo-contexto",
+    "title": {
+      "es": "Protocolo de contexto y gestión de recursos",
+      "en": "Context protocol and resource management"
+    },
+    "baseExplanation": {
+      "es": "La sentencia `with` garantiza la liberación de recursos mediante `__enter__` y `__exit__`, incluso si ocurre una excepción. Un `return` dentro de un `finally` puede sustituir el valor pendiente, por lo que el manejo de recursos debe ser explícito y predecible.",
+      "en": "The `with` statement guarantees resource release through `__enter__` and `__exit__`, even when an exception occurs. A `return` inside `finally` can replace the pending value, so resource management should be explicit and predictable."
+    },
+    "references": [
+      {
+        "title": {
+          "es": "Sentencia with",
+          "en": "The with statement"
+        },
+        "url": "https://docs.python.org/3/reference/compound_stmts.html#the-with-statement"
+      },
+      {
+        "title": {
+          "es": "Modelo de datos: gestores de contexto",
+          "en": "Data model: context managers"
+        },
+        "url": "https://docs.python.org/3/reference/datamodel.html#context-managers"
+      },
+      {
+        "title": {
+          "es": "Módulo contextlib",
+          "en": "contextlib module"
+        },
+        "url": "https://docs.python.org/3/library/contextlib.html"
+      }
+    ],
+    "prerequisites": [13],
+    "goalTags": ["recursos", "excepciones", "protocolos"],
+    "lessonSlug": "decoradores"
+  },
+  {
+    "id": 15,
+    "slug": "descriptores-acceso-atributos",
+    "title": {
+      "es": "Descriptores y acceso a atributos",
+      "en": "Descriptors and attribute access"
+    },
+    "baseExplanation": {
+      "es": "Un descriptor implementa `__get__`, `__set__` o `__delete__` y controla el acceso a un atributo de clase. Es el mecanismo detrás de `property`, los métodos y `staticmethod`; entender el orden de búsqueda evita efectos sorprendentes al asignar atributos.",
+      "en": "A descriptor implements `__get__`, `__set__` or `__delete__` and controls access to a class attribute. It is the mechanism behind `property`, methods and `staticmethod`; understanding the lookup order prevents surprising effects when assigning attributes."
+    },
+    "references": [
+      {
+        "title": {
+          "es": "Modelo de datos: implementar descriptores",
+          "en": "Data model: implementing descriptors"
+        },
+        "url": "https://docs.python.org/3/reference/datamodel.html#implementing-descriptors"
+      },
+      {
+        "title": {
+          "es": "Función incorporada property()",
+          "en": "Built-in function property()"
+        },
+        "url": "https://docs.python.org/3/library/functions.html#property"
+      }
+    ],
+    "prerequisites": [13],
+    "goalTags": ["metaprogramacion", "atributos"],
+    "lessonSlug": "descriptores"
+  },
+  {
+    "id": 16,
+    "slug": "slots-metaclases",
+    "title": {
+      "es": "__slots__, memoria y metaclases",
+      "en": "__slots__, memory and metaclasses"
+    },
+    "baseExplanation": {
+      "es": "`__slots__` declara nombres de atributos de instancia y evita el `__dict__` por instancia, reduciendo memoria y bloqueando atributos no declarados. Una metaclase es la clase de una clase y permite interceptar su creación; se usan con moderación porque aumentan la complejidad.",
+      "en": "`__slots__` declares instance attribute names and avoids a per-instance `__dict__`, reducing memory and blocking undeclared attributes. A metaclass is the class of a class and can intercept class creation; use them sparingly because they increase complexity."
+    },
+    "references": [
+      {
+        "title": {
+          "es": "Modelo de datos: __slots__",
+          "en": "Data model: __slots__"
+        },
+        "url": "https://docs.python.org/3/reference/datamodel.html#slots"
+      },
+      {
+        "title": {
+          "es": "Modelo de datos: metaclases",
+          "en": "Data model: metaclasses"
+        },
+        "url": "https://docs.python.org/3/reference/datamodel.html#metaclasses"
+      },
+      {
+        "title": {
+          "es": "Personalización de la creación de clases",
+          "en": "Customizing class creation"
+        },
+        "url": "https://docs.python.org/3/reference/datamodel.html#customizing-class-creation"
+      }
+    ],
+    "prerequisites": [15],
+    "goalTags": ["memoria", "metaprogramacion", "clases"],
+    "lessonSlug": "descriptores"
+  },
+  {
+    "id": 17,
+    "slug": "asyncio-hilos-gil",
+    "title": {
+      "es": "asyncio, hilos y el GIL",
+      "en": "asyncio, threads and the GIL"
+    },
+    "baseExplanation": {
+      "es": "`asyncio` coordina tareas cooperativas en un bucle de eventos: una corrutina debe ceder el control con `await` para no bloquear a las demás. El GIL impide ejecutar bytecode Python en paralelo entre hilos, así que para cargas intensivas de CPU conviene usar procesos; los hilos siguen siendo útiles para E/S bloqueante.",
+      "en": "`asyncio` coordinates cooperative tasks on an event loop: a coroutine must yield control with `await` so it does not block the others. The GIL prevents Python bytecode from running in parallel across threads, so CPU-bound work should use processes; threads remain useful for blocking I/O."
+    },
+    "references": [
+      {
+        "title": {
+          "es": "Bucle de eventos de asyncio",
+          "en": "asyncio event loop"
+        },
+        "url": "https://docs.python.org/3/library/asyncio-eventloop.html"
+      },
+      {
+        "title": {
+          "es": "Tareas y corrutinas de asyncio",
+          "en": "asyncio tasks and coroutines"
+        },
+        "url": "https://docs.python.org/3/library/asyncio-task.html"
+      },
+      {
+        "title": {
+          "es": "Glosario: GIL",
+          "en": "Glossary: GIL"
+        },
+        "url": "https://docs.python.org/3/glossary.html#term-GIL"
+      },
+      {
+        "title": {
+          "es": "Módulo threading",
+          "en": "threading module"
+        },
+        "url": "https://docs.python.org/3/library/threading.html"
+      }
+    ],
+    "prerequisites": [7, 14],
+    "goalTags": ["concurrencia", "asincronia", "rendimiento"],
+    "lessonSlug": "asyncio-gil"
+  },
+  {
+    "id": 18,
+    "slug": "tipado-estructural",
+    "title": {
+      "es": "Tipado estructural con Protocol y TypeVar",
+      "en": "Structural typing with Protocol and TypeVar"
+    },
+    "baseExplanation": {
+      "es": "`Protocol` describe un contrato por forma: cualquier clase con los métodos y atributos requeridos lo satisface sin heredar de él. `TypeVar` expresa relaciones entre tipos y permite escribir funciones genéricas que conservan la información de tipo.",
+      "en": "`Protocol` describes a contract by shape: any class with the required methods and attributes satisfies it without inheriting from it. `TypeVar` expresses relationships between types and lets you write generic functions that preserve type information."
+    },
+    "references": [
+      {
+        "title": {
+          "es": "typing.Protocol",
+          "en": "typing.Protocol"
+        },
+        "url": "https://docs.python.org/3/library/typing.html#typing.Protocol"
+      },
+      {
+        "title": {
+          "es": "typing.TypeVar",
+          "en": "typing.TypeVar"
+        },
+        "url": "https://docs.python.org/3/library/typing.html#typing.TypeVar"
+      },
+      {
+        "title": {
+          "es": "Genéricos en typing",
+          "en": "Generics in typing"
+        },
+        "url": "https://docs.python.org/3/library/typing.html#generics"
+      }
+    ],
+    "prerequisites": [13, 15],
+    "goalTags": ["tipado", "contratos", "abstraccion"],
+    "lessonSlug": "tipado-protocol"
+  }
+]

@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @theme {
+  /* Core palette — AA-checked against the dark surfaces below. */
   --color-primary: #f59e0b;
   --color-on-primary: #0b0e14;
   --color-primary-hover: #fb923c;
@@ -10,7 +11,7 @@
   --color-surface: #0b0e14;
   --color-on-surface: #f1f5f9;
   --color-on-surface-variant: #94a3b8;
-  --color-on-surface-muted: #64748b;
+  --color-on-surface-muted: #74839a;
   --color-surface-sidebar: #0e121b;
   --color-surface-card: #131722;
   --color-surface-elevated: #1a202e;
@@ -26,16 +27,58 @@
   --color-error-container: #261217;
   --color-on-error-container: #f87171;
 
+  /* Five map states. Each state has a text-safe color and a container pair. */
+  --color-map-locked: #94a3b8;
+  --color-on-map-locked: #0b0e14;
+  --color-map-locked-container: #1a202e;
+  --color-on-map-locked-container: #cbd5e1;
+  --color-map-available: #38bdf8;
+  --color-on-map-available: #0b0e14;
+  --color-map-available-container: #102432;
+  --color-on-map-available-container: #7dd3fc;
+  --color-map-in-progress: #fbbf24;
+  --color-on-map-in-progress: #0b0e14;
+  --color-map-in-progress-container: #241b0d;
+  --color-on-map-in-progress-container: #fcd34d;
+  --color-map-review: #c4b5fd;
+  --color-on-map-review: #0b0e14;
+  --color-map-review-container: #1e1a2e;
+  --color-on-map-review-container: #ddd6fe;
+  --color-map-mastered: #4ade80;
+  --color-on-map-mastered: #0b0e14;
+  --color-map-mastered-container: #0e2318;
+  --color-on-map-mastered-container: #86efac;
+
+  /* Spacing scale used by the shell and page sections. */
+  --spacing-page-x: 1.25rem;
+  --spacing-page-x-lg: 3rem;
+  --spacing-page-y: 2rem;
+  --spacing-page-y-lg: 2.5rem;
+  --spacing-section: 2rem;
+  --spacing-stack-sm: 0.625rem;
+  --spacing-stack-md: 1rem;
+  --spacing-stack-lg: 1.5rem;
+
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
+  --radius-full: 9999px;
 
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-headline: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-title: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-label: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px rgb(0 0 0 / 0.18);
+  --shadow-elevated: 0 18px 48px rgb(0 0 0 / 0.35);
+  --shadow-focus: 0 0 0 3px
+    color-mix(in srgb, var(--color-primary) 35%, transparent);
+  --shadow-glow-primary: 0 0 24px
+    color-mix(in srgb, var(--color-primary) 8%, transparent);
+
+  /* Typography — Inter for UI, Atkinson Hyperlegible for reading mode. */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-headline: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-title: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-label: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-reading: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
   --text-display-md: 30px;
@@ -80,6 +123,26 @@
   --text-mono-xs--line-height: 16px;
   --text-mono-xs--letter-spacing: 0.6px;
   --text-mono-xs--font-weight: 600;
+  --text-reading-md: 17px;
+  --text-reading-md--line-height: 32px;
+  --text-reading-md--font-weight: 400;
+}
+
+/*
+ * Reading mode is opt-in. The class is applied by the inline preferences
+ * script (or a future settings screen); no screen applies it by default.
+ */
+.reading-mode {
+  --reading-font-family: var(--font-reading);
+  --reading-font-size: 1.125rem;
+  --reading-line-height: 1.9;
+  --reading-letter-spacing: 0.01em;
+  --reading-measure: 68ch;
+  --reading-background: #fbf7ef;
+  --reading-surface: #fffdf8;
+  --reading-text: #1f2933;
+  --reading-muted: #4b5563;
+  --reading-accent: #92400e;
 }
 
 @layer base {
@@ -92,6 +155,11 @@
     color: var(--color-on-surface);
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
   }
 
   ::selection {

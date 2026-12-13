@@ -94,7 +94,7 @@ export function LessonTheory({ lesson }: { lesson: LessonContent }) {
         <article
           className={cn(
             "flex w-full max-w-[760px] flex-col gap-8",
-            readingMode ? "text-[17px] leading-8" : undefined,
+            readingMode ? "text-reading-md" : undefined,
           )}
         >
           <header className="flex flex-col gap-3">

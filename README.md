@@ -8,6 +8,8 @@ proyecto Stitch incluidos en [`design/stitch`](design/stitch).
 
 - Next.js 16 (App Router, Turbopack) + React 19
 - Tailwind CSS 4 con los tokens del sistema de diseño en `src/app/globals.css`
+- Tipografías con `next/font`: Inter (interfaz), Atkinson Hyperlegible (modo
+  lectura) y JetBrains Mono (código)
 - TypeScript, Biome, Vitest
 - Drizzle ORM + Neon, Vercel AI SDK (Groq / Google) para las siguientes fases
 
@@ -15,16 +17,30 @@ proyecto Stitch incluidos en [`design/stitch`](design/stitch).
 
 | Ruta | Diseño de referencia |
 | --- | --- |
+| `/` | Portada provisional con nombre, lema bilingüe y selector ES/EN |
 | `/mapa` | Mapa de aprendizaje con módulos, lecciones completadas, repaso y bloqueadas |
-| `/diagnostico` | Prueba diagnóstica de 10 preguntas con calibración de certeza |
+| `/diagnostico` | Prueba diagnóstica con calibración de certeza |
 | `/diagnostico/informe` | Informe con métricas, regla determinista del mentor y lecciones recomendadas |
 | `/lecciones/[slug]` | Teoría de la lección con modo lectura y lectura en voz alta |
 | `/lecciones/[slug]/quiz` | Quiz de comprobación con retroalimentación inmediata |
 | `/progreso` | Resumen de avance por módulo |
 
-La raíz `/` redirige a `/mapa`. Las respuestas del diagnóstico se guardan en
+La portada guarda el idioma en `localStorage` y en la cookie
+`ariadne.locale`; el `lang` del documento se renderiza en el servidor y se
+actualiza en caliente. Las respuestas del diagnóstico se guardan en
 `sessionStorage` y alimentan el informe; si no hay respuestas guardadas se
 muestra el informe de ejemplo de los diseños.
+
+## Identidad visual
+
+`src/app/globals.css` concentra la paleta, la escala de espaciado, radios,
+sombras y tipografía. Incluye los cinco estados del mapa
+(`locked`, `available`, `in-progress`, `review`, `mastered`) con pares de color
+y contenedor, y la clase `.reading-mode` con sus variables (fondo crema,
+tipografía Atkinson, medida y interlineado). `src/app/tokens.test.ts` comprueba
+el contraste AA de los tokens y evita colores literales en componentes y rutas.
+El favicon está en `src/app/icon.svg` y el manifest en `src/app/manifest.ts`.
+
 
 ## Progreso
 

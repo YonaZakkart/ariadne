@@ -1,8 +1,12 @@
 "use client";
 
-import { Check, Lock } from "lucide-react";
 import Link from "next/link";
 
+import {
+  MAP_STATE_LABELS,
+  type MapState,
+  MapStateIcon,
+} from "@/components/map/map-state-icon";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import {
@@ -26,30 +30,43 @@ function LessonRow({
   const review = state === "review";
   const locked = state === "locked";
   const completed = state === "completed";
+  const mapState: MapState = completed
+    ? "mastered"
+    : review
+      ? "review"
+      : locked
+        ? "locked"
+        : "available";
 
   return (
     <article
       className={cn(
         "flex flex-col justify-between gap-4 rounded-md border px-5 py-4 sm:flex-row sm:items-center",
         review
-          ? "border-primary/35 bg-primary/10"
+          ? "border-map-review/35 bg-map-review/10"
           : locked
             ? "border-outline bg-surface"
-            : "border-outline bg-surface-card",
+            : completed
+              ? "border-map-mastered/25 bg-surface-card"
+              : "border-outline bg-surface-card",
       )}
     >
       <div className="flex min-w-0 items-center gap-4">
         <span
           className={cn(
-            "shrink-0 rounded-sm border px-2.5 py-1 font-mono text-mono-sm",
+            "inline-flex shrink-0 items-center gap-2 rounded-sm border px-2.5 py-1 font-mono text-mono-sm",
             completed
-              ? "border-success/40 bg-success-container text-on-success-container"
+              ? "border-map-mastered/40 bg-map-mastered-container text-on-map-mastered-container"
               : review
-                ? "border-primary/35 bg-primary/15 text-on-primary-container"
-                : "border-outline bg-surface-elevated text-on-surface-variant",
+                ? "border-map-review/40 bg-map-review-container text-on-map-review-container"
+                : locked
+                  ? "border-map-locked/30 bg-map-locked-container text-on-map-locked-container"
+                  : "border-map-available/40 bg-map-available-container text-on-map-available-container",
           )}
         >
+          <MapStateIcon state={mapState} className="size-3.5" />
           {lesson.code}
+          <span className="sr-only"> · {MAP_STATE_LABELS[mapState]}</span>
         </span>
         <div className="flex min-w-0 flex-col gap-0.5">
           <h3
@@ -70,7 +87,7 @@ function LessonRow({
         {completed ? (
           <>
             <Badge variant="success">
-              <Check className="size-3.5" aria-hidden="true" /> Completada
+              <MapStateIcon state="mastered" className="size-3.5" /> Completada
             </Badge>
             <Link
               href={`/lecciones/${lesson.slug}`}
@@ -81,24 +98,28 @@ function LessonRow({
           </>
         ) : review ? (
           <>
-            <Badge variant="warning">! Repaso sugerido</Badge>
+            <Badge variant="warning">
+              <MapStateIcon state="review" className="size-3.5" /> Repaso
+              sugerido
+            </Badge>
             <Link
               href={`/lecciones/${lesson.slug}`}
-              className="font-label text-label-lg text-primary transition-colors hover:text-primary-hover"
+              className="font-label text-label-lg text-map-review transition-colors hover:text-on-map-review-container"
             >
               Disponible →
             </Link>
           </>
         ) : locked ? (
-          <Lock
-            className="size-[18px] text-on-surface-variant"
-            aria-label="Lección bloqueada"
-          />
+          <span className="inline-flex items-center gap-1.5 font-label text-label-sm text-on-map-locked-container">
+            <MapStateIcon state="locked" className="size-4" />
+            Bloqueada
+          </span>
         ) : (
           <Link
             href={`/lecciones/${lesson.slug}`}
-            className="font-label text-label-lg text-primary transition-colors hover:text-primary-hover"
+            className="inline-flex items-center gap-1.5 font-label text-label-lg text-map-available transition-colors hover:text-on-map-available-container"
           >
+            <MapStateIcon state="available" className="size-3.5" />
             Disponible →
           </Link>
         )}

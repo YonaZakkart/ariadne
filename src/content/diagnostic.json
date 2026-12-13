@@ -1,0 +1,702 @@
+[
+  {
+    "id": "q01",
+    "difficulty": "medium",
+    "conceptId": 4,
+    "module": {
+      "es": "Módulo 01 · Semántica de funciones",
+      "en": "Module 01 · Function semantics"
+    },
+    "title": {
+      "es": "¿Cuál es la salida exacta en consola al ejecutar estas dos llamadas consecutivas?",
+      "en": "What is the exact console output of these two consecutive calls?"
+    },
+    "context": {
+      "es": "Analiza cómo Python evalúa los argumentos por defecto mutables en la definición de una función.",
+      "en": "Analyze how Python evaluates mutable default arguments when a function is defined."
+    },
+    "code": {
+      "filename": "cola_tareas.py",
+      "language": "Python 3.12",
+      "source": "def encolar_proceso(pid, cola=[]):\n    cola.append(pid)\n    return cola\n\n# Primera ejecución\nprint(encolar_proceso(101))\n# Segunda ejecución\nprint(encolar_proceso(204))"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "es": "[101] y luego [204]",
+          "en": "[101] and then [204]"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "es": "[101] y luego [101, 204]",
+          "en": "[101] and then [101, 204]"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "es": "TypeError: unhashable type: 'list'",
+          "en": "TypeError: unhashable type: 'list'"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "es": "[101] y luego [None, 204]",
+          "en": "[101] and then [None, 204]"
+        }
+      }
+    ],
+    "correctOptionId": "B",
+    "misconceptionOnFail": "m01",
+    "explanation": {
+      "es": "El valor por defecto `[]` se evalúa una sola vez, al definir la función, y se comparte entre llamadas. Por eso la segunda llamada muta la misma lista.",
+      "en": "The default value `[]` is evaluated once, when the function is defined, and is shared across calls. That is why the second call mutates the same list."
+    },
+    "lessonSlug": "mutabilidad"
+  },
+  {
+    "id": "q02",
+    "difficulty": "easy",
+    "conceptId": 3,
+    "module": {
+      "es": "Módulo 01 · Modelo de objetos",
+      "en": "Module 01 · Object model"
+    },
+    "title": {
+      "es": "¿Qué imprime este programa después de mutar la lista a través de un alias?",
+      "en": "What does this program print after mutating the list through an alias?"
+    },
+    "context": {
+      "es": "Distingue entre copiar el contenido de una lista y copiar la referencia al objeto.",
+      "en": "Distinguish between copying a list's contents and copying the reference to the object."
+    },
+    "code": {
+      "filename": "aliasing.py",
+      "language": "Python 3.12",
+      "source": "a = [10, 20, 30]\nb = a\nb.append(40)\n\nprint(a)\nprint(a is b)"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "es": "[10, 20, 30] y luego False",
+          "en": "[10, 20, 30] and then False"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "es": "[10, 20, 30, 40] y luego True",
+          "en": "[10, 20, 30, 40] and then True"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "es": "[10, 20, 30, 40] y luego False",
+          "en": "[10, 20, 30, 40] and then False"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "es": "[10, 20, 30] y luego True",
+          "en": "[10, 20, 30] and then True"
+        }
+      }
+    ],
+    "correctOptionId": "B",
+    "misconceptionOnFail": "m02",
+    "explanation": {
+      "es": "`b = a` no copia la lista: ambos nombres apuntan al mismo objeto. Al mutarlo con `append`, el cambio se ve desde los dos y `a is b` es verdadero.",
+      "en": "`b = a` does not copy the list: both names point to the same object. Mutating it with `append` is visible through both names, and `a is b` is true."
+    },
+    "lessonSlug": "mutabilidad"
+  },
+  {
+    "id": "q03",
+    "difficulty": "medium",
+    "conceptId": 5,
+    "module": {
+      "es": "Módulo 01 · Contratos hashables",
+      "en": "Module 01 · Hashable contracts"
+    },
+    "title": {
+      "es": "¿Qué ocurre al intentar usar esta tupla como clave en un diccionario?",
+      "en": "What happens when you try to use this tuple as a dictionary key?"
+    },
+    "context": {
+      "es": "Recuerda que la hashabilidad de una tupla depende de todos sus elementos internos.",
+      "en": "Remember that a tuple's hashability depends on every element inside it."
+    },
+    "code": {
+      "filename": "clave_compuesta.py",
+      "language": "Python 3.12",
+      "source": "registro = {}\nclave = (\"nodo_alpha\", [10, 20])\nregistro[clave] = True"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "es": "Se inserta sin errores porque tuple es inmutable.",
+          "en": "It inserts without errors because tuple is immutable."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "es": "Lanza TypeError: unhashable type: 'list'.",
+          "en": "It raises TypeError: unhashable type: 'list'."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "es": "Convierte automáticamente la lista interna en una tupla.",
+          "en": "It automatically converts the inner list into a tuple."
+        }
+      }
+    ],
+    "correctOptionId": "B",
+    "misconceptionOnFail": "m03",
+    "explanation": {
+      "es": "La tupla contiene una lista, que no es hashable. Por eso la tupla tampoco puede ser clave y Python lanza `TypeError`.",
+      "en": "The tuple contains a list, which is not hashable. Therefore the tuple cannot be a key either, and Python raises `TypeError`."
+    },
+    "lessonSlug": "tuplas-hashables"
+  },
+  {
+    "id": "q04",
+    "difficulty": "medium",
+    "conceptId": 11,
+    "module": {
+      "es": "Módulo 02 · Ámbitos y cierres",
+      "en": "Module 02 · Scopes and closures"
+    },
+    "title": {
+      "es": "¿Qué lista se imprime al invocar las funciones guardadas en el bucle?",
+      "en": "Which list is printed when the functions stored in the loop are invoked?"
+    },
+    "context": {
+      "es": "Examina cuándo captura cada lambda el valor de la variable libre i.",
+      "en": "Examine when each lambda captures the value of the free variable i."
+    },
+    "code": {
+      "filename": "closures_bucle.py",
+      "language": "Python 3.12",
+      "source": "funciones = []\nfor i in range(3):\n    funciones.append(lambda: i)\n\nprint([f() for f in funciones])"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "es": "[0, 1, 2]",
+          "en": "[0, 1, 2]"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "es": "[2, 2, 2]",
+          "en": "[2, 2, 2]"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "es": "[0, 0, 0]",
+          "en": "[0, 0, 0]"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "es": "NameError: i no está definido",
+          "en": "NameError: i is not defined"
+        }
+      }
+    ],
+    "correctOptionId": "B",
+    "misconceptionOnFail": "m04",
+    "explanation": {
+      "es": "Las lambdas capturan la variable `i`, no su valor en cada iteración. Cuando se invocan al final del bucle, todas ven el último valor: `2`.",
+      "en": "The lambdas capture the variable `i`, not its value on each iteration. When they are invoked after the loop, all of them see the final value: `2`."
+    },
+    "lessonSlug": "ambito-legb"
+  },
+  {
+    "id": "q05",
+    "difficulty": "easy",
+    "conceptId": 4,
+    "module": {
+      "es": "Módulo 01 · Mutabilidad profunda",
+      "en": "Module 01 · Deep mutability"
+    },
+    "title": {
+      "es": "¿Cuál es la salida de este programa que muta un objeto dentro de una tupla?",
+      "en": "What is the output of this program that mutates an object inside a tuple?"
+    },
+    "context": {
+      "es": "Una tupla es inmutable, pero eso no vuelve inmutables a los objetos que contiene.",
+      "en": "A tuple is immutable, but that does not make the objects it contains immutable."
+    },
+    "code": {
+      "filename": "tupla_anidada.py",
+      "language": "Python 3.12",
+      "source": "x = (1, [2, 3])\nx[1].append(4)\n\nprint(x)"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "es": "TypeError: 'tuple' object does not support item assignment",
+          "en": "TypeError: 'tuple' object does not support item assignment"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "es": "(1, [2, 3, 4])",
+          "en": "(1, [2, 3, 4])"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "es": "(1, [2, 3])",
+          "en": "(1, [2, 3])"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "es": "(1, 2, 3, 4)",
+          "en": "(1, 2, 3, 4)"
+        }
+      }
+    ],
+    "correctOptionId": "B",
+    "misconceptionOnFail": "m05",
+    "explanation": {
+      "es": "No se reasigna una posición de la tupla; se muta la lista que está dentro. La lista conserva su identidad y ahora contiene `[2, 3, 4]`.",
+      "en": "No tuple slot is reassigned; the list inside is mutated. The list keeps its identity and now contains `[2, 3, 4]`."
+    },
+    "lessonSlug": "tuplas-hashables"
+  },
+  {
+    "id": "q06",
+    "difficulty": "easy",
+    "conceptId": 2,
+    "module": {
+      "es": "Módulo 01 · Tipos primitivos",
+      "en": "Module 01 · Primitive types"
+    },
+    "title": {
+      "es": "¿Qué valor booleano imprime esta comprobación de tipos?",
+      "en": "What boolean values does this type check print?"
+    },
+    "context": {
+      "es": "En Python, bool es una subclase de int y True se comporta como el entero 1.",
+      "en": "In Python, bool is a subclass of int, and True behaves like the integer 1."
+    },
+    "code": {
+      "filename": "tipos.py",
+      "language": "Python 3.12",
+      "source": "print(isinstance(True, int))\nprint(True + True)"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "es": "True y luego 2",
+          "en": "True and then 2"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "es": "False y luego 2",
+          "en": "False and then 2"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "es": "True y luego True",
+          "en": "True and then True"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "es": "TypeError en la segunda línea",
+          "en": "TypeError on the second line"
+        }
+      }
+    ],
+    "correctOptionId": "A",
+    "misconceptionOnFail": "m06",
+    "explanation": {
+      "es": "`bool` hereda de `int`, así que `isinstance(True, int)` es `True`. Además, `True + True` equivale a `1 + 1`, que es `2`.",
+      "en": "`bool` inherits from `int`, so `isinstance(True, int)` is `True`. Also, `True + True` is equivalent to `1 + 1`, which is `2`."
+    },
+    "lessonSlug": "tipos-primitivos"
+  },
+  {
+    "id": "q07",
+    "difficulty": "medium",
+    "conceptId": 3,
+    "module": {
+      "es": "Módulo 01 · Referencias en memoria",
+      "en": "Module 01 · References in memory"
+    },
+    "title": {
+      "es": "¿Qué se imprime al usar el operador += sobre dos nombres que comparten la misma lista?",
+      "en": "What is printed when using += on two names that share the same list?"
+    },
+    "context": {
+      "es": "El operador += muta la lista en sitio cuando el objeto de la izquierda es mutable.",
+      "en": "The += operator mutates the list in place when the left-hand object is mutable."
+    },
+    "code": {
+      "filename": "aumento_lista.py",
+      "language": "Python 3.12",
+      "source": "lista = [1, 2]\notra = lista\notra += [3]\n\nprint(lista)\nprint(lista is otra)"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "es": "[1, 2] y luego False",
+          "en": "[1, 2] and then False"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "es": "[1, 2, 3] y luego True",
+          "en": "[1, 2, 3] and then True"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "es": "[1, 2, 3] y luego False",
+          "en": "[1, 2, 3] and then False"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "es": "TypeError: la lista no admite +=",
+          "en": "TypeError: list does not support +="
+        }
+      }
+    ],
+    "correctOptionId": "B",
+    "misconceptionOnFail": "m07",
+    "explanation": {
+      "es": "`+=` sobre una lista equivale a `extend` y muta el objeto en sitio. `lista` y `otra` siguen apuntando a la misma lista.",
+      "en": "`+=` on a list behaves like `extend` and mutates the object in place. `lista` and `otra` still point to the same list."
+    },
+    "lessonSlug": "mutabilidad"
+  },
+  {
+    "id": "q08",
+    "difficulty": "easy",
+    "conceptId": 6,
+    "module": {
+      "es": "Módulo 02 · Firmas de funciones",
+      "en": "Module 02 · Function signatures"
+    },
+    "title": {
+      "es": "¿Qué devuelve esta función al recibir tres argumentos posicionales?",
+      "en": "What does this function return when receiving three positional arguments?"
+    },
+    "context": {
+      "es": "Los parámetros con asterisco empaquetan los argumentos restantes en una tupla.",
+      "en": "Star parameters pack the remaining arguments into a tuple."
+    },
+    "code": {
+      "filename": "argumentos.py",
+      "language": "Python 3.12",
+      "source": "def resumen(*args):\n    return args\n\nprint(resumen(1, 2, 3))"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "es": "(1, 2, 3)",
+          "en": "(1, 2, 3)"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "es": "[1, 2, 3]",
+          "en": "[1, 2, 3]"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "es": "{1, 2, 3}",
+          "en": "{1, 2, 3}"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "es": "TypeError: demasiados argumentos",
+          "en": "TypeError: too many arguments"
+        }
+      }
+    ],
+    "correctOptionId": "A",
+    "misconceptionOnFail": "m08",
+    "explanation": {
+      "es": "`*args` recibe una tupla con los argumentos posicionales sobrantes. Al imprimirla, se ve `(1, 2, 3)`.",
+      "en": "`*args` receives a tuple with the extra positional arguments. When printed, it shows `(1, 2, 3)`."
+    },
+    "lessonSlug": "tuplas-hashables"
+  },
+  {
+    "id": "q09",
+    "difficulty": "hard",
+    "conceptId": 14,
+    "module": {
+      "es": "Módulo 02 · Control de flujo",
+      "en": "Module 02 · Control flow"
+    },
+    "title": {
+      "es": "¿Qué valor termina devolviendo la función cuando el finally también retorna?",
+      "en": "What value does the function ultimately return when finally also returns?"
+    },
+    "context": {
+      "es": "El bloque finally se ejecuta siempre y su return sustituye al valor pendiente.",
+      "en": "The finally block always runs, and its return replaces the pending value."
+    },
+    "code": {
+      "filename": "finally_return.py",
+      "language": "Python 3.12",
+      "source": "def resultado():\n    try:\n        return 1\n    finally:\n        return 2\n\nprint(resultado())"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "es": "1",
+          "en": "1"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "es": "2",
+          "en": "2"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "es": "None",
+          "en": "None"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "es": "SyntaxError: no se puede retornar en finally",
+          "en": "SyntaxError: cannot return from finally"
+        }
+      }
+    ],
+    "correctOptionId": "B",
+    "misconceptionOnFail": "m09",
+    "explanation": {
+      "es": "`finally` se ejecuta después del `try` y su `return 2` descarta el `return 1` pendiente. La función devuelve `2`.",
+      "en": "`finally` runs after the `try`, and its `return 2` discards the pending `return 1`. The function returns `2`."
+    }
+  },
+  {
+    "id": "q10",
+    "difficulty": "hard",
+    "conceptId": 9,
+    "module": {
+      "es": "Módulo 02 · Evaluación perezosa",
+      "en": "Module 02 · Lazy evaluation"
+    },
+    "title": {
+      "es": "¿Qué imprime este consumo parcial de una expresión generadora?",
+      "en": "What does this partial consumption of a generator expression print?"
+    },
+    "context": {
+      "es": "Las expresiones generadoras producen valores bajo demanda y conservan su estado.",
+      "en": "Generator expressions produce values on demand and preserve their state."
+    },
+    "code": {
+      "filename": "generador.py",
+      "language": "Python 3.12",
+      "source": "g = (x * x for x in range(3))\n\nprint(next(g), next(g))"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "es": "0 1",
+          "en": "0 1"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "es": "1 4",
+          "en": "1 4"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "es": "(0, 1)",
+          "en": "(0, 1)"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "es": "StopIteration",
+          "en": "StopIteration"
+        }
+      }
+    ],
+    "correctOptionId": "A",
+    "misconceptionOnFail": "m10",
+    "explanation": {
+      "es": "El generador produce el cuadrado de `0` y luego el de `1`. Cada `next` avanza el mismo iterador y no recalcula los valores anteriores.",
+      "en": "The generator yields the square of `0` and then the square of `1`. Each `next` advances the same iterator and does not recompute previous values."
+    },
+    "lessonSlug": "comprensiones"
+  },
+  {
+    "id": "q11",
+    "difficulty": "hard",
+    "conceptId": 16,
+    "module": {
+      "es": "Módulo 03 · Clases y memoria",
+      "en": "Module 03 · Classes and memory"
+    },
+    "title": {
+      "es": "¿Qué ocurre al intentar añadir un atributo no declarado en una clase con __slots__?",
+      "en": "What happens when you try to add an attribute that is not declared in a class with __slots__?"
+    },
+    "context": {
+      "es": "Observa cómo __slots__ reemplaza el diccionario de instancia por descriptores de ranura.",
+      "en": "Observe how __slots__ replaces the instance dictionary with slot descriptors."
+    },
+    "code": {
+      "filename": "slots_nodo.py",
+      "language": "Python 3.12",
+      "source": "class Nodo:\n    __slots__ = (\"valor\",)\n\n    def __init__(self, valor):\n        self.valor = valor\n\nnodo = Nodo(10)\nnodo.extra = True\nprint(nodo.valor)"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "es": "Imprime 10; extra se guarda en __dict__.",
+          "en": "It prints 10; extra is stored in __dict__."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "es": "Lanza AttributeError porque extra no está en __slots__.",
+          "en": "It raises AttributeError because extra is not in __slots__."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "es": "Lanza TypeError porque __slots__ debe ser una lista.",
+          "en": "It raises TypeError because __slots__ must be a list."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "es": "Imprime None; extra sobrescribe valor.",
+          "en": "It prints None; extra overwrites valor."
+        }
+      }
+    ],
+    "correctOptionId": "B",
+    "misconceptionOnFail": "m11",
+    "explanation": {
+      "es": "`__slots__` limita los atributos de instancia a los nombres declarados. Asignar `extra` no está permitido y lanza `AttributeError` antes de llegar al `print`.",
+      "en": "`__slots__` limits instance attributes to the declared names. Assigning `extra` is not allowed and raises `AttributeError` before reaching `print`."
+    },
+    "lessonSlug": "descriptores"
+  },
+  {
+    "id": "q12",
+    "difficulty": "hard",
+    "conceptId": 17,
+    "module": {
+      "es": "Módulo 03 · Concurrencia",
+      "en": "Module 03 · Concurrency"
+    },
+    "title": {
+      "es": "¿Qué opción describe mejor el efecto del GIL en una carga intensiva de CPU?",
+      "en": "Which option best describes the effect of the GIL on a CPU-bound workload?"
+    },
+    "context": {
+      "es": "Distingue entre concurrencia cooperativa, hilos del sistema operativo y paralelismo real de procesos.",
+      "en": "Distinguish between cooperative concurrency, operating-system threads and true process parallelism."
+    },
+    "code": {
+      "filename": "hilos_cpu.py",
+      "language": "Python 3.12",
+      "source": "import threading\n\ndef contar():\n    total = 0\n    for _ in range(10_000_000):\n        total += 1\n    return total\n\nhilos = [threading.Thread(target=contar) for _ in range(4)]\nfor hilo in hilos:\n    hilo.start()\nfor hilo in hilos:\n    hilo.join()"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "es": "Los cuatro hilos ejecutan bytecode Python en paralelo y reducen el tiempo a la mitad.",
+          "en": "The four threads execute Python bytecode in parallel and cut the time in half."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "es": "El GIL serializa la ejecución de bytecode, así que los hilos no aportan paralelismo real para CPU; conviene usar procesos.",
+          "en": "The GIL serializes bytecode execution, so threads provide no real CPU parallelism; processes are the better fit."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "es": "El GIL solo afecta a asyncio, no a threading.",
+          "en": "The GIL only affects asyncio, not threading."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "es": "threading lanza procesos automáticamente cuando detecta CPU intensiva.",
+          "en": "threading automatically spawns processes when it detects CPU-bound work."
+        }
+      }
+    ],
+    "correctOptionId": "B",
+    "misconceptionOnFail": "m12",
+    "explanation": {
+      "es": "El GIL permite que solo un hilo ejecute bytecode Python a la vez. Para repartir trabajo intensivo de CPU entre núcleos se usa `multiprocessing` o procesos externos.",
+      "en": "The GIL allows only one thread to execute Python bytecode at a time. To spread CPU-bound work across cores, use `multiprocessing` or external processes."
+    },
+    "lessonSlug": "asyncio-gil"
+  }
+]

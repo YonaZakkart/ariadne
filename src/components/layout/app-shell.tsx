@@ -8,7 +8,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">
         <MobileTopNav />
-        <main className="min-w-0 flex-1 px-5 py-8 sm:px-8 lg:px-12 lg:py-10">
+        <main className="min-w-0 flex-1 px-page-x py-page-y sm:px-8 lg:px-page-x-lg lg:py-page-y-lg">
           {children}
         </main>
       </div>
