@@ -2,7 +2,7 @@
 
 **Versión**: `1.0.0`
 **Rango**: T01–T19
-**Estado**: T01–T08 y T16 completadas
+**Estado**: T01–T10 y T16 completadas
 
 > Copia en español. La versión canónica y actualizada es [`../../tasks/`](../../tasks/).
 
@@ -27,13 +27,13 @@
 | T06 | `06-contenido-curado.md` | Cualquiera del equipo | Completada (ver ADR 16) |
 | T07 | `07-motor-dominio.md` | Yona | Completada |
 | T08 | `08-api-contrato.md` | Yona | Completada |
-| T09 | `09-componentes-base-shell.md` | Carlos, Aristides o Evelin | Pendiente |
+| T09 | `09-componentes-base-shell.md` | Carlos, Aristides o Evelin | Completada |
 
 ### Hito 2 — Unidad, IA y flujo (R02)
 
 | N.º | Tarea | Responsable sugerido | Estado |
 |---|---|---|---|
-| T10 | `10-capa-ia.md` | Yona | Pendiente |
+| T10 | `10-capa-ia.md` | Yona | Completada |
 | T11 | `11-unidad-evaluacion.md` | Yona | Pendiente |
 | T12 | `12-pantallas-flujo.md` | Carlos, Aristides o Evelin | Pendiente |
 | T13 | `13-pantalla-unidad.md` | Carlos, Aristides o Evelin | Pendiente |

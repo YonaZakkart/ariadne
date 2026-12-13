@@ -16,7 +16,12 @@ ariadne/
 │   │   ├── progreso/page.tsx          # progress overview
 │   │   ├── lecciones/[slug]/page.tsx  # lesson theory
 │   │   ├── lecciones/[slug]/quiz/page.tsx
+│   │   ├── dev/components/page.tsx    # component gallery
 │   │   ├── api/health/route.ts
+│   │   ├── api/session/route.ts
+│   │   ├── api/goal/route.ts
+│   │   ├── api/diagnostic/route.ts
+│   │   ├── api/path/route.ts
 │   │   ├── globals.css                # tokens, themes, reading mode
 │   │   ├── icon.svg
 │   │   └── manifest.ts
@@ -36,22 +41,50 @@ ariadne/
 │   │   ├── lessons.ts
 │   │   └── *.test.ts
 │   ├── domain/
-│   │   └── diagnostic.ts              # summary, level and recommendations
+│   │   ├── diagnostic.ts              # summary, adaptive selection, validation
+│   │   ├── goal.ts                    # keyword goal classification
+│   │   ├── grade.ts                   # deterministic grading
+│   │   ├── mastery.ts                 # five-condition mastery rule
+│   │   ├── mentor.ts                  # next step and thread decision
+│   │   ├── path.ts                    # prerequisite path derivation
+│   │   ├── thread.ts                  # BFS thread tracing
+│   │   └── types.ts                   # shared domain types
 │   ├── ai/
-│   │   ├── provider.ts                # provider chain and error classification
-│   │   └── provider.test.ts
+│   │   ├── provider.ts                # chain, structured output, streaming
+│   │   ├── schemas.ts                 # unit, exercise, critic and profile
+│   │   ├── budget.ts                  # session and daily limits
+│   │   └── prompts/
+│   │       ├── teacher.ts
+│   │       ├── critic.ts
+│   │       ├── profile.ts
+│   │       └── shared.ts
 │   ├── db/
 │   │   ├── schema.ts                  # four tables
-│   │   └── client.ts
+│   │   ├── client.ts
+│   │   └── repos/                     # sessions, path, mastery, attempts
 │   ├── hooks/
 │   │   └── use-speech.ts              # speechSynthesis play/pause/stop
+│   ├── i18n/
+│   │   ├── es.json
+│   │   ├── en.json
+│   │   ├── api.ts
+│   │   ├── mentor.ts
+│   │   ├── provider.tsx
+│   │   └── request.ts
 │   └── lib/
+│       ├── api.ts                     # typed client and mock switch
+│       ├── api-contract.ts            # Zod request/response schemas
+│       ├── api-mappers.ts
 │       ├── design-tokens.ts
+│       ├── diagnostic-api.ts
 │       ├── diagnostic-storage.ts
 │       ├── locale.ts
+│       ├── mocks/                     # one fixture per response
 │       ├── preferences.ts
 │       ├── progress-storage.ts
+│       ├── session.ts
 │       ├── ui-copy.ts
+│       ├── use-session.ts
 │       └── utils.ts
 ├── design/stitch/                     # exported visual references
 ├── drizzle/                           # generated migrations

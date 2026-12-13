@@ -2,7 +2,9 @@
 
 **Last updated**: 2026-12-13
 **Code**: `src/ai/`
-**Status**: provider chain implemented; schemas, prompts and streaming are T10.
+**Status**: provider chain, schemas, prompts, structured generation, streaming
+wrapper and budget implemented (T10). The lesson, exercise and attempt endpoints
+and the cache are T11.
 
 ## 1. Roles and calls
 
@@ -30,15 +32,26 @@ export function classifyError(error: unknown):
   | "retry-same"
   | "next-provider"
   | "fatal";
+export function isRetryable(error: unknown): boolean;
 export async function withFallback<T>(
-  attempt: (provider: ProviderName) => Promise<T>,
+  attempt: (provider: ProviderName, context: AttemptContext) => Promise<T>,
 ): Promise<FallbackResult<T>>;
+export async function generateStructured<T>(
+  options: GenerateStructuredOptions<T>,
+): Promise<FallbackResult<T>>;
+export async function streamLesson(
+  options: StreamLessonOptions,
+): Promise<FallbackResult<LessonStream>>;
 ```
 
 - Model identifiers are environment variables. A quota problem is a
   configuration change in Vercel, not a deployment.
 - `withFallback` walks the chain. A `retry-same` error gets **one** retry on the
-  same provider; a `next-provider` error moves immediately.
+  same provider with the previous error in the context; a `next-provider` error
+  moves immediately.
+- `generateStructured` uses `generateObject` and appends the validation error to
+  the corrected retry. `streamLesson` wraps `streamText`; a mid-stream failure
+  is handled by the endpoint with the cache.
 - If all providers fail, the caller serves the cache.
 - Server logs record the provider and the failure reason, never student answers.
 
@@ -189,9 +202,28 @@ for the write-up.
 `POST /api/goal` uses the deterministic keyword classifier in
 `src/domain/goal.ts`, not an LLM. It normalizes accents and case, scores the
 `data`, `web` and `automation` keyword sets and falls back to `general`. The
-response shape is the final one, so T10 can add an LLM classifier behind it
+response shape is the final one, so a later LLM classifier can replace it
 without changing the frontend contract. The fallback always works, even with
 both provider keys invalid.
+
+## 10. Implementation status (T10)
+
+- `src/ai/schemas.ts` defines `ExerciseSchema`, `UnitSchema`,
+  `CriticVerdictSchema` and `ProfileSchema`.
+- `validateCriticVerdict` discards a misconception outside
+  `allowedMisconceptions`, fills missing rubric criteria as not met and derives
+  `correct` and `score` from the rubric weights.
+- `sanitizeUnit` forces the requested concept ID and filters each exercise's
+  allowed labels against the curated taxonomy.
+- `src/ai/prompts/teacher.ts`, `critic.ts` and `profile.ts` build the prompts and
+  enforce a ~1,500-token input budget. Concept 10 measured 487 tokens.
+- `src/ai/provider.ts` exposes `isRetryable`, `generateStructured`,
+  `streamLesson` and passes the previous error to the same-provider retry.
+- `src/ai/budget.ts` implements the per-session and per-day checks plus a
+  process-local daily counter.
+- `pnpm smoke:ai --unit 10` generates a real unit, validates it and prints it.
+  With an invalid Groq key the call moves to Gemini without throwing.
+- The lesson, exercise and attempt endpoints and the lesson cache are T11.
 
 ## References
 

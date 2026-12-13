@@ -1,6 +1,6 @@
 # Tarea 09 — Componentes base y shell
 
-**Estado**: Pendiente
+**Estado**: Completada
 **Versión**: 1.0.0
 **Hito**: R01
 **Responsable sugerido**: Carlos, Aristides o Evelin
@@ -15,14 +15,14 @@ El vocabulario visual del producto: componentes accesibles, estados de carga/err
 
 ## Alcance
 
-- [ ] shadcn adaptado a los tokens: `Button`, `Card`, `Input`, `RadioGroup`, `Badge`, `Progress`, `Dialog`, `Toast`, `Skeleton`.
-- [ ] `AppShell` con header, nombre, cambio ES/EN y acceso a ajustes.
-- [ ] `EmptyState`, `LoadingSkeleton`, `ErrorState` reutilizables.
-- [ ] `next-intl` configurado en modo cookie, con `es.json` y `en.json` base.
-- [ ] `LangSwitch` con cambio en caliente.
-- [ ] `useSession` (hook de sesión) y `src/lib/api.ts` conectado a los mocks.
-- [ ] Galería interna `/dev/components` para revisar todo sin datos.
-- [ ] Todos los componentes navegables por teclado con foco visible.
+- [x] shadcn adaptado a los tokens: `Button`, `Card`, `Input`, `RadioGroup`, `Badge`, `Progress`, `Dialog`, `Toast`, `Skeleton`.
+- [x] `AppShell` con header, nombre, cambio ES/EN y acceso a ajustes.
+- [x] `EmptyState`, `LoadingSkeleton`, `ErrorState` reutilizables.
+- [x] `next-intl` configurado en modo cookie, con `es.json` y `en.json` base.
+- [x] `LangSwitch` con cambio en caliente.
+- [x] `useSession` (hook de sesión) y `src/lib/api.ts` conectado a los mocks.
+- [x] Galería interna `/dev/components` para revisar todo sin datos.
+- [x] Todos los componentes navegables por teclado con foco visible.
 
 ## Fuera de alcance
 
@@ -32,11 +32,11 @@ El vocabulario visual del producto: componentes accesibles, estados de carga/err
 
 ## Criterios de aceptación
 
-- [ ] `/dev/components` muestra todos los componentes en sus estados (normal, hover, foco, disabled).
-- [ ] Ningún texto literal en el JSX: todo por `t()`.
-- [ ] Todos los componentes tienen nombre accesible.
-- [ ] Contraste AA en todos los estados.
-- [ ] El cambio de idioma no recarga la página.
+- [x] `/dev/components` muestra todos los componentes en sus estados (normal, hover, foco, disabled).
+- [x] Ningún texto literal en el JSX: todo por `t()`.
+- [x] Todos los componentes tienen nombre accesible.
+- [x] Contraste AA en todos los estados.
+- [x] El cambio de idioma no recarga la página.
 
 ## Verificación
 
@@ -53,3 +53,18 @@ El vocabulario visual del producto: componentes accesibles, estados de carga/err
 - `arquitectura/01-estructura-proyecto.md`
 - `arquitectura/07-accesibilidad-i18n.md`
 - `convenciones.md` §8
+
+
+---
+
+## Cierre — 2026-12-13
+
+**Rama**: `hito-1/componentes-base` · **PR**: #29 · **Commit**: `1b2737d`
+
+- Componentes base, estados de carga/vacío/error, shell, `next-intl` en modo
+  cookie, cambio ES/EN en caliente, `useSession` con mocks y galería
+  `/dev/components`.
+- Revisión: escalas de tipografía existentes, token `--color-scrim`, iconos
+  Lucide, tema de Sonner y errores de sesión localizados.
+- Verificación: `typecheck`, `test` (21 archivos, 130 pruebas), `lint` y `build`;
+  revisión visual 390/1440 en oscuro/claro; ES→EN sin recarga.

@@ -29,7 +29,7 @@ it contributes; ten documented manual regression runs give more value.
 
 ## 3. Current suite
 
-As of 2026-12-13 the repository has 21 test files and 130 tests:
+As of 2026-12-13 the repository has 24 test files and 160 tests:
 
 | File | What it covers |
 | --- | --- |
@@ -53,7 +53,10 @@ As of 2026-12-13 the repository has 21 test files and 130 tests:
 | `src/lib/preferences.test.ts` | Theme resolution and UI copy variants |
 | `src/lib/progress-storage.test.ts` | Local progress persistence |
 | `src/lib/utils.test.ts` | Class merging |
-| `src/ai/provider.test.ts` | Error classification and provider fallback |
+| `src/ai/provider.test.ts` | Error classification, retryability, retry context and provider fallback |
+| `src/ai/schemas.test.ts` | Unit, exercise, critic and profile schemas; misconception and rubric validation |
+| `src/ai/prompts.test.ts` | Teacher, Critic and Profile prompts and the token budget |
+| `src/ai/budget.test.ts` | Session/daily limits and the daily counter |
 
 ## 4. Mandatory domain tests (target)
 
