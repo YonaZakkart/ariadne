@@ -1,3 +1,8 @@
+import type {
+  DiagnosticAnswer,
+  DiagnosticConfidence,
+  DiagnosticDifficulty,
+} from "@/domain/types";
 import type { Locale } from "@/lib/locale";
 
 import { diagnosticBank } from "./diagnostic-bank";
@@ -8,9 +13,10 @@ import type {
   LocalizedText,
 } from "./types";
 
+export type { DiagnosticAnswer } from "@/domain/types";
 export type { LessonSlug } from "./types";
 
-export type Confidence = "guessing" | "somewhat" | "sure";
+export type Confidence = DiagnosticConfidence;
 
 export interface CodeSample extends DiagnosticCodeSample {}
 
@@ -28,12 +34,7 @@ export interface DiagnosticQuestion {
   code: CodeSample;
   options: DiagnosticOption[];
   lessonSlug?: LessonSlug;
-}
-
-export interface DiagnosticAnswer {
-  questionId: string;
-  optionId: string;
-  confidence: Confidence;
+  difficulty?: DiagnosticDifficulty;
 }
 
 export const CONFIDENCE_LABELS: Record<Confidence, string> = {
@@ -74,6 +75,7 @@ function toQuestion(
       correct: option.id === item.correctOptionId,
     })),
     ...(item.lessonSlug ? { lessonSlug: item.lessonSlug } : {}),
+    difficulty: item.difficulty,
   };
 }
 

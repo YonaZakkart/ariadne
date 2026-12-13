@@ -1,0 +1,11 @@
+{
+  "mentor": {
+    "advance": "Dominaste {concept}. Sigue con {next}.",
+    "thread": "Confundiste {concept}. Eso viene de {target}, que aún no dominas. Volvemos ahí.",
+    "repeat": "Los prerrequisitos están claros; el error es de aplicación. Probemos de otra forma.",
+    "repeatNoLabel": "Repasemos el concepto con otro tipo de ejercicio.",
+    "repeatCorrect": "Bien. Necesitas otro intento con un formato distinto para demostrar dominio.",
+    "review": "Dos intentos fallidos. Volvemos a {target}, que sostiene este concepto.",
+    "pathComplete": "el final de la ruta"
+  }
+}

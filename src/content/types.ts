@@ -1,18 +1,6 @@
-export type LessonSlug =
-  | "tipos-primitivos"
-  | "mutabilidad"
-  | "tuplas-hashables"
-  | "comprensiones"
-  | "ambito-legb"
-  | "decoradores"
-  | "descriptores"
-  | "asyncio-gil"
-  | "tipado-protocol";
+import type { LessonSlug, LocalizedText } from "@/domain/types";
 
-export interface LocalizedText {
-  es: string;
-  en: string;
-}
+export type { LessonSlug, LocalizedText };
 
 export interface ContentReference {
   title: LocalizedText;

@@ -13,7 +13,7 @@ import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { RichText } from "@/components/ui/rich-text";
-import { findLessonBySlug } from "@/content/curriculum";
+import { allLessons, findLessonBySlug } from "@/content/curriculum";
 import {
   type DiagnosticAnswer,
   demoDiagnosticAnswers,
@@ -48,7 +48,12 @@ export function DiagnosticReport() {
     }
   }, []);
 
-  const summary = summarizeDiagnostic(answers);
+  const summary = summarizeDiagnostic(
+    answers,
+    diagnosticQuestions,
+    allLessons,
+    copy.report.topics,
+  );
   const level = levelLabel(summary.level, copy);
   const priorityTopics = summary.recommendations
     .filter((recommendation) => recommendation.priority)

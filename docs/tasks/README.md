@@ -2,7 +2,7 @@
 
 **Version**: `1.0.0`
 **Range**: T01–T19
-**Status**: T01–T06 and T16 completed; the rest pending.
+**Status**: T01–T07 and T16 completed; the rest pending.
 
 > "Suggested owner" is not ownership. Anyone in the vertical can take the task;
 > the name indicates who has the most context today.
@@ -24,7 +24,7 @@
 | N.º | Task | Suggested owner | Status |
 | --- | --- | --- | --- |
 | T06 | `06-curated-content.md` | Anyone | Completed (see ADR 16) |
-| T07 | `07-domain-engine.md` | Yona | Pending |
+| T07 | `07-domain-engine.md` | Yona | Completed |
 | T08 | `08-api-contract.md` | Yona | Pending |
 | T09 | `09-base-components-shell.md` | Carlos, Aristides or Evelin | Pending |
 
