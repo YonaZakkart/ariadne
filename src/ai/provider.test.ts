@@ -2,6 +2,7 @@ import { APICallError, NoObjectGeneratedError, TypeValidationError } from "ai";
 import { describe, expect, it, vi } from "vitest";
 import {
   classifyError,
+  isRetryable,
   MODELS,
   PROVIDER_CHAIN,
   withFallback,
@@ -55,6 +56,23 @@ describe("classifyError", () => {
   });
 });
 
+describe("isRetryable", () => {
+  it("moves to the next provider on quota, availability and transport errors", () => {
+    expect(isRetryable(apiError(429))).toBe(true);
+    expect(isRetryable(apiError(500))).toBe(true);
+    expect(isRetryable(new Error("socket hang up"))).toBe(true);
+  });
+
+  it("keeps a schema or invalid-request error on the same provider", () => {
+    expect(isRetryable(apiError(400))).toBe(false);
+    expect(
+      isRetryable(
+        new TypeValidationError({ value: {}, cause: new Error("bad") }),
+      ),
+    ).toBe(false);
+  });
+});
+
 describe("withFallback", () => {
   it("returns the first successful provider", async () => {
     const attempt = vi.fn().mockResolvedValue("ok");
@@ -85,6 +103,22 @@ describe("withFallback", () => {
       "groq",
       "gemini",
     ]);
+  });
+
+  it("passes the previous error to the retry on the same provider", async () => {
+    const firstError = apiError(400);
+    const attempt = vi
+      .fn()
+      .mockRejectedValueOnce(firstError)
+      .mockResolvedValueOnce("ok");
+
+    await withFallback(attempt);
+
+    const secondCall = attempt.mock.calls[1];
+    expect(secondCall?.[1]).toMatchObject({
+      attempt: 2,
+      previousError: firstError,
+    });
   });
 
   it("moves to the next provider immediately on a 429", async () => {

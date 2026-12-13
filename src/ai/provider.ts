@@ -1,6 +1,13 @@
 import { google } from "@ai-sdk/google";
 import { groq } from "@ai-sdk/groq";
-import { APICallError, NoObjectGeneratedError, TypeValidationError } from "ai";
+import {
+  APICallError,
+  generateObject,
+  NoObjectGeneratedError,
+  streamText,
+  TypeValidationError,
+} from "ai";
+import type { ZodType } from "zod";
 
 /**
  * Provider chain: Groq first, Google AI Studio as the fallback.
@@ -75,28 +82,50 @@ export type FallbackResult<T> =
   | { ok: true; value: T; provider: ProviderName; attempts: number }
   | { ok: false; error: unknown; attempts: number };
 
+export interface AttemptContext {
+  attempt: number;
+  previousError?: unknown;
+}
+
+/**
+ * True when the provider chain should move to the next provider: quota,
+ * availability, auth or transport errors. A schema error is not retryable on
+ * another provider; it gets one corrected retry on the same provider.
+ */
+export function isRetryable(error: unknown): boolean {
+  return classifyError(error) === "next-provider";
+}
+
 /**
  * Runs `attempt` against each provider in order.
  *
- * A `retry-same` failure gets exactly one retry on the same provider (the
- * caller can use the first error to correct the prompt); a `next-provider`
- * failure moves on immediately.
+ * A `retry-same` failure gets exactly one retry on the same provider, with the
+ * first error in the context so the caller can correct the prompt; a
+ * `next-provider` failure moves on immediately.
  */
 export async function withFallback<T>(
-  attempt: (provider: ProviderName) => Promise<T>,
+  attempt: (provider: ProviderName, context: AttemptContext) => Promise<T>,
 ): Promise<FallbackResult<T>> {
   let attempts = 0;
 
   for (const provider of PROVIDER_CHAIN) {
+    let previousError: unknown;
+
     for (let sameProviderTry = 0; sameProviderTry < 2; sameProviderTry += 1) {
       attempts += 1;
 
       try {
-        return { ok: true, value: await attempt(provider), provider, attempts };
+        return {
+          ok: true,
+          value: await attempt(provider, { attempt: attempts, previousError }),
+          provider,
+          attempts,
+        };
       } catch (error) {
         const kind = classifyError(error);
 
         if (kind === "retry-same" && sameProviderTry === 0) {
+          previousError = error;
           continue;
         }
 
@@ -110,4 +139,80 @@ export async function withFallback<T>(
     error: new Error(`All providers failed after ${attempts} attempt(s)`),
     attempts,
   };
+}
+
+function describeError(error: unknown): string {
+  const message = error instanceof Error ? error.message : String(error);
+  return message.replace(/\s+/g, " ").slice(0, 200);
+}
+
+export interface GenerateStructuredOptions<T> {
+  schema: ZodType<T>;
+  system: string;
+  prompt: string;
+  maxOutputTokens?: number;
+  temperature?: number;
+  timeoutMs?: number;
+}
+
+/**
+ * Generates a validated object with the provider chain. A schema or validation
+ * error retries once on the same provider with the validation error appended to
+ * the prompt; quota, auth and transport errors move to the next provider.
+ */
+export async function generateStructured<T>(
+  options: GenerateStructuredOptions<T>,
+): Promise<FallbackResult<T>> {
+  return withFallback(async (provider, context) => {
+    const correction = context.previousError
+      ? `\n\nPrevious validation error: ${describeError(context.previousError)}. Return only JSON that matches the schema.`
+      : "";
+
+    const result = await generateObject({
+      model: getModel(provider),
+      schema: options.schema,
+      system: options.system,
+      prompt: `${options.prompt}${correction}`,
+      maxOutputTokens: options.maxOutputTokens ?? 900,
+      temperature: options.temperature ?? 0.2,
+      abortSignal: AbortSignal.timeout(options.timeoutMs ?? 20_000),
+    });
+
+    return result.object;
+  });
+}
+
+export interface LessonStream {
+  textStream: AsyncIterable<string>;
+  provider: ProviderName;
+}
+
+export interface StreamLessonOptions {
+  system: string;
+  prompt: string;
+  maxOutputTokens?: number;
+  temperature?: number;
+  timeoutMs?: number;
+}
+
+/**
+ * Creates a lesson stream with the provider chain. The fallback covers errors
+ * raised while creating the stream; a failure in the middle of the stream is
+ * handled by the endpoint with the cached lesson.
+ */
+export async function streamLesson(
+  options: StreamLessonOptions,
+): Promise<FallbackResult<LessonStream>> {
+  return withFallback(async (provider) => {
+    const result = streamText({
+      model: getModel(provider),
+      system: options.system,
+      prompt: options.prompt,
+      maxOutputTokens: options.maxOutputTokens ?? 700,
+      temperature: options.temperature ?? 0.3,
+      abortSignal: AbortSignal.timeout(options.timeoutMs ?? 30_000),
+    });
+
+    return { textStream: result.textStream, provider };
+  });
 }
