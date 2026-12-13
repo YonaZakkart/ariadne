@@ -1,0 +1,23 @@
+{
+  "items": [
+    {
+      "id": "22222222-2222-4222-8222-222222222201",
+      "conceptId": 1,
+      "position": 0,
+      "status": "active"
+    },
+    {
+      "id": "22222222-2222-4222-8222-222222222202",
+      "conceptId": 2,
+      "position": 1,
+      "status": "pending"
+    },
+    {
+      "id": "22222222-2222-4222-8222-222222222203",
+      "conceptId": 3,
+      "position": 2,
+      "status": "pending"
+    }
+  ],
+  "rationale": "Tu ruta incluye 3 conceptos para tu meta de datos. Los prerrequisitos se ordenan antes que sus dependientes."
+}

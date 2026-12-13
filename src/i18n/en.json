@@ -7,5 +7,30 @@
     "repeatCorrect": "Good. You need one more attempt with a different format to show mastery.",
     "review": "Two failed attempts. Let's go back to {target}, which supports this concept.",
     "pathComplete": "the end of the path"
+  },
+  "api": {
+    "goal": {
+      "data": "Your goal fits data analysis. We will start with the foundations you need.",
+      "web": "Your goal fits web development. We will start with the foundations and functions you need.",
+      "automation": "Your goal fits automation. We will start with the structures and control flow you need.",
+      "general": "Your goal is to learn Python. We will start with the foundations and move according to what you demonstrate."
+    },
+    "diagnostic": {
+      "summary": "You will start at {level} with {correct} of {total} correct answers.",
+      "level": {
+        "beginner": "Beginner",
+        "some": "Intermediate",
+        "experienced": "Advanced"
+      }
+    },
+    "path": {
+      "rationale": "Your path includes {count} concepts for your {goal} goal. Prerequisites are ordered before their dependents.",
+      "goal": {
+        "data": "data",
+        "web": "web development",
+        "automation": "automation",
+        "general": "general Python"
+      }
+    }
   }
 }

@@ -10,6 +10,23 @@ import {
   uuid,
 } from "drizzle-orm/pg-core";
 
+import type {
+  ExerciseFormat,
+  GoalTag,
+  MasteryStatus,
+  PathItemStatus,
+  SelfConfidence,
+  SessionLevel,
+} from "@/domain/types";
+
+export type {
+  ExerciseFormat,
+  GoalTag,
+  MasteryStatus,
+  PathItemStatus,
+  SelfConfidence,
+} from "@/domain/types";
+
 /**
  * Only session state lives in Postgres. All pedagogical content (concepts,
  * diagnostic bank, misconception taxonomy, lesson cache) is static JSON in
@@ -19,12 +36,10 @@ import {
  * migration for every new value, and the MVP cannot afford that.
  */
 
-export type GoalTag = "data" | "web" | "automation" | "general";
-
 export type SessionProfile = {
   goalTag: GoalTag;
   goalText: string;
-  level: "beginner" | "some" | "experienced";
+  level: SessionLevel;
   summary: string;
 };
 
@@ -34,22 +49,18 @@ export type A11yPrefs = {
   voice: boolean;
 };
 
-export type MasteryStatus =
-  | "unknown"
-  | "seen"
-  | "practicing"
-  | "mastered"
-  | "shaky";
+export type DiagnosticAnswerRecord = {
+  itemId: string;
+  value: string;
+  confidence: "guessing" | "somewhat" | "sure";
+  correct: boolean;
+};
 
-export type PathItemStatus = "pending" | "active" | "done" | "skipped";
-
-export type ExerciseFormat =
-  | "predict_output"
-  | "mcq"
-  | "open_explanation"
-  | "code_write";
-
-export type SelfConfidence = "high" | "low";
+export type DiagnosticState = {
+  answers: DiagnosticAnswerRecord[];
+  startedAt: string;
+  completedAt?: string;
+};
 
 export const sessions = pgTable("sessions", {
   id: uuid("id").primaryKey().defaultRandom(),
@@ -59,6 +70,7 @@ export const sessions = pgTable("sessions", {
   locale: text("locale").notNull().default("es"),
   profile: jsonb("profile").$type<SessionProfile>(),
   a11y: jsonb("a11y").$type<A11yPrefs>(),
+  diagnostic: jsonb("diagnostic").$type<DiagnosticState>(),
   aiCalls: integer("ai_calls").notNull().default(0),
   deletedAt: timestamp("deleted_at", { withTimezone: true }),
 });
@@ -97,6 +109,7 @@ export const mastery = pgTable(
       .notNull()
       .default([]),
     lastConfidence: text("last_confidence").$type<SelfConfidence>(),
+    lastHintsUsed: integer("last_hints_used").notNull().default(0),
     unresolvedMisconceptions: text("unresolved_misconceptions")
       .array()
       .notNull()

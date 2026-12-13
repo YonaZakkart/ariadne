@@ -34,7 +34,14 @@
       }
     ],
     "prerequisites": [],
-    "goalTags": ["fundamentos", "modelo-de-objetos"],
+    "goalTags": [
+      "fundamentos",
+      "modelo-de-objetos",
+      "data",
+      "web",
+      "automation",
+      "general"
+    ],
     "lessonSlug": "tipos-primitivos"
   },
   {
@@ -72,7 +79,15 @@
       }
     ],
     "prerequisites": [1],
-    "goalTags": ["fundamentos", "tipos", "igualdad"],
+    "goalTags": [
+      "fundamentos",
+      "tipos",
+      "igualdad",
+      "data",
+      "web",
+      "automation",
+      "general"
+    ],
     "lessonSlug": "tipos-primitivos"
   },
   {
@@ -103,7 +118,14 @@
       }
     ],
     "prerequisites": [1],
-    "goalTags": ["referencias", "memoria"],
+    "goalTags": [
+      "referencias",
+      "memoria",
+      "data",
+      "web",
+      "automation",
+      "general"
+    ],
     "lessonSlug": "mutabilidad"
   },
   {
@@ -141,7 +163,14 @@
       }
     ],
     "prerequisites": [3],
-    "goalTags": ["mutabilidad", "memoria"],
+    "goalTags": [
+      "mutabilidad",
+      "memoria",
+      "data",
+      "web",
+      "automation",
+      "general"
+    ],
     "lessonSlug": "mutabilidad"
   },
   {
@@ -179,7 +208,15 @@
       }
     ],
     "prerequisites": [2, 4],
-    "goalTags": ["hash", "estructuras", "contratos"],
+    "goalTags": [
+      "hash",
+      "estructuras",
+      "contratos",
+      "data",
+      "web",
+      "automation",
+      "general"
+    ],
     "lessonSlug": "tuplas-hashables"
   },
   {
@@ -217,7 +254,15 @@
       }
     ],
     "prerequisites": [4, 5],
-    "goalTags": ["estructuras", "copias", "datos"],
+    "goalTags": [
+      "estructuras",
+      "copias",
+      "datos",
+      "data",
+      "web",
+      "automation",
+      "general"
+    ],
     "lessonSlug": "tuplas-hashables"
   },
   {
@@ -255,7 +300,14 @@
       }
     ],
     "prerequisites": [6],
-    "goalTags": ["iteracion", "protocolos", "memoria"],
+    "goalTags": [
+      "iteracion",
+      "protocolos",
+      "memoria",
+      "data",
+      "automation",
+      "general"
+    ],
     "lessonSlug": "comprensiones"
   },
   {
@@ -286,7 +338,13 @@
       }
     ],
     "prerequisites": [7],
-    "goalTags": ["iteracion", "transformacion"],
+    "goalTags": [
+      "iteracion",
+      "transformacion",
+      "data",
+      "automation",
+      "general"
+    ],
     "lessonSlug": "comprensiones"
   },
   {
@@ -324,7 +382,14 @@
       }
     ],
     "prerequisites": [8],
-    "goalTags": ["generadores", "pereza", "memoria"],
+    "goalTags": [
+      "generadores",
+      "pereza",
+      "memoria",
+      "data",
+      "automation",
+      "general"
+    ],
     "lessonSlug": "comprensiones"
   },
   {
@@ -355,7 +420,7 @@
       }
     ],
     "prerequisites": [3],
-    "goalTags": ["ambitos", "nombres"],
+    "goalTags": ["ambitos", "nombres", "web", "general"],
     "lessonSlug": "ambito-legb"
   },
   {
@@ -386,7 +451,7 @@
       }
     ],
     "prerequisites": [10],
-    "goalTags": ["cierres", "funciones", "ambitos"],
+    "goalTags": ["cierres", "funciones", "ambitos", "web", "general"],
     "lessonSlug": "ambito-legb"
   },
   {
@@ -417,7 +482,7 @@
       }
     ],
     "prerequisites": [11],
-    "goalTags": ["funciones", "composicion"],
+    "goalTags": ["funciones", "composicion", "data", "web", "general"],
     "lessonSlug": "ambito-legb"
   },
   {
@@ -455,7 +520,7 @@
       }
     ],
     "prerequisites": [12],
-    "goalTags": ["decoradores", "metaprogramacion"],
+    "goalTags": ["decoradores", "metaprogramacion", "data", "web", "general"],
     "lessonSlug": "decoradores"
   },
   {
@@ -493,7 +558,15 @@
       }
     ],
     "prerequisites": [13],
-    "goalTags": ["recursos", "excepciones", "protocolos"],
+    "goalTags": [
+      "recursos",
+      "excepciones",
+      "protocolos",
+      "data",
+      "web",
+      "automation",
+      "general"
+    ],
     "lessonSlug": "decoradores"
   },
   {
@@ -524,7 +597,7 @@
       }
     ],
     "prerequisites": [13],
-    "goalTags": ["metaprogramacion", "atributos"],
+    "goalTags": ["metaprogramacion", "atributos", "data", "web", "general"],
     "lessonSlug": "descriptores"
   },
   {
@@ -562,7 +635,14 @@
       }
     ],
     "prerequisites": [15],
-    "goalTags": ["memoria", "metaprogramacion", "clases"],
+    "goalTags": [
+      "memoria",
+      "metaprogramacion",
+      "clases",
+      "data",
+      "web",
+      "general"
+    ],
     "lessonSlug": "descriptores"
   },
   {
@@ -607,7 +687,13 @@
       }
     ],
     "prerequisites": [7, 14],
-    "goalTags": ["concurrencia", "asincronia", "rendimiento"],
+    "goalTags": [
+      "concurrencia",
+      "asincronia",
+      "rendimiento",
+      "automation",
+      "general"
+    ],
     "lessonSlug": "asyncio-gil"
   },
   {
@@ -645,7 +731,14 @@
       }
     ],
     "prerequisites": [13, 15],
-    "goalTags": ["tipado", "contratos", "abstraccion"],
+    "goalTags": [
+      "tipado",
+      "contratos",
+      "abstraccion",
+      "data",
+      "web",
+      "general"
+    ],
     "lessonSlug": "tipado-protocol"
   }
 ]

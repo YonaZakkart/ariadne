@@ -7,5 +7,30 @@
     "repeatCorrect": "Bien. Necesitas otro intento con un formato distinto para demostrar dominio.",
     "review": "Dos intentos fallidos. Volvemos a {target}, que sostiene este concepto.",
     "pathComplete": "el final de la ruta"
+  },
+  "api": {
+    "goal": {
+      "data": "Tu meta encaja en análisis de datos. Empezaremos por los fundamentos que necesitas.",
+      "web": "Tu meta encaja en desarrollo web. Empezaremos por los fundamentos y las funciones que necesitas.",
+      "automation": "Tu meta encaja en automatización. Empezaremos por las estructuras y el control de flujo que necesitas.",
+      "general": "Tu meta es aprender Python. Empezaremos por los fundamentos y avanzaremos según lo que demuestres."
+    },
+    "diagnostic": {
+      "summary": "Empezarás en nivel {level} con {correct} de {total} aciertos.",
+      "level": {
+        "beginner": "Básico",
+        "some": "Intermedio",
+        "experienced": "Avanzado"
+      }
+    },
+    "path": {
+      "rationale": "Tu ruta incluye {count} conceptos para tu meta de {goal}. Los prerrequisitos se ordenan antes que sus dependientes.",
+      "goal": {
+        "data": "datos",
+        "web": "desarrollo web",
+        "automation": "automatización",
+        "general": "Python general"
+      }
+    }
   }
 }
