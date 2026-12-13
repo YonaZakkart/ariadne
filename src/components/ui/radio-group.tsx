@@ -35,7 +35,7 @@ export function RadioGroup({
       className={cn("flex flex-col gap-2", className)}
       disabled={disabled}
     >
-      <legend className="mb-1 font-label text-label-md text-on-surface">
+      <legend className="mb-1 font-label text-label-lg text-on-surface">
         {label}
       </legend>
       {options.map((option, index) => {

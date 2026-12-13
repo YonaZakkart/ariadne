@@ -20,10 +20,8 @@ export function useSession() {
       setSessionId(session.sessionId);
       setStatus("ready");
       return session.sessionId;
-    } catch (cause) {
-      const nextError =
-        cause instanceof Error ? cause : new Error("Session creation failed");
-      setError(nextError);
+    } catch {
+      setError(new Error("SESSION_CREATE_FAILED"));
       setStatus("error");
       return null;
     }
@@ -38,10 +36,8 @@ export function useSession() {
       setSessionId(null);
       setStatus("idle");
       return true;
-    } catch (cause) {
-      const nextError =
-        cause instanceof Error ? cause : new Error("Session deletion failed");
-      setError(nextError);
+    } catch {
+      setError(new Error("SESSION_DELETE_FAILED"));
       setStatus("error");
       return false;
     }

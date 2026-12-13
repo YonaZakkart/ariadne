@@ -4,16 +4,19 @@ import { useTranslations } from "next-intl";
 import type { ComponentProps, ReactNode } from "react";
 import { Toaster, toast } from "sonner";
 
+import { useThemeResolved } from "@/lib/preferences";
 import { cn } from "@/lib/utils";
 
 export { toast };
 
 export function ToastProvider() {
   const t = useTranslations("ui.toast");
+  const theme = useThemeResolved();
 
   return (
     <Toaster
       position="top-right"
+      theme={theme}
       richColors
       closeButton
       containerAriaLabel={t("regionLabel")}

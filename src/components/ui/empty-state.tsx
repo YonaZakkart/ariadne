@@ -1,3 +1,5 @@
+import { Inbox } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 
@@ -13,10 +15,10 @@ export function EmptyState({
   return (
     <Card className="flex flex-col items-center gap-3 p-8 text-center">
       <div
-        className="flex size-12 items-center justify-center rounded-full bg-primary-container font-mono text-mono-lg text-on-primary-container"
+        className="flex size-12 items-center justify-center rounded-full bg-primary-container text-on-primary-container"
         aria-hidden="true"
       >
-        ∅
+        <Inbox className="size-5" />
       </div>
       <h2 className="font-display text-xl font-semibold text-on-surface">
         {title}

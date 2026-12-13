@@ -43,7 +43,7 @@ export function Input({
       {label ? (
         <label
           htmlFor={inputId}
-          className="font-label text-label-md text-on-surface"
+          className="font-label text-label-lg text-on-surface"
         >
           {label}
         </label>

@@ -19,6 +19,7 @@
   --color-on-code-variant: #b9b7c6;
   --color-outline: #2a2e47;
   --color-outline-strong: #3a3f5e;
+  --color-scrim: #06080e;
 
   --color-primary: #e0b45c;
   --color-on-primary: #191405;
@@ -350,7 +351,7 @@
   }
 
   dialog::backdrop {
-    background-color: rgb(6 8 14 / 0.72);
+    background-color: color-mix(in srgb, var(--color-scrim) 72%, transparent);
     backdrop-filter: blur(2px);
   }
 

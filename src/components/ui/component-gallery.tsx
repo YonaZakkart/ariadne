@@ -98,7 +98,7 @@ export function ComponentGallery() {
             />
             <div className="flex flex-col gap-2">
               <div className="flex items-center justify-between gap-3">
-                <span className="font-label text-label-md text-on-surface">
+                <span className="font-label text-label-lg text-on-surface">
                   {t("progressLabel")}
                 </span>
                 <span className="font-mono text-mono-sm text-on-surface-variant">
@@ -180,7 +180,7 @@ export function ComponentGallery() {
             </output>
             {error ? (
               <p className="font-body text-body-sm text-error">
-                {error.message}
+                {t("sessionError")}
               </p>
             ) : null}
             {!usingMocks ? (

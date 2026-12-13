@@ -1,5 +1,6 @@
 "use client";
 
+import { X } from "lucide-react";
 import type { ReactNode } from "react";
 import { useEffect, useId, useRef } from "react";
 
@@ -42,7 +43,7 @@ export function Dialog({
       aria-describedby={descriptionId}
       onClose={() => onOpenChange(false)}
       className={cn(
-        "m-auto w-[min(94vw,520px)] rounded-lg border border-outline bg-surface-card p-0 text-on-surface shadow-elevated backdrop:bg-black/60",
+        "m-auto w-[min(94vw,520px)] rounded-lg border border-outline bg-surface-card p-0 text-on-surface shadow-elevated backdrop:bg-scrim/70",
         className,
       )}
     >
@@ -64,7 +65,7 @@ export function Dialog({
           aria-label={closeLabel}
           onClick={() => onOpenChange(false)}
         >
-          ×
+          <X className="size-4" aria-hidden="true" />
         </Button>
       </div>
       <div className="p-5">{children}</div>
