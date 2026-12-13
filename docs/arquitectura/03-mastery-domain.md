@@ -123,8 +123,24 @@ a risk the MVP does not assume.
 - It does not include spaced repetition (P1: re-check).
 - It does not penalise time. A slow student is not worse.
 
+## 8. Persistence
+
+`src/db/repos/mastery.repo.ts` maps a database row to `MasteryState` and back:
+
+- `toDomainMastery(row)` converts `last_evidence_at` to an ISO string.
+- `saveMastery(sessionId, state)` upserts on `(session_id, concept_id)`.
+- The `mastery` table stores `last_hints_used` so the five-condition rule can be
+  reconstructed from the database.
+- `POST /api/path` reads the mastery rows and skips concepts with status
+  `mastered` or `seen` when deriving the path.
+
+The unit and attempt endpoints that call `applyAttempt` are T11. Until they
+exist, the API persists mastery rows only through the path query and the
+diagnostic profile.
+
 ## References
 
 - `docs/adr/10-declared-confidence.md`
 - `docs/adr/11-mastered-rule.md`
 - `docs/arquitectura/04-prerequisite-thread.md`
+- `docs/adr/17-api-contract.md`

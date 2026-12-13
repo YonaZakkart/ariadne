@@ -184,8 +184,18 @@ against the real Critic and compares them with the human verdict:
 The report is written to `content/eval/REPORT.md` and committed. It is evidence
 for the write-up.
 
+## 9. Goal classification today
+
+`POST /api/goal` uses the deterministic keyword classifier in
+`src/domain/goal.ts`, not an LLM. It normalizes accents and case, scores the
+`data`, `web` and `automation` keyword sets and falls back to `general`. The
+response shape is the final one, so T10 can add an LLM classifier behind it
+without changing the frontend contract. The fallback always works, even with
+both provider keys invalid.
+
 ## References
 
 - `docs/adr/05-ai-provider-groq-gemini.md`
 - `docs/adr/14-primary-model-qwen.md`
 - `docs/arquitectura/08-degradation-limits.md`
+- `docs/adr/17-api-contract.md`

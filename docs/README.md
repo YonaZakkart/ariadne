@@ -25,7 +25,16 @@ foundation that needs review instead of only saying "try again".
 | `/lecciones/[slug]` | Lesson theory with reading mode and read-aloud |
 | `/lecciones/[slug]/quiz` | Check quiz with immediate feedback |
 | `/progreso` | Progress overview and reset action |
+| `/api/session` | Create or delete the anonymous session and its `sid` cookie |
+| `/api/goal` | Classify the goal and return a localized summary |
+| `/api/diagnostic` | Adaptive diagnostic, one item at a time |
+| `/api/path` | Derive, accept, skip or reorder the learning path |
 | `/api/health` | Database and provider health probe |
+
+The initial-flow API contract is frozen in
+[`adr/17-api-contract.md`](adr/17-api-contract.md). Set
+`NEXT_PUBLIC_USE_MOCKS=1` to build the frontend against
+`src/lib/mocks/` without a database.
 
 ## Quick start
 

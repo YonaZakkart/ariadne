@@ -2,7 +2,7 @@
 
 **Version**: `1.0.0`
 **Range**: T01–T19
-**Status**: T01–T07 and T16 completed; the rest pending.
+**Status**: T01–T08 and T16 completed; the rest pending.
 
 > "Suggested owner" is not ownership. Anyone in the vertical can take the task;
 > the name indicates who has the most context today.
@@ -25,7 +25,7 @@
 | --- | --- | --- | --- |
 | T06 | `06-curated-content.md` | Anyone | Completed (see ADR 16) |
 | T07 | `07-domain-engine.md` | Yona | Completed |
-| T08 | `08-api-contract.md` | Yona | Pending |
+| T08 | `08-api-contract.md` | Yona | Completed |
 | T09 | `09-base-components-shell.md` | Carlos, Aristides or Evelin | Pending |
 
 ### Milestone 2 — Unit, AI and flow (R02)

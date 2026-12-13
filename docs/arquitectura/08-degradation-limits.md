@@ -93,8 +93,27 @@ Before recording the video:
 
 These four tests are part of T17 and are documented in the task.
 
+## 9. API error behaviour
+
+The initial-flow API returns `{ error: { code, message } }` and never a stack
+trace:
+
+| Situation | Status | Code |
+| --- | --- | --- |
+| Missing or unknown session | `401` | `SESSION_REQUIRED` |
+| Invalid request body | `400` | `INVALID_BODY` |
+| Path requested before a goal | `409` | `GOAL_REQUIRED` |
+| Unknown diagnostic item or option | `404` | `ITEM_NOT_FOUND` |
+| Unknown path item | `404` | `PATH_ITEM_NOT_FOUND` |
+| Database unavailable | `503` | `DATABASE_UNAVAILABLE` |
+| Unexpected failure | `500` | `INTERNAL` |
+
+The UI can show a recoverable message for every code. The current lesson screens
+are still local-first, so a database outage does not block them.
+
 ## References
 
 - `docs/arquitectura/05-ai-layer.md`
 - `docs/arquitectura/09-deployment.md`
 - `docs/adr/09-degradation-chain.md`
+- `docs/adr/17-api-contract.md`
