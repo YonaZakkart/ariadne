@@ -7,6 +7,7 @@
  *   3. Which model should be primary and which one the fallback?
  *
  * Run: pnpm smoke:ai
+ *      pnpm smoke:ai --unit 10
  *
  * Note on token budgets: `openai/gpt-oss-*` are reasoning models. With a small
  * `maxOutputTokens` they spend the whole budget thinking and return an empty
@@ -17,6 +18,12 @@ import { google } from "@ai-sdk/google";
 import { groq } from "@ai-sdk/groq";
 import { generateText, Output, streamText } from "ai";
 import { z } from "zod";
+import { promptTokens } from "../src/ai/prompts/shared";
+import { buildTeacherPrompt } from "../src/ai/prompts/teacher";
+import { generateStructured } from "../src/ai/provider";
+import { sanitizeUnit, unitSchema } from "../src/ai/schemas";
+import { concepts } from "../src/content/concepts";
+import { misconceptions } from "../src/content/misconceptions";
 
 const TEXT_PROMPT = "Responde únicamente con la palabra: hola";
 const STRUCTURED_PROMPT =
@@ -239,7 +246,73 @@ async function main() {
   }
 }
 
-main().catch((error) => {
+async function runUnitSmoke(conceptId: number) {
+  const concept = concepts.find((item) => item.id === conceptId);
+  if (!concept) {
+    console.error(`Unknown concept ${conceptId}. Available: 1–18.`);
+    process.exitCode = 1;
+    return;
+  }
+
+  const relevant = misconceptions.filter(
+    (item) =>
+      item.conceptId === conceptId ||
+      item.prerequisiteConcepts.includes(conceptId),
+  );
+  const allowedMisconceptions = (
+    relevant.length > 0 ? relevant : misconceptions
+  ).map((item) => item.id);
+
+  const payload = buildTeacherPrompt({
+    concept,
+    level: "some",
+    goalTag: "general",
+    locale: "es",
+    readingMode: false,
+    plainLanguage: false,
+    recentMisconceptions: [],
+    allowedMisconceptions,
+  });
+
+  console.log(`Generando unidad para el concepto ${conceptId}…`);
+  console.log(`Prompt: ~${promptTokens(payload)} tokens de entrada\n`);
+
+  const result = await generateStructured({
+    schema: unitSchema,
+    system: payload.system,
+    prompt: payload.prompt,
+    maxOutputTokens: 1200,
+  });
+
+  if (!result.ok) {
+    console.error("La generación falló en toda la cadena.", result.error);
+    process.exitCode = 1;
+    return;
+  }
+
+  const unit = unitSchema.parse(
+    sanitizeUnit(result.value, {
+      conceptId,
+      allowedMisconceptions,
+    }),
+  );
+
+  console.log(JSON.stringify(unit, null, 2));
+  console.log(
+    `\nProveedor: ${result.provider} · intentos: ${result.attempts} · formatos: ${unit.exerciseA.format} + ${unit.exerciseB.format}`,
+  );
+}
+
+const unitArgumentIndex = process.argv.indexOf("--unit");
+const unitConceptId =
+  unitArgumentIndex >= 0 ? Number(process.argv[unitArgumentIndex + 1]) : null;
+
+const run =
+  unitConceptId !== null && Number.isInteger(unitConceptId)
+    ? runUnitSmoke(unitConceptId)
+    : main();
+
+run.catch((error) => {
   console.error(error);
   process.exitCode = 1;
 });
