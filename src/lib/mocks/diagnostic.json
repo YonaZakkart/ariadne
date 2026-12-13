@@ -1,0 +1,20 @@
+{
+  "item": {
+    "id": "q01",
+    "module": "Módulo 01 · Semántica de funciones",
+    "title": "¿Cuál es la salida exacta en consola al ejecutar estas dos llamadas consecutivas?",
+    "context": "Analiza cómo Python evalúa los argumentos por defecto mutables en la definición de una función.",
+    "code": {
+      "filename": "cola_tareas.py",
+      "language": "Python 3.12",
+      "source": "def encolar_proceso(pid, cola=[]):\n    cola.append(pid)\n    return cola\n\nprint(encolar_proceso(101))\nprint(encolar_proceso(204))"
+    },
+    "options": [
+      { "id": "A", "text": "[101] y luego [204]" },
+      { "id": "B", "text": "[101] y luego [101, 204]" },
+      { "id": "C", "text": "TypeError: unhashable type: 'list'" },
+      { "id": "D", "text": "[101] y luego [None, 204]" }
+    ],
+    "difficulty": "medium"
+  }
+}

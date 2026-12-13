@@ -79,12 +79,14 @@ function toQuestion(
   };
 }
 
+export function getDiagnosticBank(locale: Locale = "es"): DiagnosticQuestion[] {
+  return diagnosticBank.map((item) => toQuestion(item, locale));
+}
+
 export function getDiagnosticQuestions(
   locale: Locale = "es",
 ): DiagnosticQuestion[] {
-  return diagnosticBank
-    .slice(0, UI_QUESTION_COUNT)
-    .map((item) => toQuestion(item, locale));
+  return getDiagnosticBank(locale).slice(0, UI_QUESTION_COUNT);
 }
 
 export const diagnosticQuestions: DiagnosticQuestion[] =

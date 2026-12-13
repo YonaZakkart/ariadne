@@ -1,3 +1,7 @@
+export type GoalTag = "data" | "web" | "automation" | "general";
+
+export type SessionLevel = "beginner" | "some" | "experienced";
+
 export type LessonSlug =
   | "tipos-primitivos"
   | "mutabilidad"
