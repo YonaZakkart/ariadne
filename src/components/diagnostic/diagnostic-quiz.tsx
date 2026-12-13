@@ -1,35 +1,48 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
+import { SpeakButton } from "@/components/a11y/speak-button";
 import { FocusBar } from "@/components/layout/focus-bar";
 import { Button } from "@/components/ui/button";
 import { CodeBlock } from "@/components/ui/code-block";
 import {
   CONFIDENCE_LABELS,
+  CONFIDENCE_LABELS_EN,
   type Confidence,
   type DiagnosticAnswer,
-  diagnosticQuestions,
+  getDiagnosticQuestions,
 } from "@/content/diagnostic";
 import { saveDiagnosticAnswers } from "@/lib/diagnostic-storage";
-import { cn } from "@/lib/utils";
+import { usePreferences } from "@/lib/preferences";
+import { useUiCopy } from "@/lib/ui-copy";
+import { cn, scrollToTop } from "@/lib/utils";
 
 const CONFIDENCE_ORDER: Confidence[] = ["guessing", "somewhat", "sure"];
 
 export function DiagnosticQuiz() {
   const router = useRouter();
+  const preferences = usePreferences();
+  const copy = useUiCopy();
+  const questions = useMemo(
+    () => getDiagnosticQuestions(preferences.locale),
+    [preferences.locale],
+  );
+  const labels =
+    preferences.locale === "en" ? CONFIDENCE_LABELS_EN : CONFIDENCE_LABELS;
+
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<DiagnosticAnswer[]>([]);
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
   const [confidence, setConfidence] = useState<Confidence>("somewhat");
 
-  const question = diagnosticQuestions[index];
+  const question = questions[index];
   if (!question) return null;
   const currentQuestion = question;
 
-  const progress = Math.round(((index + 1) / diagnosticQuestions.length) * 100);
-  const isLast = index === diagnosticQuestions.length - 1;
+  const progress = Math.round(((index + 1) / questions.length) * 100);
+  const isLast = index === questions.length - 1;
 
   function selectOption(optionId: string) {
     setSelectedOptionId(optionId);
@@ -58,28 +71,33 @@ export function DiagnosticQuiz() {
     setIndex(index + 1);
     setSelectedOptionId(null);
     setConfidence("somewhat");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    scrollToTop();
   }
 
   return (
     <div className="flex min-h-dvh flex-col bg-surface">
       <FocusBar
-        label={`Ítem ${index + 1} de ${diagnosticQuestions.length}`}
+        label={`${copy.lesson.item} ${index + 1} ${copy.lesson.of} ${questions.length}`}
         progress={progress}
         right={
           <span className="hidden font-mono text-mono-sm text-on-surface-variant sm:inline">
-            Diagnóstico técnico
+            {copy.nav.diagnostic}
           </span>
         }
       />
 
-      <main className="flex flex-1 flex-col items-center px-5 py-10 sm:px-8">
+      <main
+        id="main"
+        tabIndex={-1}
+        className="flex flex-1 flex-col items-center px-5 py-10 sm:px-8"
+      >
         <div className="flex w-full max-w-[760px] flex-col gap-6">
           <section className="flex flex-col gap-3">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <span className="inline-flex items-center rounded-sm border border-outline bg-surface-elevated px-2.5 py-1 font-mono text-mono-sm text-on-surface-variant">
                 {question.module}
               </span>
+              <SpeakButton text={`${question.title}. ${question.context}`} />
             </div>
             <h1 className="text-balance font-headline text-headline-lg text-on-surface">
               {question.title}
@@ -96,7 +114,7 @@ export function DiagnosticQuiz() {
           />
 
           <section
-            aria-label="Opciones de respuesta"
+            aria-label={copy.lesson.optionsLabel}
             className="flex flex-col gap-3"
           >
             {question.options.map((option) => {
@@ -108,7 +126,7 @@ export function DiagnosticQuiz() {
                   className={cn(
                     "overflow-hidden rounded-md border",
                     selected
-                      ? "border-primary bg-surface-card shadow-glow-primary"
+                      ? "border-primary bg-surface-card"
                       : "border-outline bg-surface-card",
                   )}
                 >
@@ -130,11 +148,13 @@ export function DiagnosticQuiz() {
                       className={cn(
                         "shrink-0 rounded-sm border px-2.5 py-1 font-mono text-mono-sm",
                         selected
-                          ? "border-primary/35 bg-primary/10 text-primary"
+                          ? "border-primary/35 bg-primary-container text-on-primary-container"
                           : "border-outline bg-surface-elevated text-on-surface-variant",
                       )}
                     >
-                      {selected ? `${option.id} · Seleccionada` : option.id}
+                      {selected
+                        ? `${option.id} · ${copy.lesson.selected}`
+                        : option.id}
                     </span>
                   </button>
 
@@ -142,15 +162,17 @@ export function DiagnosticQuiz() {
                     <div className="flex flex-col gap-4 bg-primary/10 p-5">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <h2 className="font-title text-title-md text-on-surface">
-                          ¿Qué tan seguro estás de tu respuesta?
+                          {copy.lesson.confidence}
                         </h2>
                         <span className="font-mono text-mono-sm text-on-primary-container">
-                          Calibración diagnóstica
+                          {copy.lesson.calibration}
                         </span>
                       </div>
 
                       <fieldset className="flex flex-wrap items-center gap-2.5">
-                        <legend className="sr-only">Nivel de certeza</legend>
+                        <legend className="sr-only">
+                          {copy.lesson.confidenceLegend}
+                        </legend>
                         {CONFIDENCE_ORDER.map((level) => {
                           const active = confidence === level;
                           return (
@@ -171,7 +193,7 @@ export function DiagnosticQuiz() {
                                 onChange={() => setConfidence(level)}
                                 className="sr-only"
                               />
-                              {CONFIDENCE_LABELS[level]}
+                              {labels[level]}
                             </label>
                           );
                         })}
@@ -179,13 +201,12 @@ export function DiagnosticQuiz() {
 
                       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-primary/20 pt-2">
                         <p className="font-body text-body-sm text-on-surface-variant">
-                          Tu nivel de certeza ajusta las recomendaciones de
-                          repaso
+                          {copy.lesson.confidenceHint}
                         </p>
                         <Button onClick={confirm}>
                           {isLast
-                            ? "Confirmar y ver informe"
-                            : "Confirmar y seguir"}
+                            ? copy.lesson.confirmReport
+                            : copy.lesson.confirmContinue}
                         </Button>
                       </div>
                     </div>
@@ -197,8 +218,7 @@ export function DiagnosticQuiz() {
 
           <footer className="pt-2 text-center">
             <p className="font-body text-body-sm text-on-surface-variant">
-              No verás si acertaste hasta el final para mantener la precisión
-              del diagnóstico.
+              {copy.lesson.diagnosticNote}
             </p>
           </footer>
         </div>

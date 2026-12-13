@@ -1,10 +1,11 @@
 "use client";
 
-import { FileText } from "lucide-react";
+import { Check, FileText, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
+import { SpeakButton } from "@/components/a11y/speak-button";
 import { FocusBar } from "@/components/layout/focus-bar";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -13,10 +14,12 @@ import { RichText } from "@/components/ui/rich-text";
 import { findLessonBySlug } from "@/content/curriculum";
 import type { LessonContent } from "@/content/lessons";
 import { completeLesson } from "@/lib/progress-storage";
-import { cn } from "@/lib/utils";
+import { useUiCopy } from "@/lib/ui-copy";
+import { cn, scrollToTop } from "@/lib/utils";
 
 export function LessonQuiz({ lesson }: { lesson: LessonContent }) {
   const router = useRouter();
+  const copy = useUiCopy();
   const [index, setIndex] = useState(0);
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
   const [answers, setAnswers] = useState<Record<string, boolean>>({});
@@ -46,14 +49,14 @@ export function LessonQuiz({ lesson }: { lesson: LessonContent }) {
     if (!answered || isLast) return;
     setIndex(index + 1);
     setSelectedOptionId(null);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    scrollToTop();
   }
 
   function restart() {
     setIndex(0);
     setSelectedOptionId(null);
     setAnswers({});
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    scrollToTop();
   }
 
   function finish() {
@@ -64,7 +67,7 @@ export function LessonQuiz({ lesson }: { lesson: LessonContent }) {
   return (
     <div className="flex min-h-dvh flex-col bg-surface">
       <FocusBar
-        label={`Parte 2: Quiz de Comprobación · ${index + 1} de ${lesson.quiz.length}`}
+        label={`${copy.lesson.quiz} · ${index + 1}/${lesson.quiz.length}`}
         progress={progress}
         tone={isCorrect ? "success" : "primary"}
         labelTone={isCorrect ? "success" : "muted"}
@@ -74,18 +77,23 @@ export function LessonQuiz({ lesson }: { lesson: LessonContent }) {
             className={buttonVariants({ variant: "subtle", size: "sm" })}
           >
             <FileText className="size-4" aria-hidden="true" />
-            <span className="hidden sm:inline">Ver teoría</span>
+            <span className="hidden sm:inline">{copy.lesson.viewTheory}</span>
           </Link>
         }
       />
 
-      <main className="flex flex-1 flex-col items-center px-5 py-10 sm:px-8">
+      <main
+        id="main"
+        tabIndex={-1}
+        className="flex flex-1 flex-col items-center px-5 py-10 sm:px-8"
+      >
         <div className="flex w-full max-w-[760px] flex-col gap-6">
           <section className="flex flex-col gap-3">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <Badge variant="warning">{question.badge}</Badge>
               <span className="font-mono text-mono-sm tabular-nums text-on-surface-variant">
-                Pregunta {index + 1} / {lesson.quiz.length}
+                {copy.lesson.question} {index + 1} {copy.lesson.of}{" "}
+                {lesson.quiz.length}
               </span>
             </div>
             <h1 className="text-balance font-headline text-headline-lg text-on-surface">
@@ -100,7 +108,7 @@ export function LessonQuiz({ lesson }: { lesson: LessonContent }) {
           />
 
           <section
-            aria-label="Opciones evaluadas"
+            aria-label={copy.lesson.optionsLabel}
             className="flex flex-col gap-3"
           >
             {question.options.map((option) => {
@@ -136,12 +144,14 @@ export function LessonQuiz({ lesson }: { lesson: LessonContent }) {
                     <RichText text={option.text} />
                   </span>
                   {showCorrect ? (
-                    <span className="shrink-0 rounded-full border border-success/40 bg-surface-code/60 px-3 py-1 font-label text-label-sm text-on-success-container">
-                      ✓ ¡Correcto!
+                    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-success/40 bg-surface-code/60 px-3 py-1 font-label text-label-sm text-on-success-container">
+                      <Check className="size-3.5" aria-hidden="true" />
+                      {copy.lesson.correct}
                     </span>
                   ) : showIncorrect ? (
-                    <span className="shrink-0 rounded-full border border-error/40 bg-surface-code/60 px-3 py-1 font-label text-label-sm text-on-error-container">
-                      ✕ Incorrecto
+                    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-error/40 bg-surface-code/60 px-3 py-1 font-label text-label-sm text-on-error-container">
+                      <X className="size-3.5" aria-hidden="true" />
+                      {copy.lesson.incorrect}
                     </span>
                   ) : (
                     <span className="shrink-0 rounded-sm border border-outline bg-surface-elevated px-2.5 py-1 font-mono text-mono-sm text-on-surface-variant">
@@ -155,22 +165,26 @@ export function LessonQuiz({ lesson }: { lesson: LessonContent }) {
 
           {answered ? (
             <section
-              aria-label="Retroalimentación técnica"
+              aria-label={copy.lesson.feedbackLabel}
+              aria-live="polite"
               className="flex flex-col gap-4 rounded-lg border border-outline bg-surface-card p-6"
             >
-              <div>
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <Badge
                   variant={isCorrect ? "success" : "error"}
                   className="font-mono text-mono-sm"
                 >
                   {isCorrect
-                    ? "Concepto verificado"
-                    : `Malentendido detectado: ${question.misconception.replace(/^malentendido:\s*/, "")}`}
+                    ? copy.lesson.conceptVerified
+                    : `${copy.lesson.misconception}: ${question.misconception.replace(/^malentendido:\s*/, "")}`}
                 </Badge>
+                <SpeakButton
+                  text={`${activeQuestion.prompt}. ${activeQuestion.explanation}`}
+                />
               </div>
               <div className="flex flex-col gap-2">
                 <h2 className="font-title text-title-md text-on-surface">
-                  ¿Por qué ocurre esto en Python?
+                  {copy.lesson.why}
                 </h2>
                 <p className="text-pretty font-body text-body-md text-on-surface-variant">
                   <RichText text={question.explanation} />
@@ -181,7 +195,7 @@ export function LessonQuiz({ lesson }: { lesson: LessonContent }) {
 
           {isLast && answered ? (
             <section
-              aria-label="Resumen del quiz"
+              aria-label={copy.lesson.quiz}
               className={cn(
                 "flex flex-col gap-3 rounded-lg border p-6",
                 allCorrect
@@ -192,17 +206,15 @@ export function LessonQuiz({ lesson }: { lesson: LessonContent }) {
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <Badge variant={allCorrect ? "success" : "warning"}>
                   {allCorrect
-                    ? "Quiz perfecto"
-                    : `Aciertos: ${correctCount} de ${lesson.quiz.length}`}
+                    ? copy.lesson.perfect
+                    : `${copy.lesson.score}: ${correctCount} ${copy.lesson.of} ${lesson.quiz.length}`}
                 </Badge>
                 <Button variant="subtle" size="sm" onClick={restart}>
-                  Repetir quiz
+                  {copy.lesson.repeat}
                 </Button>
               </div>
               <p className="font-body text-body-md text-on-surface-variant">
-                {allCorrect
-                  ? "Dominas los conceptos de esta lección. Al finalizar se desbloqueará la siguiente."
-                  : "Puedes repetir el quiz para consolidar los conceptos fallados. Si finalizas ahora, la lección quedará completada igualmente."}
+                {allCorrect ? copy.lesson.perfectText : copy.lesson.retryText}
               </p>
             </section>
           ) : null}
@@ -214,15 +226,15 @@ export function LessonQuiz({ lesson }: { lesson: LessonContent }) {
                   href={`/lecciones/${lesson.slug}`}
                   className={buttonVariants({ variant: "subtle", size: "lg" })}
                 >
-                  Repasar teoría
+                  {copy.lesson.reviewTheory}
                 </Link>
                 <Button size="lg" onClick={finish} disabled={!answered}>
-                  Finalizar y desbloquear siguiente lección
+                  {copy.lesson.finish}
                 </Button>
               </>
             ) : (
               <Button size="lg" onClick={next} disabled={!answered}>
-                Siguiente pregunta →
+                {copy.lesson.next}
               </Button>
             )}
           </footer>

@@ -1,58 +1,56 @@
 "use client";
 
-import { ListChecks, Map as MapIcon, Terminal, TrendingUp } from "lucide-react";
+import { Home, ListChecks, Map as MapIcon, TrendingUp } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { AccessibilityMenu } from "@/components/layout/accessibility-menu";
+import { Brand } from "@/components/layout/brand";
+import { LocaleSwitch } from "@/components/layout/locale-switch";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { useUiCopy } from "@/lib/ui-copy";
 import { cn } from "@/lib/utils";
 
-const NAVIGATION = [
-  { href: "/mapa", label: "Mapa de Ruta", icon: MapIcon },
-  { href: "/diagnostico/informe", label: "Diagnóstico", icon: ListChecks },
-  { href: "/progreso", label: "Mi Progreso", icon: TrendingUp },
-];
+function useNavigation() {
+  const copy = useUiCopy();
+  return [
+    { href: "/", label: copy.nav.home, icon: Home },
+    { href: "/diagnostico", label: copy.nav.diagnostic, icon: ListChecks },
+    { href: "/mapa", label: copy.nav.map, icon: MapIcon },
+    { href: "/progreso", label: copy.nav.progress, icon: TrendingUp },
+  ];
+}
 
-function BrandMark() {
-  return (
-    <div className="flex items-center gap-3 px-2">
-      <div className="flex size-8 items-center justify-center rounded-sm border border-primary/40 bg-primary/15 text-primary">
-        <Terminal className="size-[18px]" aria-hidden="true" />
-      </div>
-      <div className="flex flex-col">
-        <span className="font-title text-title-md tracking-tight text-on-surface">
-          PySistemas
-        </span>
-        <span className="font-mono text-mono-sm text-on-surface-variant">
-          Ing. Software
-        </span>
-      </div>
-    </div>
-  );
+function isActive(pathname: string, href: string) {
+  if (href === "/") return pathname === "/";
+  if (href === "/mapa") {
+    return pathname === "/mapa" || pathname.startsWith("/lecciones");
+  }
+  return pathname === href || pathname.startsWith(`${href}/`);
 }
 
 export function Sidebar() {
   const pathname = usePathname();
+  const navigation = useNavigation();
+  const copy = useUiCopy();
 
   return (
-    <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col justify-between border-r border-outline bg-surface-sidebar p-5 lg:flex">
+    <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col justify-between border-r border-outline bg-surface-sidebar p-5 lg:flex">
       <div className="flex flex-col gap-8">
-        <BrandMark />
+        <Brand />
 
-        <nav
-          aria-label="Navegación principal"
-          className="flex flex-col gap-1.5"
-        >
-          {NAVIGATION.map(({ href, label, icon: Icon }) => {
-            const active = pathname.startsWith(href);
+        <nav aria-label="Navegación principal" className="flex flex-col gap-1">
+          {navigation.map(({ href, label, icon: Icon }) => {
+            const active = isActive(pathname, href);
             return (
               <Link
                 key={href}
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex items-center gap-3 rounded-md px-3 py-2.5 font-label text-label-lg transition-colors",
+                  "flex min-h-10 items-center gap-3 rounded-md px-3 font-label text-label-lg transition-colors",
                   active
-                    ? "border border-primary/35 bg-primary/10 text-on-primary-container"
+                    ? "bg-primary-container text-on-primary-container"
                     : "text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface",
                 )}
               >
@@ -70,48 +68,64 @@ export function Sidebar() {
         </nav>
       </div>
 
-      <div className="border-t border-outline pt-4">
-        <div className="flex items-center justify-between rounded-md border border-outline bg-surface-card px-3 py-2.5">
-          <span className="font-label text-label-sm text-on-surface-variant">
-            Nivel: Intermedio
-          </span>
-          <span className="size-2 rounded-full bg-primary" aria-hidden="true" />
+      <div className="flex flex-col gap-3 border-t border-outline pt-4">
+        <AccessibilityMenu />
+        <div className="flex items-center justify-between gap-2">
+          <LocaleSwitch />
+          <ThemeToggle />
         </div>
+        <p className="font-body text-body-sm text-on-surface-muted">
+          {copy.settings.storageNote}
+        </p>
       </div>
     </aside>
   );
 }
 
 export function MobileTopNav() {
+  return (
+    <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-outline bg-surface-sidebar/95 px-4 backdrop-blur lg:hidden">
+      <Brand compact />
+      <div className="flex items-center gap-1">
+        <LocaleSwitch compact />
+        <ThemeToggle />
+        <AccessibilityMenu variant="compact" />
+      </div>
+    </header>
+  );
+}
+
+export function MobileBottomNav() {
   const pathname = usePathname();
+  const navigation = useNavigation();
 
   return (
-    <div className="flex items-center justify-between gap-3 border-b border-outline bg-surface-sidebar px-4 py-3 lg:hidden">
-      <BrandMark />
-      <nav
-        aria-label="Navegación principal"
-        className="flex items-center gap-1"
-      >
-        {NAVIGATION.map(({ href, label, icon: Icon }) => {
-          const active = pathname.startsWith(href);
+    <nav
+      aria-label="Navegación principal"
+      className="fixed inset-x-0 bottom-0 z-30 border-t border-outline bg-surface-sidebar/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+    >
+      <ul className="grid grid-cols-4">
+        {navigation.map(({ href, label, icon: Icon }) => {
+          const active = isActive(pathname, href);
           return (
-            <Link
-              key={href}
-              href={href}
-              aria-label={label}
-              aria-current={active ? "page" : undefined}
-              className={cn(
-                "rounded-md p-2 transition-colors",
-                active
-                  ? "border border-primary/35 bg-primary/10 text-primary"
-                  : "text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface",
-              )}
-            >
-              <Icon className="size-[18px]" aria-hidden="true" />
-            </Link>
+            <li key={href}>
+              <Link
+                href={href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "flex min-h-14 flex-col items-center justify-center gap-1 px-1 font-label text-label-sm transition-colors",
+                  active
+                    ? "text-primary"
+                    : "text-on-surface-variant hover:text-on-surface",
+                )}
+              >
+                <Icon className="size-[18px]" aria-hidden="true" />
+                <span className="truncate">{label}</span>
+              </Link>
+            </li>
           );
         })}
-      </nav>
-    </div>
+      </ul>
+    </nav>
   );
 }

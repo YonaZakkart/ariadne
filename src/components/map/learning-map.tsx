@@ -1,11 +1,12 @@
 "use client";
 
+import { Check } from "lucide-react";
 import Link from "next/link";
 
 import {
-  MAP_STATE_LABELS,
   type MapState,
   MapStateIcon,
+  mapStateLabel,
 } from "@/components/map/map-state-icon";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
@@ -18,14 +19,17 @@ import {
   totalLessons,
 } from "@/content/curriculum";
 import { useCompletedLessons } from "@/lib/progress-storage";
+import { useUiCopy } from "@/lib/ui-copy";
 import { cn } from "@/lib/utils";
 
 function LessonRow({
   lesson,
   state,
+  copy,
 }: {
   lesson: CurriculumLesson;
   state: LessonState;
+  copy: ReturnType<typeof useUiCopy>;
 }) {
   const review = state === "review";
   const locked = state === "locked";
@@ -66,7 +70,7 @@ function LessonRow({
         >
           <MapStateIcon state={mapState} className="size-3.5" />
           {lesson.code}
-          <span className="sr-only"> · {MAP_STATE_LABELS[mapState]}</span>
+          <span className="sr-only"> · {mapStateLabel(copy, mapState)}</span>
         </span>
         <div className="flex min-w-0 flex-col gap-0.5">
           <h3
@@ -87,32 +91,33 @@ function LessonRow({
         {completed ? (
           <>
             <Badge variant="success">
-              <MapStateIcon state="mastered" className="size-3.5" /> Completada
+              <Check className="size-3.5" aria-hidden="true" />
+              {copy.lesson.completed}
             </Badge>
             <Link
               href={`/lecciones/${lesson.slug}`}
               className="font-label text-label-lg text-on-surface-variant transition-colors hover:text-on-surface"
             >
-              Repasar →
+              {copy.lesson.reviewTheory}
             </Link>
           </>
         ) : review ? (
           <>
             <Badge variant="warning">
-              <MapStateIcon state="review" className="size-3.5" /> Repaso
-              sugerido
+              <MapStateIcon state="review" className="size-3.5" />
+              {copy.map.reviewBadge}
             </Badge>
             <Link
               href={`/lecciones/${lesson.slug}`}
               className="font-label text-label-lg text-map-review transition-colors hover:text-on-map-review-container"
             >
-              Disponible →
+              {copy.map.open}
             </Link>
           </>
         ) : locked ? (
           <span className="inline-flex items-center gap-1.5 font-label text-label-sm text-on-map-locked-container">
             <MapStateIcon state="locked" className="size-4" />
-            Bloqueada
+            {copy.map.locked}
           </span>
         ) : (
           <Link
@@ -120,7 +125,7 @@ function LessonRow({
             className="inline-flex items-center gap-1.5 font-label text-label-lg text-map-available transition-colors hover:text-on-map-available-container"
           >
             <MapStateIcon state="available" className="size-3.5" />
-            Disponible →
+            {copy.map.open}
           </Link>
         )}
       </div>
@@ -130,28 +135,29 @@ function LessonRow({
 
 export function LearningMap() {
   const completed = useCompletedLessons();
+  const copy = useUiCopy();
 
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-8">
       <header className="flex flex-col items-start justify-between gap-6 border-b border-outline pb-6 sm:flex-row sm:items-end">
         <div className="flex flex-col gap-2">
-          <span className="font-mono text-mono-sm uppercase text-primary">
-            Currículo estructurado · Python 3.12
+          <span className="font-mono text-mono-sm uppercase tracking-[0.16em] text-primary">
+            {copy.map.eyebrow}
           </span>
           <h1 className="font-display text-display-md-mobile text-on-surface sm:text-display-md">
-            Mapa de Aprendizaje
+            {copy.map.title}
           </h1>
         </div>
 
         <div className="flex flex-wrap items-center gap-4">
           <span className="font-mono text-mono-sm tabular-nums text-on-surface-variant">
-            {completed.length} de {totalLessons} lecciones completadas
+            {completed.length} / {totalLessons} {copy.map.completed}
           </span>
           <Link
             href="/diagnostico"
             className={buttonVariants({ variant: "secondary" })}
           >
-            Repetir diagnóstico
+            {copy.map.repeat}
           </Link>
         </div>
       </header>
@@ -165,7 +171,8 @@ export function LearningMap() {
                 <h2 className="font-headline text-headline-md text-on-surface">
                   {module.code}. {module.title}{" "}
                   <span className="ml-1 font-normal tabular-nums text-on-surface-variant">
-                    ({progress.completed} / {progress.total} completadas)
+                    ({progress.completed} / {progress.total}{" "}
+                    {copy.progress.completed})
                   </span>
                 </h2>
               </div>
@@ -176,6 +183,7 @@ export function LearningMap() {
                     key={lesson.code}
                     lesson={lesson}
                     state={lessonState(lesson.code, completed)}
+                    copy={copy}
                   />
                 ))}
               </div>
@@ -185,9 +193,7 @@ export function LearningMap() {
       </div>
 
       <p className="border-t border-outline pt-4 font-body text-body-sm text-on-surface-variant">
-        Las lecciones se desbloquean en orden. Completa el quiz de cada lección
-        para avanzar; las marcadas como repaso sugerido refuerzan los conceptos
-        detectados en tu diagnóstico.
+        {copy.map.footer}
       </p>
     </div>
   );

@@ -1,7 +1,13 @@
 "use client";
 
+import { Check } from "lucide-react";
 import Link from "next/link";
 
+import {
+  type MapState,
+  MapStateIcon,
+  mapStateLabel,
+} from "@/components/map/map-state-icon";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
@@ -12,23 +18,18 @@ import {
   totalLessons,
 } from "@/content/curriculum";
 import { resetProgress, useCompletedLessons } from "@/lib/progress-storage";
+import { useUiCopy } from "@/lib/ui-copy";
 
-const STATUS_SYMBOL = {
-  completed: "✓",
-  review: "!",
-  available: "→",
-  locked: "•",
-} as const;
-
-const STATUS_TONE = {
-  completed: "text-on-success-container",
-  review: "text-primary",
-  available: "text-on-surface",
-  locked: "text-on-surface-muted",
-} as const;
+function toMapState(state: ReturnType<typeof lessonState>): MapState {
+  if (state === "completed") return "mastered";
+  if (state === "review") return "review";
+  if (state === "locked") return "locked";
+  return "available";
+}
 
 export function ProgressOverview() {
   const completed = useCompletedLessons();
+  const copy = useUiCopy();
   const percent = Math.round((completed.length / totalLessons) * 100);
   const states = allLessons.map((lesson) => ({
     lesson,
@@ -38,9 +39,7 @@ export function ProgressOverview() {
   const lockedLessons = states.filter((item) => item.state === "locked").length;
 
   function onReset() {
-    if (
-      window.confirm("¿Reiniciar todo el progreso guardado en este navegador?")
-    ) {
+    if (window.confirm(copy.progress.resetConfirm)) {
       resetProgress();
     }
   }
@@ -49,22 +48,22 @@ export function ProgressOverview() {
     <div className="mx-auto flex max-w-5xl flex-col gap-8">
       <header className="flex flex-col items-start justify-between gap-6 border-b border-outline pb-6 sm:flex-row sm:items-end">
         <div className="flex flex-col gap-2">
-          <span className="font-mono text-mono-sm uppercase text-primary">
-            Mi progreso · Python 3.12
+          <span className="font-mono text-mono-sm uppercase tracking-[0.16em] text-primary">
+            {copy.progress.eyebrow}
           </span>
           <h1 className="font-display text-display-md-mobile text-on-surface sm:text-display-md">
-            Mi Progreso
+            {copy.progress.title}
           </h1>
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <Button variant="subtle" onClick={onReset}>
-            Reiniciar progreso
+            {copy.progress.reset}
           </Button>
           <Link
             href="/mapa"
             className={buttonVariants({ variant: "secondary" })}
           >
-            Volver al mapa
+            {copy.progress.back}
           </Link>
         </div>
       </header>
@@ -73,7 +72,7 @@ export function ProgressOverview() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1">
             <span className="font-label text-label-lg text-on-surface-variant">
-              Avance total del currículo
+              {copy.progress.total}
             </span>
             <span className="font-mono text-display-md tabular-nums text-on-surface">
               {completed.length} / {totalLessons}
@@ -86,6 +85,7 @@ export function ProgressOverview() {
         <div
           className="h-2 overflow-hidden rounded-full bg-surface-elevated"
           role="progressbar"
+          aria-label={copy.progress.total}
           aria-valuenow={percent}
           aria-valuemin={0}
           aria-valuemax={100}
@@ -96,15 +96,24 @@ export function ProgressOverview() {
           />
         </div>
         <div className="flex flex-wrap gap-2 pt-1">
-          <Badge variant="success">✓ {completed.length} completadas</Badge>
-          <Badge variant="warning">! {reviewLessons} para repasar</Badge>
-          <Badge variant="neutral">{lockedLessons} bloqueadas</Badge>
+          <Badge variant="success">
+            <Check className="size-3.5" aria-hidden="true" />
+            {completed.length} {copy.progress.completed}
+          </Badge>
+          <Badge variant="warning">
+            <MapStateIcon state="review" className="size-3.5" />
+            {reviewLessons} {copy.progress.review}
+          </Badge>
+          <Badge variant="neutral">
+            <MapStateIcon state="locked" className="size-3.5" />
+            {lockedLessons} {copy.progress.locked}
+          </Badge>
         </div>
       </section>
 
       <section className="flex flex-col gap-4">
         <h2 className="font-headline text-headline-md text-on-surface">
-          Desglose por módulo
+          {copy.progress.breakdown}
         </h2>
         <div className="grid gap-4 md:grid-cols-3">
           {curriculum.map((module) => {
@@ -134,14 +143,20 @@ export function ProgressOverview() {
                 <ul className="flex flex-col gap-1.5">
                   {module.lessons.map((lesson) => {
                     const state = lessonState(lesson.code, completed);
+                    const mapState = toMapState(state);
                     return (
                       <li
                         key={lesson.code}
                         className="flex items-center justify-between gap-2 font-body text-body-sm text-on-surface-variant"
                       >
-                        <span className="truncate">{lesson.title}</span>
-                        <span className={STATUS_TONE[state]} aria-hidden="true">
-                          {STATUS_SYMBOL[state]}
+                        <span className="min-w-0 text-pretty">
+                          {lesson.title}
+                        </span>
+                        <span className="inline-flex shrink-0 items-center gap-1.5">
+                          <MapStateIcon state={mapState} className="size-3.5" />
+                          <span className="sr-only">
+                            {mapStateLabel(copy, mapState)}
+                          </span>
                         </span>
                       </li>
                     );

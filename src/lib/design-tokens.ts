@@ -3,6 +3,8 @@
  * Component styles must use the Tailwind tokens from `globals.css`.
  */
 export const DESIGN_TOKENS = {
-  surface: "#0b0e14",
-  primary: "#f59e0b",
+  surface: "#0e1020",
+  surfaceLight: "#f7f5ef",
+  primary: "#e0b45c",
+  primaryLight: "#a16207",
 } as const;

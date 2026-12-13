@@ -1,7 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Atkinson_Hyperlegible, Inter, JetBrains_Mono } from "next/font/google";
+import {
+  Atkinson_Hyperlegible,
+  Cormorant_Garamond,
+  Inter,
+  JetBrains_Mono,
+} from "next/font/google";
 import { cookies } from "next/headers";
 
+import { PreferencesBoot } from "@/components/layout/preferences-boot";
 import { DESIGN_TOKENS } from "@/lib/design-tokens";
 import { LOCALE_COOKIE, normalizeLocale } from "@/lib/locale";
 
@@ -10,6 +16,13 @@ import "./globals.css";
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+  display: "swap",
+});
+
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-cormorant",
   display: "swap",
 });
 
@@ -34,10 +47,25 @@ const PREFERENCES_SCRIPT = `(() => {
       root.lang = locale;
       root.dataset.locale = locale;
     }
-    const reading = window.localStorage.getItem("ariadne.reading-mode");
-    if (reading === "true") root.classList.add("reading-mode");
-    const theme = window.localStorage.getItem("ariadne.theme");
-    if (theme === "dark" || theme === "light") root.dataset.theme = theme;
+    const storedTheme = window.localStorage.getItem("ariadne.theme");
+    const prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
+    const theme =
+      storedTheme === "light" || storedTheme === "dark"
+        ? storedTheme
+        : storedTheme === "system" && prefersLight
+          ? "light"
+          : "dark";
+    root.dataset.theme = theme;
+    root.style.colorScheme = theme;
+    if (window.localStorage.getItem("ariadne.reading-mode") === "true") {
+      root.classList.add("reading-mode");
+    }
+    if (window.localStorage.getItem("ariadne.plain-language") === "true") {
+      root.dataset.plain = "true";
+    }
+    if (window.localStorage.getItem("ariadne.voice") === "true") {
+      root.dataset.voice = "true";
+    }
   } catch {
     // Preferences are optional; the server-rendered defaults remain valid.
   }
@@ -85,8 +113,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  colorScheme: "dark",
-  themeColor: DESIGN_TOKENS.surface,
+  colorScheme: "dark light",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: DESIGN_TOKENS.surface },
+    {
+      media: "(prefers-color-scheme: light)",
+      color: DESIGN_TOKENS.surfaceLight,
+    },
+  ],
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
@@ -97,14 +131,16 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang={locale}
       data-locale={locale}
+      data-theme="dark"
       suppressHydrationWarning
-      className={`dark ${inter.variable} ${atkinson.variable} ${jetbrains.variable}`}
+      className={`${inter.variable} ${cormorant.variable} ${atkinson.variable} ${jetbrains.variable}`}
     >
       <head>
         {/* biome-ignore lint/security/noDangerouslySetInnerHtml: static bootstrap script with no user input. */}
         <script dangerouslySetInnerHTML={{ __html: PREFERENCES_SCRIPT }} />
       </head>
       <body className="bg-surface font-body text-on-surface antialiased">
+        <PreferencesBoot initialLocale={locale} />
         {children}
       </body>
     </html>

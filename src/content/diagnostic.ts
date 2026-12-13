@@ -1,3 +1,5 @@
+import type { Locale } from "@/lib/locale";
+
 import { diagnosticBank } from "./diagnostic-bank";
 import type {
   DiagnosticBankItem,
@@ -40,35 +42,51 @@ export const CONFIDENCE_LABELS: Record<Confidence, string> = {
   sure: "Muy seguro",
 };
 
+export const CONFIDENCE_LABELS_EN: Record<Confidence, string> = {
+  guessing: "Guessing",
+  somewhat: "Somewhat sure",
+  sure: "Very sure",
+};
+
 /**
  * The adaptive diagnostic serves a subset of the curated 12-item bank. The
  * remaining items are kept for the adaptive selection described in T07/T08.
  */
 const UI_QUESTION_COUNT = 10;
 
-function localize(text: LocalizedText): string {
-  return text.es;
+function localize(text: LocalizedText, locale: Locale): string {
+  return text[locale];
 }
 
-function toQuestion(item: DiagnosticBankItem): DiagnosticQuestion {
+function toQuestion(
+  item: DiagnosticBankItem,
+  locale: Locale,
+): DiagnosticQuestion {
   return {
     id: item.id,
-    module: localize(item.module),
-    title: localize(item.title),
-    context: localize(item.context),
+    module: localize(item.module, locale),
+    title: localize(item.title, locale),
+    context: localize(item.context, locale),
     code: item.code,
     options: item.options.map((option) => ({
       id: option.id,
-      text: localize(option.text),
+      text: localize(option.text, locale),
       correct: option.id === item.correctOptionId,
     })),
     ...(item.lessonSlug ? { lessonSlug: item.lessonSlug } : {}),
   };
 }
 
-export const diagnosticQuestions: DiagnosticQuestion[] = diagnosticBank
-  .slice(0, UI_QUESTION_COUNT)
-  .map(toQuestion);
+export function getDiagnosticQuestions(
+  locale: Locale = "es",
+): DiagnosticQuestion[] {
+  return diagnosticBank
+    .slice(0, UI_QUESTION_COUNT)
+    .map((item) => toQuestion(item, locale));
+}
+
+export const diagnosticQuestions: DiagnosticQuestion[] =
+  getDiagnosticQuestions("es");
 
 export const demoDiagnosticAnswers: DiagnosticAnswer[] = [
   { questionId: "q01", optionId: "B", confidence: "sure" },

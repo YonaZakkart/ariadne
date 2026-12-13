@@ -7,6 +7,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 
+import type { UiCopy } from "@/lib/ui-copy";
 import { cn } from "@/lib/utils";
 
 export type MapState =
@@ -31,6 +32,21 @@ const MAP_STATE_ICONS: Record<MapState, LucideIcon> = {
   review: RotateCcw,
   mastered: CheckCircle2,
 };
+
+export function mapStateLabel(copy: UiCopy, state: MapState): string {
+  switch (state) {
+    case "locked":
+      return copy.map.states.locked;
+    case "available":
+      return copy.map.states.available;
+    case "in-progress":
+      return copy.map.states.inProgress;
+    case "review":
+      return copy.map.states.review;
+    case "mastered":
+      return copy.map.states.mastered;
+  }
+}
 
 export function MapStateIcon({
   state,

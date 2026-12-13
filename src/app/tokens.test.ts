@@ -5,10 +5,37 @@ import { describe, expect, it } from "vitest";
 
 const css = readFileSync(join(process.cwd(), "src/app/globals.css"), "utf8");
 
-function token(name: string): string {
-  const match = css.match(new RegExp(`--${name}:\\s*(#[0-9a-fA-F]{6})\\b`));
+function block(selector: string): string {
+  const start = css.indexOf(selector);
+  if (start < 0) throw new Error(`Missing CSS block ${selector}`);
+  const open = css.indexOf("{", start);
+  let depth = 0;
+  let end = open;
+  for (let index = open; index < css.length; index += 1) {
+    if (css[index] === "{") depth += 1;
+    if (css[index] === "}") {
+      depth -= 1;
+      if (depth === 0) {
+        end = index;
+        break;
+      }
+    }
+  }
+  return css.slice(open + 1, end);
+}
+
+const THEMES = {
+  dark: block("@theme"),
+  light: block('[data-theme="light"]'),
+  reading: block(".reading-mode"),
+} as const;
+
+function token(theme: keyof typeof THEMES, name: string): string {
+  const match = THEMES[theme].match(
+    new RegExp(`--${name}:\\s*(#[0-9a-fA-F]{6})\\b`),
+  );
   const value = match?.[1];
-  if (!value) throw new Error(`Missing hex token --${name}`);
+  if (!value) throw new Error(`Missing hex token --${name} in ${theme}`);
   return value;
 }
 
@@ -33,8 +60,15 @@ function contrast(foreground: string, background: string): number {
   return (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05);
 }
 
-function expectAA(foreground: string, background: string, minimum = 4.5) {
-  expect(contrast(foreground, background)).toBeGreaterThanOrEqual(minimum);
+function expectAA(
+  theme: keyof typeof THEMES,
+  foreground: string,
+  background: string,
+  minimum = 4.5,
+) {
+  expect(
+    contrast(token(theme, foreground), token(theme, background)),
+  ).toBeGreaterThanOrEqual(minimum);
 }
 
 const MAP_STATES = [
@@ -45,44 +79,51 @@ const MAP_STATES = [
   "mastered",
 ] as const;
 
+const THEME_NAMES = ["dark", "light", "reading"] as const;
+
 describe("design token contrast", () => {
-  it("keeps text colors at AA or better on the base surfaces", () => {
-    expectAA(token("color-on-surface"), token("color-surface"));
-    expectAA(token("color-on-surface-variant"), token("color-surface"));
-    expectAA(token("color-on-surface-muted"), token("color-surface"));
-    expectAA(token("color-on-surface-muted"), token("color-surface-card"));
-  });
+  for (const theme of THEME_NAMES) {
+    it(`keeps ${theme} text colors at AA or better`, () => {
+      expectAA(theme, "color-on-surface", "color-surface");
+      expectAA(theme, "color-on-surface-variant", "color-surface");
+      expectAA(theme, "color-on-surface-muted", "color-surface");
+      expectAA(theme, "color-on-surface-muted", "color-surface-card");
+      expectAA(theme, "color-on-code", "color-surface-code");
+      expectAA(theme, "color-on-code-variant", "color-surface-code");
+    });
 
-  it("keeps semantic pairs at AA or better", () => {
-    expectAA(token("color-on-primary"), token("color-primary"));
-    expectAA(
-      token("color-on-primary-container"),
-      token("color-primary-container"),
-    );
-    expectAA(token("color-on-success"), token("color-success"));
-    expectAA(
-      token("color-on-success-container"),
-      token("color-success-container"),
-    );
-    expectAA(token("color-on-error"), token("color-error"));
-    expectAA(token("color-on-error-container"), token("color-error-container"));
-  });
+    it(`keeps ${theme} semantic pairs at AA or better`, () => {
+      expectAA(theme, "color-on-primary", "color-primary");
+      expectAA(theme, "color-on-primary-container", "color-primary-container");
+      expectAA(theme, "color-on-success", "color-success");
+      expectAA(theme, "color-on-success-container", "color-success-container");
+      expectAA(theme, "color-on-error", "color-error");
+      expectAA(theme, "color-on-error-container", "color-error-container");
+    });
 
-  it("distinguishes the five map states with accessible colors", () => {
-    for (const state of MAP_STATES) {
-      expectAA(token(`color-map-${state}`), token("color-surface"), 3);
-      expectAA(
-        token(`color-on-map-${state}-container`),
-        token(`color-map-${state}-container`),
-      );
-    }
-  });
+    it(`distinguishes the five ${theme} map states`, () => {
+      for (const state of MAP_STATES) {
+        expectAA(theme, `color-map-${state}`, "color-surface", 3);
+        expectAA(
+          theme,
+          `color-on-map-${state}-container`,
+          `color-map-${state}-container`,
+        );
+      }
+    });
 
-  it("keeps reading-mode tokens readable on the cream surface", () => {
-    expectAA(token("reading-text"), token("reading-background"));
-    expectAA(token("reading-muted"), token("reading-background"));
-    expectAA(token("reading-accent"), token("reading-background"));
-  });
+    it(`keeps ${theme} code tokens readable`, () => {
+      for (const tokenName of [
+        "color-code-keyword",
+        "color-code-string",
+        "color-code-number",
+        "color-code-comment",
+        "color-code-builtin",
+      ]) {
+        expectAA(theme, tokenName, "color-surface-code");
+      }
+    });
+  }
 });
 
 function collectSourceFiles(directory: string): string[] {

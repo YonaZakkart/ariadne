@@ -2,6 +2,7 @@
 
 import {
   AlertCircle,
+  Check,
   CheckCircle2,
   HelpCircle,
   ListChecks,
@@ -21,9 +22,20 @@ import {
 import { summarizeDiagnostic } from "@/domain/diagnostic";
 import { readDiagnosticAnswers } from "@/lib/diagnostic-storage";
 import { useCompletedLessons } from "@/lib/progress-storage";
+import { useUiCopy } from "@/lib/ui-copy";
 import { cn } from "@/lib/utils";
 
+function levelLabel(
+  level: "Básico" | "Intermedio" | "Avanzado",
+  copy: ReturnType<typeof useUiCopy>,
+) {
+  if (level === "Avanzado") return copy.report.levels.Avanzado;
+  if (level === "Intermedio") return copy.report.levels.Intermedio;
+  return copy.report.levels.Basico;
+}
+
 export function DiagnosticReport() {
+  const copy = useUiCopy();
   const [answers, setAnswers] = useState<DiagnosticAnswer[]>(
     demoDiagnosticAnswers,
   );
@@ -37,41 +49,46 @@ export function DiagnosticReport() {
   }, []);
 
   const summary = summarizeDiagnostic(answers);
+  const level = levelLabel(summary.level, copy);
   const priorityTopics = summary.recommendations
     .filter((recommendation) => recommendation.priority)
     .map((recommendation) => recommendation.topic);
   const topics =
     priorityTopics.length > 0
-      ? priorityTopics.join(" y ")
-      : "los conceptos marcados";
-  const mentorText =
-    summary.blindSpots > 0
-      ? `Tu ruta inicia en el **Nivel ${summary.level}** porque resuelves con seguridad ${summary.solid} de ${summary.total} preguntas. Sin embargo, detectamos ${summary.blindSpots} puntos ciegos con alta certeza en ${topics}, por lo que marcamos esas lecciones base como repaso prioritario antes de avanzar a generadores.`
-      : `Tu ruta inicia en el **Nivel ${summary.level}** porque resuelves con seguridad ${summary.solid} de ${summary.total} preguntas. No detectamos puntos ciegos con alta certeza: las recomendaciones se centran en consolidar los conceptos que respondiste con menor confianza.`;
+      ? priorityTopics.join(copy.report.and)
+      : copy.report.recommendations;
+  const mentorTemplate =
+    summary.blindSpots > 0 ? copy.report.mentorBlind : copy.report.mentorSolid;
+  const mentorText = mentorTemplate
+    .replaceAll("{level}", level)
+    .replaceAll("{solid}", String(summary.solid))
+    .replaceAll("{total}", String(summary.total))
+    .replaceAll("{blind}", String(summary.blindSpots))
+    .replaceAll("{topics}", topics);
 
   const metrics = [
     {
-      label: "Aciertos sólidos",
+      label: copy.report.solid,
       value: `${summary.solid} / ${summary.total}`,
-      hint: "Respuestas correctas con certeza alta",
+      hint: copy.report.solidHint,
       icon: CheckCircle2,
       tone: "border-success/30 bg-success-container",
       iconTone: "text-success",
       labelTone: "text-on-success-container",
     },
     {
-      label: "Aciertos por intuición",
+      label: copy.report.intuitive,
       value: `${summary.intuitive} / ${summary.total}`,
-      hint: "Aciertos marcados como “Adivinando” o “Algo seguro”",
+      hint: copy.report.intuitiveHint,
       icon: HelpCircle,
       tone: "border-primary/35 bg-primary-container",
       iconTone: "text-primary",
       labelTone: "text-on-primary-container",
     },
     {
-      label: "Puntos ciegos",
+      label: copy.report.blind,
       value: `${summary.blindSpots} / ${summary.total}`,
-      hint: "Errores respondidos con alta seguridad",
+      hint: copy.report.blindHint,
       icon: AlertCircle,
       tone: "border-error/35 bg-error-container",
       iconTone: "text-error",
@@ -81,17 +98,22 @@ export function DiagnosticReport() {
 
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-8">
-      <header className="flex flex-col gap-2">
-        <span className="font-mono text-mono-sm uppercase text-primary">
-          Informe diagnóstico · {summary.total} preguntas
+      <header className="flex flex-col gap-3">
+        <span className="font-mono text-mono-sm uppercase tracking-[0.16em] text-primary">
+          {copy.report.eyebrow} · {summary.total} {copy.report.questions}
         </span>
-        <h1 className="text-balance font-display text-display-md-mobile text-on-surface sm:text-display-md">
-          Diagnóstico Completado — Ruta Sugerida: Nivel {summary.level}
-        </h1>
+        <div className="flex flex-wrap items-center gap-3">
+          <h1 className="text-balance font-display text-display-md-mobile text-on-surface sm:text-display-md">
+            {copy.report.title}
+          </h1>
+          <Badge variant="warning" className="font-mono">
+            {copy.report.level}: {level}
+          </Badge>
+        </div>
       </header>
 
       <section
-        aria-label="Resumen de resultados"
+        aria-label={copy.report.title}
         className="grid items-stretch gap-5 sm:grid-cols-3"
       >
         {metrics.map((metric) => {
@@ -129,13 +151,13 @@ export function DiagnosticReport() {
       </section>
 
       <section
-        aria-label="Regla determinista de asignación"
+        aria-label={copy.report.mentor}
         className="flex flex-col gap-2.5 rounded-lg border border-outline border-l-2 border-l-primary bg-surface-card p-6"
       >
         <div className="flex items-center gap-2.5">
           <ListChecks className="size-[18px] text-primary" aria-hidden="true" />
           <h2 className="font-title text-title-md text-on-primary-container">
-            El Mentor · Regla determinista
+            {copy.report.mentor}
           </h2>
         </div>
         <p className="max-w-4xl text-pretty font-body text-body-md text-on-surface-variant">
@@ -145,7 +167,7 @@ export function DiagnosticReport() {
 
       <section className="flex flex-col gap-4">
         <h2 className="font-headline text-headline-md text-on-surface">
-          Lecciones específicas recomendadas según tus respuestas
+          {copy.report.recommendations}
         </h2>
 
         <div className="flex flex-col gap-3">
@@ -163,7 +185,7 @@ export function DiagnosticReport() {
                 <div className="flex flex-col gap-2">
                   <div className="flex flex-wrap items-center gap-2.5">
                     <span className="rounded-sm border border-outline bg-surface-elevated px-2.5 py-1 font-mono text-mono-sm text-on-surface-variant">
-                      {recommendation.module}
+                      {recommendation.code}
                     </span>
                     <Badge
                       variant={
@@ -174,11 +196,16 @@ export function DiagnosticReport() {
                             : "warning"
                       }
                     >
-                      {isCompleted
-                        ? "✓ Completada"
-                        : recommendation.priority
-                          ? "Repaso prioritario"
-                          : "Repaso sugerido"}
+                      {isCompleted ? (
+                        <>
+                          <Check className="size-3.5" aria-hidden="true" />
+                          {copy.report.completed}
+                        </>
+                      ) : recommendation.priority ? (
+                        copy.report.priority
+                      ) : (
+                        copy.report.suggested
+                      )}
                     </Badge>
                   </div>
                   <h3 className="font-title text-title-md text-on-surface">
@@ -195,7 +222,7 @@ export function DiagnosticReport() {
                     "shrink-0",
                   )}
                 >
-                  {isCompleted ? "Repasar lección →" : "Estudiar lección →"}
+                  {isCompleted ? copy.report.review : copy.report.study}
                 </Link>
               </article>
             );
