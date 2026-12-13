@@ -32,5 +32,70 @@
         "general": "Python general"
       }
     }
+  },
+  "ui": {
+    "common": {
+      "skipToContent": "Saltar al contenido",
+      "close": "Cerrar",
+      "cancel": "Cancelar",
+      "retry": "Reintentar"
+    },
+    "language": {
+      "selector": "Idioma / Language",
+      "switchTo": "Cambiar a {language}",
+      "es": "español",
+      "en": "inglés"
+    },
+    "nav": {
+      "primaryNavigation": "Navegación principal",
+      "home": "Inicio",
+      "diagnostic": "Diagnóstico",
+      "map": "Mapa",
+      "progress": "Progreso",
+      "settings": "Ajustes"
+    },
+    "toast": {
+      "regionLabel": "Notificaciones",
+      "close": "Cerrar notificación"
+    },
+    "gallery": {
+      "eyebrow": "Ariadne · UI",
+      "title": "Galería de componentes",
+      "description": "Estados y controles reutilizables de Ariadne.",
+      "buttons": "Botones",
+      "primary": "Acción principal",
+      "secondary": "Acción secundaria",
+      "disabled": "Deshabilitado",
+      "badges": "Insignias",
+      "cardTitle": "Tarjeta base",
+      "cardDescription": "Un contenedor reutilizable con bordes y superficie del sistema visual.",
+      "inputLabel": "Tu nombre de ejemplo",
+      "inputHint": "Campo con etiqueta y texto de ayuda.",
+      "radioLabel": "Elige un formato",
+      "radioFirst": "Predecir el resultado",
+      "radioSecond": "Explicar la respuesta",
+      "progressLabel": "Progreso de ejemplo",
+      "progressDescription": "3 de 5 pasos",
+      "dialogTitle": "Diálogo de ejemplo",
+      "dialogDescription": "El diálogo mantiene el foco dentro hasta que se cierre.",
+      "openDialog": "Abrir diálogo",
+      "closeDialog": "Cerrar diálogo",
+      "showToast": "Mostrar notificación",
+      "toastMessage": "La notificación usa la región accesible de estado.",
+      "retry": "Reintentar",
+      "emptyTitle": "Todavía no hay elementos",
+      "emptyDescription": "Cuando haya contenido, aparecerá aquí.",
+      "emptyAction": "Empezar",
+      "loadingTitle": "Cargando contenido",
+      "errorTitle": "No se pudo cargar",
+      "errorDescription": "Comprueba tu conexión e inténtalo de nuevo.",
+      "sessionTitle": "Sesión anónima",
+      "startSession": "Crear sesión de prueba",
+      "sessionIdle": "Sin iniciar",
+      "sessionLoading": "Creando sesión…",
+      "sessionReady": "Sesión lista",
+      "sessionError": "No se pudo crear la sesión",
+      "mocksDisabled": "Activa NEXT_PUBLIC_USE_MOCKS=1 para probar sin crear una sesión real."
+    }
   }
 }

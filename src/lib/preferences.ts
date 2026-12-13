@@ -170,6 +170,14 @@ export function usePreferences(): Preferences {
   return useSyncExternalStore(subscribe, snapshot, serverSnapshot);
 }
 
+export function useLocale(initialLocale: Locale): Locale {
+  return useSyncExternalStore(
+    subscribe,
+    () => snapshot().locale,
+    () => initialLocale,
+  );
+}
+
 export function useThemeResolved(): "dark" | "light" {
   const preferences = usePreferences();
   if (typeof window === "undefined") return "dark";

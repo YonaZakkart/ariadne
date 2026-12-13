@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
 import {
@@ -7,10 +8,9 @@ import {
   MobileTopNav,
   Sidebar,
 } from "@/components/layout/sidebar";
-import { useUiCopy } from "@/lib/ui-copy";
 
 export function AppShell({ children }: { children: ReactNode }) {
-  const copy = useUiCopy();
+  const t = useTranslations("ui.common");
 
   return (
     <div className="flex min-h-dvh flex-col bg-surface lg:flex-row">
@@ -18,7 +18,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:font-label focus:text-label-lg focus:text-on-primary"
       >
-        {copy.common.skipToContent}
+        {t("skipToContent")}
       </a>
       <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">

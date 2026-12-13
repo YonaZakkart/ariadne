@@ -8,6 +8,8 @@ import {
 import { cookies } from "next/headers";
 
 import { PreferencesBoot } from "@/components/layout/preferences-boot";
+import { ToastProvider } from "@/components/ui/toast";
+import { I18nProvider } from "@/i18n/provider";
 import { DESIGN_TOKENS } from "@/lib/design-tokens";
 import { LOCALE_COOKIE, normalizeLocale } from "@/lib/locale";
 
@@ -140,8 +142,11 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: PREFERENCES_SCRIPT }} />
       </head>
       <body className="bg-surface font-body text-on-surface antialiased">
-        <PreferencesBoot initialLocale={locale} />
-        {children}
+        <I18nProvider initialLocale={locale}>
+          <PreferencesBoot initialLocale={locale} />
+          <ToastProvider />
+          {children}
+        </I18nProvider>
       </body>
     </html>
   );
