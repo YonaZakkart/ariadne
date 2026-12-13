@@ -32,5 +32,70 @@
         "general": "general Python"
       }
     }
+  },
+  "ui": {
+    "common": {
+      "skipToContent": "Skip to content",
+      "close": "Close",
+      "cancel": "Cancel",
+      "retry": "Try again"
+    },
+    "language": {
+      "selector": "Language / Idioma",
+      "switchTo": "Switch to {language}",
+      "es": "Spanish",
+      "en": "English"
+    },
+    "nav": {
+      "primaryNavigation": "Primary navigation",
+      "home": "Home",
+      "diagnostic": "Diagnostic",
+      "map": "Map",
+      "progress": "Progress",
+      "settings": "Settings"
+    },
+    "toast": {
+      "regionLabel": "Notifications",
+      "close": "Close notification"
+    },
+    "gallery": {
+      "eyebrow": "Ariadne · UI",
+      "title": "Component gallery",
+      "description": "Reusable Ariadne controls and their states.",
+      "buttons": "Buttons",
+      "primary": "Primary action",
+      "secondary": "Secondary action",
+      "disabled": "Disabled",
+      "badges": "Badges",
+      "cardTitle": "Base card",
+      "cardDescription": "A reusable container with the design system's surface and borders.",
+      "inputLabel": "Example name",
+      "inputHint": "A field with a label and help text.",
+      "radioLabel": "Choose a format",
+      "radioFirst": "Predict the output",
+      "radioSecond": "Explain the answer",
+      "progressLabel": "Example progress",
+      "progressDescription": "3 of 5 steps",
+      "dialogTitle": "Example dialog",
+      "dialogDescription": "Focus stays inside the dialog until it closes.",
+      "openDialog": "Open dialog",
+      "closeDialog": "Close dialog",
+      "showToast": "Show notification",
+      "toastMessage": "The notification uses the accessible status region.",
+      "retry": "Try again",
+      "emptyTitle": "No items yet",
+      "emptyDescription": "Content will appear here when it is available.",
+      "emptyAction": "Get started",
+      "loadingTitle": "Loading content",
+      "errorTitle": "Could not load",
+      "errorDescription": "Check your connection and try again.",
+      "sessionTitle": "Anonymous session",
+      "startSession": "Create test session",
+      "sessionIdle": "Not started",
+      "sessionLoading": "Creating session…",
+      "sessionReady": "Session ready",
+      "sessionError": "Could not create session",
+      "mocksDisabled": "Set NEXT_PUBLIC_USE_MOCKS=1 to test without creating a real session."
+    }
   }
 }
