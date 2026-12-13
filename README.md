@@ -33,6 +33,24 @@ updated live. Diagnostic answers are stored in `sessionStorage` and feed the
 report; if there are no saved answers, the example report from the designs is
 shown.
 
+## API
+
+The initial-flow contract is frozen in
+[`docs/adr/17-api-contract.md`](docs/adr/17-api-contract.md):
+
+| Method | Route | Purpose |
+| --- | --- | --- |
+| `POST` | `/api/session` | Create the anonymous session and the `sid` cookie |
+| `DELETE` | `/api/session` | Delete the session and its rows |
+| `POST` | `/api/goal` | Classify the goal and return a localized summary |
+| `POST` | `/api/diagnostic` | Adaptive diagnostic, one item at a time |
+| `POST` | `/api/path` | Derive the path |
+| `PATCH` | `/api/path` | Accept, skip or reorder a path item |
+| `GET` | `/api/health` | Database and provider probe |
+
+Set `NEXT_PUBLIC_USE_MOCKS=1` to build against `src/lib/mocks/` without a
+database. Errors use `{ error: { code, message } }` with stable codes.
+
 ## Visual identity
 
 `src/app/globals.css` concentrates the palette, spacing scale, radii, shadows and

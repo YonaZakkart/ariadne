@@ -67,3 +67,4 @@ the old one as superseded.
 | 14 | `14-primary-model-qwen.md` | Primary model: `qwen/qwen3.8-27b` | Accepted |
 | 15 | `15-visual-identity-accessibility.md` | Indigo/gold identity and accessibility foundation | Accepted |
 | 16 | `16-demo-curriculum-advanced-track.md` | Keep the advanced nine-lesson demo track | Proposed |
+| 17 | `17-api-contract.md` | Freeze the initial-flow API contract | Accepted |

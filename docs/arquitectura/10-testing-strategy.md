@@ -29,7 +29,7 @@ it contributes; ten documented manual regression runs give more value.
 
 ## 3. Current suite
 
-As of 2026-12-13 the repository has 15 test files and 109 tests:
+As of 2026-12-13 the repository has 21 test files and 130 tests:
 
 | File | What it covers |
 | --- | --- |
@@ -43,6 +43,12 @@ As of 2026-12-13 the repository has 15 test files and 109 tests:
 | `src/domain/thread.test.ts` | Shortest path, endpoints and no-path |
 | `src/domain/grade.test.ts` | MCQ, predict-output normalisation and empty answers |
 | `src/domain/purity.test.ts` | Production domain modules do not import ai, db, content or app |
+| `src/domain/goal.test.ts` | Goal keyword classification and session level |
+| `src/lib/api-contract.test.ts` | Request/response schemas and mock fixtures |
+| `src/lib/api-mappers.test.ts` | Diagnostic and path response mapping |
+| `src/lib/diagnostic-api.test.ts` | Diagnostic profile summary in ES/EN |
+| `src/lib/mocks.test.ts` | Mock routing for session, diagnostic and path |
+| `src/lib/session.test.ts` | Session cookie parsing |
 | `src/app/tokens.test.ts` | AA contrast in three themes and token discipline |
 | `src/lib/preferences.test.ts` | Theme resolution and UI copy variants |
 | `src/lib/progress-storage.test.ts` | Local progress persistence |

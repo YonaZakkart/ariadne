@@ -64,6 +64,9 @@ formats, and sees the map change according to what they demonstrated.
 12. Do not add features outside the MVP without an ADR and approval.
 13. Commit atomically: one logical, verified block per commit.
 14. Do not add `Co-authored-by` trailers; configure authorship locally.
+15. The initial-flow API contract is frozen in `docs/adr/17-api-contract.md`.
+    Changing it requires notifying the frontend and updating
+    `src/lib/mocks/` the same day.
 
 ## 4. Workflow
 
