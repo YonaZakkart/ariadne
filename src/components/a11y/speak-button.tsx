@@ -1,0 +1,76 @@
+"use client";
+
+import { Pause, Play, Square, Volume2 } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import { useSpeech } from "@/hooks/use-speech";
+import { usePreferences } from "@/lib/preferences";
+import { useUiCopy } from "@/lib/ui-copy";
+
+export function SpeakButton({
+  text,
+  size = "sm",
+  className,
+}: {
+  text: string;
+  size?: "sm" | "md" | "lg";
+  className?: string;
+}) {
+  const preferences = usePreferences();
+  const copy = useUiCopy();
+  const { supported, state, speak, pause, resume, stop } = useSpeech(
+    preferences.locale,
+  );
+
+  if (!preferences.voice || !supported) return null;
+
+  const label =
+    state === "speaking"
+      ? copy.common.pause
+      : state === "paused"
+        ? copy.common.resume
+        : copy.common.listen;
+
+  function toggle() {
+    if (state === "speaking") {
+      pause();
+      return;
+    }
+    if (state === "paused") {
+      resume();
+      return;
+    }
+    speak(text);
+  }
+
+  return (
+    <span className={`inline-flex items-center gap-1.5 ${className ?? ""}`}>
+      <Button
+        variant="subtle"
+        size={size}
+        onClick={toggle}
+        aria-label={label}
+        aria-pressed={state === "speaking"}
+      >
+        {state === "speaking" ? (
+          <Pause className="size-4" aria-hidden="true" />
+        ) : state === "paused" ? (
+          <Play className="size-4" aria-hidden="true" />
+        ) : (
+          <Volume2 className="size-4" aria-hidden="true" />
+        )}
+        <span className="hidden sm:inline">{label}</span>
+      </Button>
+      {state !== "idle" ? (
+        <Button
+          variant="ghost"
+          size={size}
+          onClick={stop}
+          aria-label={copy.common.stop}
+        >
+          <Square className="size-3.5" aria-hidden="true" />
+        </Button>
+      ) : null}
+    </span>
+  );
+}

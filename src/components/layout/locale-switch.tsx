@@ -1,0 +1,35 @@
+"use client";
+
+import { setPreferences, usePreferences } from "@/lib/preferences";
+import { cn } from "@/lib/utils";
+
+export function LocaleSwitch({ compact = false }: { compact?: boolean }) {
+  const preferences = usePreferences();
+
+  return (
+    <fieldset className="inline-flex items-center rounded-md border border-outline bg-surface-elevated p-0.5">
+      <legend className="sr-only">
+        {compact ? "ES / EN" : "Idioma / Language"}
+      </legend>
+      {(["es", "en"] as const).map((locale) => {
+        const active = preferences.locale === locale;
+        return (
+          <button
+            key={locale}
+            type="button"
+            aria-pressed={active}
+            onClick={() => setPreferences({ locale })}
+            className={cn(
+              "min-h-8 rounded-sm px-2.5 font-mono text-mono-sm uppercase transition-colors",
+              active
+                ? "bg-primary-container text-on-primary-container"
+                : "text-on-surface-variant hover:text-on-surface",
+            )}
+          >
+            {locale}
+          </button>
+        );
+      })}
+    </fieldset>
+  );
+}

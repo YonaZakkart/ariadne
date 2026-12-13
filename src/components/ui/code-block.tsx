@@ -20,18 +20,18 @@ const TOKEN_PATTERN = new RegExp(
 );
 
 function classify(token: string) {
-  if (token.startsWith("#")) return "text-on-surface-variant";
-  if (/^["']/.test(token)) return "text-on-success-container";
-  if (/^(True|False|None)$/.test(token)) return "text-primary-hover";
-  if (/^\d/.test(token)) return "text-primary-hover";
+  if (token.startsWith("#")) return "text-code-comment";
+  if (/^["']/.test(token)) return "text-code-string";
+  if (/^(True|False|None)$/.test(token)) return "text-code-number";
+  if (/^\d/.test(token)) return "text-code-number";
   if (
     /^(print|len|range|isinstance|id|tuple|list|dict|set|hash|next|str|int|type|super)$/.test(
       token,
     )
   ) {
-    return "text-on-success-container";
+    return "text-code-builtin";
   }
-  return "text-primary";
+  return "text-code-keyword";
 }
 
 export function highlightPython(source: string): ReactNode[] {
@@ -77,23 +77,23 @@ export function CodeBlock({
 }: CodeBlockProps) {
   return (
     <section
-      aria-label={`Código Python: ${filename}`}
+      aria-label={`Python: ${filename}`}
       className={cn(
         "overflow-hidden rounded-lg border border-outline bg-surface-code",
         className,
       )}
     >
       <div className="flex items-center justify-between gap-4 border-b border-outline bg-surface-card px-4 py-2.5">
-        <span className="font-mono text-mono-sm text-on-surface-variant">
+        <span className="font-mono text-mono-sm text-on-code-variant">
           {filename}
         </span>
         {meta ? (
-          <span className="font-mono text-mono-sm text-on-surface-variant">
+          <span className="font-mono text-mono-sm text-on-code-variant">
             {meta}
           </span>
         ) : null}
       </div>
-      <pre className="overflow-x-auto p-5 font-mono text-mono-md leading-relaxed text-on-surface">
+      <pre className="overflow-x-auto p-5 font-mono text-mono-md leading-relaxed text-on-code">
         <code>{children ?? (source ? highlightPython(source) : null)}</code>
       </pre>
     </section>

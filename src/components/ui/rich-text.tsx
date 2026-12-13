@@ -18,7 +18,7 @@ export function RichText({ text }: { text: string }) {
       nodes.push(
         <code
           key={key}
-          className="rounded-sm border border-outline bg-surface-elevated px-1.5 py-0.5 font-mono text-mono-sm text-on-primary-container"
+          className="rounded-sm border border-outline bg-surface-elevated px-1.5 py-0.5 font-mono text-mono-sm text-code-keyword"
         >
           {token.slice(1, -1)}
         </code>,
