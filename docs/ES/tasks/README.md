@@ -2,7 +2,7 @@
 
 **Versión**: `1.0.0`
 **Rango**: T01–T19
-**Estado**: T01–T06 y T16 completadas
+**Estado**: T01–T07 y T16 completadas
 
 > Copia en español. La versión canónica y actualizada es [`../../tasks/`](../../tasks/).
 
@@ -25,7 +25,7 @@
 | N.º | Tarea | Responsable sugerido | Estado |
 |---|---|---|---|
 | T06 | `06-contenido-curado.md` | Cualquiera del equipo | Completada (ver ADR 16) |
-| T07 | `07-motor-dominio.md` | Yona | Pendiente |
+| T07 | `07-motor-dominio.md` | Yona | Completada |
 | T08 | `08-api-contrato.md` | Yona | Pendiente |
 | T09 | `09-componentes-base-shell.md` | Carlos, Aristides o Evelin | Pendiente |
 

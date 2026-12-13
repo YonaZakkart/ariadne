@@ -1,23 +1,23 @@
-import { allLessons, findLessonBySlug } from "@/content/curriculum";
-import {
-  type DiagnosticAnswer,
-  diagnosticQuestions,
-  type LessonSlug,
-} from "@/content/diagnostic";
+import type {
+  DiagnosticAnswer,
+  DiagnosticDifficulty,
+  DiagnosticLevel,
+  DiagnosticQuestion,
+  DiagnosticRecommendation,
+  DiagnosticSummary,
+  LessonInfo,
+  LessonSlug,
+} from "./types";
 
-export type DiagnosticLevel = "Básico" | "Intermedio" | "Avanzado";
+export type {
+  DiagnosticAnswer,
+  DiagnosticLevel,
+  DiagnosticQuestion,
+  DiagnosticRecommendation,
+  DiagnosticSummary,
+} from "./types";
 
-export interface DiagnosticRecommendation {
-  slug: LessonSlug;
-  code: string;
-  module: string;
-  title: string;
-  description: string;
-  topic: string;
-  priority: boolean;
-}
-
-const TOPICS: Record<LessonSlug, string> = {
+const TOPICS: Record<string, string> = {
   "tipos-primitivos": "identidad y tipos primitivos",
   mutabilidad: "mutabilidad de referencias",
   "tuplas-hashables": "elementos hashables en tuplas",
@@ -29,18 +29,7 @@ const TOPICS: Record<LessonSlug, string> = {
   "tipado-protocol": "tipado estructural",
 };
 
-export interface DiagnosticSummary {
-  total: number;
-  correct: number;
-  solid: number;
-  intuitive: number;
-  blindSpots: number;
-  other: number;
-  level: DiagnosticLevel;
-  recommendations: DiagnosticRecommendation[];
-}
-
-function levelFor(solid: number, total: number): DiagnosticLevel {
+export function levelFor(solid: number, total: number): DiagnosticLevel {
   const ratio = total === 0 ? 0 : solid / total;
   if (ratio >= 0.7) return "Avanzado";
   if (ratio >= 0.4) return "Intermedio";
@@ -48,7 +37,10 @@ function levelFor(solid: number, total: number): DiagnosticLevel {
 }
 
 export function summarizeDiagnostic(
-  answers: DiagnosticAnswer[],
+  answers: readonly DiagnosticAnswer[],
+  questions: readonly DiagnosticQuestion[],
+  lessons: readonly LessonInfo[],
+  topics: Record<string, string> = TOPICS,
 ): DiagnosticSummary {
   const answersByQuestion = new Map(
     answers.map((answer) => [answer.questionId, answer]),
@@ -62,7 +54,7 @@ export function summarizeDiagnostic(
 
   const flagged = new Map<LessonSlug, boolean>();
 
-  for (const question of diagnosticQuestions) {
+  for (const question of questions) {
     const answer = answersByQuestion.get(question.id);
     if (!answer) continue;
 
@@ -97,7 +89,7 @@ export function summarizeDiagnostic(
   const recommendations: DiagnosticRecommendation[] = [];
 
   for (const [slug, priority] of flagged) {
-    const lesson = findLessonBySlug(slug);
+    const lesson = lessons.find((item) => item.slug === slug);
     if (!lesson) continue;
     recommendations.push({
       slug,
@@ -105,14 +97,14 @@ export function summarizeDiagnostic(
       module: `Módulo ${lesson.module.code} · ${lesson.module.title}`,
       title: lesson.title,
       description: lesson.description,
-      topic: TOPICS[slug],
+      topic: topics[slug] ?? slug,
       priority,
     });
   }
 
   // The mentor always suggests the next review lessons, even when the quiz
   // flagged fewer than three concepts.
-  for (const lesson of allLessons) {
+  for (const lesson of lessons) {
     if (recommendations.length >= 3) break;
     if (!lesson.review) continue;
     if (recommendations.some((item) => item.slug === lesson.slug)) continue;
@@ -122,7 +114,7 @@ export function summarizeDiagnostic(
       module: `Módulo ${lesson.module.code} · ${lesson.module.title}`,
       title: lesson.title,
       description: lesson.description,
-      topic: TOPICS[lesson.slug],
+      topic: topics[lesson.slug] ?? lesson.slug,
       priority: false,
     });
   }
@@ -133,26 +125,27 @@ export function summarizeDiagnostic(
   );
 
   return {
-    total: diagnosticQuestions.length,
+    total: questions.length,
     correct,
     solid,
     intuitive,
     blindSpots,
     other,
-    level: levelFor(solid, diagnosticQuestions.length),
+    level: levelFor(solid, questions.length),
     recommendations: recommendations.slice(0, 3),
   };
 }
 
-export function isValidAnswers(value: unknown): value is DiagnosticAnswer[] {
+export function isValidAnswers(
+  value: unknown,
+  questions: readonly DiagnosticQuestion[],
+): value is DiagnosticAnswer[] {
   if (!Array.isArray(value)) return false;
 
   return value.every((entry) => {
     if (typeof entry !== "object" || entry === null) return false;
     const candidate = entry as Record<string, unknown>;
-    const question = diagnosticQuestions.find(
-      (item) => item.id === candidate.questionId,
-    );
+    const question = questions.find((item) => item.id === candidate.questionId);
     if (!question) return false;
     if (!question.options.some((option) => option.id === candidate.optionId))
       return false;
@@ -162,4 +155,48 @@ export function isValidAnswers(value: unknown): value is DiagnosticAnswer[] {
       candidate.confidence === "sure"
     );
   });
+}
+
+export function nextDifficulty(
+  current: DiagnosticDifficulty,
+  correct: boolean,
+): DiagnosticDifficulty {
+  if (correct) return current === "easy" ? "medium" : "hard";
+  return current === "hard" ? "medium" : "easy";
+}
+
+/**
+ * Returns the next unanswered item for the adaptive diagnostic. It starts at
+ * medium difficulty, moves up after a correct answer and down after a wrong
+ * one, and stops after `maxItems`. If the requested difficulty is exhausted,
+ * it falls back to any unanswered item.
+ */
+export function nextAdaptiveQuestion(
+  questions: readonly DiagnosticQuestion[],
+  answers: readonly DiagnosticAnswer[],
+  options: { start?: DiagnosticDifficulty; maxItems?: number } = {},
+): DiagnosticQuestion | null {
+  const maxItems = options.maxItems ?? 5;
+  if (answers.length >= maxItems) return null;
+
+  let difficulty = options.start ?? "medium";
+
+  for (const answer of answers) {
+    const question = questions.find((item) => item.id === answer.questionId);
+    if (!question) continue;
+    const option = question.options.find(
+      (candidate) => candidate.id === answer.optionId,
+    );
+    difficulty = nextDifficulty(difficulty, option?.correct ?? false);
+  }
+
+  const unanswered = questions.filter(
+    (question) => !answers.some((answer) => answer.questionId === question.id),
+  );
+
+  return (
+    unanswered.find((question) => question.difficulty === difficulty) ??
+    unanswered[0] ??
+    null
+  );
 }

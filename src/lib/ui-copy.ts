@@ -129,6 +129,7 @@ export interface UiCopy {
     title: string;
     level: string;
     questions: string;
+    topics: Record<string, string>;
     solid: string;
     solidHint: string;
     intuitive: string;
@@ -291,6 +292,17 @@ const ES: UiCopy = {
     title: "Tu diagnóstico",
     level: "Nivel",
     questions: "preguntas",
+    topics: {
+      "tipos-primitivos": "identidad y tipos primitivos",
+      mutabilidad: "mutabilidad de referencias",
+      "tuplas-hashables": "elementos hashables en tuplas",
+      comprensiones: "evaluación perezosa",
+      "ambito-legb": "ámbitos y cierres léxicos",
+      decoradores: "decoradores y contexto",
+      descriptores: "descriptores y metaclases",
+      "asyncio-gil": "concurrencia y GIL",
+      "tipado-protocol": "tipado estructural",
+    },
     solid: "Aciertos sólidos",
     solidHint: "Respuestas correctas con certeza alta",
     intuitive: "Aciertos por intuición",
@@ -525,6 +537,17 @@ const EN: UiCopy = {
     title: "Your diagnostic",
     level: "Level",
     questions: "questions",
+    topics: {
+      "tipos-primitivos": "primitive types and identity",
+      mutabilidad: "reference mutability",
+      "tuplas-hashables": "hashable elements in tuples",
+      comprensiones: "lazy evaluation",
+      "ambito-legb": "scopes and lexical closures",
+      decoradores: "decorators and context",
+      descriptores: "descriptors and metaclasses",
+      "asyncio-gil": "concurrency and the GIL",
+      "tipado-protocol": "structural typing",
+    },
     solid: "Solid correct answers",
     solidHint: "Correct answers marked with high confidence",
     intuitive: "Intuitive correct answers",

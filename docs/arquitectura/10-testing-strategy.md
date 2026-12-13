@@ -29,13 +29,20 @@ it contributes; ten documented manual regression runs give more value.
 
 ## 3. Current suite
 
-As of 2026-12-13 the repository has eight test files and 62 tests:
+As of 2026-12-13 the repository has 15 test files and 109 tests:
 
 | File | What it covers |
 | --- | --- |
 | `src/content/content.test.ts` | 18 concepts, DAG, bilingual content, 12 diagnostic items, 12 misconceptions, lesson cache |
 | `src/content/curriculum.test.ts` | Module and lesson state transitions |
-| `src/domain/diagnostic.test.ts` | Solid, intuitive and blind-spot answers, level and recommendations |
+| `src/content/diagnostic-summary.test.ts` | The curated demo report and answer validation |
+| `src/domain/diagnostic.test.ts` | Summary, validation and adaptive selection with fixtures |
+| `src/domain/mastery.test.ts` | The 11 mandatory mastery cases |
+| `src/domain/path.test.ts` | Prerequisite closure, topological order and skipping |
+| `src/domain/mentor.test.ts` | Next step, thread, review and ES/EN templates |
+| `src/domain/thread.test.ts` | Shortest path, endpoints and no-path |
+| `src/domain/grade.test.ts` | MCQ, predict-output normalisation and empty answers |
+| `src/domain/purity.test.ts` | Production domain modules do not import ai, db, content or app |
 | `src/app/tokens.test.ts` | AA contrast in three themes and token discipline |
 | `src/lib/preferences.test.ts` | Theme resolution and UI copy variants |
 | `src/lib/progress-storage.test.ts` | Local progress persistence |

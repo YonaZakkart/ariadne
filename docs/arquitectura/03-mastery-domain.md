@@ -1,8 +1,9 @@
 # Mastery domain
 
 **Last updated**: 2026-12-13
-**Target code**: `src/domain/mastery.ts`, `src/domain/grade.ts`
-**Current code**: `src/domain/diagnostic.ts`, `src/lib/progress-storage.ts`
+**Code**: `src/domain/mastery.ts`, `src/domain/grade.ts`, `src/domain/path.ts`,
+`src/domain/mentor.ts`, `src/domain/thread.ts`, `src/domain/diagnostic.ts`
+**UI state**: `src/lib/progress-storage.ts` (lesson completion)
 
 ## 1. States
 
@@ -39,20 +40,32 @@ mastered(concept) ⟺
 A misconception is removed when a later attempt on the same concept is correct
 and does not emit the label again.
 
-## 3. Current implementation
+## 3. Implementation status
 
-The demo currently models **lesson completion**, not the full mastery rule:
+The pure rule is implemented in `src/domain/mastery.ts`:
+
+- `initialMastery(conceptId)` creates the `unknown` state.
+- `applyAttempt(state, attempt)` returns a new state without mutating the input.
+- `isMastered(state)` evaluates the five conditions.
+- A correct answer resolves the pending misconception labels; an incorrect
+  answer with a label adds it.
+- A mastered concept stays mastered after a correct answer; a later failure turns
+  it `shaky`. Two unresolved misconceptions also turn it `shaky`.
+
+The **UI** still models lesson completion, not per-concept mastery:
 
 - `src/lib/progress-storage.ts` stores completed lesson codes in
   `localStorage` under `ariadne.progress.v1`.
 - `lessonState` in `src/content/curriculum.ts` derives `completed`, `review`,
   `available` or `locked`.
 - `src/domain/diagnostic.ts` computes solid, intuitive and blind-spot answers,
-  the level and the recommended lessons.
+  the level and the recommended lessons, now receiving the question bank and the
+  lessons as parameters.
 
-The mastery rule above is the target for T07. Until it is implemented, the map
-shows lesson completion rather than per-concept mastery. This gap is intentional
-for the demo and must be stated in the write-up.
+Wiring the mastery rule into the API, the map and the unit flow is T08, T11 and
+T14. Until then, the map shows lesson completion rather than per-concept
+mastery. This gap is intentional for the demo and must be stated in the
+write-up.
 
 ## 4. Transitions (target)
 

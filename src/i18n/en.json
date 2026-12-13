@@ -1,0 +1,11 @@
+{
+  "mentor": {
+    "advance": "You mastered {concept}. Continue with {next}.",
+    "thread": "You confused {concept}. That comes from {target}, which you have not mastered. Let's go back.",
+    "repeat": "The prerequisites are clear; the error is in application. Let's try another way.",
+    "repeatNoLabel": "Let's review the concept with another kind of exercise.",
+    "repeatCorrect": "Good. You need one more attempt with a different format to show mastery.",
+    "review": "Two failed attempts. Let's go back to {target}, which supports this concept.",
+    "pathComplete": "the end of the path"
+  }
+}
