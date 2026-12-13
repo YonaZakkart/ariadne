@@ -1,93 +1,119 @@
 # Ariadne
 
-Plataforma de aprendizaje de Python con diagnóstico adaptativo, mapa de
-aprendizaje y lecciones de refuerzo. La interfaz implementa los diseños del
-proyecto Stitch incluidos en [`design/stitch`](design/stitch).
+A Python learning platform with an adaptive diagnostic, a prerequisite map and
+short lessons. The interface implements the Stitch designs in
+[`design/stitch`](design/stitch).
+
+**Live demo**: <https://ariadne-studio.vercel.app/>
 
 ## Stack
 
 - Next.js 16 (App Router, Turbopack) + React 19
-- Tailwind CSS 4 con los tokens del sistema de diseño en `src/app/globals.css`
-- Tipografías con `next/font`: Inter (interfaz), Atkinson Hyperlegible (modo
-  lectura) y JetBrains Mono (código)
-- TypeScript, Biome, Vitest
-- Drizzle ORM + Neon, Vercel AI SDK (Groq / Google) para las siguientes fases
+- Tailwind CSS 4 with the design tokens in `src/app/globals.css`
+- `next/font`: Inter (UI), Cormorant Garamond (display), Atkinson Hyperlegible
+  (reading) and JetBrains Mono (code)
+- TypeScript, Biome and Vitest
+- Drizzle ORM + Neon and the Vercel AI SDK (Groq / Google) for the next phases
 
-## Pantallas incluidas
+## Screens
 
-| Ruta | Diseño de referencia |
+| Route | Reference design |
 | --- | --- |
-| `/` | Portada provisional con nombre, lema bilingüe y selector ES/EN |
-| `/mapa` | Mapa de aprendizaje con módulos, lecciones completadas, repaso y bloqueadas |
-| `/diagnostico` | Prueba diagnóstica con calibración de certeza |
-| `/diagnostico/informe` | Informe con métricas, regla determinista del mentor y lecciones recomendadas |
-| `/lecciones/[slug]` | Teoría de la lección con modo lectura y lectura en voz alta |
-| `/lecciones/[slug]/quiz` | Quiz de comprobación con retroalimentación inmediata |
-| `/progreso` | Resumen de avance por módulo |
+| `/` | Landing page with the name, bilingual tagline and ES/EN selector |
+| `/diagnostico` | Diagnostic quiz with confidence calibration |
+| `/diagnostico/informe` | Report with metrics, the deterministic Mentor rule and recommended lessons |
+| `/mapa` | Learning map with modules, completed lessons, review and locked states |
+| `/lecciones/[slug]` | Lesson theory with reading mode and read-aloud |
+| `/lecciones/[slug]/quiz` | Check quiz with immediate feedback |
+| `/progreso` | Progress summary by module |
 
-La portada guarda el idioma en `localStorage` y en la cookie
-`ariadne.locale`; el `lang` del documento se renderiza en el servidor y se
-actualiza en caliente. Las respuestas del diagnóstico se guardan en
-`sessionStorage` y alimentan el informe; si no hay respuestas guardadas se
-muestra el informe de ejemplo de los diseños.
+The landing page stores the language in `localStorage` and in the
+`ariadne.locale` cookie; the document `lang` is rendered on the server and
+updated live. Diagnostic answers are stored in `sessionStorage` and feed the
+report; if there are no saved answers, the example report from the designs is
+shown.
 
-## Identidad visual
+## Visual identity
 
-`src/app/globals.css` concentra la paleta, la escala de espaciado, radios,
-sombras y tipografía. Incluye los cinco estados del mapa
-(`locked`, `available`, `in-progress`, `review`, `mastered`) con pares de color
-y contenedor, y la clase `.reading-mode` con sus variables (fondo crema,
-tipografía Atkinson, medida y interlineado). `src/app/tokens.test.ts` comprueba
-el contraste AA de los tokens y evita colores literales en componentes y rutas.
-El favicon está en `src/app/icon.svg` y el manifest en `src/app/manifest.ts`.
+`src/app/globals.css` concentrates the palette, spacing scale, radii, shadows and
+typography. It includes the five map states (`locked`, `available`,
+`in-progress`, `review`, `mastered`) with a text-safe colour and a container pair
+for each, plus the `.reading-mode` class with its cream background, Atkinson
+typography and 68ch measure. `src/app/tokens.test.ts` checks AA contrast in the
+dark, light and reading themes and rejects literal colours in components and
+routes. The favicon is `src/app/icon.svg` and the manifest is
+`src/app/manifest.ts`.
 
+## Accessibility
 
-## Progreso
+The accessibility panel is available from every screen:
 
-El avance es real y empieza en `0 / 9`. Cada quiz finalizado marca su lección
-como completada, desbloquea la siguiente y actualiza el mapa, `/progreso` y las
-recomendaciones del informe. El estado se guarda en `localStorage` con la clave
-`ariadne.progress.v1`, por lo que se conserva entre recargas y pestañas del mismo
-navegador. El currículo incluye las nueve lecciones de los tres módulos:
+- **Theme**: dark (default), light or system.
+- **Reading mode**: cream paper, Atkinson Hyperlegible and shorter lines.
+- **Plain language**: shorter, simpler interface copy.
+- **Read aloud**: play, pause and stop with `speechSynthesis` on lessons.
+- **Language**: Spanish or English without reloading.
 
-- `01.1` Tipos primitivos y modelo de objetos
-- `01.2` Mutabilidad y referencias en memoria
-- `01.3` Estructuras nativas, tuplas y contratos hashables
-- `02.1` Comprensiones y evaluación perezosa
-- `02.2` Ámbitos LEGB y cierres léxicos
-- `02.3` Decoradores y protocolo de contexto
-- `03.1` Descriptores, `__slots__` y metaclases
-- `03.2` Concurrencia con asyncio y el GIL
-- `03.3` Tipado estático con Protocol y TypeVar
+Preferences are stored in `localStorage` and applied before the first paint by an
+inline script. The full flow is keyboard operable, uses visible focus, AA
+contrast and respects `prefers-reduced-motion`.
 
-## Desarrollo
+## Progress
+
+Progress is real and starts at `0 / 9`. Each finished quiz marks its lesson as
+completed, unlocks the next one and updates the map, `/progreso` and the report
+recommendations. The state is stored in `localStorage` under
+`ariadne.progress.v1`, so it survives reloads and tabs in the same browser. The
+curriculum has nine lessons in three modules:
+
+- `01.1` Primitive types and the object model
+- `01.2` Mutability and memory references
+- `01.3` Native structures, tuples and hashable contracts
+- `02.1` Comprehensions and lazy evaluation
+- `02.2` LEGB scopes and lexical closures
+- `02.3` Decorators and the context protocol
+- `03.1` Descriptors, `__slots__` and metaclasses
+- `03.2` Concurrency with asyncio and the GIL
+- `03.3` Static typing with Protocol and TypeVar
+
+## Development
 
 ```bash
-corepack pnpm install
-corepack pnpm dev
+pnpm install
+pnpm dev
 ```
 
-Abre [http://localhost:3000](http://localhost:3000).
+Open <http://localhost:3000>.
 
-## Calidad
+## Quality
 
 ```bash
-corepack pnpm lint
-corepack pnpm typecheck
-corepack pnpm test
-corepack pnpm build
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
 ```
 
-## Variables de entorno
+## Environment variables
 
-Copia `.env.example` a `.env.local` y completa las credenciales de la base de
-datos y de los proveedores de IA. La interfaz actual no necesita esas variables
-para renderizar.
+Copy `.env.example` to `.env.local` and fill in the database and AI provider
+credentials. The current interface does not need those variables to render.
 
-## Contenido
+## Content
 
-- `src/content/diagnostic.ts`: banco de preguntas del diagnóstico.
-- `src/content/curriculum.ts`: módulos, lecciones y estados del mapa.
-- `src/content/lessons.ts`: teoría y quizzes de las nueve lecciones.
-- `src/domain/diagnostic.ts`: cálculo de métricas, nivel y recomendaciones.
-- `src/lib/progress-storage.ts`: persistencia del progreso en `localStorage`.
+- `src/content/diagnostic.ts`: diagnostic question bank.
+- `src/content/curriculum.ts`: modules, lessons and map states.
+- `src/content/lessons.ts`: theory and quizzes for the nine lessons.
+- `src/domain/diagnostic.ts`: metric, level and recommendation calculation.
+- `src/lib/progress-storage.ts`: progress persistence in `localStorage`.
+
+## Documentation
+
+- [`docs/README.md`](docs/README.md): documentation index.
+- [`docs/AGENTS.md`](docs/AGENTS.md): contributor and agent guide.
+- [`docs/adr/`](docs/adr/): architecture and product decisions.
+- [`docs/arquitectura/`](docs/arquitectura/): how the system works.
+- [`docs/gotchas/`](docs/gotchas/): known traps.
+- [`docs/tasks/`](docs/tasks/): tasks and acceptance criteria.
+- [`docs/ES/README_ES.md`](docs/ES/README_ES.md): Spanish overview.
+- [`docs/ES/tasks/`](docs/ES/tasks/): Spanish task files.
