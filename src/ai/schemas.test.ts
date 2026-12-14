@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { z } from "zod";
 
 import {
   type CriticVerdict,
@@ -7,7 +8,9 @@ import {
   exerciseSchema,
   profileSchema,
   sanitizeUnit,
+  unitFromWire,
   unitSchema,
+  unitWireSchema,
   validateCriticVerdict,
 } from "./schemas";
 
@@ -207,5 +210,101 @@ describe("criticVerdictSchema and profileSchema", () => {
         summary: "Empezarás por los fundamentos de datos.",
       }).goalTag,
     ).toBe("data");
+  });
+});
+
+describe("unitWireSchema", () => {
+  function requiredEverywhere(node: unknown): string[] {
+    if (typeof node !== "object" || node === null) return [];
+    const record = node as Record<string, unknown>;
+    const missing: string[] = [];
+    if (record.type === "object" && record.properties) {
+      const keys = Object.keys(record.properties as object);
+      const required = new Set((record.required as string[] | undefined) ?? []);
+      missing.push(...keys.filter((key) => !required.has(key)));
+    }
+    for (const value of Object.values(record)) {
+      missing.push(...requiredEverywhere(value));
+    }
+    return missing;
+  }
+
+  it("lists every property as required, as Groq strict mode demands", () => {
+    expect(requiredEverywhere(z.toJSONSchema(unitWireSchema))).toEqual([]);
+  });
+
+  it("converts nulls back into the internal unit shape", () => {
+    const wire = {
+      explanation: "x".repeat(90),
+      exerciseA: {
+        id: "A-4",
+        conceptId: 4,
+        format: "predict_output" as const,
+        prompt: "What does it print?",
+        options: null,
+        correct: "[1, 2]",
+        referenceAnswer: "[1, 2]",
+        rubric: [
+          { id: "c1", criterion: "Exact output", weight: 1 },
+          { id: "c2", criterion: "No hints", weight: 0 },
+        ],
+        allowedMisconceptions: ["m01"],
+      },
+      exerciseB: {
+        id: "B-4",
+        conceptId: 4,
+        format: "open_explanation" as const,
+        prompt: "Explain the default argument.",
+        options: null,
+        correct: null,
+        referenceAnswer: "Evaluated once.",
+        rubric: [
+          { id: "c1", criterion: "Evaluated once", weight: 0.6 },
+          { id: "c2", criterion: "None pattern", weight: 0.4 },
+        ],
+        allowedMisconceptions: ["m01"],
+      },
+    };
+
+    const unit = unitFromWire(unitWireSchema.parse(wire));
+
+    expect(unit.exerciseA.options).toBeUndefined();
+    expect(unit.exerciseB.correct).toBeUndefined();
+    expect(unitSchema.safeParse(unit).success).toBe(true);
+  });
+
+  it("rejects a wire unit whose exercises share a format", () => {
+    const result = unitWireSchema.safeParse({
+      explanation: "x".repeat(90),
+      exerciseA: {
+        id: "A-4",
+        conceptId: 4,
+        format: "open_explanation",
+        prompt: "Explain it please.",
+        options: null,
+        correct: null,
+        referenceAnswer: "r",
+        rubric: [
+          { id: "c1", criterion: "abc", weight: 1 },
+          { id: "c2", criterion: "abc", weight: 0 },
+        ],
+        allowedMisconceptions: [],
+      },
+      exerciseB: {
+        id: "B-4",
+        conceptId: 4,
+        format: "open_explanation",
+        prompt: "Explain it again.",
+        options: null,
+        correct: null,
+        referenceAnswer: "r",
+        rubric: [
+          { id: "c1", criterion: "abc", weight: 1 },
+          { id: "c2", criterion: "abc", weight: 0 },
+        ],
+        allowedMisconceptions: [],
+      },
+    });
+    expect(result.success).toBe(false);
   });
 });

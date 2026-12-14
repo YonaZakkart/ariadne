@@ -96,6 +96,11 @@ export function isRetryable(error: unknown): boolean {
   return classifyError(error) === "next-provider";
 }
 
+function describeError(error: unknown): string {
+  const message = error instanceof Error ? error.message : String(error);
+  return message.replace(/\s+/g, " ").slice(0, 200);
+}
+
 /**
  * Runs `attempt` against each provider in order.
  *
@@ -123,6 +128,9 @@ export async function withFallback<T>(
         };
       } catch (error) {
         const kind = classifyError(error);
+        console.warn(
+          `[ai] ${provider} attempt ${attempts} failed (${kind}): ${describeError(error)}`,
+        );
 
         if (kind === "retry-same" && sameProviderTry === 0) {
           previousError = error;
@@ -139,11 +147,6 @@ export async function withFallback<T>(
     error: new Error(`All providers failed after ${attempts} attempt(s)`),
     attempts,
   };
-}
-
-function describeError(error: unknown): string {
-  const message = error instanceof Error ? error.message : String(error);
-  return message.replace(/\s+/g, " ").slice(0, 200);
 }
 
 export interface GenerateStructuredOptions<T> {
