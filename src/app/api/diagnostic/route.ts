@@ -142,7 +142,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       diagnosticResponseSchema.parse({ item: toDiagnosticItem(contentItem) }),
     );
-  } catch {
-    return databaseUnavailable();
+  } catch (error) {
+    return databaseUnavailable(error);
   }
 }

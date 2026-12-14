@@ -28,7 +28,8 @@ export function sessionRequired(): NextResponse {
   );
 }
 
-export function databaseUnavailable(): NextResponse {
+export function databaseUnavailable(cause?: unknown): NextResponse {
+  if (cause !== undefined) console.error("[api] database unavailable", cause);
   return apiError(
     API_ERROR_CODES.DATABASE_UNAVAILABLE,
     "The session store is unavailable. Try again in a moment.",

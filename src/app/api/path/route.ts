@@ -88,8 +88,8 @@ export async function POST(request: Request) {
         }),
       }),
     );
-  } catch {
-    return databaseUnavailable();
+  } catch (error) {
+    return databaseUnavailable(error);
   }
 }
 
@@ -148,7 +148,7 @@ export async function PATCH(request: Request) {
         items: items.map(toApiPathItem),
       }),
     );
-  } catch {
-    return databaseUnavailable();
+  } catch (error) {
+    return databaseUnavailable(error);
   }
 }
