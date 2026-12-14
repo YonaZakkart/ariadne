@@ -25,7 +25,7 @@ export function LocaleSwitch({ compact = false }: { compact?: boolean }) {
             aria-label={t("switchTo", { language: t(locale) })}
             onClick={() => setPreferences({ locale })}
             className={cn(
-              "min-h-8 rounded-sm px-2.5 font-mono text-mono-sm uppercase transition-colors",
+              "min-h-10 min-w-10 rounded-sm px-2.5 font-mono text-mono-sm uppercase transition-colors",
               active
                 ? "bg-primary-container text-on-primary-container"
                 : "text-on-surface-variant hover:text-on-surface",

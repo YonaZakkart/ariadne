@@ -44,7 +44,7 @@ export function FocusBar({
             <Link
               href={backHref}
               aria-label={backLabel ?? copy.common.backToMap}
-              className="inline-flex min-h-10 items-center gap-2 font-label text-label-lg text-on-surface-variant transition-colors hover:text-on-surface"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 font-label sm:justify-start text-label-lg text-on-surface-variant transition-colors hover:text-on-surface"
             >
               <ArrowLeft className="size-4" aria-hidden="true" />
               <span className="hidden sm:inline">

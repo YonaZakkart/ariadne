@@ -1,6 +1,5 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
@@ -91,7 +90,6 @@ export function HomeLanding({ initialLocale }: { initialLocale: Locale }) {
                 className={buttonVariants({ size: "lg" })}
               >
                 {copy.home.primaryCta}
-                <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
               <Link
                 href="/mapa"
@@ -106,7 +104,7 @@ export function HomeLanding({ initialLocale }: { initialLocale: Locale }) {
           </div>
 
           <figure className="flex flex-col items-center gap-4">
-            <ThreadMotif className="w-full max-w-[420px]" />
+            <ThreadMotif className="w-full max-w-[240px] sm:max-w-[360px] lg:max-w-[420px]" />
             <figcaption className="max-w-sm text-balance text-center font-body text-body-sm text-on-surface-muted">
               {copy.home.motifCaption}
             </figcaption>
@@ -117,12 +115,21 @@ export function HomeLanding({ initialLocale }: { initialLocale: Locale }) {
           <h2 className="font-headline text-headline-md text-on-surface">
             {copy.home.stepsTitle}
           </h2>
-          <ol className="mt-6 grid gap-8 sm:grid-cols-3">
+          <ol className="mt-8 grid sm:grid-cols-3">
             {copy.home.steps.map((step, index) => (
-              <li key={step.title} className="flex flex-col gap-2">
-                <span className="font-mono text-mono-sm text-primary">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
+              <li
+                key={step.title}
+                className="relative flex flex-col gap-2 border-l border-primary/40 pb-8 pl-6 last:pb-0 sm:border-l-0 sm:border-t sm:pb-0 sm:pl-0 sm:pr-8 sm:pt-6"
+              >
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "absolute -left-[5px] top-1 size-2.5 rounded-full sm:-top-[5px] sm:left-0",
+                    index === copy.home.steps.length - 1
+                      ? "bg-primary"
+                      : "border border-primary bg-surface",
+                  )}
+                />
                 <h3 className="font-title text-title-md text-on-surface">
                   {step.title}
                 </h3>
@@ -142,15 +149,13 @@ export function HomeLanding({ initialLocale }: { initialLocale: Locale }) {
           </p>
           <nav
             aria-label={t("footerNavigation")}
-            className="flex flex-wrap items-center gap-4"
+            className="-my-2 flex flex-wrap items-center gap-x-5"
           >
             {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className={cn(
-                  "font-label text-label-sm text-on-surface-muted transition-colors hover:text-on-surface",
-                )}
+                className="inline-flex min-h-11 items-center font-label text-label-sm text-on-surface-muted transition-colors hover:text-on-surface"
               >
                 {link.label}
               </Link>
