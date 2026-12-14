@@ -4,7 +4,7 @@ import { DESIGN_TOKENS } from "@/lib/design-tokens";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Ariadne · PySistemas",
+    name: "Ariadne",
     short_name: "Ariadne",
     description:
       "Diagnóstico adaptativo, mapa de prerrequisitos y lecciones de Python que siguen el hilo hasta el concepto que necesitas reforzar.",

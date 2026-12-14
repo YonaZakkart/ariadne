@@ -31,6 +31,7 @@ Education tracks). The interface implements the Stitch designs in
 | `/lecciones/[slug]` | Lesson theory with reading mode and read-aloud |
 | `/lecciones/[slug]/quiz` | Check quiz with immediate feedback |
 | `/progreso` | Progress summary by module |
+| `/privacidad`, `/cookies`, `/terminos`, `/accesibilidad` | Privacy policy, cookie policy, terms of use and accessibility statement (ES/EN) |
 
 The landing page stores the language in `localStorage` and in the
 `ariadne.locale` cookie; the document `lang` is rendered on the server and

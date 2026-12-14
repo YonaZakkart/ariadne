@@ -1,14 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
-import { AccessibilityMenu } from "@/components/layout/accessibility-menu";
-import { Brand } from "@/components/layout/brand";
-import { LocaleSwitch } from "@/components/layout/locale-switch";
 import { MobileBottomNav } from "@/components/layout/sidebar";
-import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { SiteFooter, SiteHeader } from "@/components/layout/site-chrome";
 import { ThreadMotif } from "@/components/layout/thread-motif";
 import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/lib/locale";
@@ -18,7 +14,6 @@ import { cn } from "@/lib/utils";
 
 export function HomeLanding({ initialLocale }: { initialLocale: Locale }) {
   const preferences = usePreferences();
-  const t = useTranslations("ui.nav");
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
@@ -30,43 +25,9 @@ export function HomeLanding({ initialLocale }: { initialLocale: Locale }) {
     preferences.plainLanguage,
   );
 
-  const links = [
-    { href: "/diagnostico", label: copy.nav.diagnostic },
-    { href: "/mapa", label: copy.nav.map },
-    { href: "/progreso", label: copy.nav.progress },
-  ];
-
   return (
     <div className="min-h-dvh bg-surface">
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:font-label focus:text-label-lg focus:text-on-primary"
-      >
-        {copy.common.skipToContent}
-      </a>
-
-      <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-page-x py-4 sm:px-8 lg:px-10">
-        <Brand />
-        <nav
-          aria-label={t("primaryNavigation")}
-          className="hidden items-center gap-1 lg:flex"
-        >
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="rounded-md px-3 py-2 font-label text-label-lg text-on-surface-variant transition-colors hover:bg-surface-elevated hover:text-on-surface"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-        <div className="flex items-center gap-1.5">
-          <LocaleSwitch compact />
-          <ThemeToggle />
-          <AccessibilityMenu variant="compact" />
-        </div>
-      </header>
+      <SiteHeader />
 
       <main
         id="main"
@@ -142,27 +103,7 @@ export function HomeLanding({ initialLocale }: { initialLocale: Locale }) {
         </section>
       </main>
 
-      <footer className="border-t border-outline">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-page-x py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
-          <p className="font-body text-body-sm text-on-surface-muted">
-            Ariadne · PySistemas · {new Date().getFullYear()}
-          </p>
-          <nav
-            aria-label={t("footerNavigation")}
-            className="-my-2 flex flex-wrap items-center gap-x-5"
-          >
-            {links.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="inline-flex min-h-11 items-center font-label text-label-sm text-on-surface-muted transition-colors hover:text-on-surface"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-        </div>
-      </footer>
+      <SiteFooter />
 
       <MobileBottomNav />
     </div>

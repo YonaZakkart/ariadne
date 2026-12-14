@@ -78,7 +78,7 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_APP_URL || "https://ariadne-studio.vercel.app",
   ),
   title: {
-    default: "Ariadne · PySistemas",
+    default: "Ariadne",
     template: "%s · Ariadne",
   },
   description:
@@ -91,12 +91,10 @@ export const metadata: Metadata = {
     "mapa de aprendizaje",
     "programación",
   ],
-  authors: [{ name: "PySistemas" }],
-  creator: "PySistemas",
   category: "education",
   manifest: "/manifest.webmanifest",
   openGraph: {
-    title: "Ariadne · PySistemas",
+    title: "Ariadne",
     description:
       "Sigue el hilo de vuelta a lo que todavía no entiendes. Diagnóstico, mapa y lecciones de Python.",
     type: "website",
@@ -105,7 +103,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ariadne · PySistemas",
+    title: "Ariadne",
     description:
       "Sigue el hilo de vuelta a lo que todavía no entiendes. Diagnóstico, mapa y lecciones de Python.",
   },

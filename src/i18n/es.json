@@ -98,6 +98,16 @@
       "sessionReady": "Sesión lista",
       "sessionError": "No se pudo crear la sesión",
       "mocksDisabled": "Activa NEXT_PUBLIC_USE_MOCKS=1 para probar sin crear una sesión real."
+    },
+    "legal": {
+      "navigation": "Información legal",
+      "privacy": "Privacidad",
+      "terms": "Términos",
+      "cookies": "Cookies",
+      "accessibility": "Accesibilidad",
+      "updated": "Última actualización",
+      "contact": "Abrir una incidencia en GitHub",
+      "backHome": "Volver al inicio"
     }
   }
 }

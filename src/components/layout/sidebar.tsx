@@ -90,7 +90,7 @@ export function Sidebar() {
 export function MobileTopNav() {
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-outline bg-surface-sidebar/95 px-4 backdrop-blur lg:hidden">
-      <Brand compact />
+      <Brand />
       <div className="flex items-center gap-1">
         <LocaleSwitch compact />
         <ThemeToggle />

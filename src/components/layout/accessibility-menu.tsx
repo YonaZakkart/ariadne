@@ -4,6 +4,7 @@ import { Accessibility, Check, Monitor, Moon, Sun, X } from "lucide-react";
 import { useId, useRef } from "react";
 
 import { Button } from "@/components/ui/button";
+import { deleteSession } from "@/lib/api";
 import {
   clearUserData,
   setPreferences,
@@ -89,8 +90,10 @@ export function AccessibilityMenu({
     dialog.current?.close();
   }
 
-  function reset() {
+  async function reset() {
     if (!window.confirm(copy.settings.resetConfirm)) return;
+    // The server session may not exist (401); local data is cleared anyway.
+    await deleteSession().catch(() => undefined);
     clearUserData();
     close();
     window.location.assign("/");

@@ -51,5 +51,5 @@ prefix is only an inbox.
 | 993 | gotcha | Tailwind preflight removes the native dialog margin | Resolved |
 | 994 | trap | Reading mode makes display headings too large | Resolved |
 | 995 | error | The map locked the lessons the diagnostic recommended | Resolved |
-| 996 | error | A malformed `sid` cookie returned 503 instead of 401 | Resolved |
+| 996 | trap | API store failures were swallowed without a server log | Resolved |
 | 007 | gotcha | Lesson content is only available in Spanish | Open |
