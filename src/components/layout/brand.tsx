@@ -6,34 +6,30 @@ import { cn } from "@/lib/utils";
 export function AriadneMark({ className }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 32 32"
+      viewBox="5 5 38 38"
       className={className}
       aria-hidden="true"
       focusable="false"
     >
       <path
-        d="M6 27 16 5l10 22"
+        d="M8 40V8h32v32H16V16h16v16h-8"
         fill="none"
         stroke="currentColor"
-        strokeWidth="2"
+        strokeOpacity="0.9"
+        strokeWidth="2.6"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       <path
-        d="M10.5 20h11"
+        d="M12 48V12h24v24H20V20h8v6"
         fill="none"
         stroke="currentColor"
-        strokeWidth="2"
+        strokeWidth="2.6"
         strokeLinecap="round"
-      />
-      <path
-        d="M20 15c5 2 5 8 9 10"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
+        strokeLinejoin="round"
         className="text-primary"
       />
+      <circle cx="28" cy="27.5" r="3" className="fill-primary" />
     </svg>
   );
 }
@@ -47,9 +43,7 @@ export function BrandLockup({
 }) {
   return (
     <span className={cn("flex items-center gap-3", className)}>
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-md border border-outline bg-surface-card text-on-surface">
-        <AriadneMark className="size-6" />
-      </span>
+      <AriadneMark className="size-8 shrink-0 text-on-surface" />
       <span className="flex min-w-0 flex-col leading-tight">
         <span className="truncate font-display text-[22px] font-semibold tracking-tight text-on-surface">
           Ariadne
@@ -76,7 +70,7 @@ export function Brand({
     <Link
       href="/"
       aria-label={t("homeLink")}
-      className={cn("rounded-sm", className)}
+      className={cn("inline-flex min-h-11 items-center rounded-sm", className)}
     >
       <BrandLockup compact={compact} />
     </Link>
