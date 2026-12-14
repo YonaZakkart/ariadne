@@ -36,10 +36,8 @@ export async function getMastery(
   return row ?? null;
 }
 
-export async function saveMastery(
-  sessionId: string,
-  state: MasteryState,
-): Promise<Mastery> {
+/** Builds the upsert without running it, so it can join a batch. */
+export function masteryUpsert(sessionId: string, state: MasteryState) {
   const values = {
     sessionId,
     conceptId: state.conceptId,
@@ -54,7 +52,7 @@ export async function saveMastery(
       : null,
   };
 
-  const [row] = await getDb()
+  return getDb()
     .insert(mastery)
     .values(values)
     .onConflictDoUpdate({
@@ -70,7 +68,13 @@ export async function saveMastery(
       },
     })
     .returning();
+}
 
+export async function saveMastery(
+  sessionId: string,
+  state: MasteryState,
+): Promise<Mastery> {
+  const [row] = await masteryUpsert(sessionId, state);
   if (!row) throw new Error("Mastery could not be saved.");
   return row;
 }

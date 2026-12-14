@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 
+import { unitSchema } from "@/ai/schemas";
+
 import { concepts } from "./concepts";
 import { diagnosticBank } from "./diagnostic-bank";
-import { lessonsCache } from "./lessons-cache";
-import { misconceptions } from "./misconceptions";
+import { findCachedUnit, lessonsCache } from "./lessons-cache";
+import { allowedMisconceptionsFor, misconceptions } from "./misconceptions";
 import type { Concept, LocalizedText } from "./types";
 
 function expectBilingual(text: LocalizedText) {
@@ -193,10 +195,29 @@ describe("curated misconceptions", () => {
   });
 });
 
-describe("lesson cache placeholder", () => {
-  it("is empty but typed and versioned", () => {
-    expect(lessonsCache.version).toBe(1);
-    expect(lessonsCache.generatedAt).toBeNull();
-    expect(lessonsCache.entries).toEqual([]);
+describe("lesson cache", () => {
+  it("holds the six demo-route concepts in both languages", () => {
+    const keys = lessonsCache.entries.map(
+      (entry) => `${entry.conceptId}:${entry.locale}`,
+    );
+    expect(new Set(keys).size).toBe(12);
+    for (const conceptId of [1, 2, 3, 4, 5, 6]) {
+      expect(findCachedUnit(conceptId, "es")).toBeDefined();
+      expect(findCachedUnit(conceptId, "en")).toBeDefined();
+    }
+  });
+
+  it.each(
+    lessonsCache.entries,
+  )("concept $conceptId ($locale) is a valid, reviewed unit", (entry) => {
+    expect(() => unitSchema.parse(entry)).not.toThrow();
+    expect(entry.exerciseA.id).toBe(`A-${entry.conceptId}`);
+    expect(entry.exerciseB.id).toBe(`B-${entry.conceptId}`);
+    expect(entry.explanation.split(/\s+/).length).toBeLessThanOrEqual(180);
+    const allowed = allowedMisconceptionsFor(entry.conceptId);
+    for (const label of entry.exerciseB.allowedMisconceptions) {
+      expect(allowed).toContain(label);
+    }
+    expect(entry.reviewedBy).not.toBe("");
   });
 });

@@ -1,9 +1,15 @@
-import { desc, eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 
-import type { ExerciseFormat, SelfConfidence } from "@/domain/types";
+import type {
+  ExerciseFormat,
+  MasteryState,
+  PathItemStatus,
+  SelfConfidence,
+} from "@/domain/types";
 
 import { getDb } from "../client";
-import { type Attempt, attempts } from "../schema";
+import { type Attempt, attempts, pathItems } from "../schema";
+import { masteryUpsert } from "./mastery.repo";
 
 export interface AttemptInsert {
   conceptId: number;
@@ -39,4 +45,46 @@ export async function listAttempts(
     .where(eq(attempts.sessionId, sessionId))
     .orderBy(desc(attempts.createdAt))
     .limit(limit);
+}
+
+export interface PathWrite {
+  /** Existing items whose position or status changed. */
+  updates: { id: string; position: number; status: PathItemStatus }[];
+  /** Items the Mentor inserted (a prerequisite on the thread). */
+  inserts: { conceptId: number; position: number; status: PathItemStatus }[];
+}
+
+/**
+ * Writes the attempt, the new mastery state and the path change in one
+ * transaction: the Neon HTTP driver runs a batch as a single transaction, so
+ * either every row lands or none does.
+ */
+export async function commitAttempt(
+  sessionId: string,
+  input: { attempt: AttemptInsert; mastery: MasteryState; path: PathWrite },
+): Promise<void> {
+  const db = getDb();
+  const pathQueries = [
+    ...input.path.updates.map((item) =>
+      db
+        .update(pathItems)
+        .set({ position: item.position, status: item.status })
+        .where(
+          and(eq(pathItems.sessionId, sessionId), eq(pathItems.id, item.id)),
+        ),
+    ),
+    ...(input.path.inserts.length > 0
+      ? [
+          db
+            .insert(pathItems)
+            .values(input.path.inserts.map((item) => ({ sessionId, ...item }))),
+        ]
+      : []),
+  ];
+
+  await db.batch([
+    db.insert(attempts).values({ sessionId, ...input.attempt }),
+    masteryUpsert(sessionId, input.mastery),
+    ...pathQueries,
+  ]);
 }

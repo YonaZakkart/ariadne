@@ -68,3 +68,4 @@ the old one as superseded.
 | 15 | `15-visual-identity-accessibility.md` | Indigo/gold identity and accessibility foundation | Accepted |
 | 16 | `16-demo-curriculum-advanced-track.md` | Keep the advanced nine-lesson demo track | Proposed |
 | 17 | `17-api-contract.md` | Freeze the initial-flow API contract | Accepted |
+| 18 | `18-unit-attempt-contract.md` | Unit and attempt contract, server-side exercises | Accepted |

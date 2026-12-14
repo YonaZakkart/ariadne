@@ -1,0 +1,135 @@
+import { buildLessonPrompt } from "@/ai/prompts/teacher";
+import { streamLesson } from "@/ai/provider";
+import { findCachedUnit } from "@/content/lessons-cache";
+import type { Concept } from "@/content/types";
+import { getMastery } from "@/db/repos/mastery.repo";
+import { findSession } from "@/db/repos/sessions.repo";
+import { getApiCopy } from "@/i18n/api";
+import { budgetFor, recordAiCall } from "@/lib/ai-budget";
+import {
+  API_ERROR_CODES,
+  type ContentSource,
+  unitLessonRequestSchema,
+} from "@/lib/api-contract";
+import { apiError, invalidBody } from "@/lib/api-response";
+import { type Locale, normalizeLocale } from "@/lib/locale";
+import { parseSessionId } from "@/lib/session";
+import { findConcept, learnerContext, staticLesson } from "@/lib/unit";
+
+const HEADERS = {
+  "Content-Type": "text/plain; charset=utf-8",
+  "Cache-Control": "no-store",
+  "X-Content-Type-Options": "nosniff",
+};
+
+function textResponse(
+  body: string | ReadableStream<Uint8Array>,
+  source: ContentSource,
+  extra: Record<string, string> = {},
+): Response {
+  return new Response(body, {
+    headers: { ...HEADERS, "X-Content-Source": source, ...extra },
+  });
+}
+
+/** Reviewed cache first, then the curated explanation. Never fails. */
+function savedLesson(
+  concept: Concept,
+  locale: Locale,
+  extra?: Record<string, string>,
+): Response {
+  const cached = findCachedUnit(concept.id, locale);
+  return cached
+    ? textResponse(cached.explanation, "cache", extra)
+    : textResponse(staticLesson(concept, locale), "static", extra);
+}
+
+function toReadable(chunks: AsyncIterable<string>): ReadableStream<Uint8Array> {
+  const encoder = new TextEncoder();
+  return new ReadableStream({
+    async start(controller) {
+      try {
+        for await (const chunk of chunks) {
+          controller.enqueue(encoder.encode(chunk));
+        }
+      } catch (error) {
+        console.error("[api/unit/lesson] stream interrupted", error);
+      } finally {
+        controller.close();
+      }
+    },
+  });
+}
+
+export async function POST(
+  request: Request,
+  ctx: RouteContext<"/api/unit/[conceptId]/lesson">,
+) {
+  const { conceptId } = await ctx.params;
+  const concept = findConcept(conceptId);
+  const raw = await request.json().catch(() => ({}));
+  const parsed = unitLessonRequestSchema.safeParse(raw ?? {});
+  if (!parsed.success) {
+    return invalidBody(
+      parsed.error.issues[0]?.message ?? "The lesson body is invalid.",
+    );
+  }
+  const body = parsed.data;
+
+  if (!concept) {
+    return apiError(
+      API_ERROR_CODES.CONCEPT_NOT_FOUND,
+      getApiCopy(normalizeLocale(body.locale)).unit.conceptNotFound,
+      404,
+    );
+  }
+
+  // Without a session (or with the store down) the lesson still loads from
+  // the saved content; only metered sessions reach the model.
+  const sessionId = parseSessionId(request.headers.get("cookie"));
+  // One round trip: the mastery row is scoped by the session ID.
+  const [session, mastery] = sessionId
+    ? await Promise.all([
+        findSession(sessionId),
+        getMastery(sessionId, concept.id),
+      ]).catch((error: unknown) => {
+        console.error("[api/unit/lesson] session lookup failed", error);
+        return [null, null] as const;
+      })
+    : [null, null];
+  const locale = normalizeLocale(body.locale ?? session?.locale);
+  if (!session || !sessionId) return savedLesson(concept, locale);
+
+  const budget = budgetFor(session);
+  if (!budget.allowed) {
+    return savedLesson(concept, locale, { "X-AI-Limit": budget.reason });
+  }
+
+  const prompt = buildLessonPrompt({
+    concept,
+    ...learnerContext(session),
+    locale,
+    readingMode: body.readingMode,
+    plainLanguage: body.plainLanguage,
+    recentMisconceptions: mastery?.unresolvedMisconceptions ?? [],
+  });
+
+  const [result] = await Promise.all([
+    streamLesson(prompt),
+    recordAiCall(sessionId).catch((error: unknown) => {
+      console.error("[api/unit/lesson] could not count the call", error);
+    }),
+  ]);
+
+  if (!result.ok) {
+    console.warn(
+      `[api/unit/lesson] concept ${concept.id}: providers failed after ${result.attempts} attempt(s); serving saved content`,
+    );
+    return savedLesson(concept, locale);
+  }
+
+  return textResponse(
+    toReadable(result.value.textStream),
+    result.value.provider,
+  );
+}

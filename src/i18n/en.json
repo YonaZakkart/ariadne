@@ -31,6 +31,17 @@
         "automation": "automation",
         "general": "general Python"
       }
+    },
+    "unit": {
+      "correct": "Correct.",
+      "incorrect": "Not quite. The expected answer was: {answer}",
+      "references": "Learn more",
+      "criticUnavailable": "The tutor cannot grade open answers right now. Try again in a moment.",
+      "exercisesUnavailable": "The tutor is unavailable and this concept has no saved exercises. You can review earlier concepts.",
+      "limitSession": "You reached this session's limit. You can keep going with saved content.",
+      "limitDaily": "The tutor reached its daily limit. Saved content is still available.",
+      "exerciseNotFound": "Request this concept's exercises before answering.",
+      "conceptNotFound": "The concept does not exist."
     }
   },
   "ui": {

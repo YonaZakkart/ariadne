@@ -117,3 +117,13 @@ are still local-first, so a database outage does not block them.
 - `docs/arquitectura/09-deployment.md`
 - `docs/adr/09-degradation-chain.md`
 - `docs/adr/17-api-contract.md`
+
+## 10. Unit endpoints (T11)
+
+| Situation | Lesson | Exercises | Attempt |
+| --- | --- | --- | --- |
+| Providers OK | `200` stream, `X-Content-Source: groq/gemini` | `200`, `source: groq/gemini` | `200` |
+| All providers fail | `200` from cache, else curated text (`static`) | `200` from cache, else `503 AI_UNAVAILABLE` | deterministic: `200`; open: `503 AI_UNAVAILABLE`, nothing written |
+| Session or daily limit | `200` saved content + `X-AI-Limit` | cache, else `429 AI_LIMIT_REACHED` | open: `429 AI_LIMIT_REACHED` |
+| No session cookie | `200` saved content | `401 SESSION_REQUIRED` | `401 SESSION_REQUIRED` |
+| Neon down | `200` saved content | `503 DATABASE_UNAVAILABLE` | `503 DATABASE_UNAVAILABLE` |

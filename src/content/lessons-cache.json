@@ -1,5 +1,596 @@
 {
-  "version": 1,
-  "generatedAt": null,
-  "entries": []
+  "version": 2,
+  "generatedAt": "2026-12-14",
+  "entries": [
+    {
+      "conceptId": 1,
+      "locale": "es",
+      "explanation": "En Python todo valor es un objeto con tres rasgos: identidad, tipo y valor. La identidad no cambia mientras el objeto vive y la consultas con `id()`. El tipo lo revela `type()` y decide qué operaciones admite.\n\nEl operador `==` compara valores: pregunta si dos objetos son iguales. El operador `is` compara identidad: pregunta si dos nombres apuntan al mismo objeto. Dos listas con el mismo contenido son iguales (`==`), pero no idénticas (`is`).\n\nPor eso `is` se reserva para comparar con objetos únicos, como `None`. Para números y cadenas usa siempre `==`: que dos valores pequeños compartan identidad es un detalle de la implementación, no una regla del lenguaje.",
+      "exerciseA": {
+        "id": "A-1",
+        "conceptId": 1,
+        "format": "predict_output",
+        "prompt": "¿Qué imprime este programa?\n\n```python\na = [1, 2]\nb = [1, 2]\nprint(a == b, a is b)\n```",
+        "correct": "True False",
+        "referenceAnswer": "True False: las listas tienen el mismo valor, pero son dos objetos distintos.",
+        "rubric": [
+          {
+            "id": "c1",
+            "criterion": "Predice la salida exacta",
+            "weight": 1
+          },
+          {
+            "id": "c2",
+            "criterion": "Responde sin pistas",
+            "weight": 0
+          }
+        ],
+        "allowedMisconceptions": ["m02"]
+      },
+      "exerciseB": {
+        "id": "B-1",
+        "conceptId": 1,
+        "format": "open_explanation",
+        "prompt": "Explica con tus palabras la diferencia entre `==` e `is`, y en qué caso conviene usar `is`.",
+        "referenceAnswer": "`==` compara valores (llama a `__eq__`); `is` compara identidad, es decir, si ambos nombres apuntan al mismo objeto. `is` se usa con objetos únicos como `None`.",
+        "rubric": [
+          {
+            "id": "c1",
+            "criterion": "Distingue la igualdad de valor (==) de la identidad del objeto (is)",
+            "weight": 0.6
+          },
+          {
+            "id": "c2",
+            "criterion": "Menciona un uso adecuado de is, como comparar con None",
+            "weight": 0.4
+          }
+        ],
+        "allowedMisconceptions": ["m02"]
+      },
+      "reviewedBy": "YonaZakkart",
+      "reviewedAt": "2026-12-14"
+    },
+    {
+      "conceptId": 1,
+      "locale": "en",
+      "explanation": "In Python every value is an object with three traits: identity, type and value. The identity never changes while the object lives, and you read it with `id()`. `type()` reveals the type, which decides the operations the object supports.\n\nThe `==` operator compares values: it asks whether two objects are equal. The `is` operator compares identity: it asks whether two names point to the same object. Two lists with the same contents are equal (`==`) but not identical (`is`).\n\nThat is why `is` is reserved for unique objects such as `None`. For numbers and strings always use `==`: two small values sharing an identity is an implementation detail, not a language rule.",
+      "exerciseA": {
+        "id": "A-1",
+        "conceptId": 1,
+        "format": "predict_output",
+        "prompt": "What does this program print?\n\n```python\na = [1, 2]\nb = [1, 2]\nprint(a == b, a is b)\n```",
+        "correct": "True False",
+        "referenceAnswer": "True False: the lists have the same value but are two different objects.",
+        "rubric": [
+          {
+            "id": "c1",
+            "criterion": "Predicts the exact output",
+            "weight": 1
+          },
+          {
+            "id": "c2",
+            "criterion": "Answers without hints",
+            "weight": 0
+          }
+        ],
+        "allowedMisconceptions": ["m02"]
+      },
+      "exerciseB": {
+        "id": "B-1",
+        "conceptId": 1,
+        "format": "open_explanation",
+        "prompt": "Explain in your own words the difference between `==` and `is`, and when `is` is the right choice.",
+        "referenceAnswer": "`==` compares values (it calls `__eq__`); `is` compares identity, that is, whether both names point to the same object. `is` is used with unique objects such as `None`.",
+        "rubric": [
+          {
+            "id": "c1",
+            "criterion": "Distinguishes value equality (==) from object identity (is)",
+            "weight": 0.6
+          },
+          {
+            "id": "c2",
+            "criterion": "Mentions an appropriate use of is, such as comparing with None",
+            "weight": 0.4
+          }
+        ],
+        "allowedMisconceptions": ["m02"]
+      },
+      "reviewedBy": "YonaZakkart",
+      "reviewedAt": "2026-12-14"
+    },
+    {
+      "conceptId": 2,
+      "locale": "es",
+      "explanation": "Los tipos numéricos básicos de Python son `int`, `float` y `complex`. Un `int` no tiene límite de tamaño; un `float` es un número de coma flotante binario, por eso `0.1 + 0.2` no da exactamente `0.3`.\n\n`bool` no es un tipo aparte: es una subclase de `int`. `True` vale 1 y `False` vale 0, de modo que `isinstance(True, int)` es `True` y `True + True` da `2`.\n\nEsta jerarquía explica resultados que parecen extraños: un `bool` puede entrar en una suma o servir de índice. Si necesitas distinguirlo de un entero, compruébalo antes con `isinstance(valor, bool)`.",
+      "exerciseA": {
+        "id": "A-2",
+        "conceptId": 2,
+        "format": "mcq",
+        "prompt": "¿Qué imprime `print(isinstance(True, int), True + True)`?",
+        "options": ["True 2", "False 2", "True True", "TypeError"],
+        "correct": "True 2",
+        "referenceAnswer": "True 2: bool es subclase de int y True vale 1.",
+        "rubric": [
+          {
+            "id": "c1",
+            "criterion": "Elige la opción correcta",
+            "weight": 1
+          },
+          {
+            "id": "c2",
+            "criterion": "Responde sin pistas",
+            "weight": 0
+          }
+        ],
+        "allowedMisconceptions": ["m06"]
+      },
+      "exerciseB": {
+        "id": "B-2",
+        "conceptId": 2,
+        "format": "open_explanation",
+        "prompt": "Explica por qué `True + True` vale `2` en Python.",
+        "referenceAnswer": "`bool` es una subclase de `int`: `True` se comporta como el entero 1 y `False` como 0, así que la suma usa la aritmética de enteros.",
+        "rubric": [
+          {
+            "id": "c1",
+            "criterion": "Indica que bool es una subclase de int",
+            "weight": 0.6
+          },
+          {
+            "id": "c2",
+            "criterion": "Relaciona True con el valor 1 (y False con 0)",
+            "weight": 0.4
+          }
+        ],
+        "allowedMisconceptions": ["m06"]
+      },
+      "reviewedBy": "YonaZakkart",
+      "reviewedAt": "2026-12-14"
+    },
+    {
+      "conceptId": 2,
+      "locale": "en",
+      "explanation": "Python's basic numeric types are `int`, `float` and `complex`. An `int` has no size limit; a `float` is a binary floating-point number, which is why `0.1 + 0.2` is not exactly `0.3`.\n\n`bool` is not a separate type: it is a subclass of `int`. `True` is 1 and `False` is 0, so `isinstance(True, int)` is `True` and `True + True` gives `2`.\n\nThis hierarchy explains results that look odd: a `bool` can take part in a sum or act as an index. If you need to tell it apart from an integer, check `isinstance(value, bool)` first.",
+      "exerciseA": {
+        "id": "A-2",
+        "conceptId": 2,
+        "format": "mcq",
+        "prompt": "What does `print(isinstance(True, int), True + True)` print?",
+        "options": ["True 2", "False 2", "True True", "TypeError"],
+        "correct": "True 2",
+        "referenceAnswer": "True 2: bool is a subclass of int and True is 1.",
+        "rubric": [
+          {
+            "id": "c1",
+            "criterion": "Chooses the correct option",
+            "weight": 1
+          },
+          {
+            "id": "c2",
+            "criterion": "Answers without hints",
+            "weight": 0
+          }
+        ],
+        "allowedMisconceptions": ["m06"]
+      },
+      "exerciseB": {
+        "id": "B-2",
+        "conceptId": 2,
+        "format": "open_explanation",
+        "prompt": "Explain why `True + True` equals `2` in Python.",
+        "referenceAnswer": "`bool` is a subclass of `int`: `True` behaves as the integer 1 and `False` as 0, so the sum uses integer arithmetic.",
+        "rubric": [
+          {
+            "id": "c1",
+            "criterion": "States that bool is a subclass of int",
+            "weight": 0.6
+          },
+          {
+            "id": "c2",
+            "criterion": "Relates True to the value 1 (and False to 0)",
+            "weight": 0.4
+          }
+        ],
+        "allowedMisconceptions": ["m06"]
+      },
+      "reviewedBy": "YonaZakkart",
+      "reviewedAt": "2026-12-14"
+    },
+    {
+      "conceptId": 3,
+      "locale": "es",
+      "explanation": "En Python una asignación no copia datos: liga un nombre a un objeto. Después de `b = a`, los dos nombres apuntan al mismo objeto. A eso se le llama alias.\n\nCon objetos inmutables, como números o cadenas, el alias no se nota. Con una lista sí: si modificas el objeto a través de `b`, por ejemplo con `b.append(3)`, el cambio también se ve desde `a`, porque es la misma lista.\n\nCuando necesites una lista independiente, cópiala de forma explícita con `a.copy()`, `list(a)` o `a[:]`. Puedes comprobar si dos nombres comparten objeto con `a is b`.",
+      "exerciseA": {
+        "id": "A-3",
+        "conceptId": 3,
+        "format": "predict_output",
+        "prompt": "¿Qué imprime este programa?\n\n```python\na = [1, 2]\nb = a\nb.append(3)\nprint(a)\n```",
+        "correct": "[1, 2, 3]",
+        "referenceAnswer": "[1, 2, 3]: a y b son alias de la misma lista.",
+        "rubric": [
+          {
+            "id": "c1",
+            "criterion": "Predice la salida exacta",
+            "weight": 1
+          },
+          {
+            "id": "c2",
+            "criterion": "Responde sin pistas",
+            "weight": 0
+          }
+        ],
+        "allowedMisconceptions": ["m02", "m07"]
+      },
+      "exerciseB": {
+        "id": "B-3",
+        "conceptId": 3,
+        "format": "open_explanation",
+        "prompt": "Tienes `a = [1, 2]` y quieres una lista `b` que puedas modificar sin cambiar `a`. Explica por qué `b = a` no sirve y cómo lo harías.",
+        "referenceAnswer": "`b = a` liga otro nombre a la misma lista, así que los cambios en `b` se ven en `a`. Hay que copiar: `b = a.copy()`, `list(a)` o `a[:]`.",
+        "rubric": [
+          {
+            "id": "c1",
+            "criterion": "Explica que la asignación comparte el mismo objeto y no lo copia",
+            "weight": 0.6
+          },
+          {
+            "id": "c2",
+            "criterion": "Propone una copia explícita válida: copy(), list(), [:] o copy.copy",
+            "weight": 0.4
+          }
+        ],
+        "allowedMisconceptions": ["m02", "m07"]
+      },
+      "reviewedBy": "YonaZakkart",
+      "reviewedAt": "2026-12-14"
+    },
+    {
+      "conceptId": 3,
+      "locale": "en",
+      "explanation": "In Python an assignment does not copy data: it binds a name to an object. After `b = a`, both names point to the same object. This is called aliasing.\n\nWith immutable objects such as numbers or strings, aliasing goes unnoticed. With a list it does not: if you modify the object through `b`, for example with `b.append(3)`, the change is visible from `a` too, because it is the same list.\n\nWhen you need an independent list, copy it explicitly with `a.copy()`, `list(a)` or `a[:]`. You can check whether two names share an object with `a is b`.",
+      "exerciseA": {
+        "id": "A-3",
+        "conceptId": 3,
+        "format": "predict_output",
+        "prompt": "What does this program print?\n\n```python\na = [1, 2]\nb = a\nb.append(3)\nprint(a)\n```",
+        "correct": "[1, 2, 3]",
+        "referenceAnswer": "[1, 2, 3]: a and b are aliases of the same list.",
+        "rubric": [
+          {
+            "id": "c1",
+            "criterion": "Predicts the exact output",
+            "weight": 1
+          },
+          {
+            "id": "c2",
+            "criterion": "Answers without hints",
+            "weight": 0
+          }
+        ],
+        "allowedMisconceptions": ["m02", "m07"]
+      },
+      "exerciseB": {
+        "id": "B-3",
+        "conceptId": 3,
+        "format": "open_explanation",
+        "prompt": "You have `a = [1, 2]` and want a list `b` you can change without changing `a`. Explain why `b = a` does not work and how you would do it.",
+        "referenceAnswer": "`b = a` binds another name to the same list, so changes through `b` show up in `a`. You need a copy: `b = a.copy()`, `list(a)` or `a[:]`.",
+        "rubric": [
+          {
+            "id": "c1",
+            "criterion": "Explains that assignment shares the same object instead of copying it",
+            "weight": 0.6
+          },
+          {
+            "id": "c2",
+            "criterion": "Proposes a valid explicit copy: copy(), list(), [:] or copy.copy",
+            "weight": 0.4
+          }
+        ],
+        "allowedMisconceptions": ["m02", "m07"]
+      },
+      "reviewedBy": "YonaZakkart",
+      "reviewedAt": "2026-12-14"
+    },
+    {
+      "conceptId": 4,
+      "locale": "es",
+      "explanation": "Un objeto mutable puede cambiar después de crearse; uno inmutable no. Listas, diccionarios y conjuntos son mutables. Números, cadenas y tuplas son inmutables: cualquier \"cambio\" crea un objeto nuevo y liga el nombre a él.\n\nLa diferencia importa cuando hay alias. Un método como `append` modifica la lista en sitio y todos los nombres que la comparten ven el cambio.\n\nUn caso clásico son los argumentos por defecto mutables. El valor por defecto se evalúa una sola vez, al definir la función, así que `def f(x, lista=[])` reutiliza la misma lista en cada llamada. La forma segura es usar `None` y crear la lista dentro de la función.",
+      "exerciseA": {
+        "id": "A-4",
+        "conceptId": 4,
+        "format": "predict_output",
+        "prompt": "¿Qué imprime este programa?\n\n```python\ndef agregar(x, lista=[]):\n    lista.append(x)\n    return lista\n\nagregar(1)\nprint(agregar(2))\n```",
+        "correct": "[1, 2]",
+        "referenceAnswer": "[1, 2]: la lista por defecto se creó una vez y se comparte entre llamadas.",
+        "rubric": [
+          {
+            "id": "c1",
+            "criterion": "Predice la salida exacta",
+            "weight": 1
+          },
+          {
+            "id": "c2",
+            "criterion": "Responde sin pistas",
+            "weight": 0
+          }
+        ],
+        "allowedMisconceptions": ["m01", "m05"]
+      },
+      "exerciseB": {
+        "id": "B-4",
+        "conceptId": 4,
+        "format": "open_explanation",
+        "prompt": "Explica por qué conviene escribir `def f(x, lista=None)` en lugar de `def f(x, lista=[])`.",
+        "referenceAnswer": "El valor por defecto se evalúa una sola vez, al definir la función, y la misma lista se comparte entre llamadas y acumula valores. Con `None` se crea una lista nueva dentro de la función en cada llamada.",
+        "rubric": [
+          {
+            "id": "c1",
+            "criterion": "Indica que el valor por defecto se evalúa una vez y se comparte entre llamadas",
+            "weight": 0.6
+          },
+          {
+            "id": "c2",
+            "criterion": "Explica que con None se crea una lista nueva en cada llamada",
+            "weight": 0.4
+          }
+        ],
+        "allowedMisconceptions": ["m01", "m05"]
+      },
+      "reviewedBy": "YonaZakkart",
+      "reviewedAt": "2026-12-14"
+    },
+    {
+      "conceptId": 4,
+      "locale": "en",
+      "explanation": "A mutable object can change after it is created; an immutable one cannot. Lists, dictionaries and sets are mutable. Numbers, strings and tuples are immutable: any \"change\" creates a new object and binds the name to it.\n\nThe difference matters when there are aliases. A method such as `append` modifies the list in place, and every name that shares it sees the change.\n\nA classic case is mutable default arguments. The default value is evaluated once, when the function is defined, so `def f(x, items=[])` reuses the same list on every call. The safe pattern is to use `None` and create the list inside the function.",
+      "exerciseA": {
+        "id": "A-4",
+        "conceptId": 4,
+        "format": "predict_output",
+        "prompt": "What does this program print?\n\n```python\ndef add(x, items=[]):\n    items.append(x)\n    return items\n\nadd(1)\nprint(add(2))\n```",
+        "correct": "[1, 2]",
+        "referenceAnswer": "[1, 2]: the default list was created once and is shared between calls.",
+        "rubric": [
+          {
+            "id": "c1",
+            "criterion": "Predicts the exact output",
+            "weight": 1
+          },
+          {
+            "id": "c2",
+            "criterion": "Answers without hints",
+            "weight": 0
+          }
+        ],
+        "allowedMisconceptions": ["m01", "m05"]
+      },
+      "exerciseB": {
+        "id": "B-4",
+        "conceptId": 4,
+        "format": "open_explanation",
+        "prompt": "Explain why `def f(x, items=None)` is preferable to `def f(x, items=[])`.",
+        "referenceAnswer": "The default value is evaluated once, when the function is defined, and the same list is shared between calls and accumulates values. With `None` a new list is created inside the function on every call.",
+        "rubric": [
+          {
+            "id": "c1",
+            "criterion": "States that the default value is evaluated once and shared between calls",
+            "weight": 0.6
+          },
+          {
+            "id": "c2",
+            "criterion": "Explains that with None a new list is created on each call",
+            "weight": 0.4
+          }
+        ],
+        "allowedMisconceptions": ["m01", "m05"]
+      },
+      "reviewedBy": "YonaZakkart",
+      "reviewedAt": "2026-12-14"
+    },
+    {
+      "conceptId": 5,
+      "locale": "es",
+      "explanation": "Las claves de un diccionario y los elementos de un conjunto deben ser hashables. Un objeto hashable tiene un valor `hash()` que no cambia durante su vida, y dos objetos iguales deben tener el mismo hash.\n\nLos inmutables de Python, como números, cadenas y `frozenset`, son hashables. Las listas, los diccionarios y los conjuntos no, porque su contenido puede cambiar.\n\nUna tupla es un caso especial: su hash se calcula a partir de sus elementos. Por eso `(1, 2)` es hashable, pero `(1, [2])` no lo es. La inmutabilidad de la tupla no protege a los objetos que contiene.",
+      "exerciseA": {
+        "id": "A-5",
+        "conceptId": 5,
+        "format": "mcq",
+        "prompt": "¿Qué ocurre al ejecutar `d = {(1, [2]): \"x\"}`?",
+        "options": [
+          "Se crea el diccionario sin problemas",
+          "TypeError: la lista no es hashable",
+          "La lista se convierte en tupla automáticamente",
+          "KeyError"
+        ],
+        "correct": "TypeError: la lista no es hashable",
+        "referenceAnswer": "TypeError: la tupla contiene una lista, que no es hashable.",
+        "rubric": [
+          {
+            "id": "c1",
+            "criterion": "Elige la opción correcta",
+            "weight": 1
+          },
+          {
+            "id": "c2",
+            "criterion": "Responde sin pistas",
+            "weight": 0
+          }
+        ],
+        "allowedMisconceptions": ["m03"]
+      },
+      "exerciseB": {
+        "id": "B-5",
+        "conceptId": 5,
+        "format": "open_explanation",
+        "prompt": "Explica por qué una tupla que contiene una lista no puede usarse como clave de un diccionario.",
+        "referenceAnswer": "Una tupla solo es hashable si todos sus elementos lo son, porque su hash se calcula a partir de ellos. La lista es mutable y no es hashable, así que la tupla tampoco.",
+        "rubric": [
+          {
+            "id": "c1",
+            "criterion": "Indica que el hash de la tupla depende de sus elementos y todos deben ser hashables",
+            "weight": 0.6
+          },
+          {
+            "id": "c2",
+            "criterion": "Señala que la lista es mutable y no hashable",
+            "weight": 0.4
+          }
+        ],
+        "allowedMisconceptions": ["m03"]
+      },
+      "reviewedBy": "YonaZakkart",
+      "reviewedAt": "2026-12-14"
+    },
+    {
+      "conceptId": 5,
+      "locale": "en",
+      "explanation": "Dictionary keys and set elements must be hashable. A hashable object has a `hash()` value that never changes during its lifetime, and two equal objects must have the same hash.\n\nPython's immutable types, such as numbers, strings and `frozenset`, are hashable. Lists, dictionaries and sets are not, because their contents can change.\n\nA tuple is a special case: its hash is computed from its elements. That is why `(1, 2)` is hashable but `(1, [2])` is not. A tuple's immutability does not protect the objects it contains.",
+      "exerciseA": {
+        "id": "A-5",
+        "conceptId": 5,
+        "format": "mcq",
+        "prompt": "What happens when you run `d = {(1, [2]): \"x\"}`?",
+        "options": [
+          "The dictionary is created without problems",
+          "TypeError: the list is not hashable",
+          "The list is turned into a tuple automatically",
+          "KeyError"
+        ],
+        "correct": "TypeError: the list is not hashable",
+        "referenceAnswer": "TypeError: the tuple contains a list, which is not hashable.",
+        "rubric": [
+          {
+            "id": "c1",
+            "criterion": "Chooses the correct option",
+            "weight": 1
+          },
+          {
+            "id": "c2",
+            "criterion": "Answers without hints",
+            "weight": 0
+          }
+        ],
+        "allowedMisconceptions": ["m03"]
+      },
+      "exerciseB": {
+        "id": "B-5",
+        "conceptId": 5,
+        "format": "open_explanation",
+        "prompt": "Explain why a tuple that contains a list cannot be used as a dictionary key.",
+        "referenceAnswer": "A tuple is only hashable if all its elements are, because its hash is computed from them. The list is mutable and not hashable, so the tuple is not either.",
+        "rubric": [
+          {
+            "id": "c1",
+            "criterion": "States that the tuple's hash depends on its elements and all of them must be hashable",
+            "weight": 0.6
+          },
+          {
+            "id": "c2",
+            "criterion": "Points out that the list is mutable and not hashable",
+            "weight": 0.4
+          }
+        ],
+        "allowedMisconceptions": ["m03"]
+      },
+      "reviewedBy": "YonaZakkart",
+      "reviewedAt": "2026-12-14"
+    },
+    {
+      "conceptId": 6,
+      "locale": "es",
+      "explanation": "Python trae cuatro estructuras básicas: listas, tuplas, diccionarios y conjuntos. Cuando las anidas, copiar se vuelve delicado.\n\nUna copia superficial, con `copy.copy(a)`, `a.copy()` o `list(a)`, crea un contenedor nuevo, pero sus elementos siguen siendo los mismos objetos. Si `a` es una lista de listas, modificar una sublista desde la copia también la cambia en el original.\n\nUna copia profunda, con `copy.deepcopy(a)`, recorre la estructura y copia también cada objeto interno. El resultado es independiente del original, a cambio de más tiempo y memoria.",
+      "exerciseA": {
+        "id": "A-6",
+        "conceptId": 6,
+        "format": "predict_output",
+        "prompt": "¿Qué imprime este programa?\n\n```python\nimport copy\n\na = [[1], [2]]\nb = copy.copy(a)\nb[0].append(9)\nprint(a)\n```",
+        "correct": "[[1, 9], [2]]",
+        "referenceAnswer": "[[1, 9], [2]]: la copia superficial comparte las sublistas.",
+        "rubric": [
+          {
+            "id": "c1",
+            "criterion": "Predice la salida exacta",
+            "weight": 1
+          },
+          {
+            "id": "c2",
+            "criterion": "Responde sin pistas",
+            "weight": 0
+          }
+        ],
+        "allowedMisconceptions": ["m08"]
+      },
+      "exerciseB": {
+        "id": "B-6",
+        "conceptId": 6,
+        "format": "open_explanation",
+        "prompt": "Explica la diferencia entre `copy.copy` y `copy.deepcopy` usando una lista de listas como ejemplo.",
+        "referenceAnswer": "`copy.copy` crea una lista nueva pero comparte las sublistas: modificar una sublista se ve en las dos. `copy.deepcopy` copia también las sublistas de forma recursiva, así que las estructuras quedan independientes.",
+        "rubric": [
+          {
+            "id": "c1",
+            "criterion": "Explica que la copia superficial comparte los objetos internos",
+            "weight": 0.5
+          },
+          {
+            "id": "c2",
+            "criterion": "Explica que deepcopy copia de forma recursiva y deja estructuras independientes",
+            "weight": 0.5
+          }
+        ],
+        "allowedMisconceptions": ["m08"]
+      },
+      "reviewedBy": "YonaZakkart",
+      "reviewedAt": "2026-12-14"
+    },
+    {
+      "conceptId": 6,
+      "locale": "en",
+      "explanation": "Python ships four basic structures: lists, tuples, dictionaries and sets. Once you nest them, copying becomes delicate.\n\nA shallow copy, with `copy.copy(a)`, `a.copy()` or `list(a)`, creates a new container, but its elements are still the same objects. If `a` is a list of lists, changing a sublist through the copy also changes it in the original.\n\nA deep copy, with `copy.deepcopy(a)`, walks the structure and copies every inner object too. The result is independent of the original, at the cost of more time and memory.",
+      "exerciseA": {
+        "id": "A-6",
+        "conceptId": 6,
+        "format": "predict_output",
+        "prompt": "What does this program print?\n\n```python\nimport copy\n\na = [[1], [2]]\nb = copy.copy(a)\nb[0].append(9)\nprint(a)\n```",
+        "correct": "[[1, 9], [2]]",
+        "referenceAnswer": "[[1, 9], [2]]: the shallow copy shares the sublists.",
+        "rubric": [
+          {
+            "id": "c1",
+            "criterion": "Predicts the exact output",
+            "weight": 1
+          },
+          {
+            "id": "c2",
+            "criterion": "Answers without hints",
+            "weight": 0
+          }
+        ],
+        "allowedMisconceptions": ["m08"]
+      },
+      "exerciseB": {
+        "id": "B-6",
+        "conceptId": 6,
+        "format": "open_explanation",
+        "prompt": "Explain the difference between `copy.copy` and `copy.deepcopy` using a list of lists as an example.",
+        "referenceAnswer": "`copy.copy` creates a new list but shares the sublists: changing a sublist shows up in both. `copy.deepcopy` also copies the sublists recursively, so the structures are independent.",
+        "rubric": [
+          {
+            "id": "c1",
+            "criterion": "Explains that a shallow copy shares the inner objects",
+            "weight": 0.5
+          },
+          {
+            "id": "c2",
+            "criterion": "Explains that deepcopy copies recursively and leaves independent structures",
+            "weight": 0.5
+          }
+        ],
+        "allowedMisconceptions": ["m08"]
+      },
+      "reviewedBy": "YonaZakkart",
+      "reviewedAt": "2026-12-14"
+    }
+  ]
 }

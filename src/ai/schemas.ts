@@ -95,6 +95,66 @@ export const unitSchema = z
     }
   });
 
+/**
+ * Wire shape for structured generation. Groq's strict mode requires every
+ * property to be listed as required, so optional fields travel as `null` and
+ * `unitFromWire` turns them back into the internal shape. The refinement runs
+ * the full `unitSchema` checks, so an invalid unit triggers the corrected
+ * retry on the same provider.
+ */
+const wireExerciseSchema = z.object({
+  id: z.string().min(1),
+  conceptId: z.number().int().positive(),
+  format: exerciseFormatSchema,
+  prompt: z.string().min(10),
+  options: z.array(z.string().min(1)).length(4).nullable(),
+  correct: z.string().min(1).nullable(),
+  referenceAnswer: z.string().min(1),
+  rubric: z.array(rubricCriterionSchema).min(2).max(4),
+  allowedMisconceptions: z.array(z.string().min(1)),
+});
+
+type WireExercise = z.infer<typeof wireExerciseSchema>;
+
+function exerciseFromWire(wire: WireExercise): Exercise {
+  const { options, correct, ...rest } = wire;
+  return {
+    ...rest,
+    ...(options && wire.format === "mcq" ? { options } : {}),
+    ...(correct ? { correct } : {}),
+  };
+}
+
+export function unitFromWire(wire: {
+  explanation: string;
+  exerciseA: WireExercise;
+  exerciseB: WireExercise;
+}): Unit {
+  return {
+    explanation: wire.explanation,
+    exerciseA: exerciseFromWire(wire.exerciseA),
+    exerciseB: exerciseFromWire(wire.exerciseB),
+  };
+}
+
+export const unitWireSchema = z
+  .object({
+    explanation: z.string().min(80),
+    exerciseA: wireExerciseSchema,
+    exerciseB: wireExerciseSchema,
+  })
+  .superRefine((wire, context) => {
+    const result = unitSchema.safeParse(unitFromWire(wire));
+    if (result.success) return;
+    for (const issue of result.error.issues) {
+      context.addIssue({
+        code: "custom",
+        path: issue.path,
+        message: issue.message,
+      });
+    }
+  });
+
 export const criticVerdictSchema = z.object({
   correct: z.boolean(),
   score: z.number().min(0).max(1),
@@ -161,7 +221,9 @@ export function validateCriticVerdict(
 
   return {
     ...verdict,
-    correct,
+    // An active misconception invalidates the evidence even if the rubric
+    // passed: the mastery rule treats it as unresolved.
+    correct: correct && misconception === null,
     score,
     misconception,
     criterionScores,

@@ -231,3 +231,21 @@ both provider keys invalid.
 - `docs/adr/14-primary-model-qwen.md`
 - `docs/arquitectura/08-degradation-limits.md`
 - `docs/adr/17-api-contract.md`
+
+## 11. Implementation status (T11)
+
+- `POST /api/unit/[conceptId]/lesson` streams `buildLessonPrompt` (plain text)
+  with `streamLesson`. `streamText` reports provider errors inside the stream,
+  so the attempt waits for the first text chunk before choosing a provider.
+- `POST /api/unit/[conceptId]/exercises` generates with `unitWireSchema`: Groq's
+  strict mode needs every property required, so optional fields travel as
+  `null` and `unitFromWire` restores them; the refinement runs `unitSchema`, so
+  an invalid unit gets the corrected retry.
+- The Critic prompt lists each allowed label with its text in the active
+  language and treats a false claim as an unmet criterion.
+  `validateCriticVerdict` never returns `correct: true` with a kept label.
+- SDK retries are disabled (`maxRetries: 0`); `withFallback` decides and logs
+  every failed attempt.
+- `content/lessons-cache.json` (version 2) holds 12 reviewed units: concepts
+  1–6 in ES and EN.
+- Contract and storage: `docs/adr/18-unit-attempt-contract.md`.

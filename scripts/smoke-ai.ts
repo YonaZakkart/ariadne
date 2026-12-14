@@ -21,7 +21,12 @@ import { z } from "zod";
 import { promptTokens } from "../src/ai/prompts/shared";
 import { buildTeacherPrompt } from "../src/ai/prompts/teacher";
 import { generateStructured } from "../src/ai/provider";
-import { sanitizeUnit, unitSchema } from "../src/ai/schemas";
+import {
+  sanitizeUnit,
+  unitFromWire,
+  unitSchema,
+  unitWireSchema,
+} from "../src/ai/schemas";
 import { concepts } from "../src/content/concepts";
 import { misconceptions } from "../src/content/misconceptions";
 
@@ -278,10 +283,10 @@ async function runUnitSmoke(conceptId: number) {
   console.log(`Prompt: ~${promptTokens(payload)} tokens de entrada\n`);
 
   const result = await generateStructured({
-    schema: unitSchema,
+    schema: unitWireSchema,
     system: payload.system,
     prompt: payload.prompt,
-    maxOutputTokens: 1200,
+    maxOutputTokens: 1600,
   });
 
   if (!result.ok) {
@@ -291,7 +296,7 @@ async function runUnitSmoke(conceptId: number) {
   }
 
   const unit = unitSchema.parse(
-    sanitizeUnit(result.value, {
+    sanitizeUnit(unitFromWire(result.value), {
       conceptId,
       allowedMisconceptions,
     }),

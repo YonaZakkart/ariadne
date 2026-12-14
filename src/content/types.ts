@@ -54,22 +54,38 @@ export interface Misconception {
   prerequisiteConcepts: number[];
 }
 
-export type CachedExerciseFormat = "mcq" | "predict_output";
+export type CachedExerciseFormat =
+  | "mcq"
+  | "predict_output"
+  | "open_explanation"
+  | "code_write";
 
-export interface CachedLessonExercise {
+export interface CachedRubricCriterion {
   id: string;
-  format: CachedExerciseFormat;
-  prompt: LocalizedText;
-  options?: LocalizedText[];
-  expectedAnswer: string;
+  criterion: string;
+  weight: number;
 }
 
-export interface CachedLesson {
+/** Same shape as `exerciseSchema` in `src/ai/schemas.ts`. */
+export interface CachedExercise {
+  id: string;
+  conceptId: number;
+  format: CachedExerciseFormat;
+  prompt: string;
+  options?: string[];
+  correct?: string;
+  referenceAnswer: string;
+  rubric: CachedRubricCriterion[];
+  allowedMisconceptions: string[];
+}
+
+/** A hand-reviewed unit, served when no provider can generate one. */
+export interface CachedUnit {
   conceptId: number;
   locale: "es" | "en";
-  title: string;
-  body: string;
-  exercises: CachedLessonExercise[];
+  explanation: string;
+  exerciseA: CachedExercise;
+  exerciseB: CachedExercise;
   reviewedBy: string;
   reviewedAt: string;
 }
@@ -77,5 +93,5 @@ export interface CachedLesson {
 export interface LessonsCacheFile {
   version: number;
   generatedAt: string | null;
-  entries: CachedLesson[];
+  entries: CachedUnit[];
 }
