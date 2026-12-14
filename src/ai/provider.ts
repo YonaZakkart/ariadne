@@ -175,6 +175,7 @@ export async function generateStructured<T>(
       prompt: `${options.prompt}${correction}`,
       maxOutputTokens: options.maxOutputTokens ?? 900,
       temperature: options.temperature ?? 0.2,
+      maxRetries: 0,
       abortSignal: AbortSignal.timeout(options.timeoutMs ?? 20_000),
     });
 
@@ -196,23 +197,59 @@ export interface StreamLessonOptions {
 }
 
 /**
- * Creates a lesson stream with the provider chain. The fallback covers errors
- * raised while creating the stream; a failure in the middle of the stream is
- * handled by the endpoint with the cached lesson.
+ * Creates a lesson stream with the provider chain.
+ *
+ * `streamText` never throws: provider errors travel inside the stream and are
+ * reported through `onError`. The attempt therefore waits for the first
+ * non-empty text chunk, so a dead key or quota error moves to the next
+ * provider. A failure after the first chunk ends the stream early; the
+ * endpoint decides what to append.
  */
 export async function streamLesson(
   options: StreamLessonOptions,
 ): Promise<FallbackResult<LessonStream>> {
   return withFallback(async (provider) => {
+    let streamError: unknown;
     const result = streamText({
       model: getModel(provider),
       system: options.system,
       prompt: options.prompt,
       maxOutputTokens: options.maxOutputTokens ?? 700,
       temperature: options.temperature ?? 0.3,
+      // The provider chain handles quota errors; SDK backoff would delay the
+      // first word past the 2 s target.
+      maxRetries: 0,
       abortSignal: AbortSignal.timeout(options.timeoutMs ?? 30_000),
+      onError({ error }) {
+        streamError = error;
+      },
     });
 
-    return { textStream: result.textStream, provider };
+    const iterator = result.textStream[Symbol.asyncIterator]();
+    let first = await iterator.next();
+    while (!first.done && first.value.length === 0) {
+      first = await iterator.next();
+    }
+    if (first.done) {
+      throw streamError ?? new Error(`${provider} returned an empty lesson`);
+    }
+
+    const head = first.value;
+    async function* textStream() {
+      yield head;
+      for (;;) {
+        const next = await iterator.next();
+        if (next.done) break;
+        yield next.value;
+      }
+      if (streamError) {
+        console.error(
+          `[ai] ${provider} lesson stream ended early`,
+          streamError,
+        );
+      }
+    }
+
+    return { textStream: textStream(), provider };
   });
 }
