@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { buildCriticPrompt } from "@/ai/prompts/critic";
 import { generateStructured } from "@/ai/provider";
 import { criticVerdictSchema } from "@/ai/schemas";
+import { misconceptionById } from "@/content/misconceptions";
 import { commitAttempt } from "@/db/repos/attempts.repo";
 import { listMastery, toDomainMastery } from "@/db/repos/mastery.repo";
 import { listPathItems } from "@/db/repos/path.repo";
@@ -98,6 +99,12 @@ export async function POST(request: Request) {
                 exercise: openExercise,
                 studentAnswer: answer,
                 locale,
+                misconceptionLabels: openExercise.allowedMisconceptions.flatMap(
+                  (id) => {
+                    const item = misconceptionById.get(id);
+                    return item ? [{ id, label: item.label[locale] }] : [];
+                  },
+                ),
               }),
             }),
             recordAiCall(sessionId),

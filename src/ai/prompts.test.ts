@@ -85,6 +85,24 @@ describe("buildLessonPrompt", () => {
   });
 });
 
+describe("buildCriticPrompt labels", () => {
+  it("describes each allowed misconception so the Critic can recognise it", () => {
+    const payload = buildCriticPrompt({
+      conceptTitle: "Ámbito LEGB",
+      exercise,
+      studentAnswer: "Cada lambda guarda su valor.",
+      locale: "es",
+      misconceptionLabels: [
+        { id: "m01", label: "Los argumentos por defecto se recrean" },
+      ],
+    });
+    expect(payload.prompt).toContain(
+      "m01: Los argumentos por defecto se recrean",
+    );
+    expect(payload.system).toContain("false claim");
+  });
+});
+
 describe("buildCriticPrompt", () => {
   it("includes the rubric, reference and student answer", () => {
     const payload = buildCriticPrompt({

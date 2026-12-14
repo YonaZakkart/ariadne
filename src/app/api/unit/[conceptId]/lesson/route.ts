@@ -87,12 +87,16 @@ export async function POST(
   // Without a session (or with the store down) the lesson still loads from
   // the saved content; only metered sessions reach the model.
   const sessionId = parseSessionId(request.headers.get("cookie"));
-  const session = sessionId
-    ? await findSession(sessionId).catch((error: unknown) => {
+  // One round trip: the mastery row is scoped by the session ID.
+  const [session, mastery] = sessionId
+    ? await Promise.all([
+        findSession(sessionId),
+        getMastery(sessionId, concept.id),
+      ]).catch((error: unknown) => {
         console.error("[api/unit/lesson] session lookup failed", error);
-        return null;
+        return [null, null] as const;
       })
-    : null;
+    : [null, null];
   const locale = normalizeLocale(body.locale ?? session?.locale);
   if (!session || !sessionId) return savedLesson(concept, locale);
 
@@ -101,7 +105,6 @@ export async function POST(
     return savedLesson(concept, locale, { "X-AI-Limit": budget.reason });
   }
 
-  const mastery = await getMastery(sessionId, concept.id).catch(() => null);
   const prompt = buildLessonPrompt({
     concept,
     ...learnerContext(session),

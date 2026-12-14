@@ -55,7 +55,11 @@ export async function POST(
   const body = parsed.data;
 
   try {
-    const session = await findSession(sessionId);
+    const numericId = Number(conceptId);
+    const [session, mastery] = await Promise.all([
+      findSession(sessionId),
+      Number.isInteger(numericId) ? getMastery(sessionId, numericId) : null,
+    ]);
     if (!session) return sessionRequired();
 
     const locale = normalizeLocale(body.locale ?? session.locale);
@@ -76,7 +80,6 @@ export async function POST(
     const budget = budgetFor(session);
     if (budget.allowed) {
       const allowed = allowedMisconceptionsFor(concept.id);
-      const mastery = await getMastery(sessionId, concept.id);
       const prompt = buildTeacherPrompt({
         concept,
         ...learnerContext(session),

@@ -221,7 +221,9 @@ export function validateCriticVerdict(
 
   return {
     ...verdict,
-    correct,
+    // An active misconception invalidates the evidence even if the rubric
+    // passed: the mastery rule treats it as unresolved.
+    correct: correct && misconception === null,
     score,
     misconception,
     criterionScores,

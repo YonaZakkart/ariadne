@@ -134,6 +134,14 @@ describe("validateCriticVerdict", () => {
     ).toBe("m01");
   });
 
+  it("never marks an answer correct when it shows an allowed misconception", () => {
+    const result = validateCriticVerdict(
+      { ...verdict, misconception: "m01" },
+      exerciseA,
+    );
+    expect(result.correct).toBe(false);
+  });
+
   it("derives correct and score from the rubric", () => {
     const result = validateCriticVerdict(verdict, exerciseA);
 
