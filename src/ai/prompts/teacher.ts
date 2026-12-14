@@ -46,6 +46,8 @@ export function buildTeacherPrompt(input: TeacherPromptInput): PromptPayload {
     "- Each exercise has: id, conceptId, format, prompt, options (exactly four for mcq), correct (for mcq and predict_output), referenceAnswer, rubric and allowedMisconceptions.",
     "- The rubric has 2 to 4 criteria; each has an id, a criterion and a weight between 0 and 1.",
     "- For mcq, correct must be one of the four options.",
+    "- predict_output shows a short snippet that runs without errors; correct is its exact printed output and options is null.",
+    "- options is null for every format except mcq; correct is null for open formats.",
     "- allowedMisconceptions must be a subset of the labels provided below.",
     "- Do not include personal data, external links or topics outside the concept.",
     "- Reading mode: short paragraphs and no uppercase words.",

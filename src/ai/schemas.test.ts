@@ -269,6 +269,12 @@ describe("unitWireSchema", () => {
     const unit = unitFromWire(unitWireSchema.parse(wire));
 
     expect(unit.exerciseA.options).toBeUndefined();
+    expect(
+      unitFromWire({
+        ...wire,
+        exerciseA: { ...wire.exerciseA, options: ["a", "b", "c", "d"] },
+      }).exerciseA.options,
+    ).toBeUndefined();
     expect(unit.exerciseB.correct).toBeUndefined();
     expect(unitSchema.safeParse(unit).success).toBe(true);
   });

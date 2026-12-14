@@ -120,7 +120,7 @@ function exerciseFromWire(wire: WireExercise): Exercise {
   const { options, correct, ...rest } = wire;
   return {
     ...rest,
-    ...(options ? { options } : {}),
+    ...(options && wire.format === "mcq" ? { options } : {}),
     ...(correct ? { correct } : {}),
   };
 }
