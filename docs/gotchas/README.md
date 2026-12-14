@@ -53,3 +53,6 @@ prefix is only an inbox.
 | 995 | error | The map locked the lessons the diagnostic recommended | Resolved |
 | 996 | trap | API store failures were swallowed without a server log | Resolved |
 | 007 | gotcha | Lesson content is only available in Spanish | Open |
+| 998 | trap | `streamText` errors do not throw, so the stream never fell back | Resolved |
+| 999 | trap | Groq strict mode rejects schemas with optional properties | Resolved |
+| 9910 | error | The Critic only saw misconception IDs | Resolved |

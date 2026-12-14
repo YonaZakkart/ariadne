@@ -152,3 +152,11 @@ in production, `SameSite=Lax`, `Path=/` and 30 days. The API returns
 - `docs/adr/08-anonymous-session.md`
 - `docs/adr/11-mastered-rule.md`
 - `docs/arquitectura/06-curated-content.md`
+
+## 9. Unit storage (T11)
+
+Migration `0002_chemical_spiral.sql` adds `sessions.units jsonb` (nullable).
+It maps a concept ID to the exercises served for it
+(`{ exerciseA, exerciseB, source, createdAt }`), so the answer key and rubric
+stay on the server. `commitAttempt` writes `attempts`, `mastery` and the
+`path_items` changes in one Neon HTTP batch (a single transaction).

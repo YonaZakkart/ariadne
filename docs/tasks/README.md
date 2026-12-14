@@ -33,7 +33,7 @@
 | N.º | Task | Suggested owner | Status |
 | --- | --- | --- | --- |
 | T10 | `10-ai-layer.md` | Yona | Completed |
-| T11 | `11-unit-evaluation.md` | Yona | Pending |
+| T11 | `11-unit-evaluation.md` | Yona | Completed |
 | T12 | `12-flow-screens.md` | Carlos, Aristides or Evelin | Pending |
 | T13 | `13-unit-screen.md` | Carlos, Aristides or Evelin | Pending |
 

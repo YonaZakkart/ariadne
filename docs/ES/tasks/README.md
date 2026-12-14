@@ -34,7 +34,7 @@
 | N.º | Tarea | Responsable sugerido | Estado |
 |---|---|---|---|
 | T10 | `10-capa-ia.md` | Yona | Completada |
-| T11 | `11-unidad-evaluacion.md` | Yona | Pendiente |
+| T11 | `11-unidad-evaluacion.md` | Yona | Completada |
 | T12 | `12-pantallas-flujo.md` | Carlos, Aristides o Evelin | Pendiente |
 | T13 | `13-pantalla-unidad.md` | Carlos, Aristides o Evelin | Pendiente |
 

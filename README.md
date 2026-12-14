@@ -42,7 +42,8 @@ shown.
 ## API
 
 The initial-flow contract is frozen in
-[`docs/adr/17-api-contract.md`](docs/adr/17-api-contract.md):
+[`docs/adr/17-api-contract.md`](docs/adr/17-api-contract.md) and the unit flow
+in [`docs/adr/18-unit-attempt-contract.md`](docs/adr/18-unit-attempt-contract.md):
 
 | Method | Route | Purpose |
 | --- | --- | --- |
@@ -52,6 +53,9 @@ The initial-flow contract is frozen in
 | `POST` | `/api/diagnostic` | Adaptive diagnostic, one item at a time |
 | `POST` | `/api/path` | Derive the path |
 | `PATCH` | `/api/path` | Accept, skip or reorder a path item |
+| `POST` | `/api/unit/[conceptId]/lesson` | Stream the adapted explanation (`text/plain`) |
+| `POST` | `/api/unit/[conceptId]/exercises` | Two exercises of distinct formats, without the answer key |
+| `POST` | `/api/attempt` | Grade, update mastery and return the Mentor's next step |
 | `GET` | `/api/health` | Database and provider probe |
 
 Set `NEXT_PUBLIC_USE_MOCKS=1` to build against `src/lib/mocks/` without a
