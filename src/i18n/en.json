@@ -52,7 +52,9 @@
       "diagnostic": "Diagnostic",
       "map": "Map",
       "progress": "Progress",
-      "settings": "Settings"
+      "settings": "Settings",
+      "footerNavigation": "Footer links",
+      "homeLink": "Ariadne · home"
     },
     "toast": {
       "regionLabel": "Notifications",

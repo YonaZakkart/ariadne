@@ -1,8 +1,12 @@
+import { useEffect, useState } from "react";
+
+import { allLessons } from "@/content/curriculum";
 import {
   type DiagnosticAnswer,
   diagnosticQuestions,
+  type LessonSlug,
 } from "@/content/diagnostic";
-import { isValidAnswers } from "@/domain/diagnostic";
+import { isValidAnswers, summarizeDiagnostic } from "@/domain/diagnostic";
 
 export const DIAGNOSTIC_STORAGE_KEY = "ariadne.diagnostic.answers.v1";
 
@@ -21,8 +25,34 @@ export function readDiagnosticAnswers(): DiagnosticAnswer[] | null {
 
 export function saveDiagnosticAnswers(answers: DiagnosticAnswer[]): void {
   if (typeof window === "undefined") return;
-  window.sessionStorage.setItem(
-    DIAGNOSTIC_STORAGE_KEY,
-    JSON.stringify(answers),
-  );
+  try {
+    window.sessionStorage.setItem(
+      DIAGNOSTIC_STORAGE_KEY,
+      JSON.stringify(answers),
+    );
+  } catch {
+    // Storage can be unavailable in private contexts; the report falls back.
+  }
+}
+
+/**
+ * Lessons recommended by the diagnostic the student actually took, or
+ * `undefined` when there is no complete diagnostic in this tab.
+ */
+export function readDiagnosticFlags(): LessonSlug[] | undefined {
+  const answers = readDiagnosticAnswers();
+  if (!answers || answers.length !== diagnosticQuestions.length) return;
+  return summarizeDiagnostic(
+    answers,
+    diagnosticQuestions,
+    allLessons,
+  ).recommendations.map((recommendation) => recommendation.slug);
+}
+
+export function useDiagnosticFlags(): LessonSlug[] | undefined {
+  const [flags, setFlags] = useState<LessonSlug[]>();
+  useEffect(() => {
+    setFlags(readDiagnosticFlags());
+  }, []);
+  return flags;
 }

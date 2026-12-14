@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils";
 
@@ -70,10 +71,11 @@ export function Brand({
   compact?: boolean;
   className?: string;
 }) {
+  const t = useTranslations("ui.nav");
   return (
     <Link
       href="/"
-      aria-label="Ariadne · inicio"
+      aria-label={t("homeLink")}
       className={cn("rounded-sm", className)}
     >
       <BrandLockup compact={compact} />

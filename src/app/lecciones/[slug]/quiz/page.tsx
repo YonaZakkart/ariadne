@@ -24,5 +24,5 @@ export default async function LessonQuizPage({
   if (!(slug in lessons)) notFound();
 
   const lesson = lessons[slug as LessonSlug];
-  return <LessonQuiz lesson={lesson} />;
+  return <LessonQuiz key={slug} lesson={lesson} />;
 }

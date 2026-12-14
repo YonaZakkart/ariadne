@@ -12,11 +12,13 @@ import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
   allLessons,
+  completedLessonCount,
   curriculum,
   lessonState,
   moduleProgress,
   totalLessons,
 } from "@/content/curriculum";
+import { useDiagnosticFlags } from "@/lib/diagnostic-storage";
 import { resetProgress, useCompletedLessons } from "@/lib/progress-storage";
 import { useUiCopy } from "@/lib/ui-copy";
 
@@ -29,11 +31,13 @@ function toMapState(state: ReturnType<typeof lessonState>): MapState {
 
 export function ProgressOverview() {
   const completed = useCompletedLessons();
+  const flags = useDiagnosticFlags();
+  const completedCount = completedLessonCount(completed);
   const copy = useUiCopy();
-  const percent = Math.round((completed.length / totalLessons) * 100);
+  const percent = Math.round((completedCount / totalLessons) * 100);
   const states = allLessons.map((lesson) => ({
     lesson,
-    state: lessonState(lesson.code, completed),
+    state: lessonState(lesson.code, completed, flags),
   }));
   const reviewLessons = states.filter((item) => item.state === "review").length;
   const lockedLessons = states.filter((item) => item.state === "locked").length;
@@ -75,7 +79,7 @@ export function ProgressOverview() {
               {copy.progress.total}
             </span>
             <span className="font-mono text-display-md tabular-nums text-on-surface">
-              {completed.length} / {totalLessons}
+              {completedCount} / {totalLessons}
             </span>
           </div>
           <span className="font-mono text-headline-md tabular-nums text-primary">
@@ -98,7 +102,7 @@ export function ProgressOverview() {
         <div className="flex flex-wrap gap-2 pt-1">
           <Badge variant="success">
             <Check className="size-3.5" aria-hidden="true" />
-            {completed.length} {copy.progress.completed}
+            {completedCount} {copy.progress.completed}
           </Badge>
           <Badge variant="warning">
             <MapStateIcon state="review" className="size-3.5" />
@@ -142,7 +146,7 @@ export function ProgressOverview() {
                 </div>
                 <ul className="flex flex-col gap-1.5">
                   {module.lessons.map((lesson) => {
-                    const state = lessonState(lesson.code, completed);
+                    const state = lessonState(lesson.code, completed, flags);
                     const mapState = toMapState(state);
                     return (
                       <li

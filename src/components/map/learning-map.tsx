@@ -12,12 +12,14 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import {
   type CurriculumLesson,
+  completedLessonCount,
   curriculum,
   type LessonState,
   lessonState,
   moduleProgress,
   totalLessons,
 } from "@/content/curriculum";
+import { useDiagnosticFlags } from "@/lib/diagnostic-storage";
 import { useCompletedLessons } from "@/lib/progress-storage";
 import { useUiCopy } from "@/lib/ui-copy";
 import { cn } from "@/lib/utils";
@@ -135,6 +137,8 @@ function LessonRow({
 
 export function LearningMap() {
   const completed = useCompletedLessons();
+  const flags = useDiagnosticFlags();
+  const completedCount = completedLessonCount(completed);
   const copy = useUiCopy();
 
   return (
@@ -151,7 +155,7 @@ export function LearningMap() {
 
         <div className="flex flex-wrap items-center gap-4">
           <span className="font-mono text-mono-sm tabular-nums text-on-surface-variant">
-            {completed.length} / {totalLessons} {copy.map.completed}
+            {completedCount} / {totalLessons} {copy.map.completed}
           </span>
           <Link
             href="/diagnostico"
@@ -182,7 +186,7 @@ export function LearningMap() {
                   <LessonRow
                     key={lesson.code}
                     lesson={lesson}
-                    state={lessonState(lesson.code, completed)}
+                    state={lessonState(lesson.code, completed, flags)}
                     copy={copy}
                   />
                 ))}

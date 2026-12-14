@@ -2,6 +2,7 @@
 
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
 import { AccessibilityMenu } from "@/components/layout/accessibility-menu";
@@ -18,6 +19,7 @@ import { cn } from "@/lib/utils";
 
 export function HomeLanding({ initialLocale }: { initialLocale: Locale }) {
   const preferences = usePreferences();
+  const t = useTranslations("ui.nav");
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
@@ -47,7 +49,7 @@ export function HomeLanding({ initialLocale }: { initialLocale: Locale }) {
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-page-x py-4 sm:px-8 lg:px-10">
         <Brand />
         <nav
-          aria-label="Navegación principal"
+          aria-label={t("primaryNavigation")}
           className="hidden items-center gap-1 lg:flex"
         >
           {links.map((link) => (
@@ -139,7 +141,7 @@ export function HomeLanding({ initialLocale }: { initialLocale: Locale }) {
             Ariadne · PySistemas · {new Date().getFullYear()}
           </p>
           <nav
-            aria-label="Enlaces del pie"
+            aria-label={t("footerNavigation")}
             className="flex flex-wrap items-center gap-4"
           >
             {links.map((link) => (
