@@ -16,8 +16,8 @@ export const buttonVariants = cva(
         ghost: "text-on-surface-variant hover:text-on-surface",
       },
       size: {
-        sm: "rounded-sm px-3 py-1.5 text-label-sm",
-        md: "rounded-md px-4 py-2.5 text-label-lg",
+        sm: "min-h-11 min-w-11 rounded-sm px-3 py-1.5 text-label-sm",
+        md: "min-h-11 rounded-md px-4 py-2.5 text-label-lg",
         lg: "rounded-md px-6 py-3 text-label-lg",
       },
     },

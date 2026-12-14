@@ -3,6 +3,17 @@ import type { NextResponse } from "next/server";
 export const SESSION_COOKIE = "sid";
 export const SESSION_MAX_AGE = 60 * 60 * 24 * 30;
 
+const UUID_PATTERN =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function decode(value: string): string {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
+
 export function parseSessionId(cookieHeader: string | null): string | null {
   if (!cookieHeader) return null;
 
@@ -12,12 +23,8 @@ export function parseSessionId(cookieHeader: string | null): string | null {
     const name = part.slice(0, separator).trim();
     if (name !== SESSION_COOKIE) continue;
     const value = part.slice(separator + 1).trim();
-    if (!value) return null;
-    try {
-      return decodeURIComponent(value);
-    } catch {
-      return value;
-    }
+    const decoded = decode(value);
+    return UUID_PATTERN.test(decoded) ? decoded : null;
   }
 
   return null;

@@ -12,12 +12,14 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import {
   type CurriculumLesson,
+  completedLessonCount,
   curriculum,
   type LessonState,
   lessonState,
   moduleProgress,
   totalLessons,
 } from "@/content/curriculum";
+import { useDiagnosticFlags } from "@/lib/diagnostic-storage";
 import { useCompletedLessons } from "@/lib/progress-storage";
 import { useUiCopy } from "@/lib/ui-copy";
 import { cn } from "@/lib/utils";
@@ -55,7 +57,7 @@ function LessonRow({
               : "border-outline bg-surface-card",
       )}
     >
-      <div className="flex min-w-0 items-center gap-4">
+      <div className="flex min-w-0 flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4">
         <span
           className={cn(
             "inline-flex shrink-0 items-center gap-2 rounded-sm border px-2.5 py-1 font-mono text-mono-sm",
@@ -87,7 +89,7 @@ function LessonRow({
         </div>
       </div>
 
-      <div className="flex shrink-0 items-center gap-4 self-end sm:self-auto">
+      <div className="-my-2 flex shrink-0 items-center justify-end gap-4 sm:my-0">
         {completed ? (
           <>
             <Badge variant="success">
@@ -96,7 +98,7 @@ function LessonRow({
             </Badge>
             <Link
               href={`/lecciones/${lesson.slug}`}
-              className="font-label text-label-lg text-on-surface-variant transition-colors hover:text-on-surface"
+              className="inline-flex min-h-11 items-center font-label text-label-lg text-on-surface-variant transition-colors hover:text-on-surface"
             >
               {copy.lesson.reviewTheory}
             </Link>
@@ -109,7 +111,7 @@ function LessonRow({
             </Badge>
             <Link
               href={`/lecciones/${lesson.slug}`}
-              className="font-label text-label-lg text-map-review transition-colors hover:text-on-map-review-container"
+              className="inline-flex min-h-11 items-center font-label text-label-lg text-map-review transition-colors hover:text-on-map-review-container"
             >
               {copy.map.open}
             </Link>
@@ -122,7 +124,7 @@ function LessonRow({
         ) : (
           <Link
             href={`/lecciones/${lesson.slug}`}
-            className="inline-flex items-center gap-1.5 font-label text-label-lg text-map-available transition-colors hover:text-on-map-available-container"
+            className="inline-flex min-h-11 items-center gap-1.5 font-label text-label-lg text-map-available transition-colors hover:text-on-map-available-container"
           >
             <MapStateIcon state="available" className="size-3.5" />
             {copy.map.open}
@@ -135,6 +137,8 @@ function LessonRow({
 
 export function LearningMap() {
   const completed = useCompletedLessons();
+  const flags = useDiagnosticFlags();
+  const completedCount = completedLessonCount(completed);
   const copy = useUiCopy();
 
   return (
@@ -151,7 +155,7 @@ export function LearningMap() {
 
         <div className="flex flex-wrap items-center gap-4">
           <span className="font-mono text-mono-sm tabular-nums text-on-surface-variant">
-            {completed.length} / {totalLessons} {copy.map.completed}
+            {completedCount} / {totalLessons} {copy.map.completed}
           </span>
           <Link
             href="/diagnostico"
@@ -182,7 +186,7 @@ export function LearningMap() {
                   <LessonRow
                     key={lesson.code}
                     lesson={lesson}
-                    state={lessonState(lesson.code, completed)}
+                    state={lessonState(lesson.code, completed, flags)}
                     copy={copy}
                   />
                 ))}

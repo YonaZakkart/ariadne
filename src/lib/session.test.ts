@@ -18,6 +18,15 @@ describe("parseSessionId", () => {
   });
 
   it("decodes a percent-encoded value", () => {
-    expect(parseSessionId(`${SESSION_COOKIE}=abc%2D123`)).toBe("abc-123");
+    expect(
+      parseSessionId(
+        `${SESSION_COOKIE}=11111111%2D1111-4111-8111-111111111111`,
+      ),
+    ).toBe("11111111-1111-4111-8111-111111111111");
+  });
+
+  it("rejects a value that is not a UUID", () => {
+    expect(parseSessionId(`${SESSION_COOKIE}=abc-123`)).toBeNull();
+    expect(parseSessionId(`${SESSION_COOKIE}=%E0%A4%A`)).toBeNull();
   });
 });

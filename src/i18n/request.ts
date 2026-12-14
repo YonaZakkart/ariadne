@@ -11,5 +11,5 @@ export default getRequestConfig(async () => {
       ? (await import("./en.json")).default
       : (await import("./es.json")).default;
 
-  return { locale, messages };
+  return { locale, messages, timeZone: "UTC" };
 });

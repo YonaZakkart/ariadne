@@ -130,15 +130,25 @@ export function isModuleCompleted(
   return module.lessons.every((lesson) => codes.has(lesson.code));
 }
 
+/**
+ * `flagged` holds the lessons a real diagnostic recommended. When present it
+ * replaces the static `review` flags and opens those lessons out of order.
+ */
 export function lessonState(
   code: string,
   completed: readonly string[],
+  flagged?: readonly LessonSlug[],
 ): LessonState {
   const codes = new Set(completed);
   if (codes.has(code)) return "completed";
 
   const lesson = allLessons.find((item) => item.code === code);
   if (!lesson) return "available";
+
+  const review = flagged
+    ? flagged.includes(lesson.slug)
+    : lesson.review === true;
+  if (flagged && review) return "review";
 
   const moduleIndex = curriculum.findIndex(
     (module) => module.code === lesson.module.code,
@@ -162,7 +172,7 @@ export function lessonState(
   }
 
   if (!unlocked) return "locked";
-  return lesson.review ? "review" : "available";
+  return review ? "review" : "available";
 }
 
 export function findLessonBySlug(slug: LessonSlug) {

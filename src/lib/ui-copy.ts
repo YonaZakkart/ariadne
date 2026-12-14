@@ -198,16 +198,16 @@ const ES: UiCopy = {
     lede: "Ariadne no te pregunta qué sabes: te lo demuestra con ejercicios reales. Cuando fallas, rastrea el error hasta el prerrequisito que falta y lo dibuja en el mapa.",
     primaryCta: "Empezar diagnóstico",
     secondaryCta: "Ver el mapa",
-    hint: "5 ítems · unos 4 minutos · sin datos personales",
+    hint: "10 ítems · unos 8 minutos · sin datos personales",
     stepsTitle: "Cómo funciona",
     steps: [
       {
         title: "Diagnóstico por evidencia",
-        text: "Cinco ejercicios adaptativos. Nada de autoevaluación: código que se ejecuta o se predice.",
+        text: "Diez ejercicios con código real y tu nivel de confianza. Nada de autoevaluación: código que se ejecuta o se predice.",
       },
       {
         title: "Ruta sobre el grafo",
-        text: "18 conceptos con prerrequisitos. La ruta se deriva, no se inventa: aceptas, saltas o reordenas.",
+        text: "Nueve lecciones con prerrequisitos. Se abren en orden, y el diagnóstico adelanta las que debes repasar.",
       },
       {
         title: "El hilo del error",
@@ -375,12 +375,12 @@ const ES_PLAIN: UiCopy = {
     titleLead: "Encuentra lo que",
     titleThread: "todavía no entiendes",
     lede: "Ariadne te hace preguntas cortas. Si fallas, te muestra qué tema necesitas repasar. Después te lleva a una lección corta.",
-    hint: "5 preguntas · 4 minutos · sin registro",
+    hint: "10 preguntas · 8 minutos · sin registro",
     stepsTitle: "Cómo te ayuda",
     steps: [
       {
         title: "Primero te conoce",
-        text: "Resuelves 5 ejercicios cortos. Así sabemos qué sabes y qué te falta.",
+        text: "Resuelves 10 ejercicios cortos. Así sabemos qué sabes y qué te falta.",
       },
       {
         title: "Te ordena el camino",
@@ -443,16 +443,16 @@ const EN: UiCopy = {
     lede: "Ariadne doesn't ask what you know: it proves it with real exercises. When you fail, it traces the error back to the missing prerequisite and draws it on the map.",
     primaryCta: "Start diagnostic",
     secondaryCta: "View the map",
-    hint: "5 items · about 4 minutes · no personal data",
+    hint: "10 items · about 8 minutes · no personal data",
     stepsTitle: "How it works",
     steps: [
       {
         title: "Evidence-based diagnostic",
-        text: "Five adaptive exercises. No self-assessment: code you run or predict.",
+        text: "Ten exercises with real code and your confidence level. No self-assessment: code you run or predict.",
       },
       {
         title: "Path over the graph",
-        text: "18 concepts with prerequisites. The path is derived, not invented: accept, skip or reorder.",
+        text: "Nine lessons with prerequisites. They open in order, and the diagnostic brings forward the ones to review.",
       },
       {
         title: "The thread of the error",
@@ -619,12 +619,12 @@ const EN_PLAIN: UiCopy = {
     titleLead: "Find what",
     titleThread: "you don't understand yet",
     lede: "Ariadne asks you short questions. If you fail, it shows which topic to review. Then it takes you to a short lesson.",
-    hint: "5 questions · 4 minutes · no sign-up",
+    hint: "10 questions · 8 minutes · no sign-up",
     stepsTitle: "How it helps",
     steps: [
       {
         title: "First it gets to know you",
-        text: "You solve 5 short exercises. That shows what you know and what is missing.",
+        text: "You solve 10 short exercises. That shows what you know and what is missing.",
       },
       {
         title: "It orders the path",

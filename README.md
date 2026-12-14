@@ -1,7 +1,12 @@
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="Ariadne: follow the thread to the concept you're missing" width="100%">
+</p>
+
 # Ariadne
 
 A Python learning platform with an adaptive diagnostic, a prerequisite map and
-short lessons. The interface implements the Stitch designs in
+short lessons. Built for **Ryze Hacks 2026** (AI in Education and Accessible
+Education tracks). The interface implements the Stitch designs in
 [`design/stitch`](design/stitch).
 
 **Live demo**: <https://ariadne-studio.vercel.app/>
@@ -59,8 +64,11 @@ typography. It includes the five map states (`locked`, `available`,
 for each, plus the `.reading-mode` class with its cream background, Atkinson
 typography and 68ch measure. `src/app/tokens.test.ts` checks AA contrast in the
 dark, light and reading themes and rejects literal colours in components and
-routes. The favicon is `src/app/icon.svg` and the manifest is
-`src/app/manifest.ts`.
+routes. The logo is a square labyrinth with the gold thread running its corridor to the
+knot at the centre: `src/app/icon.svg` (favicon), `src/app/apple-icon.png`,
+`public/icons/` (manifest and maskable PNGs) and `docs/assets/` (logo, lockup
+and README banner). `src/app/opengraph-image.png` and `twitter-image.png` are the
+share images; the manifest is `src/app/manifest.ts`.
 
 ## Accessibility
 
@@ -80,7 +88,8 @@ contrast and respects `prefers-reduced-motion`.
 
 Progress is real and starts at `0 / 9`. Each finished quiz marks its lesson as
 completed, unlocks the next one and updates the map, `/progreso` and the report
-recommendations. The state is stored in `localStorage` under
+recommendations. Once a diagnostic is complete, the lessons it recommends open
+on the map as suggested review, even ahead of the sequential order. The state is stored in `localStorage` under
 `ariadne.progress.v1`, so it survives reloads and tabs in the same browser. The
 curriculum has nine lessons in three modules:
 

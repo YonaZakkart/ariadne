@@ -46,6 +46,15 @@ describe("curriculum", () => {
     );
   });
 
+  it("opens the lessons flagged by a real diagnostic as review", () => {
+    const flagged = ["mutabilidad", "comprensiones"] as const;
+    expect(lessonState("01.2", [], flagged)).toBe("review");
+    expect(lessonState("02.1", [], flagged)).toBe("review");
+    expect(lessonState("01.3", [], flagged)).toBe("locked");
+    expect(lessonState("01.3", ["01.1", "01.2"], flagged)).toBe("available");
+    expect(lessonState("01.2", ["01.2"], flagged)).toBe("completed");
+  });
+
   it("ignores unknown codes and counts unique lessons", () => {
     expect(completedLessonCount(["01.1", "01.1", "99.9"])).toBe(1);
     expect(completedLessonCount([])).toBe(0);

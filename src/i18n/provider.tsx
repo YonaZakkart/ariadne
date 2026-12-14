@@ -8,6 +8,7 @@ import en from "./en.json";
 import es from "./es.json";
 
 const messages = { en, es };
+const TIME_ZONE = "UTC";
 
 export function I18nProvider({
   children,
@@ -19,7 +20,11 @@ export function I18nProvider({
   const locale = useLocale(initialLocale);
 
   return (
-    <NextIntlClientProvider locale={locale} messages={messages[locale]}>
+    <NextIntlClientProvider
+      locale={locale}
+      messages={messages[locale]}
+      timeZone={TIME_ZONE}
+    >
       {children}
     </NextIntlClientProvider>
   );

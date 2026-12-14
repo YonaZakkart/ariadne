@@ -74,6 +74,9 @@ const PREFERENCES_SCRIPT = `(() => {
 })();`;
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_APP_URL || "https://ariadne-studio.vercel.app",
+  ),
   title: {
     default: "Ariadne · PySistemas",
     template: "%s · Ariadne",
@@ -92,11 +95,6 @@ export const metadata: Metadata = {
   creator: "PySistemas",
   category: "education",
   manifest: "/manifest.webmanifest",
-  icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
-    shortcut: "/icon.svg",
-    apple: "/icon.svg",
-  },
   openGraph: {
     title: "Ariadne · PySistemas",
     description:

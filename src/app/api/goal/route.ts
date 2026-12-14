@@ -48,7 +48,7 @@ export async function POST(request: Request) {
     await replacePath(sessionId, []);
 
     return NextResponse.json(goalResponseSchema.parse({ goalTag, summary }));
-  } catch {
-    return databaseUnavailable();
+  } catch (error) {
+    return databaseUnavailable(error);
   }
 }
