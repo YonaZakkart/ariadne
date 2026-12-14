@@ -40,7 +40,13 @@ export async function POST(request: Request) {
   const body = parsed.data;
 
   try {
-    const session = await findSession(sessionId);
+    // One round trip: the mastery and path rows are scoped by the session ID,
+    // so reading them before the session check exposes nothing.
+    const [session, masteryRows, path] = await Promise.all([
+      findSession(sessionId),
+      listMastery(sessionId),
+      listPathItems(sessionId),
+    ]);
     if (!session) return sessionRequired();
 
     const locale = normalizeLocale(session.locale);
@@ -69,10 +75,6 @@ export async function POST(request: Request) {
       );
     }
 
-    const [masteryRows, path] = await Promise.all([
-      listMastery(sessionId),
-      listPathItems(sessionId),
-    ]);
     const current = masteryRows.find((row) => row.conceptId === concept.id);
     const masteryByConcept: Record<number, MasteryStatus> = {};
     for (const row of masteryRows) masteryByConcept[row.conceptId] = row.status;
