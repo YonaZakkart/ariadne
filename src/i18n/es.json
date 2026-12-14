@@ -31,6 +31,17 @@
         "automation": "automatización",
         "general": "Python general"
       }
+    },
+    "unit": {
+      "correct": "Correcto.",
+      "incorrect": "No es correcto. La respuesta esperada era: {answer}",
+      "references": "Para saber más",
+      "criticUnavailable": "El tutor no puede corregir respuestas abiertas ahora mismo. Inténtalo de nuevo en un momento.",
+      "exercisesUnavailable": "El tutor no está disponible y este concepto no tiene ejercicios guardados. Puedes repasar lo anterior.",
+      "limitSession": "Alcanzaste el límite de esta sesión. Puedes seguir con el contenido guardado.",
+      "limitDaily": "El tutor alcanzó su límite diario. El contenido guardado sigue disponible.",
+      "exerciseNotFound": "Pide los ejercicios de este concepto antes de responder.",
+      "conceptNotFound": "El concepto no existe."
     }
   },
   "ui": {

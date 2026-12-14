@@ -15,6 +15,13 @@
       "when": 1797180449683,
       "tag": "0001_mixed_maria_hill",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797255285190,
+      "tag": "0002_chemical_spiral",
+      "breakpoints": true
     }
   ]
 }

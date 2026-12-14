@@ -10,6 +10,8 @@ import {
   uuid,
 } from "drizzle-orm/pg-core";
 
+import type { Exercise } from "@/ai/schemas";
+
 import type {
   ExerciseFormat,
   GoalTag,
@@ -62,6 +64,21 @@ export type DiagnosticState = {
   completedAt?: string;
 };
 
+export type UnitSource = "groq" | "gemini" | "cache";
+
+/**
+ * The exercises served for a concept, kept on the server so the answer key and
+ * rubric never reach the client. Keyed by concept ID.
+ */
+export type StoredUnit = {
+  exerciseA: Exercise;
+  exerciseB: Exercise;
+  source: UnitSource;
+  createdAt: string;
+};
+
+export type StoredUnits = Record<string, StoredUnit>;
+
 export const sessions = pgTable("sessions", {
   id: uuid("id").primaryKey().defaultRandom(),
   createdAt: timestamp("created_at", { withTimezone: true })
@@ -71,6 +88,7 @@ export const sessions = pgTable("sessions", {
   profile: jsonb("profile").$type<SessionProfile>(),
   a11y: jsonb("a11y").$type<A11yPrefs>(),
   diagnostic: jsonb("diagnostic").$type<DiagnosticState>(),
+  units: jsonb("units").$type<StoredUnits>(),
   aiCalls: integer("ai_calls").notNull().default(0),
   deletedAt: timestamp("deleted_at", { withTimezone: true }),
 });

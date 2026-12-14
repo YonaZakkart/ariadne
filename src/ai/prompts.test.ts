@@ -6,7 +6,7 @@ import {
   PROMPT_TOKEN_BUDGET,
   promptTokens,
 } from "./prompts/shared";
-import { buildTeacherPrompt } from "./prompts/teacher";
+import { buildLessonPrompt, buildTeacherPrompt } from "./prompts/teacher";
 import type { Exercise } from "./schemas";
 
 const concept = {
@@ -58,6 +58,29 @@ describe("buildTeacherPrompt", () => {
   });
 
   it("stays inside the prompt budget", () => {
+    expect(promptTokens(payload)).toBeLessThanOrEqual(PROMPT_TOKEN_BUDGET);
+  });
+});
+
+describe("buildLessonPrompt", () => {
+  const payload = buildLessonPrompt({
+    concept,
+    level: "beginner",
+    goalTag: "data",
+    locale: "en",
+    readingMode: true,
+    plainLanguage: false,
+    recentMisconceptions: ["m04"],
+  });
+
+  it("asks for plain text in the active language", () => {
+    expect(payload.system).toContain("Write in English, as plain text");
+    expect(payload.system).not.toContain("JSON");
+  });
+
+  it("passes the curated explanation and stays within budget", () => {
+    expect(payload.prompt).toContain(concept.baseExplanation.en);
+    expect(payload.prompt).toContain("Reading mode: on");
     expect(promptTokens(payload)).toBeLessThanOrEqual(PROMPT_TOKEN_BUDGET);
   });
 });

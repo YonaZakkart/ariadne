@@ -67,3 +67,41 @@ export function buildTeacherPrompt(input: TeacherPromptInput): PromptPayload {
 
   return assertPromptBudget({ system, prompt });
 }
+
+export type LessonPromptInput = Omit<
+  TeacherPromptInput,
+  "allowedMisconceptions"
+>;
+
+/**
+ * Plain-text explanation for the streaming lesson endpoint. The exercises are
+ * generated separately, in parallel, with `buildTeacherPrompt`.
+ */
+export function buildLessonPrompt(input: LessonPromptInput): PromptPayload {
+  const language = languageName(input.locale);
+
+  const system = [
+    "You are the Teacher for Ariadne, a Python learning app.",
+    "You adapt curated material; you never invent a syllabus.",
+    "",
+    "Rules:",
+    `- Write in ${language}, as plain text with inline code in backticks.`,
+    "- 2 to 4 short paragraphs, at most 180 words, based only on the curated explanation.",
+    "- No headings, no lists, no links, no questions to the student and no exercises.",
+    "- If the student has recent misconceptions, address them without naming them as labels.",
+    "- Reading mode: short paragraphs and no uppercase words.",
+    "- Plain language: sentences of at most 15 words and one technical term per paragraph.",
+  ].join("\n");
+
+  const prompt = [
+    `Concept: ${input.concept.title[input.locale]} (id ${input.concept.id})`,
+    `Curated explanation:\n${input.concept.baseExplanation[input.locale]}`,
+    `Student level: ${input.level}`,
+    `Goal tag: ${input.goalTag}`,
+    `Reading mode: ${input.readingMode ? "on" : "off"}`,
+    `Plain language: ${input.plainLanguage ? "on" : "off"}`,
+    `Recent misconceptions: ${formatList(input.recentMisconceptions)}`,
+  ].join("\n\n");
+
+  return assertPromptBudget({ system, prompt });
+}

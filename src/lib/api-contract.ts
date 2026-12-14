@@ -92,6 +92,78 @@ export const pathPatchResponseSchema = z.object({
   items: z.array(pathItemSchema),
 });
 
+const localeSchema = z.enum(["es", "en"]);
+
+export const contentSourceSchema = z.enum([
+  "groq",
+  "gemini",
+  "cache",
+  "static",
+]);
+
+export const unitLessonRequestSchema = z.object({
+  locale: localeSchema.optional(),
+  readingMode: z.boolean().default(false),
+  plainLanguage: z.boolean().default(false),
+});
+
+export const unitExercisesRequestSchema = z.object({
+  locale: localeSchema.optional(),
+  readingMode: z.boolean().default(false),
+  plainLanguage: z.boolean().default(false),
+});
+
+/** What the client sees of an exercise: never the answer key or rubric. */
+export const publicExerciseSchema = z.object({
+  id: z.string().min(1),
+  conceptId: z.number().int().positive(),
+  format: z.enum(["predict_output", "mcq", "open_explanation", "code_write"]),
+  prompt: z.string().min(1),
+  options: z.array(z.string().min(1)).length(4).optional(),
+});
+
+export const unitExercisesResponseSchema = z.object({
+  exerciseA: publicExerciseSchema,
+  exerciseB: publicExerciseSchema,
+  source: contentSourceSchema,
+});
+
+export const attemptRequestSchema = z.object({
+  conceptId: z.number().int().positive(),
+  exerciseId: z.string().min(1),
+  answer: z.string().trim().min(1).max(2000),
+  selfConfidence: z.enum(["high", "low"]),
+  hintsUsed: z.number().int().min(0).max(10).default(0),
+});
+
+export const masteryStatusSchema = z.enum([
+  "unknown",
+  "seen",
+  "practicing",
+  "mastered",
+  "shaky",
+]);
+
+export const attemptResponseSchema = z.object({
+  correct: z.boolean(),
+  feedback: z.string().min(1),
+  misconception: z
+    .object({ id: z.string().min(1), label: z.string().min(1) })
+    .nullable(),
+  mastery: z.object({
+    conceptId: z.number().int().positive(),
+    status: masteryStatusSchema,
+    correctCount: z.number().int().min(0),
+    formats: z.array(publicExerciseSchema.shape.format),
+  }),
+  next: z.object({
+    action: z.enum(["advance", "thread", "repeat", "review"]),
+    conceptId: z.number().int().positive().nullable(),
+    thread: z.array(z.number().int().positive()),
+    message: z.string().min(1),
+  }),
+});
+
 export const apiErrorSchema = z.object({
   error: z.object({
     code: z.string().min(1),
@@ -105,6 +177,10 @@ export const API_ERROR_CODES = {
   GOAL_REQUIRED: "GOAL_REQUIRED",
   ITEM_NOT_FOUND: "ITEM_NOT_FOUND",
   PATH_ITEM_NOT_FOUND: "PATH_ITEM_NOT_FOUND",
+  CONCEPT_NOT_FOUND: "CONCEPT_NOT_FOUND",
+  EXERCISE_NOT_FOUND: "EXERCISE_NOT_FOUND",
+  AI_UNAVAILABLE: "AI_UNAVAILABLE",
+  AI_LIMIT_REACHED: "AI_LIMIT_REACHED",
   DATABASE_UNAVAILABLE: "DATABASE_UNAVAILABLE",
   INTERNAL: "INTERNAL",
 } as const;
@@ -124,3 +200,9 @@ export type PathResponse = z.infer<typeof pathResponseSchema>;
 export type PathPatchRequest = z.infer<typeof pathPatchRequestSchema>;
 export type PathPatchResponse = z.infer<typeof pathPatchResponseSchema>;
 export type ApiErrorBody = z.infer<typeof apiErrorSchema>;
+export type ContentSource = z.infer<typeof contentSourceSchema>;
+export type UnitLessonRequest = z.infer<typeof unitLessonRequestSchema>;
+export type PublicExercise = z.infer<typeof publicExerciseSchema>;
+export type UnitExercisesResponse = z.infer<typeof unitExercisesResponseSchema>;
+export type AttemptRequest = z.infer<typeof attemptRequestSchema>;
+export type AttemptResponse = z.infer<typeof attemptResponseSchema>;
