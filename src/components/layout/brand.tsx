@@ -34,37 +34,18 @@ export function AriadneMark({ className }: { className?: string }) {
   );
 }
 
-export function BrandLockup({
-  compact = false,
-  className,
-}: {
-  compact?: boolean;
-  className?: string;
-}) {
+export function BrandLockup({ className }: { className?: string }) {
   return (
     <span className={cn("flex items-center gap-3", className)}>
       <AriadneMark className="size-8 shrink-0 text-on-surface" />
-      <span className="flex min-w-0 flex-col leading-tight">
-        <span className="truncate font-display text-[22px] font-semibold tracking-tight text-on-surface">
-          Ariadne
-        </span>
-        {compact ? null : (
-          <span className="font-mono text-mono-xs uppercase tracking-[0.18em] text-on-surface-muted">
-            PySistemas
-          </span>
-        )}
+      <span className="truncate font-display text-[22px] font-semibold leading-tight tracking-tight text-on-surface">
+        Ariadne
       </span>
     </span>
   );
 }
 
-export function Brand({
-  compact = false,
-  className,
-}: {
-  compact?: boolean;
-  className?: string;
-}) {
+export function Brand({ className }: { className?: string }) {
   const t = useTranslations("ui.nav");
   return (
     <Link
@@ -72,7 +53,7 @@ export function Brand({
       aria-label={t("homeLink")}
       className={cn("inline-flex min-h-11 items-center rounded-sm", className)}
     >
-      <BrandLockup compact={compact} />
+      <BrandLockup />
     </Link>
   );
 }

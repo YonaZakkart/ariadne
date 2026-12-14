@@ -186,7 +186,8 @@ const ES: UiCopy = {
     language: "Idioma",
     languageHint: "Cambia la interfaz sin recargar la página.",
     reset: "Borrar mis datos",
-    resetHint: "Elimina el progreso y las preferencias de este navegador.",
+    resetHint:
+      "Elimina el progreso y las preferencias de este navegador, y tu sesión anónima del servidor.",
     resetConfirm: "¿Borrar tu progreso y tus preferencias de este navegador?",
     confirm: "Borrar",
     storageNote: "Las preferencias se guardan en este navegador.",
@@ -367,7 +368,7 @@ const ES_PLAIN: UiCopy = {
     plainHint: "Frases cortas y palabras fáciles.",
     voiceHint: "Añade un botón para escuchar la lección.",
     languageHint: "Cambia el idioma de la app.",
-    resetHint: "Borra tu avance y tus ajustes de este navegador.",
+    resetHint: "Borra tu avance, tus ajustes y tu sesión anónima.",
   },
   home: {
     ...ES.home,
@@ -431,7 +432,8 @@ const EN: UiCopy = {
     language: "Language",
     languageHint: "Switch the interface without reloading.",
     reset: "Delete my data",
-    resetHint: "Removes progress and preferences from this browser.",
+    resetHint:
+      "Removes progress and preferences from this browser, and your anonymous server session.",
     resetConfirm: "Delete your progress and preferences from this browser?",
     confirm: "Delete",
     storageNote: "Preferences stay in this browser.",
@@ -611,7 +613,8 @@ const EN_PLAIN: UiCopy = {
     plainHint: "Short sentences and easy words.",
     voiceHint: "Adds a button to listen to the lesson.",
     languageHint: "Change the app language.",
-    resetHint: "Deletes your progress and settings from this browser.",
+    resetHint:
+      "Deletes your progress, your settings and your anonymous session.",
   },
   home: {
     ...EN.home,

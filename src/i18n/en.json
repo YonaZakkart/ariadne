@@ -98,6 +98,16 @@
       "sessionReady": "Session ready",
       "sessionError": "Could not create session",
       "mocksDisabled": "Set NEXT_PUBLIC_USE_MOCKS=1 to test without creating a real session."
+    },
+    "legal": {
+      "navigation": "Legal information",
+      "privacy": "Privacy",
+      "terms": "Terms",
+      "cookies": "Cookies",
+      "accessibility": "Accessibility",
+      "updated": "Last updated",
+      "contact": "Open an issue on GitHub",
+      "backHome": "Back to home"
     }
   }
 }
