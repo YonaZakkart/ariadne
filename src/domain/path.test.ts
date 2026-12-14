@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { derivePath, skipConcept, toPathItems } from "./path";
+import {
+  derivePath,
+  planPathAfterDecision,
+  skipConcept,
+  toPathItems,
+} from "./path";
 import type { Concept } from "./types";
 
 function concept(
@@ -92,5 +97,69 @@ describe("toPathItems", () => {
 
     expect(items[0]?.status).toBe("active");
     expect(items[1]?.status).toBe("pending");
+  });
+});
+
+describe("planPathAfterDecision", () => {
+  const path = [
+    { id: "a", conceptId: 3, position: 0, status: "done" as const },
+    { id: "b", conceptId: 4, position: 1, status: "active" as const },
+    { id: "c", conceptId: 5, position: 2, status: "pending" as const },
+  ];
+  const statuses = (items: readonly { conceptId: number; status: string }[]) =>
+    items.map((item) => `${item.conceptId}:${item.status}`);
+
+  it("closes the concept and activates the next one on advance", () => {
+    const next = planPathAfterDecision(path, {
+      action: "advance",
+      conceptId: 4,
+      nextConceptId: 5,
+    });
+    expect(statuses(next)).toEqual(["3:done", "4:done", "5:active"]);
+  });
+
+  it("inserts a missing prerequisite before the failed concept", () => {
+    const next = planPathAfterDecision(path, {
+      action: "thread",
+      conceptId: 4,
+      nextConceptId: 2,
+    });
+    expect(statuses(next)).toEqual([
+      "3:done",
+      "2:active",
+      "4:pending",
+      "5:pending",
+    ]);
+    expect(next.map((item) => item.position)).toEqual([0, 1, 2, 3]);
+    expect(next[1]?.id).toBeUndefined();
+    expect(next[2]?.id).toBe("b");
+  });
+
+  it("reopens a prerequisite that is already on the path", () => {
+    const next = planPathAfterDecision(path, {
+      action: "review",
+      conceptId: 4,
+      nextConceptId: 3,
+    });
+    expect(statuses(next)).toEqual(["3:active", "4:pending", "5:pending"]);
+  });
+
+  it("keeps the concept active on repeat", () => {
+    const next = planPathAfterDecision(path, {
+      action: "repeat",
+      conceptId: 4,
+      nextConceptId: 4,
+    });
+    expect(statuses(next)).toEqual(["3:done", "4:active", "5:pending"]);
+  });
+
+  it("leaves an empty path untouched", () => {
+    expect(
+      planPathAfterDecision([], {
+        action: "advance",
+        conceptId: 4,
+        nextConceptId: null,
+      }),
+    ).toEqual([]);
   });
 });

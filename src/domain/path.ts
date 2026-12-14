@@ -1,4 +1,10 @@
-import type { Concept, PathItem, PathProfile } from "./types";
+import type {
+  Concept,
+  MentorDecision,
+  PathItem,
+  PathItemStatus,
+  PathProfile,
+} from "./types";
 
 function difficultyOf(concept: Concept | undefined): number {
   return concept?.difficulty ?? 1;
@@ -112,4 +118,64 @@ export function skipConcept(
   conceptId: number,
 ): number[] {
   return path.filter((id) => id !== conceptId);
+}
+
+export interface PlannedPathItem {
+  /** Absent for an item the plan inserts. */
+  id?: string;
+  conceptId: number;
+  position: number;
+  status: PathItemStatus;
+}
+
+/**
+ * Applies a Mentor decision to the stored path: `advance` closes the concept
+ * and opens the next one, `thread`/`review` open the prerequisite (inserting
+ * it before the failed concept when it is not on the path) and `repeat` keeps
+ * the concept active. Exactly one item ends up active and positions are
+ * renumbered from zero.
+ */
+export function planPathAfterDecision(
+  items: readonly PlannedPathItem[],
+  decision: Pick<MentorDecision, "action" | "conceptId" | "nextConceptId">,
+): PlannedPathItem[] {
+  if (items.length === 0) return [];
+
+  const plan: PlannedPathItem[] = [...items]
+    .sort((left, right) => left.position - right.position)
+    .map((item) => ({
+      ...item,
+      status: item.status === "active" ? "pending" : item.status,
+    }));
+  const indexOf = (conceptId: number) =>
+    plan.findIndex((item) => item.conceptId === conceptId);
+  const current = indexOf(decision.conceptId);
+
+  const activate = (conceptId: number | null) => {
+    if (conceptId === null) return;
+    const index = indexOf(conceptId);
+    const item = plan[index];
+    if (item) item.status = "active";
+  };
+
+  if (decision.action === "advance") {
+    const item = plan[current];
+    if (item) item.status = "done";
+    activate(decision.nextConceptId);
+  } else if (decision.action === "repeat") {
+    activate(decision.conceptId);
+  } else if (decision.nextConceptId !== null) {
+    if (indexOf(decision.nextConceptId) < 0) {
+      const firstOpen = plan.findIndex((item) => item.status !== "done");
+      const at = current >= 0 ? current : Math.max(0, firstOpen);
+      plan.splice(at, 0, {
+        conceptId: decision.nextConceptId,
+        position: at,
+        status: "active",
+      });
+    }
+    activate(decision.nextConceptId);
+  }
+
+  return plan.map((item, position) => ({ ...item, position }));
 }
