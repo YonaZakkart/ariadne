@@ -4,6 +4,8 @@
     "level": "some",
     "correct": 3,
     "total": 5,
+    "solid": 2,
+    "intuitive": 1,
     "blindSpots": 1,
     "summary": "Empezarás en nivel Intermedio con 3 de 5 aciertos."
   }

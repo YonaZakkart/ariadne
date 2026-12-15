@@ -61,6 +61,8 @@ export const diagnosticProfileSchema = z.object({
   level: sessionLevelSchema,
   correct: z.number().int().min(0),
   total: z.number().int().min(0),
+  solid: z.number().int().min(0),
+  intuitive: z.number().int().min(0),
   blindSpots: z.number().int().min(0),
   summary: z.string().min(1),
 });

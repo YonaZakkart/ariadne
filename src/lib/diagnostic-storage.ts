@@ -7,7 +7,10 @@ import {
   type LessonSlug,
 } from "@/content/diagnostic";
 import { isValidAnswers, summarizeDiagnostic } from "@/domain/diagnostic";
-import type { DiagnosticProfile } from "@/lib/api-contract";
+import {
+  type DiagnosticProfile,
+  diagnosticProfileSchema,
+} from "@/lib/api-contract";
 
 export const DIAGNOSTIC_STORAGE_KEY = "ariadne.diagnostic.answers.v1";
 export const DIAGNOSTIC_PROFILE_STORAGE_KEY = "ariadne.diagnostic.profile.v1";
@@ -57,8 +60,8 @@ export function readDiagnosticProfile(): DiagnosticProfile | null {
     const raw = window.sessionStorage.getItem(DIAGNOSTIC_PROFILE_STORAGE_KEY);
     if (!raw) return null;
     const parsed: unknown = JSON.parse(raw);
-    if (typeof parsed !== "object" || parsed === null) return null;
-    return parsed as DiagnosticProfile;
+    const profile = diagnosticProfileSchema.safeParse(parsed);
+    return profile.success ? profile.data : null;
   } catch {
     return null;
   }

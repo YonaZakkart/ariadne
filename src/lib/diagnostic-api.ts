@@ -9,6 +9,14 @@ export function buildDiagnosticProfile(
   locale: Locale,
 ): DiagnosticProfile {
   const correct = answers.filter((answer) => answer.correct).length;
+  const solid = answers.filter(
+    (answer) => answer.correct && answer.confidence === "sure",
+  ).length;
+  const intuitive = answers.filter(
+    (answer) =>
+      answer.correct &&
+      (answer.confidence === "guessing" || answer.confidence === "somewhat"),
+  ).length;
   const blindSpots = answers.filter(
     (answer) => !answer.correct && answer.confidence === "sure",
   ).length;
@@ -19,6 +27,8 @@ export function buildDiagnosticProfile(
     level,
     correct,
     total: answers.length,
+    solid,
+    intuitive,
     blindSpots,
     summary: fillTemplate(copy.diagnostic.summary, {
       level: copy.diagnostic.level[level],

@@ -20,6 +20,7 @@ import {
   diagnosticQuestions,
 } from "@/content/diagnostic";
 import { summarizeDiagnostic } from "@/domain/diagnostic";
+import type { DiagnosticProfile } from "@/lib/api-contract";
 import {
   readDiagnosticAnswers,
   readDiagnosticProfile,
@@ -42,7 +43,9 @@ export function DiagnosticReport() {
   const [answers, setAnswers] = useState<DiagnosticAnswer[]>(
     demoDiagnosticAnswers,
   );
-  const [serverSummary, setServerSummary] = useState<string | null>(null);
+  const [serverProfile, setServerProfile] = useState<DiagnosticProfile | null>(
+    null,
+  );
   const completed = useCompletedLessons();
 
   useEffect(() => {
@@ -50,7 +53,7 @@ export function DiagnosticReport() {
     if (stored && stored.length === diagnosticQuestions.length) {
       setAnswers(stored);
     }
-    setServerSummary(readDiagnosticProfile()?.summary ?? null);
+    setServerProfile(readDiagnosticProfile());
   }, []);
 
   const summary = summarizeDiagnostic(
@@ -59,7 +62,21 @@ export function DiagnosticReport() {
     allLessons,
     copy.report.topics,
   );
-  const level = levelLabel(summary.level, copy);
+  const serverLevel =
+    serverProfile?.level === "experienced"
+      ? "Avanzado"
+      : serverProfile?.level === "some"
+        ? "Intermedio"
+        : "Básico";
+  const display = serverProfile
+    ? {
+        blindSpots: serverProfile.blindSpots,
+        intuitive: serverProfile.intuitive,
+        solid: serverProfile.solid,
+        total: serverProfile.total,
+      }
+    : summary;
+  const level = levelLabel(serverLevel, copy);
   const priorityTopics = summary.recommendations
     .filter((recommendation) => recommendation.priority)
     .map((recommendation) => recommendation.topic);
@@ -68,18 +85,18 @@ export function DiagnosticReport() {
       ? priorityTopics.join(copy.report.and)
       : copy.report.recommendations;
   const mentorTemplate =
-    summary.blindSpots > 0 ? copy.report.mentorBlind : copy.report.mentorSolid;
+    display.blindSpots > 0 ? copy.report.mentorBlind : copy.report.mentorSolid;
   const mentorText = mentorTemplate
     .replaceAll("{level}", level)
-    .replaceAll("{solid}", String(summary.solid))
-    .replaceAll("{total}", String(summary.total))
-    .replaceAll("{blind}", String(summary.blindSpots))
+    .replaceAll("{solid}", String(display.solid))
+    .replaceAll("{total}", String(display.total))
+    .replaceAll("{blind}", String(display.blindSpots))
     .replaceAll("{topics}", topics);
 
   const metrics = [
     {
       label: copy.report.solid,
-      value: `${summary.solid} / ${summary.total}`,
+      value: `${display.solid} / ${display.total}`,
       hint: copy.report.solidHint,
       icon: CheckCircle2,
       tone: "border-success/30 bg-success-container",
@@ -88,7 +105,7 @@ export function DiagnosticReport() {
     },
     {
       label: copy.report.intuitive,
-      value: `${summary.intuitive} / ${summary.total}`,
+      value: `${display.intuitive} / ${display.total}`,
       hint: copy.report.intuitiveHint,
       icon: HelpCircle,
       tone: "border-primary/35 bg-primary-container",
@@ -97,7 +114,7 @@ export function DiagnosticReport() {
     },
     {
       label: copy.report.blind,
-      value: `${summary.blindSpots} / ${summary.total}`,
+      value: `${display.blindSpots} / ${display.total}`,
       hint: copy.report.blindHint,
       icon: AlertCircle,
       tone: "border-error/35 bg-error-container",
@@ -110,7 +127,7 @@ export function DiagnosticReport() {
     <div className="mx-auto flex max-w-5xl flex-col gap-8">
       <header className="flex flex-col gap-3">
         <span className="font-mono text-mono-sm uppercase tracking-[0.16em] text-primary">
-          {copy.report.eyebrow} · {summary.total} {copy.report.questions}
+          {copy.report.eyebrow} · {display.total} {copy.report.questions}
         </span>
         <div className="flex flex-wrap items-center gap-3">
           <h1 className="text-balance font-display text-display-md-mobile text-on-surface sm:text-display-md">
@@ -122,10 +139,10 @@ export function DiagnosticReport() {
         </div>
       </header>
 
-      {serverSummary ? (
+      {serverProfile ? (
         <section className="rounded-lg border border-primary/35 bg-primary-container p-5">
           <p className="font-body text-body-md text-on-primary-container">
-            {serverSummary}
+            {serverProfile.summary}
           </p>
         </section>
       ) : null}

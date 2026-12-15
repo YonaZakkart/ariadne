@@ -42,6 +42,8 @@ describe("buildDiagnosticProfile", () => {
     expect(profile.correct).toBe(3);
     expect(profile.total).toBe(5);
     expect(profile.blindSpots).toBe(1);
+    expect(profile.solid).toBe(2);
+    expect(profile.intuitive).toBe(1);
     expect(profile.level).toBe("some");
     expect(profile.summary).toContain("Intermedio");
   });
