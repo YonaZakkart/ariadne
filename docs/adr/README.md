@@ -69,3 +69,4 @@ the old one as superseded.
 | 16 | `16-demo-curriculum-advanced-track.md` | Keep the advanced nine-lesson demo track | Proposed |
 | 17 | `17-api-contract.md` | Freeze the initial-flow API contract | Accepted |
 | 18 | `18-unit-attempt-contract.md` | Unit and attempt contract, server-side exercises | Accepted |
+| 19 | `19-attempt-criterion-feedback.md` | Return rubric results only after an attempt | Accepted |

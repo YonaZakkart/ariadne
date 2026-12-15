@@ -180,7 +180,7 @@ export function LearningPath() {
                               {copy.flow.skip}
                             </Button>
                             <Link
-                              href={`/lecciones/${concept.lessonSlug}`}
+                              href={`/unidad/${concept.id}`}
                               className={buttonVariants({ size: "sm" })}
                             >
                               {copy.flow.accept}
