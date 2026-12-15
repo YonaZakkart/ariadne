@@ -57,6 +57,13 @@ describe("evaluateAttempt", () => {
     expect(outcome.ok && outcome.response.correct).toBe(true);
     expect(outcome.ok && outcome.response.mastery.status).toBe("practicing");
     expect(outcome.ok && outcome.response.next.action).toBe("repeat");
+    expect(outcome.ok && outcome.response.criterionScores).toEqual(
+      exerciseA.rubric.map((criterion) => ({
+        id: criterion.id,
+        criterion: criterion.criterion,
+        met: true,
+      })),
+    );
   });
 
   it("masters the concept after two formats with high confidence", async () => {
@@ -81,6 +88,13 @@ describe("evaluateAttempt", () => {
     expect(second.ok).toBe(true);
     if (!second.ok) return;
     expect(second.response.mastery.status).toBe("mastered");
+    expect(second.response.criterionScores).toEqual(
+      exerciseB.rubric.map((criterion) => ({
+        id: criterion.id,
+        criterion: criterion.criterion,
+        met: true,
+      })),
+    );
     expect(second.response.next.action).toBe("advance");
     expect(second.response.next.conceptId).toBe(5);
     expect(second.writes.path.updates).toEqual([

@@ -149,6 +149,13 @@ export const masteryStatusSchema = z.enum([
 export const attemptResponseSchema = z.object({
   correct: z.boolean(),
   feedback: z.string().min(1),
+  criterionScores: z.array(
+    z.object({
+      id: z.string().min(1),
+      criterion: z.string().min(1),
+      met: z.boolean(),
+    }),
+  ),
   misconception: z
     .object({ id: z.string().min(1), label: z.string().min(1) })
     .nullable(),

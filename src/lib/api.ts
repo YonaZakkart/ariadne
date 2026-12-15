@@ -1,5 +1,8 @@
+import { conceptById } from "@/content/concepts";
 import {
   API_ERROR_CODES,
+  type AttemptRequest,
+  type AttemptResponse,
   apiErrorSchema,
   type DiagnosticAnswerInput,
   type DiagnosticResponse,
@@ -8,6 +11,7 @@ import {
   type PathPatchResponse,
   type PathResponse,
   type SessionResponse,
+  type UnitExercisesResponse,
 } from "./api-contract";
 import { mockFor } from "./mocks";
 
@@ -88,4 +92,76 @@ export function updatePath(
   input: PathPatchRequest,
 ): Promise<PathPatchResponse> {
   return request<PathPatchResponse>("/api/path", "PATCH", input);
+}
+
+export function getUnitExercises(
+  conceptId: number,
+  input: { locale: "es" | "en"; readingMode: boolean; plainLanguage: boolean },
+): Promise<UnitExercisesResponse> {
+  return request<UnitExercisesResponse>(
+    `/api/unit/${conceptId}/exercises`,
+    "POST",
+    input,
+  );
+}
+
+export function submitAttempt(
+  input: AttemptRequest,
+  locale: "es" | "en" = "es",
+): Promise<AttemptResponse> {
+  return request<AttemptResponse>(
+    "/api/attempt",
+    "POST",
+    usingMocks ? { ...input, mockLocale: locale } : input,
+  );
+}
+
+export async function streamUnitLesson(
+  conceptId: number,
+  input: { locale: "es" | "en"; readingMode: boolean; plainLanguage: boolean },
+  signal?: AbortSignal,
+): Promise<Response> {
+  if (usingMocks) {
+    const concept = conceptById.get(conceptId);
+    if (!concept) {
+      throw new ApiError(
+        404,
+        API_ERROR_CODES.CONCEPT_NOT_FOUND,
+        "The concept does not exist.",
+      );
+    }
+    const explanation = concept.baseExplanation[input.locale];
+    const chunks = explanation.match(/.{1,72}(?:\s|$)/gs) ?? [explanation];
+    const body = new ReadableStream<Uint8Array>({
+      start(controller) {
+        const encoder = new TextEncoder();
+        for (const chunk of chunks) controller.enqueue(encoder.encode(chunk));
+        controller.close();
+      },
+    });
+    return new Response(body, {
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "X-Content-Source": "static",
+      },
+    });
+  }
+
+  const response = await fetch(`/api/unit/${conceptId}/lesson`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(input),
+    signal,
+  });
+  if (!response.ok) {
+    const parsed = apiErrorSchema.safeParse(
+      await response.json().catch(() => null),
+    );
+    throw new ApiError(
+      response.status,
+      parsed.success ? parsed.data.error.code : API_ERROR_CODES.INTERNAL,
+      parsed.success ? parsed.data.error.message : "The request failed.",
+    );
+  }
+  return response;
 }

@@ -4,6 +4,7 @@ import goal from "./goal.json";
 import pathResponse from "./path.json";
 import pathPatch from "./path-patch.json";
 import session from "./session.json";
+import { mockAttempt, mockUnitExercises } from "./unit";
 
 function clone<T>(value: T): T {
   return structuredClone(value);
@@ -34,6 +35,18 @@ export function mockFor<T>(url: string, method: string, body?: unknown): T {
   }
   if (path === "/api/path" && method === "PATCH") {
     return clone(pathPatch) as T;
+  }
+
+  const exerciseMatch = path.match(/^\/api\/unit\/(\d+)\/exercises$/);
+  if (exerciseMatch && method === "POST") {
+    const input = body as { locale?: "es" | "en" } | undefined;
+    return mockUnitExercises(
+      Number(exerciseMatch[1]),
+      input?.locale === "en" ? "en" : "es",
+    ) as T;
+  }
+  if (path === "/api/attempt" && method === "POST") {
+    return mockAttempt(body as Parameters<typeof mockAttempt>[0]) as T;
   }
 
   throw new Error(`No mock for ${method} ${path}`);

@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
 
 import type {
+  AttemptResponse,
   DiagnosticResponse,
   PathPatchResponse,
   PathResponse,
   SessionResponse,
+  UnitExercisesResponse,
 } from "./api-contract";
 import { mockFor } from "./mocks";
 
@@ -32,5 +34,42 @@ describe("mockFor", () => {
     expect(path.items).toHaveLength(3);
     const patched = mockFor<PathPatchResponse>("/api/path", "PATCH", {});
     expect(patched.items).toHaveLength(3);
+  });
+
+  it("provides safe unit exercises that cover all four formats", () => {
+    const odd = mockFor<UnitExercisesResponse>(
+      "/api/unit/1/exercises",
+      "POST",
+      { locale: "es" },
+    );
+    const even = mockFor<UnitExercisesResponse>(
+      "/api/unit/2/exercises",
+      "POST",
+      { locale: "en" },
+    );
+
+    expect([odd.exerciseA.format, odd.exerciseB.format]).toEqual([
+      "predict_output",
+      "open_explanation",
+    ]);
+    expect([even.exerciseA.format, even.exerciseB.format]).toEqual([
+      "mcq",
+      "code_write",
+    ]);
+    expect(odd.exerciseA).not.toHaveProperty("correct");
+  });
+
+  it("returns a localized mock attempt with criterion details", () => {
+    const response = mockFor<AttemptResponse>("/api/attempt", "POST", {
+      conceptId: 1,
+      exerciseId: "mock-1-a",
+      answer: "3",
+      selfConfidence: "high",
+      mockLocale: "en",
+    });
+
+    expect(response.correct).toBe(false);
+    expect(response.criterionScores).toHaveLength(2);
+    expect(response.next.message).toContain("earlier concept");
   });
 });

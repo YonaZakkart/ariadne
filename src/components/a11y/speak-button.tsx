@@ -11,10 +11,14 @@ export function SpeakButton({
   text,
   size = "sm",
   className,
+  forceVisible = false,
+  disabled = false,
 }: {
   text: string;
   size?: "sm" | "md" | "lg";
   className?: string;
+  forceVisible?: boolean;
+  disabled?: boolean;
 }) {
   const preferences = usePreferences();
   const copy = useUiCopy();
@@ -22,7 +26,9 @@ export function SpeakButton({
     preferences.locale,
   );
 
-  if (!preferences.voice || !supported) return null;
+  if ((!preferences.voice && !forceVisible) || (!supported && !forceVisible)) {
+    return null;
+  }
 
   const label =
     state === "speaking"
@@ -51,6 +57,7 @@ export function SpeakButton({
         onClick={toggle}
         aria-label={label}
         aria-pressed={state === "speaking"}
+        disabled={disabled || !supported || !text.trim()}
       >
         {state === "speaking" ? (
           <Pause className="size-4" aria-hidden="true" />

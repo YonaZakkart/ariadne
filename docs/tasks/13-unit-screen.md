@@ -1,12 +1,12 @@
 # Task 13 — Unit screen
 
-**Status**: Pending (lesson theory and quiz screens exist for the nine-lesson
-track; streaming and the four exercise formats remain)
+**Status**: In progress
 **Version**: 1.0.0
 **Milestone**: R02
 **Suggested owner**: Carlos, Aristides or Evelin
 **Branch**: `hito-2/pantalla-unidad`
 **Depends on**: T11, T12
+**Start date**: 2026-12-15
 
 ## Objective
 

@@ -95,6 +95,44 @@ export interface UiCopy {
     theory: string;
     quiz: string;
   };
+  unit: {
+    title: string;
+    lesson: string;
+    lessonLoading: string;
+    lessonError: string;
+    exercises: string;
+    exercise: string;
+    exerciseLoading: string;
+    exerciseError: string;
+    formats: Record<
+      "mcq" | "predict_output" | "open_explanation" | "code_write",
+      string
+    >;
+    answer: string;
+    confidence: string;
+    confident: string;
+    unsure: string;
+    submit: string;
+    submitting: string;
+    answerRequired: string;
+    confidenceRequired: string;
+    feedback: string;
+    correct: string;
+    incorrect: string;
+    criteria: string;
+    mentor: string;
+    misconception: string;
+    mastery: string;
+    nextExercise: string;
+    continue: string;
+    prerequisite: string;
+    backToPath: string;
+    retry: string;
+    readAloud: string;
+    streamStatus: string;
+    completed: string;
+    source: string;
+  };
   map: {
     eyebrow: string;
     title: string;
@@ -281,6 +319,47 @@ const ES: UiCopy = {
     feedbackLabel: "Retroalimentación técnica",
     theory: "Teoría",
     quiz: "Quiz",
+  },
+  unit: {
+    title: "Unidad de aprendizaje",
+    lesson: "Lección",
+    lessonLoading: "La lección se está preparando…",
+    lessonError:
+      "No pudimos cargar la lección. Revisa tu conexión e inténtalo de nuevo.",
+    exercises: "Ejercicios",
+    exercise: "Ejercicio",
+    exerciseLoading: "Generando ejercicios…",
+    exerciseError: "No pudimos cargar los ejercicios. Vuelve a intentarlo.",
+    formats: {
+      mcq: "Opción múltiple",
+      predict_output: "Predecir la salida",
+      open_explanation: "Explicar con tus palabras",
+      code_write: "Escribir código",
+    },
+    answer: "Tu respuesta",
+    confidence: "Antes de enviar, ¿qué tan seguro estás?",
+    confident: "Estoy seguro",
+    unsure: "No estoy seguro",
+    submit: "Enviar respuesta",
+    submitting: "Revisando respuesta…",
+    answerRequired: "Escribe o elige una respuesta para continuar.",
+    confidenceRequired: "Elige tu nivel de seguridad antes de enviar.",
+    feedback: "Retroalimentación",
+    correct: "Respuesta correcta",
+    incorrect: "Respuesta incorrecta",
+    criteria: "Revisión por criterio",
+    mentor: "Mensaje del Mentor",
+    misconception: "Malentendido detectado",
+    mastery: "Estado del concepto",
+    nextExercise: "Continuar al siguiente ejercicio",
+    continue: "Continuar a la siguiente unidad",
+    prerequisite: "Volver al prerrequisito",
+    backToPath: "Volver a la ruta",
+    retry: "Reintentar",
+    readAloud: "Leer la lección en voz alta",
+    streamStatus: "La lección está llegando progresivamente.",
+    completed: "Terminaste los dos ejercicios de esta unidad.",
+    source: "Contenido de respaldo",
   },
   map: {
     eyebrow: "Currículo estructurado · Python 3.12",
@@ -553,6 +632,47 @@ const EN: UiCopy = {
     feedbackLabel: "Technical feedback",
     theory: "Theory",
     quiz: "Quiz",
+  },
+  unit: {
+    title: "Learning unit",
+    lesson: "Lesson",
+    lessonLoading: "Preparing the lesson…",
+    lessonError:
+      "We couldn't load the lesson. Check your connection and try again.",
+    exercises: "Exercises",
+    exercise: "Exercise",
+    exerciseLoading: "Generating exercises…",
+    exerciseError: "We couldn't load the exercises. Please try again.",
+    formats: {
+      mcq: "Multiple choice",
+      predict_output: "Predict the output",
+      open_explanation: "Explain in your own words",
+      code_write: "Write code",
+    },
+    answer: "Your answer",
+    confidence: "Before you submit, how sure are you?",
+    confident: "I'm sure",
+    unsure: "I'm not sure",
+    submit: "Submit answer",
+    submitting: "Checking your answer…",
+    answerRequired: "Write or choose an answer to continue.",
+    confidenceRequired: "Choose your confidence level before submitting.",
+    feedback: "Feedback",
+    correct: "Correct answer",
+    incorrect: "Incorrect answer",
+    criteria: "Criterion by criterion",
+    mentor: "Mentor message",
+    misconception: "Misconception detected",
+    mastery: "Concept status",
+    nextExercise: "Continue to the next exercise",
+    continue: "Continue to the next unit",
+    prerequisite: "Return to the prerequisite",
+    backToPath: "Back to the path",
+    retry: "Try again",
+    readAloud: "Read the lesson aloud",
+    streamStatus: "The lesson is arriving progressively.",
+    completed: "You finished both exercises in this unit.",
+    source: "Fallback content",
   },
   map: {
     eyebrow: "Structured curriculum · Python 3.12",

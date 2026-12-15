@@ -166,6 +166,13 @@ export async function evaluateAttempt(
     response: {
       correct,
       feedback,
+      criterionScores: exercise.rubric.map((criterion) => ({
+        id: criterion.id,
+        criterion: criterion.criterion,
+        met:
+          critic?.criterionScores.find((score) => score.id === criterion.id)
+            ?.met ?? correct,
+      })),
       misconception: info ? { id: info.id, label: info.label[locale] } : null,
       mastery: {
         conceptId: mastery.conceptId,

@@ -1,12 +1,12 @@
 # Tarea 13 — Pantalla de unidad
 
-**Estado**: Pendiente
+**Estado**: En curso
 **Versión**: 1.0.0
 **Hito**: R02
 **Responsable sugerido**: Carlos, Aristides o Evelin
 **Rama**: `hito-2/pantalla-unidad`
 **Depende de**: T11, T12
-**Fecha inicio**: —
+**Fecha inicio**: 2026-12-15
 **Fecha fin**: —
 
 ## Objetivo
