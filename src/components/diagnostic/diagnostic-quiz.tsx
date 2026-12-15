@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { SpeakButton } from "@/components/a11y/speak-button";
 import { FocusBar } from "@/components/layout/focus-bar";
@@ -11,73 +11,165 @@ import {
   CONFIDENCE_LABELS,
   CONFIDENCE_LABELS_EN,
   type Confidence,
-  type DiagnosticAnswer,
-  getDiagnosticQuestions,
 } from "@/content/diagnostic";
-import { saveDiagnosticAnswers } from "@/lib/diagnostic-storage";
+import { answerDiagnostic, type DiagnosticItem } from "@/lib/api";
+import {
+  saveDiagnosticAnswers,
+  saveDiagnosticProfile,
+} from "@/lib/diagnostic-storage";
 import { usePreferences } from "@/lib/preferences";
 import { useUiCopy } from "@/lib/ui-copy";
 import { cn, scrollToTop } from "@/lib/utils";
 
 const CONFIDENCE_ORDER: Confidence[] = ["guessing", "somewhat", "sure"];
+const DIAGNOSTIC_DRAFT_KEY = "ariadne.diagnostic.draft.v1";
+
+type StoredAnswer = {
+  questionId: string;
+  optionId: string;
+  confidence: Confidence;
+};
+
+type Draft = { item: DiagnosticItem; answers: StoredAnswer[] };
+
+function readDraft(): Draft | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.sessionStorage.getItem(DIAGNOSTIC_DRAFT_KEY);
+    return raw ? (JSON.parse(raw) as Draft) : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveDraft(draft: Draft) {
+  try {
+    window.sessionStorage.setItem(DIAGNOSTIC_DRAFT_KEY, JSON.stringify(draft));
+  } catch {
+    // Server state remains authoritative when browser storage is unavailable.
+  }
+}
+
+function clearDraft() {
+  try {
+    window.sessionStorage.removeItem(DIAGNOSTIC_DRAFT_KEY);
+  } catch {
+    return;
+  }
+}
 
 export function DiagnosticQuiz() {
   const router = useRouter();
   const preferences = usePreferences();
   const copy = useUiCopy();
-  const questions = useMemo(
-    () => getDiagnosticQuestions(preferences.locale),
-    [preferences.locale],
-  );
-  const labels =
-    preferences.locale === "en" ? CONFIDENCE_LABELS_EN : CONFIDENCE_LABELS;
-
-  const [index, setIndex] = useState(0);
-  const [answers, setAnswers] = useState<DiagnosticAnswer[]>([]);
+  const [item, setItem] = useState<DiagnosticItem | null>(null);
+  const [answers, setAnswers] = useState<StoredAnswer[]>([]);
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
   const [confidence, setConfidence] = useState<Confidence>("somewhat");
+  const [status, setStatus] = useState<"loading" | "ready" | "error">(
+    "loading",
+  );
 
-  const question = questions[index];
-  if (!question) return null;
-  const currentQuestion = question;
+  useEffect(() => {
+    const draft = readDraft();
+    if (draft) {
+      setItem(draft.item);
+      setAnswers(draft.answers);
+      setStatus("ready");
+      return;
+    }
 
-  const progress = Math.round(((index + 1) / questions.length) * 100);
-  const isLast = index === questions.length - 1;
+    answerDiagnostic()
+      .then((response) => {
+        if ("done" in response) {
+          saveDiagnosticProfile(response.profile);
+          router.replace("/diagnostico/informe");
+          return;
+        }
+        setItem(response.item);
+        setStatus("ready");
+      })
+      .catch(() => setStatus("error"));
+  }, [router]);
 
-  function selectOption(optionId: string) {
-    setSelectedOptionId(optionId);
+  if (status === "loading") {
+    return (
+      <div className="flex min-h-dvh items-center justify-center bg-surface p-6">
+        <output className="font-body text-body-md text-on-surface-variant">
+          {copy.flow.pathLoading}
+        </output>
+      </div>
+    );
   }
 
-  function confirm() {
-    if (!selectedOptionId) return;
+  if (status === "error" || !item) {
+    return (
+      <div className="flex min-h-dvh items-center justify-center bg-surface p-6">
+        <div className="flex max-w-md flex-col gap-4 rounded-lg border border-error/40 bg-error-container p-6">
+          <p
+            role="alert"
+            className="font-body text-body-md text-on-error-container"
+          >
+            {copy.flow.goalError}
+          </p>
+          <Button onClick={() => window.location.reload()}>
+            {copy.flow.retry}
+          </Button>
+        </div>
+      </div>
+    );
+  }
 
-    const answer: DiagnosticAnswer = {
-      questionId: currentQuestion.id,
+  const currentItem = item;
+
+  const labels =
+    preferences.locale === "en" ? CONFIDENCE_LABELS_EN : CONFIDENCE_LABELS;
+  const progress = Math.min(100, Math.round(((answers.length + 1) / 5) * 100));
+
+  async function confirm() {
+    if (!selectedOptionId) return;
+    const answer: StoredAnswer = {
+      questionId: currentItem.id,
       optionId: selectedOptionId,
       confidence,
     };
     const nextAnswers = [
-      ...answers.filter((item) => item.questionId !== currentQuestion.id),
+      ...answers.filter((entry) => entry.questionId !== currentItem.id),
       answer,
     ];
-    setAnswers(nextAnswers);
 
-    if (isLast) {
+    setStatus("loading");
+    try {
+      const response = await answerDiagnostic({
+        itemId: answer.questionId,
+        value: answer.optionId,
+        confidence: answer.confidence,
+      });
       saveDiagnosticAnswers(nextAnswers);
-      router.push("/diagnostico/informe");
-      return;
-    }
 
-    setIndex(index + 1);
-    setSelectedOptionId(null);
-    setConfidence("somewhat");
-    scrollToTop();
+      if ("done" in response) {
+        saveDiagnosticProfile(response.profile);
+        clearDraft();
+        router.push("/diagnostico/informe");
+        return;
+      }
+
+      setAnswers(nextAnswers);
+      setItem(response.item);
+      setSelectedOptionId(null);
+      setConfidence("somewhat");
+      saveDraft({ item: response.item, answers: nextAnswers });
+      setStatus("ready");
+      scrollToTop();
+    } catch {
+      setStatus("error");
+    }
   }
 
   return (
     <div className="flex min-h-dvh flex-col bg-surface">
       <FocusBar
-        label={`${copy.lesson.item} ${index + 1} ${copy.lesson.of} ${questions.length}`}
+        label={`${copy.lesson.item} ${answers.length + 1} ${copy.lesson.of} 5`}
         progress={progress}
         right={
           <span className="hidden font-mono text-mono-sm text-on-surface-variant sm:inline">
@@ -85,7 +177,6 @@ export function DiagnosticQuiz() {
           </span>
         }
       />
-
       <main
         id="main"
         tabIndex={-1}
@@ -95,31 +186,30 @@ export function DiagnosticQuiz() {
           <section className="flex flex-col gap-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <span className="inline-flex items-center rounded-sm border border-outline bg-surface-elevated px-2.5 py-1 font-mono text-mono-sm text-on-surface-variant">
-                {question.module}
+                {currentItem.module}
               </span>
-              <SpeakButton text={`${question.title}. ${question.context}`} />
+              <SpeakButton
+                text={`${currentItem.title}. ${currentItem.context}`}
+              />
             </div>
             <h1 className="text-balance font-headline text-headline-lg text-on-surface">
-              {question.title}
+              {currentItem.title}
             </h1>
             <p className="text-pretty font-body text-body-md text-on-surface-variant">
-              {question.context}
+              {currentItem.context}
             </p>
           </section>
-
           <CodeBlock
-            filename={question.code.filename}
-            meta={question.code.language ?? "Python 3.12"}
-            source={question.code.source}
+            filename={currentItem.code.filename}
+            meta={currentItem.code.language ?? "Python 3.12"}
+            source={currentItem.code.source}
           />
-
           <section
             aria-label={copy.lesson.optionsLabel}
             className="flex flex-col gap-3"
           >
-            {question.options.map((option) => {
+            {currentItem.options.map((option) => {
               const selected = selectedOptionId === option.id;
-
               return (
                 <div
                   key={option.id}
@@ -133,7 +223,7 @@ export function DiagnosticQuiz() {
                   <button
                     type="button"
                     aria-pressed={selected}
-                    onClick={() => selectOption(option.id)}
+                    onClick={() => setSelectedOptionId(option.id)}
                     className={cn(
                       "flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left transition-colors",
                       selected
@@ -157,7 +247,6 @@ export function DiagnosticQuiz() {
                         : option.id}
                     </span>
                   </button>
-
                   {selected ? (
                     <div className="flex flex-col gap-4 bg-primary/10 p-5">
                       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -168,45 +257,38 @@ export function DiagnosticQuiz() {
                           {copy.lesson.calibration}
                         </span>
                       </div>
-
                       <fieldset className="flex flex-wrap items-center gap-2.5">
                         <legend className="sr-only">
                           {copy.lesson.confidenceLegend}
                         </legend>
-                        {CONFIDENCE_ORDER.map((level) => {
-                          const active = confidence === level;
-                          return (
-                            <label
-                              key={level}
-                              className={cn(
-                                "cursor-pointer rounded-full border px-4 py-2 font-label text-label-sm transition-colors",
-                                active
-                                  ? "border-primary bg-primary/20 text-on-primary-container"
-                                  : "border-outline bg-surface-card text-on-surface-variant hover:bg-surface-elevated",
-                              )}
-                            >
-                              <input
-                                type="radio"
-                                name="confidence"
-                                value={level}
-                                checked={active}
-                                onChange={() => setConfidence(level)}
-                                className="sr-only"
-                              />
-                              {labels[level]}
-                            </label>
-                          );
-                        })}
+                        {CONFIDENCE_ORDER.map((level) => (
+                          <label
+                            key={level}
+                            className={cn(
+                              "cursor-pointer rounded-full border px-4 py-2 font-label text-label-sm transition-colors",
+                              confidence === level
+                                ? "border-primary bg-primary/20 text-on-primary-container"
+                                : "border-outline bg-surface-card text-on-surface-variant hover:bg-surface-elevated",
+                            )}
+                          >
+                            <input
+                              type="radio"
+                              name="confidence"
+                              value={level}
+                              checked={confidence === level}
+                              onChange={() => setConfidence(level)}
+                              className="sr-only"
+                            />
+                            {labels[level]}
+                          </label>
+                        ))}
                       </fieldset>
-
                       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-primary/20 pt-2">
                         <p className="font-body text-body-sm text-on-surface-variant">
                           {copy.lesson.confidenceHint}
                         </p>
                         <Button onClick={confirm}>
-                          {isLast
-                            ? copy.lesson.confirmReport
-                            : copy.lesson.confirmContinue}
+                          {copy.lesson.confirmContinue}
                         </Button>
                       </div>
                     </div>
@@ -215,7 +297,6 @@ export function DiagnosticQuiz() {
               );
             })}
           </section>
-
           <footer className="pt-2 text-center">
             <p className="font-body text-body-sm text-on-surface-variant">
               {copy.lesson.diagnosticNote}

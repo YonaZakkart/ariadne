@@ -11,6 +11,8 @@ import {
 } from "./api-contract";
 import { mockFor } from "./mocks";
 
+export type { ApiPathItem, DiagnosticItem } from "./api-contract";
+
 export const usingMocks = process.env.NEXT_PUBLIC_USE_MOCKS === "1";
 
 export class ApiError extends Error {

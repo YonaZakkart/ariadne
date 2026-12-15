@@ -148,6 +148,30 @@ export interface UiCopy {
     and: string;
     levels: { Basico: string; Intermedio: string; Avanzado: string };
   };
+  flow: {
+    goalLabel: string;
+    goalPlaceholder: string;
+    goalHint: string;
+    goalSubmit: string;
+    goalLoading: string;
+    goalError: string;
+    retry: string;
+    empty: string;
+    continuePath: string;
+    pathEyebrow: string;
+    pathTitle: string;
+    pathDescription: string;
+    pathLoading: string;
+    pathError: string;
+    pathEmpty: string;
+    accept: string;
+    skip: string;
+    active: string;
+    pending: string;
+    done: string;
+    skipped: string;
+    pathStep: string;
+  };
 }
 
 const ES: UiCopy = {
@@ -327,6 +351,32 @@ const ES: UiCopy = {
       Intermedio: "Intermedio",
       Avanzado: "Avanzado",
     },
+  },
+  flow: {
+    goalLabel: "¿Qué quieres aprender de Python?",
+    goalPlaceholder: "Ej. Quiero entender async y el GIL",
+    goalHint: "Escribe una meta concreta. No guardamos datos personales.",
+    goalSubmit: "Empezar diagnóstico",
+    goalLoading: "Preparando tu diagnóstico…",
+    goalError: "No pudimos iniciar tu sesión. Puedes intentarlo de nuevo.",
+    retry: "Intentar de nuevo",
+    empty: "Todavía no hay datos para mostrar.",
+    continuePath: "Ver mi ruta",
+    pathEyebrow: "Ruta personalizada · Python 3.12",
+    pathTitle: "Tu ruta de aprendizaje",
+    pathDescription:
+      "El Mentor ordenó estos conceptos según tu meta y sus prerrequisitos.",
+    pathLoading: "Construyendo tu ruta…",
+    pathError:
+      "No pudimos cargar tu ruta. Revisa tu conexión e inténtalo de nuevo.",
+    pathEmpty: "Completa tu meta y diagnóstico para construir una ruta.",
+    accept: "Empezar aquí",
+    skip: "Saltar",
+    active: "Actual",
+    pending: "Pendiente",
+    done: "Completado",
+    skipped: "Saltado",
+    pathStep: "Concepto",
   },
 };
 
@@ -573,6 +623,32 @@ const EN: UiCopy = {
       Intermedio: "Intermediate",
       Avanzado: "Advanced",
     },
+  },
+  flow: {
+    goalLabel: "What do you want to learn in Python?",
+    goalPlaceholder: "E.g. I want to understand async and the GIL",
+    goalHint: "Write a concrete goal. We do not store personal data.",
+    goalSubmit: "Start diagnostic",
+    goalLoading: "Preparing your diagnostic…",
+    goalError: "We could not start your session. Try again.",
+    retry: "Try again",
+    empty: "There is no data to show yet.",
+    continuePath: "See my path",
+    pathEyebrow: "Personalized path · Python 3.12",
+    pathTitle: "Your learning path",
+    pathDescription:
+      "The Mentor ordered these concepts around your goal and their prerequisites.",
+    pathLoading: "Building your path…",
+    pathError:
+      "We could not load your path. Check your connection and try again.",
+    pathEmpty: "Complete your goal and diagnostic to build a path.",
+    accept: "Start here",
+    skip: "Skip",
+    active: "Current",
+    pending: "Pending",
+    done: "Completed",
+    skipped: "Skipped",
+    pathStep: "Concept",
   },
 };
 

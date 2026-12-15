@@ -20,7 +20,10 @@ import {
   diagnosticQuestions,
 } from "@/content/diagnostic";
 import { summarizeDiagnostic } from "@/domain/diagnostic";
-import { readDiagnosticAnswers } from "@/lib/diagnostic-storage";
+import {
+  readDiagnosticAnswers,
+  readDiagnosticProfile,
+} from "@/lib/diagnostic-storage";
 import { useCompletedLessons } from "@/lib/progress-storage";
 import { useUiCopy } from "@/lib/ui-copy";
 import { cn } from "@/lib/utils";
@@ -39,6 +42,7 @@ export function DiagnosticReport() {
   const [answers, setAnswers] = useState<DiagnosticAnswer[]>(
     demoDiagnosticAnswers,
   );
+  const [serverSummary, setServerSummary] = useState<string | null>(null);
   const completed = useCompletedLessons();
 
   useEffect(() => {
@@ -46,6 +50,7 @@ export function DiagnosticReport() {
     if (stored && stored.length === diagnosticQuestions.length) {
       setAnswers(stored);
     }
+    setServerSummary(readDiagnosticProfile()?.summary ?? null);
   }, []);
 
   const summary = summarizeDiagnostic(
@@ -117,6 +122,14 @@ export function DiagnosticReport() {
         </div>
       </header>
 
+      {serverSummary ? (
+        <section className="rounded-lg border border-primary/35 bg-primary-container p-5">
+          <p className="font-body text-body-md text-on-primary-container">
+            {serverSummary}
+          </p>
+        </section>
+      ) : null}
+
       <section
         aria-label={copy.report.title}
         className="grid items-stretch gap-5 sm:grid-cols-3"
@@ -154,6 +167,13 @@ export function DiagnosticReport() {
           );
         })}
       </section>
+
+      <Link
+        href="/ruta"
+        className={cn(buttonVariants({ size: "lg" }), "self-start")}
+      >
+        {copy.flow.continuePath}
+      </Link>
 
       <section
         aria-label={copy.report.mentor}

@@ -7,8 +7,12 @@ import {
   type LessonSlug,
 } from "@/content/diagnostic";
 import { isValidAnswers, summarizeDiagnostic } from "@/domain/diagnostic";
+import type { DiagnosticProfile } from "@/lib/api-contract";
 
 export const DIAGNOSTIC_STORAGE_KEY = "ariadne.diagnostic.answers.v1";
+export const DIAGNOSTIC_PROFILE_STORAGE_KEY = "ariadne.diagnostic.profile.v1";
+export const API_DIAGNOSTIC_ANSWERS_STORAGE_KEY =
+  "ariadne.diagnostic.api-answers.v1";
 
 export function readDiagnosticAnswers(): DiagnosticAnswer[] | null {
   if (typeof window === "undefined") return null;
@@ -32,6 +36,31 @@ export function saveDiagnosticAnswers(answers: DiagnosticAnswer[]): void {
     );
   } catch {
     // Storage can be unavailable in private contexts; the report falls back.
+  }
+}
+
+export function saveDiagnosticProfile(profile: DiagnosticProfile): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.setItem(
+      DIAGNOSTIC_PROFILE_STORAGE_KEY,
+      JSON.stringify(profile),
+    );
+  } catch {
+    // Storage is a best-effort recovery layer; the server remains authoritative.
+  }
+}
+
+export function readDiagnosticProfile(): DiagnosticProfile | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.sessionStorage.getItem(DIAGNOSTIC_PROFILE_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed: unknown = JSON.parse(raw);
+    if (typeof parsed !== "object" || parsed === null) return null;
+    return parsed as DiagnosticProfile;
+  } catch {
+    return null;
   }
 }
 

@@ -1,20 +1,26 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import type { FormEvent } from "react";
 import { useEffect, useState } from "react";
 
 import { MobileBottomNav } from "@/components/layout/sidebar";
 import { SiteFooter, SiteHeader } from "@/components/layout/site-chrome";
 import { ThreadMotif } from "@/components/layout/thread-motif";
 import { buttonVariants } from "@/components/ui/button";
+import { createSession, setGoal } from "@/lib/api";
 import type { Locale } from "@/lib/locale";
 import { usePreferences } from "@/lib/preferences";
 import { getUiCopy } from "@/lib/ui-copy";
 import { cn } from "@/lib/utils";
 
 export function HomeLanding({ initialLocale }: { initialLocale: Locale }) {
+  const router = useRouter();
   const preferences = usePreferences();
   const [hydrated, setHydrated] = useState(false);
+  const [goalText, setGoalText] = useState("");
+  const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
 
   useEffect(() => {
     setHydrated(true);
@@ -24,6 +30,23 @@ export function HomeLanding({ initialLocale }: { initialLocale: Locale }) {
     hydrated ? preferences.locale : initialLocale,
     preferences.plainLanguage,
   );
+
+  async function startDiagnostic(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!goalText.trim()) return;
+
+    setStatus("loading");
+    try {
+      await createSession();
+      await setGoal(
+        goalText.trim(),
+        hydrated ? preferences.locale : initialLocale,
+      );
+      router.push("/diagnostico");
+    } catch {
+      setStatus("error");
+    }
+  }
 
   return (
     <div className="min-h-dvh bg-surface">
@@ -45,20 +68,55 @@ export function HomeLanding({ initialLocale }: { initialLocale: Locale }) {
             <p className="mt-6 max-w-xl text-pretty text-[18px] leading-8 text-on-surface-variant">
               {copy.home.lede}
             </p>
-            <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-              <Link
-                href="/diagnostico"
-                className={buttonVariants({ size: "lg" })}
+            <form
+              onSubmit={startDiagnostic}
+              className="mt-8 flex w-full max-w-xl flex-col gap-3"
+            >
+              <label
+                htmlFor="goal"
+                className="font-label text-label-lg text-on-surface"
               >
-                {copy.home.primaryCta}
-              </Link>
-              <Link
-                href="/mapa"
-                className={buttonVariants({ variant: "secondary", size: "lg" })}
-              >
-                {copy.home.secondaryCta}
-              </Link>
-            </div>
+                {copy.flow.goalLabel}
+              </label>
+              <textarea
+                id="goal"
+                value={goalText}
+                onChange={(event) => setGoalText(event.target.value)}
+                placeholder={copy.flow.goalPlaceholder}
+                maxLength={500}
+                rows={3}
+                disabled={status === "loading"}
+                className="resize-y rounded-md border border-outline bg-surface-card px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/40"
+              />
+              <p className="font-body text-body-sm text-on-surface-muted">
+                {copy.flow.goalHint}
+              </p>
+              <div className="flex w-full flex-col gap-3 sm:flex-row">
+                <button
+                  type="submit"
+                  disabled={!goalText.trim() || status === "loading"}
+                  className={buttonVariants({ size: "lg" })}
+                >
+                  {status === "loading"
+                    ? copy.flow.goalLoading
+                    : copy.home.primaryCta}
+                </button>
+                <Link
+                  href="/mapa"
+                  className={buttonVariants({
+                    variant: "secondary",
+                    size: "lg",
+                  })}
+                >
+                  {copy.home.secondaryCta}
+                </Link>
+              </div>
+              {status === "error" ? (
+                <p role="alert" className="font-body text-body-sm text-error">
+                  {copy.flow.goalError} {copy.flow.retry}
+                </p>
+              ) : null}
+            </form>
             <p className="mt-4 font-mono text-mono-sm text-on-surface-muted">
               {copy.home.hint}
             </p>
