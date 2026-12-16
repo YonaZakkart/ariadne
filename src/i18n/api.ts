@@ -1,4 +1,4 @@
-import type { Locale } from "@/lib/locale";
+import type { Locale } from "@/frontend/shared/lib/locale";
 
 import en from "./en.json";
 import es from "./es.json";

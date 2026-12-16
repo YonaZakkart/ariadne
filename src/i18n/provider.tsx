@@ -2,8 +2,8 @@
 
 import { NextIntlClientProvider } from "next-intl";
 import type { ReactNode } from "react";
-import type { Locale } from "@/lib/locale";
-import { useLocale } from "@/lib/preferences";
+import type { Locale } from "@/frontend/shared/lib/locale";
+import { useLocale } from "@/frontend/shared/stores/preferences";
 import en from "./en.json";
 import es from "./es.json";
 

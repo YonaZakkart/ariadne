@@ -1,20 +1,23 @@
 import { NextResponse } from "next/server";
 
-import { replacePath } from "@/db/repos/path.repo";
+import { replacePath } from "@/backend/db/repos/path.repo";
 import {
   findSession,
   updateLocale,
   updateProfile,
-} from "@/db/repos/sessions.repo";
-import { classifyGoal } from "@/domain/goal";
-import { getApiCopy } from "@/i18n/api";
-import { goalRequestSchema, goalResponseSchema } from "@/lib/api-contract";
+} from "@/backend/db/repos/sessions.repo";
 import {
   databaseUnavailable,
   invalidBody,
   sessionRequired,
-} from "@/lib/api-response";
-import { parseSessionId } from "@/lib/session";
+} from "@/backend/server/api-response";
+import { parseSessionId } from "@/backend/server/session";
+import { getApiCopy } from "@/i18n/api";
+import {
+  goalRequestSchema,
+  goalResponseSchema,
+} from "@/shared/contracts/api-contract";
+import { classifyGoal } from "@/shared/domain/goal";
 
 export async function POST(request: Request) {
   const sessionId = parseSessionId(request.headers.get("cookie"));

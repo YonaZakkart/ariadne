@@ -18,17 +18,17 @@ import { google } from "@ai-sdk/google";
 import { groq } from "@ai-sdk/groq";
 import { generateText, Output, streamText } from "ai";
 import { z } from "zod";
-import { promptTokens } from "../src/ai/prompts/shared";
-import { buildTeacherPrompt } from "../src/ai/prompts/teacher";
-import { generateStructured } from "../src/ai/provider";
+import { promptTokens } from "../src/backend/ai/prompts/shared";
+import { buildTeacherPrompt } from "../src/backend/ai/prompts/teacher";
+import { generateStructured } from "../src/backend/ai/provider";
 import {
   sanitizeUnit,
   unitFromWire,
   unitSchema,
   unitWireSchema,
-} from "../src/ai/schemas";
-import { concepts } from "../src/content/concepts";
-import { misconceptions } from "../src/content/misconceptions";
+} from "../src/backend/ai/schemas";
+import { concepts } from "../src/shared/content/concepts";
+import { misconceptions } from "../src/shared/content/misconceptions";
 
 const TEXT_PROMPT = "Responde únicamente con la palabra: hola";
 const STRUCTURED_PROMPT =

@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync as fsExists, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
@@ -141,12 +141,20 @@ function collectSourceFiles(directory: string): string[] {
 describe("token discipline", () => {
   it("does not use literal colors in components or app code", () => {
     const sourceRoot = join(process.cwd(), "src");
+    const frontend = join(sourceRoot, "frontend");
     const files = [
-      ...collectSourceFiles(join(sourceRoot, "components")),
+      ...(fsExists(join(sourceRoot, "components"))
+        ? collectSourceFiles(join(sourceRoot, "components"))
+        : []),
       ...collectSourceFiles(join(sourceRoot, "app")),
+      ...(fsExists(frontend) ? collectSourceFiles(frontend) : []),
     ];
 
+    const allowed = new Set([
+      join(sourceRoot, "frontend", "shared", "lib", "design-tokens.ts"),
+    ]);
     const offenders = files.flatMap((file) => {
+      if (allowed.has(file)) return [];
       const content = readFileSync(file, "utf8");
       const matches = content.match(/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/g);
       return matches ? [{ file, matches }] : [];

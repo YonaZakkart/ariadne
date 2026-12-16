@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { UnitScreen } from "@/components/units/unit-screen";
-import { conceptById } from "@/content/concepts";
+import { UnitScreen } from "@/frontend/_review/units/unit-screen";
+import { conceptById } from "@/shared/content/concepts";
 
 export async function generateMetadata({
   params,

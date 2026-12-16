@@ -1,8 +1,8 @@
 import { generateText } from "ai";
 import { sql } from "drizzle-orm";
-import { getModel, MODELS, type ProviderName } from "@/ai/provider";
-import { getDb } from "@/db/client";
-import { VERSION } from "@/lib/version";
+import { getModel, MODELS, type ProviderName } from "@/backend/ai/provider";
+import { getDb } from "@/backend/db/client";
+import { VERSION } from "@/backend/server/version";
 
 export const dynamic = "force-dynamic";
 

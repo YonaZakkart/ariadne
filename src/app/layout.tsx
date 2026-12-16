@@ -6,12 +6,11 @@ import {
   JetBrains_Mono,
 } from "next/font/google";
 import { cookies } from "next/headers";
-
-import { PreferencesBoot } from "@/components/layout/preferences-boot";
-import { ToastProvider } from "@/components/ui/toast";
+import { ToastProvider } from "@/frontend/components/ui/toast";
+import { PreferencesBoot } from "@/frontend/layout/preferences-boot";
+import { DESIGN_TOKENS } from "@/frontend/shared/lib/design-tokens";
+import { LOCALE_COOKIE, normalizeLocale } from "@/frontend/shared/lib/locale";
 import { I18nProvider } from "@/i18n/provider";
-import { DESIGN_TOKENS } from "@/lib/design-tokens";
-import { LOCALE_COOKIE, normalizeLocale } from "@/lib/locale";
 
 import "./globals.css";
 

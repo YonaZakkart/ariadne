@@ -4,15 +4,18 @@ import {
   createSession,
   deleteSession,
   findSession,
-} from "@/db/repos/sessions.repo";
-import { sessionResponseSchema } from "@/lib/api-contract";
-import { databaseUnavailable, sessionRequired } from "@/lib/api-response";
-import { LOCALE_COOKIE, normalizeLocale } from "@/lib/locale";
+} from "@/backend/db/repos/sessions.repo";
+import {
+  databaseUnavailable,
+  sessionRequired,
+} from "@/backend/server/api-response";
 import {
   clearSessionCookie,
   parseSessionId,
   setSessionCookie,
-} from "@/lib/session";
+} from "@/backend/server/session";
+import { LOCALE_COOKIE, normalizeLocale } from "@/frontend/shared/lib/locale";
+import { sessionResponseSchema } from "@/shared/contracts/api-contract";
 
 export async function POST(request: NextRequest) {
   try {

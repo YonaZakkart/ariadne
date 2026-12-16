@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
-import { LearningLesson } from "@/components/learning/lesson";
-import { progression } from "@/content/progression";
+import { LearningLesson } from "@/frontend/pages/lesson/lesson";
+import { progression } from "@/shared/content/progression";
 export default async function Page({ params }: PageProps<"/lecciones/[slug]">) {
   const { slug } = await params;
   if (!progression.some((l) => l.id === slug)) notFound();
