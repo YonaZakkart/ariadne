@@ -49,7 +49,7 @@
 
 | N.º | Task | Suggested owner | Status |
 | --- | --- | --- | --- |
-| T17 | `17-degradation-limits.md` | Yona / Evelin | Pending |
+| T17 | `17-degradation-limits.md` | Yona / Evelin | In progress |
 | T18 | `18-critic-evaluation-regression.md` | Yona | Pending |
 | T19 | `19-video-writeup-delivery.md` | Anyone | Pending |
 
