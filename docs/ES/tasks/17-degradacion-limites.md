@@ -70,3 +70,18 @@ caídos. La tarea completa sigue abierta. El build continúa bloqueado por
 `Operation not permitted` al abrir el puerto de Turbopack.
 
 Evidencia y comandos reproducibles: `docs/tasks/17-degradation-limits.md`.
+
+## Verificación comunicada por el usuario
+
+Tras el merge de PR #38, el usuario indicó que la comprobación en Neon no dio
+error. El endpoint local `/api/health?probe=0` devolvió `db: ok` con 463 ms;
+`groq` y `gemini` aparecieron como `skipped`, esperado al desactivar sus pruebas.
+Esto acredita la conexión local, no la disponibilidad de los modelos ni un
+build o despliegue correcto. Después, el agente ejecutó `pnpm build` con éxito en la rama T18: compilación
+Turbopack, TypeScript y 24 páginas estáticas. El bloqueo anterior quedó resuelto.
+
+Para cerrar T17 faltan: cola local e indicador frontend, clave propia
+(frontend y backend), ensayos integrados de las cuatro degradaciones, transporte
+Neon real para las reservas de cuota y verificación del despliegue de producción.
+T18 puede avanzar con el evaluador del Critic; sus diez ejecuciones integradas
+quedan pendientes de la integración de T17.
