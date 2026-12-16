@@ -1,31 +1,31 @@
 import { NextResponse } from "next/server";
 
-import { buildCriticPrompt } from "@/ai/prompts/critic";
-import { generateStructured } from "@/ai/provider";
-import { criticVerdictSchema } from "@/ai/schemas";
-import { misconceptionById } from "@/content/misconceptions";
-import { commitAttempt } from "@/db/repos/attempts.repo";
-import { listMastery, toDomainMastery } from "@/db/repos/mastery.repo";
-import { listPathItems } from "@/db/repos/path.repo";
-import { findSession } from "@/db/repos/sessions.repo";
-import type { MasteryStatus } from "@/domain/types";
-import { getApiCopy } from "@/i18n/api";
-import { budgetFor, recordAiCall } from "@/lib/ai-budget";
-import {
-  API_ERROR_CODES,
-  attemptRequestSchema,
-  attemptResponseSchema,
-} from "@/lib/api-contract";
+import { buildCriticPrompt } from "@/backend/ai/prompts/critic";
+import { generateStructured } from "@/backend/ai/provider";
+import { criticVerdictSchema } from "@/backend/ai/schemas";
+import { commitAttempt } from "@/backend/db/repos/attempts.repo";
+import { listMastery, toDomainMastery } from "@/backend/db/repos/mastery.repo";
+import { listPathItems } from "@/backend/db/repos/path.repo";
+import { findSession } from "@/backend/db/repos/sessions.repo";
+import { budgetFor, recordAiCall } from "@/backend/server/ai-budget";
 import {
   apiError,
   databaseUnavailable,
   invalidBody,
   sessionRequired,
-} from "@/lib/api-response";
-import { evaluateAttempt } from "@/lib/attempt";
-import { normalizeLocale } from "@/lib/locale";
-import { parseSessionId } from "@/lib/session";
-import { findConcept, limitMessage } from "@/lib/unit";
+} from "@/backend/server/api-response";
+import { evaluateAttempt } from "@/backend/server/attempt";
+import { parseSessionId } from "@/backend/server/session";
+import { findConcept, limitMessage } from "@/backend/server/unit";
+import { normalizeLocale } from "@/frontend/shared/lib/locale";
+import { getApiCopy } from "@/i18n/api";
+import { misconceptionById } from "@/shared/content/misconceptions";
+import {
+  API_ERROR_CODES,
+  attemptRequestSchema,
+  attemptResponseSchema,
+} from "@/shared/contracts/api-contract";
+import type { MasteryStatus } from "@/shared/domain/types";
 
 export async function POST(request: Request) {
   const sessionId = parseSessionId(request.headers.get("cookie"));

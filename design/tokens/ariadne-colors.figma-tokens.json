@@ -1,0 +1,640 @@
+{
+  "ariadne": {
+    "dark": {
+      "color": {
+        "surface": {
+          "value": "#0e1020",
+          "type": "color"
+        },
+        "on-surface": {
+          "value": "#f2f0e9",
+          "type": "color"
+        },
+        "on-surface-variant": {
+          "value": "#b9b7c6",
+          "type": "color"
+        },
+        "on-surface-muted": {
+          "value": "#8c8a9e",
+          "type": "color"
+        },
+        "surface-sidebar": {
+          "value": "#121426",
+          "type": "color"
+        },
+        "surface-card": {
+          "value": "#171a2e",
+          "type": "color"
+        },
+        "surface-elevated": {
+          "value": "#1e2238",
+          "type": "color"
+        },
+        "surface-code": {
+          "value": "#0a0c18",
+          "type": "color"
+        },
+        "on-code": {
+          "value": "#f2f0e9",
+          "type": "color"
+        },
+        "on-code-variant": {
+          "value": "#b9b7c6",
+          "type": "color"
+        },
+        "outline": {
+          "value": "#2a2e47",
+          "type": "color"
+        },
+        "outline-strong": {
+          "value": "#3a3f5e",
+          "type": "color"
+        },
+        "scrim": {
+          "value": "#06080e",
+          "type": "color"
+        },
+        "primary": {
+          "value": "#e0b45c",
+          "type": "color"
+        },
+        "on-primary": {
+          "value": "#191405",
+          "type": "color"
+        },
+        "primary-hover": {
+          "value": "#f0c978",
+          "type": "color"
+        },
+        "on-primary-hover": {
+          "value": "#191405",
+          "type": "color"
+        },
+        "primary-container": {
+          "value": "#2a2212",
+          "type": "color"
+        },
+        "on-primary-container": {
+          "value": "#f3d089",
+          "type": "color"
+        },
+        "success": {
+          "value": "#4ade80",
+          "type": "color"
+        },
+        "on-success": {
+          "value": "#0b0e14",
+          "type": "color"
+        },
+        "success-container": {
+          "value": "#10241a",
+          "type": "color"
+        },
+        "on-success-container": {
+          "value": "#86efac",
+          "type": "color"
+        },
+        "error": {
+          "value": "#f87171",
+          "type": "color"
+        },
+        "on-error": {
+          "value": "#0b0e14",
+          "type": "color"
+        },
+        "error-container": {
+          "value": "#2a1418",
+          "type": "color"
+        },
+        "on-error-container": {
+          "value": "#fca5a5",
+          "type": "color"
+        },
+        "code-keyword": {
+          "value": "#e0b45c",
+          "type": "color"
+        },
+        "code-string": {
+          "value": "#86efac",
+          "type": "color"
+        },
+        "code-number": {
+          "value": "#f3d089",
+          "type": "color"
+        },
+        "code-comment": {
+          "value": "#8c8a9e",
+          "type": "color"
+        },
+        "code-builtin": {
+          "value": "#86efac",
+          "type": "color"
+        },
+        "map-locked": {
+          "value": "#8c8a9e",
+          "type": "color"
+        },
+        "on-map-locked": {
+          "value": "#0b0e14",
+          "type": "color"
+        },
+        "map-locked-container": {
+          "value": "#1a1d2e",
+          "type": "color"
+        },
+        "on-map-locked-container": {
+          "value": "#c9c7d6",
+          "type": "color"
+        },
+        "map-available": {
+          "value": "#7fb4e8",
+          "type": "color"
+        },
+        "on-map-available": {
+          "value": "#0b0e14",
+          "type": "color"
+        },
+        "map-available-container": {
+          "value": "#12202e",
+          "type": "color"
+        },
+        "on-map-available-container": {
+          "value": "#a9d4f5",
+          "type": "color"
+        },
+        "map-in-progress": {
+          "value": "#e0b45c",
+          "type": "color"
+        },
+        "on-map-in-progress": {
+          "value": "#191405",
+          "type": "color"
+        },
+        "map-in-progress-container": {
+          "value": "#2a2212",
+          "type": "color"
+        },
+        "on-map-in-progress-container": {
+          "value": "#f3d089",
+          "type": "color"
+        },
+        "map-review": {
+          "value": "#e0a0a0",
+          "type": "color"
+        },
+        "on-map-review": {
+          "value": "#191405",
+          "type": "color"
+        },
+        "map-review-container": {
+          "value": "#2a171c",
+          "type": "color"
+        },
+        "on-map-review-container": {
+          "value": "#f7c4c4",
+          "type": "color"
+        },
+        "map-mastered": {
+          "value": "#7ed9a4",
+          "type": "color"
+        },
+        "on-map-mastered": {
+          "value": "#0b0e14",
+          "type": "color"
+        },
+        "map-mastered-container": {
+          "value": "#10241a",
+          "type": "color"
+        },
+        "on-map-mastered-container": {
+          "value": "#a7ebc4",
+          "type": "color"
+        }
+      }
+    },
+    "light": {
+      "color": {
+        "surface": {
+          "value": "#faf7f0",
+          "type": "color"
+        },
+        "on-surface": {
+          "value": "#1f2933",
+          "type": "color"
+        },
+        "on-surface-variant": {
+          "value": "#3f4a56",
+          "type": "color"
+        },
+        "on-surface-muted": {
+          "value": "#56616d",
+          "type": "color"
+        },
+        "surface-sidebar": {
+          "value": "#f5f0e6",
+          "type": "color"
+        },
+        "surface-card": {
+          "value": "#fffdf8",
+          "type": "color"
+        },
+        "surface-elevated": {
+          "value": "#f2ede1",
+          "type": "color"
+        },
+        "surface-code": {
+          "value": "#f1ece0",
+          "type": "color"
+        },
+        "on-code": {
+          "value": "#1f2933",
+          "type": "color"
+        },
+        "on-code-variant": {
+          "value": "#3f4a56",
+          "type": "color"
+        },
+        "outline": {
+          "value": "#d9d1c2",
+          "type": "color"
+        },
+        "outline-strong": {
+          "value": "#bfb5a3",
+          "type": "color"
+        },
+        "scrim": {
+          "value": "#06080e",
+          "type": "color"
+        },
+        "primary": {
+          "value": "#8a5a12",
+          "type": "color"
+        },
+        "on-primary": {
+          "value": "#fff9ec",
+          "type": "color"
+        },
+        "primary-hover": {
+          "value": "#6d4509",
+          "type": "color"
+        },
+        "on-primary-hover": {
+          "value": "#fff9ec",
+          "type": "color"
+        },
+        "primary-container": {
+          "value": "#f4e4c4",
+          "type": "color"
+        },
+        "on-primary-container": {
+          "value": "#55380a",
+          "type": "color"
+        },
+        "success": {
+          "value": "#15803d",
+          "type": "color"
+        },
+        "on-success": {
+          "value": "#ffffff",
+          "type": "color"
+        },
+        "success-container": {
+          "value": "#e3f5e8",
+          "type": "color"
+        },
+        "on-success-container": {
+          "value": "#166534",
+          "type": "color"
+        },
+        "error": {
+          "value": "#b91c1c",
+          "type": "color"
+        },
+        "on-error": {
+          "value": "#ffffff",
+          "type": "color"
+        },
+        "error-container": {
+          "value": "#fbe7e7",
+          "type": "color"
+        },
+        "on-error-container": {
+          "value": "#991b1b",
+          "type": "color"
+        },
+        "code-keyword": {
+          "value": "#8a5a12",
+          "type": "color"
+        },
+        "code-string": {
+          "value": "#166534",
+          "type": "color"
+        },
+        "code-number": {
+          "value": "#6d4509",
+          "type": "color"
+        },
+        "code-comment": {
+          "value": "#56616d",
+          "type": "color"
+        },
+        "code-builtin": {
+          "value": "#166534",
+          "type": "color"
+        },
+        "map-locked": {
+          "value": "#6b665d",
+          "type": "color"
+        },
+        "on-map-locked": {
+          "value": "#faf7f0",
+          "type": "color"
+        },
+        "map-locked-container": {
+          "value": "#f2ede1",
+          "type": "color"
+        },
+        "on-map-locked-container": {
+          "value": "#3f3b35",
+          "type": "color"
+        },
+        "map-available": {
+          "value": "#1d4ed8",
+          "type": "color"
+        },
+        "on-map-available": {
+          "value": "#ffffff",
+          "type": "color"
+        },
+        "map-available-container": {
+          "value": "#e6eefb",
+          "type": "color"
+        },
+        "on-map-available-container": {
+          "value": "#1e3a8a",
+          "type": "color"
+        },
+        "map-in-progress": {
+          "value": "#8a5a12",
+          "type": "color"
+        },
+        "on-map-in-progress": {
+          "value": "#fff9ec",
+          "type": "color"
+        },
+        "map-in-progress-container": {
+          "value": "#f4e4c4",
+          "type": "color"
+        },
+        "on-map-in-progress-container": {
+          "value": "#55380a",
+          "type": "color"
+        },
+        "map-review": {
+          "value": "#9f1239",
+          "type": "color"
+        },
+        "on-map-review": {
+          "value": "#ffffff",
+          "type": "color"
+        },
+        "map-review-container": {
+          "value": "#fbe7ea",
+          "type": "color"
+        },
+        "on-map-review-container": {
+          "value": "#881337",
+          "type": "color"
+        },
+        "map-mastered": {
+          "value": "#166534",
+          "type": "color"
+        },
+        "on-map-mastered": {
+          "value": "#ffffff",
+          "type": "color"
+        },
+        "map-mastered-container": {
+          "value": "#e3f5e8",
+          "type": "color"
+        },
+        "on-map-mastered-container": {
+          "value": "#166534",
+          "type": "color"
+        }
+      }
+    },
+    "reading": {
+      "color": {
+        "surface": {
+          "value": "#faf7f0",
+          "type": "color"
+        },
+        "on-surface": {
+          "value": "#1f2933",
+          "type": "color"
+        },
+        "on-surface-variant": {
+          "value": "#3f4a56",
+          "type": "color"
+        },
+        "on-surface-muted": {
+          "value": "#56616d",
+          "type": "color"
+        },
+        "surface-sidebar": {
+          "value": "#f5f0e6",
+          "type": "color"
+        },
+        "surface-card": {
+          "value": "#fffdf8",
+          "type": "color"
+        },
+        "surface-elevated": {
+          "value": "#f2ede1",
+          "type": "color"
+        },
+        "surface-code": {
+          "value": "#f1ece0",
+          "type": "color"
+        },
+        "on-code": {
+          "value": "#1f2933",
+          "type": "color"
+        },
+        "on-code-variant": {
+          "value": "#3f4a56",
+          "type": "color"
+        },
+        "outline": {
+          "value": "#d9d1c2",
+          "type": "color"
+        },
+        "outline-strong": {
+          "value": "#bfb5a3",
+          "type": "color"
+        },
+        "scrim": {
+          "value": "#06080e",
+          "type": "color"
+        },
+        "primary": {
+          "value": "#8a5a12",
+          "type": "color"
+        },
+        "on-primary": {
+          "value": "#fff9ec",
+          "type": "color"
+        },
+        "primary-hover": {
+          "value": "#6d4509",
+          "type": "color"
+        },
+        "on-primary-hover": {
+          "value": "#fff9ec",
+          "type": "color"
+        },
+        "primary-container": {
+          "value": "#f4e4c4",
+          "type": "color"
+        },
+        "on-primary-container": {
+          "value": "#55380a",
+          "type": "color"
+        },
+        "success": {
+          "value": "#15803d",
+          "type": "color"
+        },
+        "on-success": {
+          "value": "#ffffff",
+          "type": "color"
+        },
+        "success-container": {
+          "value": "#e3f5e8",
+          "type": "color"
+        },
+        "on-success-container": {
+          "value": "#166534",
+          "type": "color"
+        },
+        "error": {
+          "value": "#b91c1c",
+          "type": "color"
+        },
+        "on-error": {
+          "value": "#ffffff",
+          "type": "color"
+        },
+        "error-container": {
+          "value": "#fbe7e7",
+          "type": "color"
+        },
+        "on-error-container": {
+          "value": "#991b1b",
+          "type": "color"
+        },
+        "code-keyword": {
+          "value": "#8a5a12",
+          "type": "color"
+        },
+        "code-string": {
+          "value": "#166534",
+          "type": "color"
+        },
+        "code-number": {
+          "value": "#6d4509",
+          "type": "color"
+        },
+        "code-comment": {
+          "value": "#56616d",
+          "type": "color"
+        },
+        "code-builtin": {
+          "value": "#166534",
+          "type": "color"
+        },
+        "map-locked": {
+          "value": "#6b665d",
+          "type": "color"
+        },
+        "on-map-locked": {
+          "value": "#faf7f0",
+          "type": "color"
+        },
+        "map-locked-container": {
+          "value": "#f2ede1",
+          "type": "color"
+        },
+        "on-map-locked-container": {
+          "value": "#3f3b35",
+          "type": "color"
+        },
+        "map-available": {
+          "value": "#1d4ed8",
+          "type": "color"
+        },
+        "on-map-available": {
+          "value": "#ffffff",
+          "type": "color"
+        },
+        "map-available-container": {
+          "value": "#e6eefb",
+          "type": "color"
+        },
+        "on-map-available-container": {
+          "value": "#1e3a8a",
+          "type": "color"
+        },
+        "map-in-progress": {
+          "value": "#8a5a12",
+          "type": "color"
+        },
+        "on-map-in-progress": {
+          "value": "#fff9ec",
+          "type": "color"
+        },
+        "map-in-progress-container": {
+          "value": "#f4e4c4",
+          "type": "color"
+        },
+        "on-map-in-progress-container": {
+          "value": "#55380a",
+          "type": "color"
+        },
+        "map-review": {
+          "value": "#9f1239",
+          "type": "color"
+        },
+        "on-map-review": {
+          "value": "#ffffff",
+          "type": "color"
+        },
+        "map-review-container": {
+          "value": "#fbe7ea",
+          "type": "color"
+        },
+        "on-map-review-container": {
+          "value": "#881337",
+          "type": "color"
+        },
+        "map-mastered": {
+          "value": "#166534",
+          "type": "color"
+        },
+        "on-map-mastered": {
+          "value": "#ffffff",
+          "type": "color"
+        },
+        "map-mastered-container": {
+          "value": "#e3f5e8",
+          "type": "color"
+        },
+        "on-map-mastered-container": {
+          "value": "#166534",
+          "type": "color"
+        }
+      }
+    }
+  }
+}

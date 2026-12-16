@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { DESIGN_TOKENS } from "@/lib/design-tokens";
+import { DESIGN_TOKENS } from "@/frontend/shared/lib/design-tokens";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {

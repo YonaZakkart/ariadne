@@ -1,20 +1,24 @@
-import { buildLessonPrompt } from "@/ai/prompts/teacher";
-import { streamLesson } from "@/ai/provider";
-import { findCachedUnit } from "@/content/lessons-cache";
-import type { Concept } from "@/content/types";
-import { getMastery } from "@/db/repos/mastery.repo";
-import { findSession } from "@/db/repos/sessions.repo";
+import { buildLessonPrompt } from "@/backend/ai/prompts/teacher";
+import { streamLesson } from "@/backend/ai/provider";
+import { getMastery } from "@/backend/db/repos/mastery.repo";
+import { findSession } from "@/backend/db/repos/sessions.repo";
+import { budgetFor, recordAiCall } from "@/backend/server/ai-budget";
+import { apiError, invalidBody } from "@/backend/server/api-response";
+import { parseSessionId } from "@/backend/server/session";
+import {
+  findConcept,
+  learnerContext,
+  staticLesson,
+} from "@/backend/server/unit";
+import { type Locale, normalizeLocale } from "@/frontend/shared/lib/locale";
 import { getApiCopy } from "@/i18n/api";
-import { budgetFor, recordAiCall } from "@/lib/ai-budget";
+import { findCachedUnit } from "@/shared/content/lessons-cache";
+import type { Concept } from "@/shared/content/types";
 import {
   API_ERROR_CODES,
   type ContentSource,
   unitLessonRequestSchema,
-} from "@/lib/api-contract";
-import { apiError, invalidBody } from "@/lib/api-response";
-import { type Locale, normalizeLocale } from "@/lib/locale";
-import { parseSessionId } from "@/lib/session";
-import { findConcept, learnerContext, staticLesson } from "@/lib/unit";
+} from "@/shared/contracts/api-contract";
 
 const HEADERS = {
   "Content-Type": "text/plain; charset=utf-8",

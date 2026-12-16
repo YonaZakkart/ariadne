@@ -1,4 +1,4 @@
-import { LearningDiagnostic } from "@/components/learning/diagnostic";
+import { LearningDiagnostic } from "@/frontend/pages/diagnostic/diagnostic";
 export default function Page() {
   return <LearningDiagnostic />;
 }

@@ -1,5 +1,5 @@
-import { AppShell } from "@/components/layout/app-shell";
-import { ComponentGallery } from "@/components/ui/component-gallery";
+import { ComponentGallery } from "@/frontend/components/ui/component-gallery";
+import { AppShell } from "@/frontend/layout/app-shell";
 
 export default function ComponentGalleryPage() {
   return (

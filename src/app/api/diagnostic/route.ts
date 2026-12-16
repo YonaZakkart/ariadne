@@ -1,28 +1,27 @@
 import { NextResponse } from "next/server";
-
-import { getDiagnosticBank } from "@/content/diagnostic";
 import {
   findSession,
   updateDiagnostic,
   updateProfile,
-} from "@/db/repos/sessions.repo";
-import type { DiagnosticState } from "@/db/schema";
-import { nextAdaptiveQuestion } from "@/domain/diagnostic";
-import {
-  API_ERROR_CODES,
-  diagnosticRequestSchema,
-  diagnosticResponseSchema,
-} from "@/lib/api-contract";
-import { toDiagnosticItem } from "@/lib/api-mappers";
+} from "@/backend/db/repos/sessions.repo";
+import type { DiagnosticState } from "@/backend/db/schema";
 import {
   apiError,
   databaseUnavailable,
   internalError,
   invalidBody,
   sessionRequired,
-} from "@/lib/api-response";
-import { buildDiagnosticProfile } from "@/lib/diagnostic-api";
-import { parseSessionId } from "@/lib/session";
+} from "@/backend/server/api-response";
+import { buildDiagnosticProfile } from "@/backend/server/diagnostic-api";
+import { parseSessionId } from "@/backend/server/session";
+import { toDiagnosticItem } from "@/frontend/services/api/mappers";
+import { getDiagnosticBank } from "@/shared/content/diagnostic";
+import {
+  API_ERROR_CODES,
+  diagnosticRequestSchema,
+  diagnosticResponseSchema,
+} from "@/shared/contracts/api-contract";
+import { nextAdaptiveQuestion } from "@/shared/domain/diagnostic";
 
 export async function POST(request: Request) {
   const sessionId = parseSessionId(request.headers.get("cookie"));

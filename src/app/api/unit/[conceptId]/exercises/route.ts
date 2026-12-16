@@ -1,41 +1,41 @@
 import { NextResponse } from "next/server";
 
-import { buildTeacherPrompt } from "@/ai/prompts/teacher";
-import { generateStructured } from "@/ai/provider";
+import { buildTeacherPrompt } from "@/backend/ai/prompts/teacher";
+import { generateStructured } from "@/backend/ai/provider";
 import {
   type Exercise,
   sanitizeUnit,
   unitFromWire,
   unitSchema,
   unitWireSchema,
-} from "@/ai/schemas";
-import { findCachedUnit } from "@/content/lessons-cache";
-import { allowedMisconceptionsFor } from "@/content/misconceptions";
-import { getMastery } from "@/db/repos/mastery.repo";
-import { findSession } from "@/db/repos/sessions.repo";
-import { saveUnit } from "@/db/repos/units.repo";
-import type { UnitSource } from "@/db/schema";
-import { getApiCopy } from "@/i18n/api";
-import { budgetFor, recordAiCall } from "@/lib/ai-budget";
-import {
-  API_ERROR_CODES,
-  unitExercisesRequestSchema,
-  unitExercisesResponseSchema,
-} from "@/lib/api-contract";
+} from "@/backend/ai/schemas";
+import { getMastery } from "@/backend/db/repos/mastery.repo";
+import { findSession } from "@/backend/db/repos/sessions.repo";
+import { saveUnit } from "@/backend/db/repos/units.repo";
+import type { UnitSource } from "@/backend/db/schema";
+import { budgetFor, recordAiCall } from "@/backend/server/ai-budget";
 import {
   apiError,
   databaseUnavailable,
   invalidBody,
   sessionRequired,
-} from "@/lib/api-response";
-import { normalizeLocale } from "@/lib/locale";
-import { parseSessionId } from "@/lib/session";
+} from "@/backend/server/api-response";
+import { parseSessionId } from "@/backend/server/session";
 import {
   findConcept,
   learnerContext,
   limitMessage,
   toPublicExercise,
-} from "@/lib/unit";
+} from "@/backend/server/unit";
+import { normalizeLocale } from "@/frontend/shared/lib/locale";
+import { getApiCopy } from "@/i18n/api";
+import { findCachedUnit } from "@/shared/content/lessons-cache";
+import { allowedMisconceptionsFor } from "@/shared/content/misconceptions";
+import {
+  API_ERROR_CODES,
+  unitExercisesRequestSchema,
+  unitExercisesResponseSchema,
+} from "@/shared/contracts/api-contract";
 
 export async function POST(
   request: Request,

@@ -1,0 +1,173 @@
+/* Ariadne color tokens - exported from src/app/globals.css
+ * Source of truth: src/app/globals.css
+ * Modes:
+ *  - dark (default): :root / @theme
+ *  - light: [data-theme="light"]
+ *  - reading: .reading-mode
+ */
+
+:root {
+  /* dark (default) */
+  --color-surface: #0e1020;
+  --color-on-surface: #f2f0e9;
+  --color-on-surface-variant: #b9b7c6;
+  --color-on-surface-muted: #8c8a9e;
+  --color-surface-sidebar: #121426;
+  --color-surface-card: #171a2e;
+  --color-surface-elevated: #1e2238;
+  --color-surface-code: #0a0c18;
+  --color-on-code: #f2f0e9;
+  --color-on-code-variant: #b9b7c6;
+  --color-outline: #2a2e47;
+  --color-outline-strong: #3a3f5e;
+  --color-scrim: #06080e;
+  --color-primary: #e0b45c;
+  --color-on-primary: #191405;
+  --color-primary-hover: #f0c978;
+  --color-on-primary-hover: #191405;
+  --color-primary-container: #2a2212;
+  --color-on-primary-container: #f3d089;
+  --color-success: #4ade80;
+  --color-on-success: #0b0e14;
+  --color-success-container: #10241a;
+  --color-on-success-container: #86efac;
+  --color-error: #f87171;
+  --color-on-error: #0b0e14;
+  --color-error-container: #2a1418;
+  --color-on-error-container: #fca5a5;
+  --color-code-keyword: #e0b45c;
+  --color-code-string: #86efac;
+  --color-code-number: #f3d089;
+  --color-code-comment: #8c8a9e;
+  --color-code-builtin: #86efac;
+  --color-map-locked: #8c8a9e;
+  --color-on-map-locked: #0b0e14;
+  --color-map-locked-container: #1a1d2e;
+  --color-on-map-locked-container: #c9c7d6;
+  --color-map-available: #7fb4e8;
+  --color-on-map-available: #0b0e14;
+  --color-map-available-container: #12202e;
+  --color-on-map-available-container: #a9d4f5;
+  --color-map-in-progress: #e0b45c;
+  --color-on-map-in-progress: #191405;
+  --color-map-in-progress-container: #2a2212;
+  --color-on-map-in-progress-container: #f3d089;
+  --color-map-review: #e0a0a0;
+  --color-on-map-review: #191405;
+  --color-map-review-container: #2a171c;
+  --color-on-map-review-container: #f7c4c4;
+  --color-map-mastered: #7ed9a4;
+  --color-on-map-mastered: #0b0e14;
+  --color-map-mastered-container: #10241a;
+  --color-on-map-mastered-container: #a7ebc4;
+}
+
+[data-theme="light"] {
+  --color-surface: #faf7f0;
+  --color-on-surface: #1f2933;
+  --color-on-surface-variant: #3f4a56;
+  --color-on-surface-muted: #56616d;
+  --color-surface-sidebar: #f5f0e6;
+  --color-surface-card: #fffdf8;
+  --color-surface-elevated: #f2ede1;
+  --color-surface-code: #f1ece0;
+  --color-on-code: #1f2933;
+  --color-on-code-variant: #3f4a56;
+  --color-outline: #d9d1c2;
+  --color-outline-strong: #bfb5a3;
+  --color-scrim: #06080e;
+  --color-primary: #8a5a12;
+  --color-on-primary: #fff9ec;
+  --color-primary-hover: #6d4509;
+  --color-on-primary-hover: #fff9ec;
+  --color-primary-container: #f4e4c4;
+  --color-on-primary-container: #55380a;
+  --color-success: #15803d;
+  --color-on-success: #ffffff;
+  --color-success-container: #e3f5e8;
+  --color-on-success-container: #166534;
+  --color-error: #b91c1c;
+  --color-on-error: #ffffff;
+  --color-error-container: #fbe7e7;
+  --color-on-error-container: #991b1b;
+  --color-code-keyword: #8a5a12;
+  --color-code-string: #166534;
+  --color-code-number: #6d4509;
+  --color-code-comment: #56616d;
+  --color-code-builtin: #166534;
+  --color-map-locked: #6b665d;
+  --color-on-map-locked: #faf7f0;
+  --color-map-locked-container: #f2ede1;
+  --color-on-map-locked-container: #3f3b35;
+  --color-map-available: #1d4ed8;
+  --color-on-map-available: #ffffff;
+  --color-map-available-container: #e6eefb;
+  --color-on-map-available-container: #1e3a8a;
+  --color-map-in-progress: #8a5a12;
+  --color-on-map-in-progress: #fff9ec;
+  --color-map-in-progress-container: #f4e4c4;
+  --color-on-map-in-progress-container: #55380a;
+  --color-map-review: #9f1239;
+  --color-on-map-review: #ffffff;
+  --color-map-review-container: #fbe7ea;
+  --color-on-map-review-container: #881337;
+  --color-map-mastered: #166534;
+  --color-on-map-mastered: #ffffff;
+  --color-map-mastered-container: #e3f5e8;
+  --color-on-map-mastered-container: #166534;
+}
+
+.reading-mode {
+  --color-surface: #faf7f0;
+  --color-on-surface: #1f2933;
+  --color-on-surface-variant: #3f4a56;
+  --color-on-surface-muted: #56616d;
+  --color-surface-sidebar: #f5f0e6;
+  --color-surface-card: #fffdf8;
+  --color-surface-elevated: #f2ede1;
+  --color-surface-code: #f1ece0;
+  --color-on-code: #1f2933;
+  --color-on-code-variant: #3f4a56;
+  --color-outline: #d9d1c2;
+  --color-outline-strong: #bfb5a3;
+  --color-scrim: #06080e;
+  --color-primary: #8a5a12;
+  --color-on-primary: #fff9ec;
+  --color-primary-hover: #6d4509;
+  --color-on-primary-hover: #fff9ec;
+  --color-primary-container: #f4e4c4;
+  --color-on-primary-container: #55380a;
+  --color-success: #15803d;
+  --color-on-success: #ffffff;
+  --color-success-container: #e3f5e8;
+  --color-on-success-container: #166534;
+  --color-error: #b91c1c;
+  --color-on-error: #ffffff;
+  --color-error-container: #fbe7e7;
+  --color-on-error-container: #991b1b;
+  --color-code-keyword: #8a5a12;
+  --color-code-string: #166534;
+  --color-code-number: #6d4509;
+  --color-code-comment: #56616d;
+  --color-code-builtin: #166534;
+  --color-map-locked: #6b665d;
+  --color-on-map-locked: #faf7f0;
+  --color-map-locked-container: #f2ede1;
+  --color-on-map-locked-container: #3f3b35;
+  --color-map-available: #1d4ed8;
+  --color-on-map-available: #ffffff;
+  --color-map-available-container: #e6eefb;
+  --color-on-map-available-container: #1e3a8a;
+  --color-map-in-progress: #8a5a12;
+  --color-on-map-in-progress: #fff9ec;
+  --color-map-in-progress-container: #f4e4c4;
+  --color-on-map-in-progress-container: #55380a;
+  --color-map-review: #9f1239;
+  --color-on-map-review: #ffffff;
+  --color-map-review-container: #fbe7ea;
+  --color-on-map-review-container: #881337;
+  --color-map-mastered: #166534;
+  --color-on-map-mastered: #ffffff;
+  --color-map-mastered-container: #e3f5e8;
+  --color-on-map-mastered-container: #166534;
+}

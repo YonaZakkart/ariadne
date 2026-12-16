@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import { getRequestConfig } from "next-intl/server";
 
-import { LOCALE_COOKIE, normalizeLocale } from "@/lib/locale";
+import { LOCALE_COOKIE, normalizeLocale } from "@/frontend/shared/lib/locale";
 
 export default getRequestConfig(async () => {
   const cookieStore = await cookies();

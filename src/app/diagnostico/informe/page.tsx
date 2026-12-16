@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
-import { DiagnosticReport } from "@/components/diagnostic/diagnostic-report";
-import { AppShell } from "@/components/layout/app-shell";
+import { DiagnosticReport } from "@/frontend/_review/diagnostic/diagnostic-report";
+import { AppShell } from "@/frontend/layout/app-shell";
 
 export const metadata: Metadata = {
   title: "Informe Diagnóstico",

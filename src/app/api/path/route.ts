@@ -1,31 +1,30 @@
 import { NextResponse } from "next/server";
-
-import { concepts } from "@/content/concepts";
-import { listMastery } from "@/db/repos/mastery.repo";
+import { listMastery } from "@/backend/db/repos/mastery.repo";
 import {
   activatePathItem,
   listPathItems,
   reorderPath,
   replacePath,
   updatePathItem,
-} from "@/db/repos/path.repo";
-import { findSession } from "@/db/repos/sessions.repo";
-import { derivePath } from "@/domain/path";
-import { fillTemplate, getApiCopy } from "@/i18n/api";
-import {
-  API_ERROR_CODES,
-  pathPatchRequestSchema,
-  pathPatchResponseSchema,
-  pathResponseSchema,
-} from "@/lib/api-contract";
-import { toApiPathItem } from "@/lib/api-mappers";
+} from "@/backend/db/repos/path.repo";
+import { findSession } from "@/backend/db/repos/sessions.repo";
 import {
   apiError,
   databaseUnavailable,
   invalidBody,
   sessionRequired,
-} from "@/lib/api-response";
-import { parseSessionId } from "@/lib/session";
+} from "@/backend/server/api-response";
+import { parseSessionId } from "@/backend/server/session";
+import { toApiPathItem } from "@/frontend/services/api/mappers";
+import { fillTemplate, getApiCopy } from "@/i18n/api";
+import { concepts } from "@/shared/content/concepts";
+import {
+  API_ERROR_CODES,
+  pathPatchRequestSchema,
+  pathPatchResponseSchema,
+  pathResponseSchema,
+} from "@/shared/contracts/api-contract";
+import { derivePath } from "@/shared/domain/path";
 
 function localeOf(session: { locale: string }): "es" | "en" {
   return session.locale === "en" ? "en" : "es";
