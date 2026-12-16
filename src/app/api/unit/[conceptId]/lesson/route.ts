@@ -1,8 +1,8 @@
 import { buildLessonPrompt } from "@/backend/ai/prompts/teacher";
 import { streamLesson } from "@/backend/ai/provider";
+import { reserveAiCall } from "@/backend/db/repos/ai-budget.repo";
 import { getMastery } from "@/backend/db/repos/mastery.repo";
 import { findSession } from "@/backend/db/repos/sessions.repo";
-import { budgetFor, recordAiCall } from "@/backend/server/ai-budget";
 import { apiError, invalidBody } from "@/backend/server/api-response";
 import { parseSessionId } from "@/backend/server/session";
 import {
@@ -48,7 +48,10 @@ function savedLesson(
     : textResponse(staticLesson(concept, locale), "static", extra);
 }
 
-function toReadable(chunks: AsyncIterable<string>): ReadableStream<Uint8Array> {
+function toReadable(
+  chunks: AsyncIterable<string>,
+  fallback: string,
+): ReadableStream<Uint8Array> {
   const encoder = new TextEncoder();
   return new ReadableStream({
     async start(controller) {
@@ -56,8 +59,9 @@ function toReadable(chunks: AsyncIterable<string>): ReadableStream<Uint8Array> {
         for await (const chunk of chunks) {
           controller.enqueue(encoder.encode(chunk));
         }
-      } catch (error) {
-        console.error("[api/unit/lesson] stream interrupted", error);
+      } catch {
+        console.error("[api/unit/lesson] stream interrupted");
+        controller.enqueue(encoder.encode(`\n\n${fallback}`));
       } finally {
         controller.close();
       }
@@ -96,15 +100,16 @@ export async function POST(
     ? await Promise.all([
         findSession(sessionId),
         getMastery(sessionId, concept.id),
-      ]).catch((error: unknown) => {
-        console.error("[api/unit/lesson] session lookup failed", error);
+      ]).catch(() => {
+        console.error("[api/unit/lesson] session lookup failed");
         return [null, null] as const;
       })
     : [null, null];
   const locale = normalizeLocale(body.locale ?? session?.locale);
   if (!session || !sessionId) return savedLesson(concept, locale);
 
-  const budget = budgetFor(session);
+  const budget = await reserveAiCall(sessionId).catch(() => null);
+  if (!budget) return savedLesson(concept, locale);
   if (!budget.allowed) {
     return savedLesson(concept, locale, { "X-AI-Limit": budget.reason });
   }
@@ -118,12 +123,7 @@ export async function POST(
     recentMisconceptions: mastery?.unresolvedMisconceptions ?? [],
   });
 
-  const [result] = await Promise.all([
-    streamLesson(prompt),
-    recordAiCall(sessionId).catch((error: unknown) => {
-      console.error("[api/unit/lesson] could not count the call", error);
-    }),
-  ]);
+  const result = await streamLesson(prompt);
 
   if (!result.ok) {
     console.warn(
@@ -133,7 +133,11 @@ export async function POST(
   }
 
   return textResponse(
-    toReadable(result.value.textStream),
+    toReadable(
+      result.value.textStream,
+      findCachedUnit(concept.id, locale)?.explanation ??
+        staticLesson(concept, locale),
+    ),
     result.value.provider,
   );
 }

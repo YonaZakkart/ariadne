@@ -1,6 +1,6 @@
 # Task 17 — Degradation and usage limits
 
-**Status**: Pending
+**Status**: In progress — approved backend scope implemented; frontend integration pending
 **Version**: 1.0.0
 **Milestone**: R04
 **Suggested owner**: Yona / Evelin
@@ -15,10 +15,10 @@ Make the demo survive any external service failure without showing an error.
 
 - [ ] Full Groq → Gemini → cache → static chain verified end to end.
 - [ ] Local mode when Neon does not respond: retry queue and header chip.
-- [ ] Per-session (40) and per-day (400) limits with correct messages.
+- [x] Per-session (40) and per-day (400) limits with correct messages.
 - [ ] "Use my own key" in settings, stored in `sessionStorage`.
 - [ ] The four degradation tests documented and executed.
-- [ ] Log review: no student answer or personal identifier.
+- [x] Log review: no student answer or personal identifier.
 
 ## Out of scope
 
@@ -35,10 +35,52 @@ Make the demo survive any external service failure without showing an error.
 
 ## Verification
 
+Backend verification on 2026-12-16 uses controlled provider and database failures;
+it does not claim a live-key or full browser outage rehearsal.
+
+| Scenario | Result | Evidence |
+| --- | --- | --- |
+| Primary rejects key (401), secondary succeeds | Passed at SDK boundary | `src/backend/ai/stream-lesson.test.ts` |
+| Both providers fail | Passed: saved lessons and cached exercises | `src/backend/server/unit-degradation.test.ts` |
+| Database unavailable | Passed: saved lessons; persistence endpoints return safe 503 | Same handler suite |
+| Quota exhausted | Passed: saved lessons, localized 429 for open attempts, no model invocation | Same handler suite |
+| Mid-stream failure or timeout | Passed: interruption reaches handler; saved lesson appended | Provider and handler suites |
+| Concurrent session/daily reservations | Passed: 20 requests allow exactly 2 session calls; 20 requests across two sessions allow exactly 3 daily calls | `scripts/check-ai-budget.ts`, PostgreSQL 16 |
+| UTC day change / unknown session | Passed: fresh daily allowance / no budget spent | Same PostgreSQL check |
+
 ```bash
-# Set invalid keys and run the flow
-pnpm dev
+pnpm test
+pnpm typecheck
+pnpm lint
+# Disposable local database ONLY; the script recreates its public schema.
+docker run --detach --rm --name ariadne-t17-postgres \
+  --env POSTGRES_PASSWORD=t17-local --env POSTGRES_DB=ariadne_t17 \
+  --publish 127.0.0.1:55417:5432 postgres:16-alpine
+pnpm exec tsx scripts/check-ai-budget.ts
+docker stop ariadne-t17-postgres
 ```
+
+The PostgreSQL test executes repository SQL with the real transaction lock using
+local `psql`; it substitutes Neon's HTTP transport and does not validate live
+Neon batch response decoding. Removing the lock makes the regression check fail.
+
+Production build was attempted with `pnpm build`: Turbopack cannot bind its local
+worker port (`Operation not permitted`) in this environment, including the
+escalated attempt. Lint retains four existing reduced-motion CSS warnings.
+
+## Deployment and coordination
+
+- Apply migration `0003_tidy_stature.sql` with `pnpm db:migrate` before deploying
+  this backend. It adds `ai_daily_usage`; no existing user data is changed.
+- Reservations are atomic across instances. One logical generation request spends
+  one slot before contacting the provider chain, even if all providers fail.
+  Provider retries/fallback share that reservation. Deterministic grading spends none.
+- No frontend files or API response shapes changed. Existing `X-AI-Limit`,
+  `X-Content-Source`, `AI_LIMIT_REACHED` and `DATABASE_UNAVAILABLE` remain the integration points.
+- Frontend retry queue, header chip and bring-your-own-key flow remain pending.
+  Backend custom-key handling is also outside this approved slice.
+- Full browser outage rehearsals with invalid environment credentials remain
+  pending. T17 as a whole is not marked completed.
 
 ## References
 

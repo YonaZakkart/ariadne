@@ -3,11 +3,11 @@ import { NextResponse } from "next/server";
 import { buildCriticPrompt } from "@/backend/ai/prompts/critic";
 import { generateStructured } from "@/backend/ai/provider";
 import { criticVerdictSchema } from "@/backend/ai/schemas";
+import { reserveAiCall } from "@/backend/db/repos/ai-budget.repo";
 import { commitAttempt } from "@/backend/db/repos/attempts.repo";
 import { listMastery, toDomainMastery } from "@/backend/db/repos/mastery.repo";
 import { listPathItems } from "@/backend/db/repos/path.repo";
 import { findSession } from "@/backend/db/repos/sessions.repo";
-import { budgetFor, recordAiCall } from "@/backend/server/ai-budget";
 import {
   apiError,
   databaseUnavailable,
@@ -67,8 +67,8 @@ export async function POST(request: Request) {
 
     const deterministic =
       exercise.format === "mcq" || exercise.format === "predict_output";
-    const budget = budgetFor(session);
-    if (!deterministic && !budget.allowed) {
+    const budget = deterministic ? null : await reserveAiCall(sessionId);
+    if (budget && !budget.allowed) {
       return apiError(
         API_ERROR_CODES.AI_LIMIT_REACHED,
         limitMessage(budget.reason, locale),
@@ -91,24 +91,21 @@ export async function POST(request: Request) {
       },
       {
         critic: async (openExercise, answer) => {
-          const [result] = await Promise.all([
-            generateStructured({
-              schema: criticVerdictSchema,
-              ...buildCriticPrompt({
-                conceptTitle: concept.title[locale],
-                exercise: openExercise,
-                studentAnswer: answer,
-                locale,
-                misconceptionLabels: openExercise.allowedMisconceptions.flatMap(
-                  (id) => {
-                    const item = misconceptionById.get(id);
-                    return item ? [{ id, label: item.label[locale] }] : [];
-                  },
-                ),
-              }),
+          const result = await generateStructured({
+            schema: criticVerdictSchema,
+            ...buildCriticPrompt({
+              conceptTitle: concept.title[locale],
+              exercise: openExercise,
+              studentAnswer: answer,
+              locale,
+              misconceptionLabels: openExercise.allowedMisconceptions.flatMap(
+                (id) => {
+                  const item = misconceptionById.get(id);
+                  return item ? [{ id, label: item.label[locale] }] : [];
+                },
+              ),
             }),
-            recordAiCall(sessionId),
-          ]);
+          });
           return result.ok ? result.value : null;
         },
       },
