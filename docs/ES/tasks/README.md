@@ -51,7 +51,7 @@
 | N.º | Tarea | Responsable sugerido | Estado |
 |---|---|---|---|
 | T17 | `17-degradacion-limites.md` | Yona / Evelin | En curso |
-| T18 | `18-evaluacion-critic-regresion.md` | Yona | Pendiente |
+| T18 | `18-evaluacion-critic-regresion.md` | Yona | En curso |
 | T19 | `19-video-writeup-entrega.md` | Cualquiera del equipo | Pendiente |
 
 ## Orden de ejecución

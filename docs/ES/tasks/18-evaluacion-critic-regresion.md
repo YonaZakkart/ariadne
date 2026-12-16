@@ -1,6 +1,6 @@
 # Tarea 18 — Evaluación del Critic y regresión
 
-**Estado**: Pendiente
+**Estado**: En curso — evaluador preparado; revisión humana de casos pendiente
 **Versión**: 1.0.0
 **Hito**: R04
 **Responsable sugerido**: Yona
@@ -49,3 +49,18 @@ pnpm eval:critic
 - `arquitectura/05-capa-ia.md` §8
 - `arquitectura/10-estrategia-pruebas.md` §5–§6
 - `originals/ariadne-mvp.md` §6
+
+## Avance del evaluador
+
+Preparados 20 casos sintéticos propuestos (8 correctos, 12 incorrectos). Falta
+validación humana de los veredictos: no se ejecutó evaluación oficial ni se
+inventó un porcentaje. Revisar `src/shared/content/eval/REVIEW.md`.
+`pnpm eval:critic` bloquea llamadas antes de aprobación, luego compara la
+normalización de producción y requiere 17/20 coincidencias en ambos campos.
+Fallos de proveedor cuentan como desacuerdo. La regresión integrada de diez
+perfiles sigue pendiente de T17 frontend.
+
+La etiqueta permitida m08 de B-6 habla de *args, no de copias superficiales;
+se documentó esa inconsistencia existente sin ampliar la taxonomía.
+
+Verificación: 258 tests, typecheck y build correctos; lint sin errores nuevos. El comando de evaluación se bloqueó correctamente antes de llamar modelos por falta de revisión humana.
