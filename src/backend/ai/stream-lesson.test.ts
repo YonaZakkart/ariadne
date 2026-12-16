@@ -1,6 +1,6 @@
 import { APICallError, simulateReadableStream } from "ai";
 import { MockLanguageModelV4 } from "ai/test";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 const usage = {
   inputTokens: {
@@ -65,6 +65,66 @@ async function collect(stream: AsyncIterable<string>) {
 }
 
 describe("streamLesson", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it("reports a timeout after the first chunk so the handler can serve saved content", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    models.groq = new MockLanguageModelV4({
+      doStream: async ({ abortSignal }) => ({
+        stream: new ReadableStream({
+          start(controller) {
+            controller.enqueue({ type: "text-start", id: "t" });
+            controller.enqueue({
+              type: "text-delta",
+              id: "t",
+              delta: "Partial lesson",
+            });
+            abortSignal?.addEventListener(
+              "abort",
+              () => {
+                controller.error(new DOMException("Timed out", "AbortError"));
+              },
+              { once: true },
+            );
+          },
+        }),
+      }),
+    });
+    const result = await streamLesson({
+      system: "s",
+      prompt: "p",
+      timeoutMs: 50,
+    });
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    await expect(collect(result.value.textStream)).rejects.toThrow(
+      "Lesson stream interrupted",
+    );
+  });
+
+  it("reports mid-stream errors to the handler without logging private data", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    models.groq = new MockLanguageModelV4({
+      doStream: async () => ({
+        stream: simulateReadableStream({
+          chunks: [
+            { type: "text-start", id: "t" },
+            { type: "text-delta", id: "t", delta: "Partial lesson" },
+            { type: "error", error: new Error("private-answer secret-key") },
+          ],
+        }),
+      }),
+    });
+    const result = await streamLesson({ system: "s", prompt: "p" });
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    await expect(collect(result.value.textStream)).rejects.toThrow(
+      "Lesson stream interrupted",
+    );
+    expect(log.mock.calls.flat().map(String).join(" ")).not.toMatch(
+      /private-answer|secret-key/,
+    );
+  });
   it("streams from the primary provider", async () => {
     models.groq = streaming(["Hola", " mundo"]);
     models.gemini = streaming(["unused"]);

@@ -128,9 +128,7 @@ export async function withFallback<T>(
         };
       } catch (error) {
         const kind = classifyError(error);
-        console.warn(
-          `[ai] ${provider} attempt ${attempts} failed (${kind}): ${describeError(error)}`,
-        );
+        console.warn(`[ai] ${provider} attempt ${attempts} failed (${kind})`);
 
         if (kind === "retry-same" && sameProviderTry === 0) {
           previousError = error;
@@ -226,6 +224,9 @@ export async function streamLesson(
       onError({ error }) {
         streamError = error;
       },
+      onAbort() {
+        streamError = new Error("Lesson stream aborted");
+      },
     });
 
     const iterator = result.textStream[Symbol.asyncIterator]();
@@ -246,10 +247,8 @@ export async function streamLesson(
         yield next.value;
       }
       if (streamError) {
-        console.error(
-          `[ai] ${provider} lesson stream ended early`,
-          streamError,
-        );
+        console.error(`[ai] ${provider} lesson stream ended early`);
+        throw new Error("Lesson stream interrupted");
       }
     }
 
