@@ -218,7 +218,7 @@ const ES: UiCopy = {
     diagnostic: "Diagnóstico",
     map: "Mapa",
     progress: "Progreso",
-    settings: "Accesibilidad",
+    settings: "Configuración",
   },
   common: {
     skipToContent: "Saltar al contenido",
@@ -233,7 +233,7 @@ const ES: UiCopy = {
     cancel: "Cancelar",
   },
   settings: {
-    title: "Accesibilidad",
+    title: "Configuración",
     description: "Ajusta Ariadne a tu forma de leer.",
     theme: "Tema",
     dark: "Oscuro",
@@ -531,7 +531,7 @@ const EN: UiCopy = {
     diagnostic: "Diagnostic",
     map: "Map",
     progress: "Progress",
-    settings: "Accessibility",
+    settings: "Settings",
   },
   common: {
     skipToContent: "Skip to content",
@@ -546,7 +546,7 @@ const EN: UiCopy = {
     cancel: "Cancel",
   },
   settings: {
-    title: "Accessibility",
+    title: "Settings",
     description: "Adjust Ariadne to how you read.",
     theme: "Theme",
     dark: "Dark",

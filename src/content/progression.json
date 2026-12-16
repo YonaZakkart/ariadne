@@ -1,0 +1,781 @@
+[
+  {
+    "id": "1.1",
+    "unit": 1,
+    "title": {
+      "es": "Variables, tipos básicos y asignación",
+      "en": "Variables, basic types and assignment"
+    },
+    "description": {
+      "es": "Identidad vs valor, type(), id() ligero",
+      "en": "Variables, basic types and assignment: concepts and practical examples."
+    },
+    "mix": {
+      "T": 4,
+      "R": 2,
+      "C": 1
+    },
+    "prerequisites": [],
+    "ready": true
+  },
+  {
+    "id": "1.2",
+    "unit": 1,
+    "title": {
+      "es": "Operadores y expresiones",
+      "en": "Operators and expressions"
+    },
+    "description": {
+      "es": "Precedencia, división entera vs flotante",
+      "en": "Operators and expressions: concepts and practical examples."
+    },
+    "mix": {
+      "T": 3,
+      "R": 3,
+      "C": 1
+    },
+    "prerequisites": ["1.1"],
+    "ready": true
+  },
+  {
+    "id": "1.3",
+    "unit": 1,
+    "title": {
+      "es": "Strings y operaciones básicas",
+      "en": "Strings and basic operations"
+    },
+    "description": {
+      "es": "Indexado, slicing, métodos comunes",
+      "en": "Strings and basic operations: concepts and practical examples."
+    },
+    "mix": {
+      "T": 3,
+      "R": 2,
+      "C": 2
+    },
+    "prerequisites": ["1.2"],
+    "ready": false
+  },
+  {
+    "id": "1.4",
+    "unit": 1,
+    "title": {
+      "es": "Entrada, salida y formato",
+      "en": "Input, output and formatting"
+    },
+    "description": {
+      "es": "input(), f-strings, errores de tipo",
+      "en": "Input, output and formatting: concepts and practical examples."
+    },
+    "mix": {
+      "T": 3,
+      "R": 2,
+      "C": 2
+    },
+    "prerequisites": ["1.3"],
+    "ready": false
+  },
+  {
+    "id": "1.5",
+    "unit": 1,
+    "title": {
+      "es": "Condicionales (if / elif / else)",
+      "en": "Conditionals"
+    },
+    "description": {
+      "es": "Comparaciones, truthiness",
+      "en": "Conditionals: concepts and practical examples."
+    },
+    "mix": {
+      "T": 3,
+      "R": 3,
+      "C": 2
+    },
+    "prerequisites": ["1.4"],
+    "ready": false
+  },
+  {
+    "id": "1.6",
+    "unit": 1,
+    "title": {
+      "es": "Bucles while",
+      "en": "While loops"
+    },
+    "description": {
+      "es": "Condición de salida, bucles infinitos",
+      "en": "While loops: concepts and practical examples."
+    },
+    "mix": {
+      "T": 3,
+      "R": 2,
+      "C": 2
+    },
+    "prerequisites": ["1.5"],
+    "ready": false
+  },
+  {
+    "id": "1.7",
+    "unit": 1,
+    "title": {
+      "es": "Bucles for y range",
+      "en": "For loops and range"
+    },
+    "description": {
+      "es": "Iteración sobre secuencias",
+      "en": "For loops and range: concepts and practical examples."
+    },
+    "mix": {
+      "T": 3,
+      "R": 3,
+      "C": 2
+    },
+    "prerequisites": ["1.6"],
+    "ready": false
+  },
+  {
+    "id": "1.8",
+    "unit": 1,
+    "title": {
+      "es": "Listas básicas",
+      "en": "Basic lists"
+    },
+    "description": {
+      "es": "Mutabilidad, métodos, indexado",
+      "en": "Basic lists: concepts and practical examples."
+    },
+    "mix": {
+      "T": 3,
+      "R": 2,
+      "C": 3
+    },
+    "prerequisites": ["1.7"],
+    "ready": false
+  },
+  {
+    "id": "1.9",
+    "unit": 1,
+    "title": {
+      "es": "Funciones simples",
+      "en": "Simple functions"
+    },
+    "description": {
+      "es": "Parámetros, return, scope local básico",
+      "en": "Simple functions: concepts and practical examples."
+    },
+    "mix": {
+      "T": 3,
+      "R": 2,
+      "C": 2
+    },
+    "prerequisites": ["1.8"],
+    "ready": false
+  },
+  {
+    "id": "1.10",
+    "unit": 1,
+    "title": {
+      "es": "Errores comunes y depuración básica",
+      "en": "Common errors and debugging"
+    },
+    "description": {
+      "es": "IndentationError, NameError, TypeError",
+      "en": "Common errors and debugging: concepts and practical examples."
+    },
+    "mix": {
+      "T": 2,
+      "R": 3,
+      "C": 3
+    },
+    "prerequisites": ["1.9"],
+    "ready": false
+  },
+  {
+    "id": "2.1",
+    "unit": 2,
+    "title": {
+      "es": "Listas avanzadas y mutabilidad",
+      "en": "Advanced lists and mutability"
+    },
+    "description": {
+      "es": "Aliasing, copias superficiales",
+      "en": "Advanced lists and mutability: concepts and practical examples."
+    },
+    "mix": {
+      "T": 3,
+      "R": 2,
+      "C": 3
+    },
+    "prerequisites": ["1.8"],
+    "ready": false
+  },
+  {
+    "id": "2.2",
+    "unit": 2,
+    "title": {
+      "es": "Tuplas y sets",
+      "en": "Tuples and sets"
+    },
+    "description": {
+      "es": "Inmutabilidad, hashability",
+      "en": "Tuples and sets: concepts and practical examples."
+    },
+    "mix": {
+      "T": 3,
+      "R": 3,
+      "C": 2
+    },
+    "prerequisites": ["1.8"],
+    "ready": false
+  },
+  {
+    "id": "2.3",
+    "unit": 2,
+    "title": {
+      "es": "Diccionarios",
+      "en": "Dictionaries"
+    },
+    "description": {
+      "es": "Claves, .get(), iteración",
+      "en": "Dictionaries: concepts and practical examples."
+    },
+    "mix": {
+      "T": 3,
+      "R": 2,
+      "C": 3
+    },
+    "prerequisites": ["1.3", "1.8"],
+    "ready": false
+  },
+  {
+    "id": "2.4",
+    "unit": 2,
+    "title": {
+      "es": "Comprensiones de listas (intro)",
+      "en": "List comprehensions"
+    },
+    "description": {
+      "es": "vs bucles equivalentes",
+      "en": "List comprehensions: concepts and practical examples."
+    },
+    "mix": {
+      "T": 2,
+      "R": 3,
+      "C": 2
+    },
+    "prerequisites": ["1.7", "1.8"],
+    "ready": false
+  },
+  {
+    "id": "2.5",
+    "unit": 2,
+    "title": {
+      "es": "Funciones intermedias",
+      "en": "Intermediate functions"
+    },
+    "description": {
+      "es": "*args, valores por defecto, side effects",
+      "en": "Intermediate functions: concepts and practical examples."
+    },
+    "mix": {
+      "T": 3,
+      "R": 2,
+      "C": 3
+    },
+    "prerequisites": ["1.9"],
+    "ready": false
+  },
+  {
+    "id": "2.6",
+    "unit": 2,
+    "title": {
+      "es": "Scope y LEGB (básico)",
+      "en": "Scope and LEGB"
+    },
+    "description": {
+      "es": "Local vs global, nonlocal ligero",
+      "en": "Scope and LEGB: concepts and practical examples."
+    },
+    "mix": {
+      "T": 3,
+      "R": 3,
+      "C": 2
+    },
+    "prerequisites": ["1.9"],
+    "ready": false
+  },
+  {
+    "id": "2.7",
+    "unit": 2,
+    "title": {
+      "es": "Manejo de excepciones",
+      "en": "Exception handling"
+    },
+    "description": {
+      "es": "try/except/else/finally",
+      "en": "Exception handling: concepts and practical examples."
+    },
+    "mix": {
+      "T": 3,
+      "R": 2,
+      "C": 3
+    },
+    "prerequisites": ["1.10"],
+    "ready": false
+  },
+  {
+    "id": "2.8",
+    "unit": 2,
+    "title": {
+      "es": "Archivos (lectura/escritura)",
+      "en": "Reading and writing files"
+    },
+    "description": {
+      "es": "with, modos, encoding básico",
+      "en": "Reading and writing files: concepts and practical examples."
+    },
+    "mix": {
+      "T": 3,
+      "R": 2,
+      "C": 2
+    },
+    "prerequisites": ["1.4"],
+    "ready": false
+  },
+  {
+    "id": "2.9",
+    "unit": 2,
+    "title": {
+      "es": "Módulos e imports",
+      "en": "Modules and imports"
+    },
+    "description": {
+      "es": "import, from, __name__",
+      "en": "Modules and imports: concepts and practical examples."
+    },
+    "mix": {
+      "T": 3,
+      "R": 2,
+      "C": 2
+    },
+    "prerequisites": ["1.9"],
+    "ready": false
+  },
+  {
+    "id": "2.10",
+    "unit": 2,
+    "title": {
+      "es": "Proyecto integrado pequeño",
+      "en": "Small integrated project"
+    },
+    "description": {
+      "es": "Combinar varios conceptos anteriores",
+      "en": "Small integrated project: concepts and practical examples."
+    },
+    "mix": {
+      "T": 2,
+      "R": 2,
+      "C": 4
+    },
+    "prerequisites": ["2.9"],
+    "ready": false
+  },
+  {
+    "id": "3.1",
+    "unit": 3,
+    "title": {
+      "es": "Comprensiones y generadores",
+      "en": "Comprehensions and generators"
+    },
+    "description": {
+      "es": "Lazy evaluation, memoria",
+      "en": "Comprehensions and generators: concepts and practical examples."
+    },
+    "mix": {
+      "T": 2,
+      "R": 3,
+      "C": 2
+    },
+    "prerequisites": ["2.4"],
+    "ready": false
+  },
+  {
+    "id": "3.2",
+    "unit": 3,
+    "title": {
+      "es": "Closures y funciones de orden superior",
+      "en": "Closures and higher-order functions"
+    },
+    "description": {
+      "es": "Late binding clásico",
+      "en": "Closures and higher-order functions: concepts and practical examples."
+    },
+    "mix": {
+      "T": 3,
+      "R": 3,
+      "C": 2
+    },
+    "prerequisites": ["2.5", "2.6"],
+    "ready": false
+  },
+  {
+    "id": "3.3",
+    "unit": 3,
+    "title": {
+      "es": "Decoradores (fundamentos)",
+      "en": "Decorator fundamentals"
+    },
+    "description": {
+      "es": "@wraps, decoradores simples",
+      "en": "Decorator fundamentals: concepts and practical examples."
+    },
+    "mix": {
+      "T": 3,
+      "R": 2,
+      "C": 3
+    },
+    "prerequisites": ["3.2"],
+    "ready": false
+  },
+  {
+    "id": "3.4",
+    "unit": 3,
+    "title": {
+      "es": "Context managers (with)",
+      "en": "Context managers"
+    },
+    "description": {
+      "es": "Protocolo __enter__ / __exit__",
+      "en": "Context managers: concepts and practical examples."
+    },
+    "mix": {
+      "T": 3,
+      "R": 2,
+      "C": 2
+    },
+    "prerequisites": ["2.7", "2.8"],
+    "ready": false
+  },
+  {
+    "id": "3.5",
+    "unit": 3,
+    "title": {
+      "es": "Clases y objetos (bases)",
+      "en": "Classes and objects"
+    },
+    "description": {
+      "es": "__init__, self, atributos",
+      "en": "Classes and objects: concepts and practical examples."
+    },
+    "mix": {
+      "T": 3,
+      "R": 2,
+      "C": 3
+    },
+    "prerequisites": ["1.9", "2.3"],
+    "ready": false
+  },
+  {
+    "id": "3.6",
+    "unit": 3,
+    "title": {
+      "es": "Herencia y composición",
+      "en": "Inheritance and composition"
+    },
+    "description": {
+      "es": "super(), sobrecarga ligera",
+      "en": "Inheritance and composition: concepts and practical examples."
+    },
+    "mix": {
+      "T": 3,
+      "R": 2,
+      "C": 3
+    },
+    "prerequisites": ["3.5"],
+    "ready": false
+  },
+  {
+    "id": "3.7",
+    "unit": 3,
+    "title": {
+      "es": "Métodos especiales (dunder)",
+      "en": "Special methods"
+    },
+    "description": {
+      "es": "__str__, __repr__, __len__, etc.",
+      "en": "Special methods: concepts and practical examples."
+    },
+    "mix": {
+      "T": 3,
+      "R": 3,
+      "C": 2
+    },
+    "prerequisites": ["3.5"],
+    "ready": false
+  },
+  {
+    "id": "3.8",
+    "unit": 3,
+    "title": {
+      "es": "Iteradores y el protocolo de iteración",
+      "en": "Iterators and iteration protocol"
+    },
+    "description": {
+      "es": "__iter__, __next__",
+      "en": "Iterators and iteration protocol: concepts and practical examples."
+    },
+    "mix": {
+      "T": 3,
+      "R": 3,
+      "C": 2
+    },
+    "prerequisites": ["3.1", "3.7"],
+    "ready": false
+  },
+  {
+    "id": "3.9",
+    "unit": 3,
+    "title": {
+      "es": "Tipado estático básico (typing)",
+      "en": "Basic static typing"
+    },
+    "description": {
+      "es": "list[str], Optional, Protocol intro",
+      "en": "Basic static typing: concepts and practical examples."
+    },
+    "mix": {
+      "T": 3,
+      "R": 2,
+      "C": 2
+    },
+    "prerequisites": ["2.5"],
+    "ready": false
+  },
+  {
+    "id": "3.10",
+    "unit": 3,
+    "title": {
+      "es": "Testing básico con pytest",
+      "en": "Testing with pytest"
+    },
+    "description": {
+      "es": "Asserts, fixtures simples",
+      "en": "Testing with pytest: concepts and practical examples."
+    },
+    "mix": {
+      "T": 2,
+      "R": 2,
+      "C": 3
+    },
+    "prerequisites": ["1.10"],
+    "ready": false
+  },
+  {
+    "id": "3.11",
+    "unit": 3,
+    "title": {
+      "es": "Organización de proyectos",
+      "en": "Project organization"
+    },
+    "description": {
+      "es": "Paquetes, __init__.py, virtualenv conceptual",
+      "en": "Project organization: concepts and practical examples."
+    },
+    "mix": {
+      "T": 3,
+      "R": 2,
+      "C": 2
+    },
+    "prerequisites": ["2.9"],
+    "ready": false
+  },
+  {
+    "id": "4.1",
+    "unit": 4,
+    "title": {
+      "es": "Modelo de objetos y mutabilidad profunda",
+      "en": "Object model and deep mutability"
+    },
+    "description": {
+      "es": "Identidad, referencias, copy vs deepcopy",
+      "en": "Object model and deep mutability: concepts and practical examples."
+    },
+    "mix": {
+      "T": 3,
+      "R": 3,
+      "C": 2
+    },
+    "prerequisites": ["2.1", "3.5"],
+    "ready": false
+  },
+  {
+    "id": "4.2",
+    "unit": 4,
+    "title": {
+      "es": "Descriptores y __slots__",
+      "en": "Descriptors and slots"
+    },
+    "description": {
+      "es": "Protocolo de acceso a atributos",
+      "en": "Descriptors and slots: concepts and practical examples."
+    },
+    "mix": {
+      "T": 3,
+      "R": 2,
+      "C": 3
+    },
+    "prerequisites": ["3.7"],
+    "ready": false
+  },
+  {
+    "id": "4.3",
+    "unit": 4,
+    "title": {
+      "es": "Metaclases (introducción práctica)",
+      "en": "Practical metaclasses"
+    },
+    "description": {
+      "es": "Cuándo y por qué (no magia)",
+      "en": "Practical metaclasses: concepts and practical examples."
+    },
+    "mix": {
+      "T": 3,
+      "R": 2,
+      "C": 2
+    },
+    "prerequisites": ["3.6"],
+    "ready": false
+  },
+  {
+    "id": "4.4",
+    "unit": 4,
+    "title": {
+      "es": "Generadores avanzados y yield from",
+      "en": "Advanced generators and yield from"
+    },
+    "description": {
+      "es": "Pipelines, coroutines ligeras",
+      "en": "Advanced generators and yield from: concepts and practical examples."
+    },
+    "mix": {
+      "T": 2,
+      "R": 3,
+      "C": 2
+    },
+    "prerequisites": ["3.1", "3.8"],
+    "ready": false
+  },
+  {
+    "id": "4.5",
+    "unit": 4,
+    "title": {
+      "es": "Concurrencia con asyncio",
+      "en": "Concurrency with asyncio"
+    },
+    "description": {
+      "es": "Event loop, await, GIL conceptual",
+      "en": "Concurrency with asyncio: concepts and practical examples."
+    },
+    "mix": {
+      "T": 3,
+      "R": 2,
+      "C": 3
+    },
+    "prerequisites": ["3.1"],
+    "ready": false
+  },
+  {
+    "id": "4.6",
+    "unit": 4,
+    "title": {
+      "es": "Threading vs multiprocessing",
+      "en": "Threading and multiprocessing"
+    },
+    "description": {
+      "es": "Cuándo usar cada uno",
+      "en": "Threading and multiprocessing: concepts and practical examples."
+    },
+    "mix": {
+      "T": 3,
+      "R": 2,
+      "C": 2
+    },
+    "prerequisites": ["4.5"],
+    "ready": false
+  },
+  {
+    "id": "4.7",
+    "unit": 4,
+    "title": {
+      "es": "Tipado avanzado (Protocol, TypeVar, generics)",
+      "en": "Advanced typing"
+    },
+    "description": {
+      "es": "Polimorfismo estructural",
+      "en": "Advanced typing: concepts and practical examples."
+    },
+    "mix": {
+      "T": 3,
+      "R": 2,
+      "C": 2
+    },
+    "prerequisites": ["3.9"],
+    "ready": false
+  },
+  {
+    "id": "4.8",
+    "unit": 4,
+    "title": {
+      "es": "Decoradores avanzados y class decorators",
+      "en": "Advanced decorators"
+    },
+    "description": {
+      "es": "Stacking, state",
+      "en": "Advanced decorators: concepts and practical examples."
+    },
+    "mix": {
+      "T": 2,
+      "R": 2,
+      "C": 3
+    },
+    "prerequisites": ["3.3"],
+    "ready": false
+  },
+  {
+    "id": "4.9",
+    "unit": 4,
+    "title": {
+      "es": "Context managers avanzados y contextlib",
+      "en": "Advanced context managers"
+    },
+    "description": {
+      "es": "Reutilización de recursos",
+      "en": "Advanced context managers: concepts and practical examples."
+    },
+    "mix": {
+      "T": 2,
+      "R": 3,
+      "C": 2
+    },
+    "prerequisites": ["3.4"],
+    "ready": false
+  },
+  {
+    "id": "4.10",
+    "unit": 4,
+    "title": {
+      "es": "Patrones y trampas de código avanzado",
+      "en": "Advanced code patterns and pitfalls"
+    },
+    "description": {
+      "es": "Late binding, mutable defaults, etc.",
+      "en": "Advanced code patterns and pitfalls: concepts and practical examples."
+    },
+    "mix": {
+      "T": 2,
+      "R": 3,
+      "C": 3
+    },
+    "prerequisites": ["3.2", "2.5"],
+    "ready": false
+  }
+]
