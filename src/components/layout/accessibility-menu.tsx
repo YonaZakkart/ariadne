@@ -1,6 +1,14 @@
 "use client";
 
-import { Accessibility, Check, Monitor, Moon, Sun, X } from "lucide-react";
+import {
+  Accessibility,
+  Check,
+  Monitor,
+  Moon,
+  Sun,
+  Trash2,
+  X,
+} from "lucide-react";
 import { useId, useRef } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -245,6 +253,7 @@ export function AccessibilityMenu({
               onClick={reset}
               className="w-full justify-start border-error/35 text-on-error-container hover:bg-error-container"
             >
+              <Trash2 className="size-4" aria-hidden="true" />
               {copy.settings.reset}
             </Button>
             <p className="font-body text-body-sm text-on-surface-variant">
