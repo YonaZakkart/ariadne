@@ -1,4 +1,4 @@
-import { eq, sql } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 
 import type { Locale } from "@/frontend/shared/lib/locale";
 
@@ -71,16 +71,6 @@ export async function updateLocale(
   const [row] = await getDb()
     .update(sessions)
     .set({ locale })
-    .where(eq(sessions.id, id))
-    .returning();
-  if (!row) throw new Error("The session could not be updated.");
-  return row;
-}
-
-export async function incrementAiCalls(id: string): Promise<Session> {
-  const [row] = await getDb()
-    .update(sessions)
-    .set({ aiCalls: sql`${sessions.aiCalls} + 1` })
     .where(eq(sessions.id, id))
     .returning();
   if (!row) throw new Error("The session could not be updated.");

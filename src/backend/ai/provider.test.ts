@@ -1,5 +1,5 @@
 import { APICallError, NoObjectGeneratedError, TypeValidationError } from "ai";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   classifyError,
   isRetryable,
@@ -74,6 +74,23 @@ describe("isRetryable", () => {
 });
 
 describe("withFallback", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it("does not log provider messages, answers, URLs or request bodies", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    await withFallback(async () => {
+      throw new APICallError({
+        message: "private-answer secret-key session-id",
+        url: "https://secret-key.test",
+        requestBodyValues: { answer: "private-answer" },
+        statusCode: 401,
+      });
+    });
+    expect(warn).toHaveBeenCalled();
+    expect(JSON.stringify(warn.mock.calls)).not.toMatch(
+      /private-answer|secret-key|session-id/,
+    );
+  });
   it("returns the first successful provider", async () => {
     const attempt = vi.fn().mockResolvedValue("ok");
 

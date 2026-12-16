@@ -1,8 +1,10 @@
 # Degradation and usage limits
 
-**Last updated**: 2026-12-13
-**Target code**: `src/ai/provider.ts`, `src/ai/budget.ts`, `src/lib/rate-limit.ts`
-**Status**: provider fallback implemented; budget and local mode are T17.
+**Last updated**: 2026-12-16
+**Code**: `src/backend/ai/provider.ts`, `src/backend/ai/budget.ts`,
+`src/backend/db/repos/ai-budget.repo.ts`
+**Status**: backend fallback, atomic shared budget and safe logs implemented.
+Client local retry queue, local-mode indicator and custom-key flow remain T17 integration work.
 
 ## 1. Principle
 
@@ -15,11 +17,12 @@ experience; it does not break it.
 ```text
 1. Groq   → qwen/qwen3.8-27b
 2. Gemini → gemini-flash-lite-latest
-3. Cache  → content/lessons-cache.json
+3. Cache  → shared/content/lessons-cache.json
 4. Static → minimal text embedded in the code
 ```
 
-Each step logs on the server why it moved to the next one. The client receives a
+Provider failures log only the provider, attempt number and error classification.
+Raw errors, request bodies, answers, keys and session IDs are never logged. The client receives a
 `source: "groq" | "gemini" | "cache" | "static"` field that the UI can use for a
 discreet notice.
 
@@ -30,8 +33,9 @@ discreet notice.
 2. Neon unavailable → localStorage session + retry queue
 ```
 
-- The queue lives in `sessionStorage` and is flushed on the next successful
-  change.
+The following client integration is planned, not implemented by the backend slice:
+
+- The queue will live in `sessionStorage` and flush on the next successful change.
 - In local mode, the UI shows a "local mode" chip in the header.
 - The map and the mastery state keep working from memory.
 
@@ -55,14 +59,28 @@ without a database.
 | Level | Limit | Storage | User message |
 | --- | --- | --- | --- |
 | Per session | 40 calls | `sessions.ai_calls` | "You reached this session's limit. You can continue with saved content." |
-| Per day | 400 calls | Settings row or env | "The tutor reached its daily limit. Saved content is still available." |
-| Per minute | 30 RPM | Exponential backoff | Silent retry |
+| Per day (UTC) | 400 calls | `ai_daily_usage` | "The tutor reached its daily limit. Saved content is still available." |
+| Provider quota | Provider-dependent | Provider chain | Next provider, then saved content |
 
-The limits are generous: a demo run uses about five calls.
+A database transaction takes a shared advisory lock, then reserves session and
+UTC daily allowance together. Checks use the current database counters rather
+than the session snapshot read by the handler. Denied reservations spend nothing;
+database failure prevents unmetered model calls. The lock is held only for the
+reservation, never for model generation.
+
+A logical generation request spends one reservation even if generation fails.
+The provider chain and its validation retry share that reservation; this limit
+counts logical requests, not individual provider HTTP attempts. Deterministic
+grading does not reserve AI budget. Health probes and CLI smoke/evaluation calls
+are operational tools and do not use this session budget.
+
+Apply migration `0003_tidy_stature.sql` before deploying. Missing quota storage
+fails closed: lessons serve saved content; write-dependent endpoints return a
+recoverable `DATABASE_UNAVAILABLE` response.
 
 ## 6. Bring your own key
 
-If the shared quota runs out during evaluation:
+Planned frontend/backend integration (outside the approved backend slice):
 
 - Settings → "Use my own key".
 - The key is stored in `sessionStorage`, never in the database or logs.
@@ -127,3 +145,13 @@ are still local-first, so a database outage does not block them.
 | Session or daily limit | `200` saved content + `X-AI-Limit` | cache, else `429 AI_LIMIT_REACHED` | open: `429 AI_LIMIT_REACHED` |
 | No session cookie | `200` saved content | `401 SESSION_REQUIRED` | `401 SESSION_REQUIRED` |
 | Neon down | `200` saved content | `503 DATABASE_UNAVAILABLE` | `503 DATABASE_UNAVAILABLE` |
+
+## 11. Backend verification after reorganization
+
+The implementation now lives under `src/backend/`, content/contracts under
+`src/shared/`, and the client under `src/frontend/`. See
+[`Task 17`](../tasks/17-degradation-limits.md) for controlled degradation tests,
+the local PostgreSQL concurrency command and pending browser checks. A provider
+stream failure or abort after the first chunk appends the saved lesson; its
+`X-Content-Source` header continues to identify the initial provider because
+headers have already been sent.

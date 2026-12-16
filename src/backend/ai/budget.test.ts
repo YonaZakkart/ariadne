@@ -1,10 +1,26 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { checkBudget, DailyCallCounter, DEFAULT_BUDGET } from "./budget";
+import { checkBudget, DEFAULT_BUDGET } from "./budget";
 
 const config = { sessionLimit: 2, dailyLimit: 3 };
 
 describe("checkBudget", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it.each([
+    "1.5",
+    "0",
+    "-1",
+    "NaN",
+    "Infinity",
+    "9007199254740992",
+  ])("uses 40/400 defaults for invalid limits (%s)", async (value) => {
+    vi.stubEnv("AI_SESSION_CALL_LIMIT", value);
+    vi.stubEnv("AI_DAILY_CALL_LIMIT", value);
+    vi.resetModules();
+    const { DEFAULT_BUDGET: defaults } = await import("./budget");
+    expect(defaults).toEqual({ sessionLimit: 40, dailyLimit: 400 });
+  });
   it("allows a call inside both limits", () => {
     expect(checkBudget(0, 0, config)).toEqual({
       allowed: true,
@@ -30,29 +46,5 @@ describe("checkBudget", () => {
   it("uses positive default limits", () => {
     expect(DEFAULT_BUDGET.sessionLimit).toBeGreaterThan(0);
     expect(DEFAULT_BUDGET.dailyLimit).toBeGreaterThan(0);
-  });
-});
-
-describe("DailyCallCounter", () => {
-  it("counts calls and resets on the next UTC day", () => {
-    let now = new Date("2026-12-13T10:00:00.000Z");
-    const counter = new DailyCallCounter(() => now);
-
-    expect(counter.record()).toBe(1);
-    expect(counter.record()).toBe(2);
-    expect(counter.count).toBe(2);
-
-    now = new Date("2026-12-14T00:01:00.000Z");
-    expect(counter.count).toBe(0);
-    expect(counter.record()).toBe(1);
-  });
-
-  it("can be reset manually", () => {
-    const counter = new DailyCallCounter(
-      () => new Date("2026-12-13T10:00:00Z"),
-    );
-    counter.record();
-    counter.reset();
-    expect(counter.count).toBe(0);
   });
 });

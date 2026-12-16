@@ -93,6 +93,11 @@ export const sessions = pgTable("sessions", {
   deletedAt: timestamp("deleted_at", { withTimezone: true }),
 });
 
+export const aiDailyUsage = pgTable("ai_daily_usage", {
+  day: text("day").primaryKey(),
+  calls: integer("calls").notNull().default(0),
+});
+
 export const pathItems = pgTable(
   "path_items",
   {

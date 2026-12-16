@@ -9,11 +9,11 @@ import {
   unitSchema,
   unitWireSchema,
 } from "@/backend/ai/schemas";
+import { reserveAiCall } from "@/backend/db/repos/ai-budget.repo";
 import { getMastery } from "@/backend/db/repos/mastery.repo";
 import { findSession } from "@/backend/db/repos/sessions.repo";
 import { saveUnit } from "@/backend/db/repos/units.repo";
 import type { UnitSource } from "@/backend/db/schema";
-import { budgetFor, recordAiCall } from "@/backend/server/ai-budget";
 import {
   apiError,
   databaseUnavailable,
@@ -77,7 +77,7 @@ export async function POST(
     let unit: { exerciseA: Exercise; exerciseB: Exercise } | null = null;
     let source: UnitSource = "cache";
 
-    const budget = budgetFor(session);
+    const budget = await reserveAiCall(sessionId);
     if (budget.allowed) {
       const allowed = allowedMisconceptionsFor(concept.id);
       const prompt = buildTeacherPrompt({
@@ -89,14 +89,11 @@ export async function POST(
         recentMisconceptions: mastery?.unresolvedMisconceptions ?? [],
         allowedMisconceptions: allowed,
       });
-      const [result] = await Promise.all([
-        generateStructured({
-          schema: unitWireSchema,
-          ...prompt,
-          maxOutputTokens: 1600,
-        }),
-        recordAiCall(sessionId),
-      ]);
+      const result = await generateStructured({
+        schema: unitWireSchema,
+        ...prompt,
+        maxOutputTokens: 1600,
+      });
       if (result.ok) {
         const clean = unitSchema.safeParse(
           sanitizeUnit(unitFromWire(result.value), {
