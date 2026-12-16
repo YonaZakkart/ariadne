@@ -1,14 +1,6 @@
 "use client";
 
-import {
-  Accessibility,
-  Check,
-  Monitor,
-  Moon,
-  Sun,
-  Trash2,
-  X,
-} from "lucide-react";
+import { Check, Monitor, Moon, Settings, Sun, Trash2, X } from "lucide-react";
 import { useId, useRef } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -120,7 +112,7 @@ export function AccessibilityMenu({
           variant === "compact" && "px-2.5",
         )}
       >
-        <Accessibility className="size-[18px]" aria-hidden="true" />
+        <Settings className="size-[18px]" aria-hidden="true" />
         {variant === "sidebar" ? <span>{copy.nav.settings}</span> : null}
       </Button>
 

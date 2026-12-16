@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { learningBank } from "@/content/learning-bank";
 import { unitTitles } from "@/content/progression";
 import {
@@ -14,6 +14,7 @@ import { startFromZero, useLearning } from "@/lib/learning-store";
 import { usePreferences } from "@/lib/preferences";
 import { field, LearningFrame, panel } from "./frame";
 import { LearningQuiz } from "./quiz";
+import { LearningResults } from "./results";
 export function LearningDiagnostic() {
   const t = useTranslations("learning"),
     data = useLearning(),
@@ -49,46 +50,10 @@ export function LearningDiagnostic() {
         />
       ) : (
         <>
-          <h1 className="text-4xl">{t("diagnostic")}</h1>
-          {shown && (
-            <section className={`${panel} space-y-4`}>
-              <h2 className="text-2xl">
-                {t("results")} · {shown.score}%
-              </h2>
-              <p>
-                {t("baseline")}: {data.baseline?.score ?? "—"}%
-              </p>
-              <p>
-                {shown.answers.filter((a) => a.correct).length} /{" "}
-                {shown.answers.length}
-              </p>
-              <details>
-                <summary className="cursor-pointer py-3">{t("how")}</summary>
-                <p>{t("rules")}</p>
-              </details>
-              <Link className={buttonVariants()} href="/mapa">
-                {t("map")}
-              </Link>
-              <details>
-                <summary className="cursor-pointer py-3">
-                  {t("results")}
-                </summary>
-                {shown.answers.map((a) => (
-                  <p key={a.questionId}>
-                    {a.lessonId} ·{" "}
-                    {t(
-                      a.correct
-                        ? a.confidence === "sure"
-                          ? "handled"
-                          : "suggested"
-                        : "necessary",
-                    )}{" "}
-                    · {t(a.confidence)}
-                  </p>
-                ))}
-              </details>
-            </section>
-          )}
+          <h1 className="font-display text-4xl sm:text-5xl">
+            {t("diagnostic")}
+          </h1>
+          {shown && <LearningResults result={shown} baseline={data.baseline} />}
           <section className={`${panel} space-y-5`}>
             <label htmlFor="unit" className="block">
               {t(data.started ? "unit" : "level")}
