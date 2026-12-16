@@ -1,0 +1,2907 @@
+[
+  {
+    "lessonId": "1.1",
+    "unit": 1,
+    "id": "1.1-T",
+    "kind": "T",
+    "prompt": {
+      "es": "¿Cuál afirmación es correcta?",
+      "en": "Which statement is correct?"
+    },
+    "options": [
+      "Todas las variables contienen texto.",
+      "Asignar un nombre no cambia el tipo del objeto."
+    ],
+    "optionsEn": [
+      "All variables contain text.",
+      "Assignment does not change an object's type."
+    ],
+    "answer": "Asignar un nombre no cambia el tipo del objeto.",
+    "explanation": {
+      "es": "Asignar un nombre no cambia el tipo del objeto.",
+      "en": "Assignment does not change an object's type."
+    }
+  },
+  {
+    "lessonId": "1.1",
+    "unit": 1,
+    "id": "1.1-R0",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "x = 3\nx = 5\nprint(x)",
+    "answer": "5",
+    "explanation": {
+      "es": "Asignar un nombre no cambia el tipo del objeto.",
+      "en": "Assignment does not change an object's type."
+    }
+  },
+  {
+    "lessonId": "1.1",
+    "unit": 1,
+    "id": "1.1-R1",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "x = \"4\"\nprint(type(x).__name__)",
+    "answer": "str",
+    "explanation": {
+      "es": "Asignar un nombre no cambia el tipo del objeto.",
+      "en": "Assignment does not change an object's type."
+    }
+  },
+  {
+    "lessonId": "1.1",
+    "unit": 1,
+    "id": "1.1-C",
+    "kind": "C",
+    "prompt": {
+      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
+      "en": "Fix the code: replace ___ with the missing fragment."
+    },
+    "code": "age = ___(\"18\")\nprint(age + 1)",
+    "answer": "int",
+    "explanation": {
+      "es": "Asignar un nombre no cambia el tipo del objeto.",
+      "en": "Assignment does not change an object's type."
+    }
+  },
+  {
+    "lessonId": "1.2",
+    "unit": 1,
+    "id": "1.2-T",
+    "kind": "T",
+    "prompt": {
+      "es": "¿Cuál afirmación es correcta?",
+      "en": "Which statement is correct?"
+    },
+    "options": [
+      "La multiplicación tiene precedencia sobre la suma.",
+      "/ siempre devuelve un entero."
+    ],
+    "optionsEn": [
+      "Multiplication takes precedence over addition.",
+      "/ always returns an integer."
+    ],
+    "answer": "La multiplicación tiene precedencia sobre la suma.",
+    "explanation": {
+      "es": "La multiplicación tiene precedencia sobre la suma.",
+      "en": "Multiplication takes precedence over addition."
+    }
+  },
+  {
+    "lessonId": "1.2",
+    "unit": 1,
+    "id": "1.2-R0",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "print(7 // 2)",
+    "answer": "3",
+    "explanation": {
+      "es": "La multiplicación tiene precedencia sobre la suma.",
+      "en": "Multiplication takes precedence over addition."
+    }
+  },
+  {
+    "lessonId": "1.2",
+    "unit": 1,
+    "id": "1.2-R1",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "print(2 + 3 * 4)",
+    "answer": "14",
+    "explanation": {
+      "es": "La multiplicación tiene precedencia sobre la suma.",
+      "en": "Multiplication takes precedence over addition."
+    }
+  },
+  {
+    "lessonId": "1.2",
+    "unit": 1,
+    "id": "1.2-C",
+    "kind": "C",
+    "prompt": {
+      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
+      "en": "Fix the code: replace ___ with the missing fragment."
+    },
+    "code": "print(7 ___ 2) # Resultado: 1 / Output: 1",
+    "answer": "%",
+    "explanation": {
+      "es": "La multiplicación tiene precedencia sobre la suma.",
+      "en": "Multiplication takes precedence over addition."
+    }
+  },
+  {
+    "lessonId": "1.3",
+    "unit": 1,
+    "id": "1.3-T",
+    "kind": "T",
+    "prompt": {
+      "es": "¿Cuál afirmación es correcta?",
+      "en": "Which statement is correct?"
+    },
+    "options": ["Los strings son inmutables.", "El primer índice es 1."],
+    "optionsEn": ["Strings are immutable.", "The first index is 1."],
+    "answer": "Los strings son inmutables.",
+    "explanation": {
+      "es": "Los strings son inmutables.",
+      "en": "Strings are immutable."
+    }
+  },
+  {
+    "lessonId": "1.3",
+    "unit": 1,
+    "id": "1.3-R0",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "print(\"Python\"[1:4])",
+    "answer": "yth",
+    "explanation": {
+      "es": "Los strings son inmutables.",
+      "en": "Strings are immutable."
+    }
+  },
+  {
+    "lessonId": "1.3",
+    "unit": 1,
+    "id": "1.3-R1",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "print(\"ab\".upper())",
+    "answer": "AB",
+    "explanation": {
+      "es": "Los strings son inmutables.",
+      "en": "Strings are immutable."
+    }
+  },
+  {
+    "lessonId": "1.3",
+    "unit": 1,
+    "id": "1.3-C",
+    "kind": "C",
+    "prompt": {
+      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
+      "en": "Fix the code: replace ___ with the missing fragment."
+    },
+    "code": "print(\"hi\".___()) # HI",
+    "answer": "upper",
+    "explanation": {
+      "es": "Los strings son inmutables.",
+      "en": "Strings are immutable."
+    }
+  },
+  {
+    "lessonId": "1.4",
+    "unit": 1,
+    "id": "1.4-T",
+    "kind": "T",
+    "prompt": {
+      "es": "¿Cuál afirmación es correcta?",
+      "en": "Which statement is correct?"
+    },
+    "options": [
+      "input() siempre devuelve un número.",
+      "input() devuelve un string."
+    ],
+    "optionsEn": [
+      "input() always returns a number.",
+      "input() returns a string."
+    ],
+    "answer": "input() devuelve un string.",
+    "explanation": {
+      "es": "input() devuelve un string.",
+      "en": "input() returns a string."
+    }
+  },
+  {
+    "lessonId": "1.4",
+    "unit": 1,
+    "id": "1.4-R0",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "name = \"Ana\"\nprint(f\"Hi {name}\")",
+    "answer": "Hi Ana",
+    "explanation": {
+      "es": "input() devuelve un string.",
+      "en": "input() returns a string."
+    }
+  },
+  {
+    "lessonId": "1.4",
+    "unit": 1,
+    "id": "1.4-R1",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "print(int(\"3\") + 2)",
+    "answer": "5",
+    "explanation": {
+      "es": "input() devuelve un string.",
+      "en": "input() returns a string."
+    }
+  },
+  {
+    "lessonId": "1.4",
+    "unit": 1,
+    "id": "1.4-C",
+    "kind": "C",
+    "prompt": {
+      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
+      "en": "Fix the code: replace ___ with the missing fragment."
+    },
+    "code": "n = \"4\"\nprint(___(n) + 1)",
+    "answer": "int",
+    "explanation": {
+      "es": "input() devuelve un string.",
+      "en": "input() returns a string."
+    }
+  },
+  {
+    "lessonId": "1.5",
+    "unit": 1,
+    "id": "1.5-T",
+    "kind": "T",
+    "prompt": {
+      "es": "¿Cuál afirmación es correcta?",
+      "en": "Which statement is correct?"
+    },
+    "options": [
+      "elif se evalúa si las condiciones anteriores fueron falsas.",
+      "Una lista vacía es verdadera."
+    ],
+    "optionsEn": [
+      "elif is checked when previous conditions were false.",
+      "An empty list is truthy."
+    ],
+    "answer": "elif se evalúa si las condiciones anteriores fueron falsas.",
+    "explanation": {
+      "es": "elif se evalúa si las condiciones anteriores fueron falsas.",
+      "en": "elif is checked when previous conditions were false."
+    }
+  },
+  {
+    "lessonId": "1.5",
+    "unit": 1,
+    "id": "1.5-R0",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "x = 2\nif x > 3:\n print(\"A\")\nelse:\n print(\"B\")",
+    "answer": "B",
+    "explanation": {
+      "es": "elif se evalúa si las condiciones anteriores fueron falsas.",
+      "en": "elif is checked when previous conditions were false."
+    }
+  },
+  {
+    "lessonId": "1.5",
+    "unit": 1,
+    "id": "1.5-R1",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "print(bool([]))",
+    "answer": "False",
+    "explanation": {
+      "es": "elif se evalúa si las condiciones anteriores fueron falsas.",
+      "en": "elif is checked when previous conditions were false."
+    }
+  },
+  {
+    "lessonId": "1.5",
+    "unit": 1,
+    "id": "1.5-C",
+    "kind": "C",
+    "prompt": {
+      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
+      "en": "Fix the code: replace ___ with the missing fragment."
+    },
+    "code": "x = 3\nif x ___ 3:\n print(\"equal\")",
+    "answer": "==",
+    "explanation": {
+      "es": "elif se evalúa si las condiciones anteriores fueron falsas.",
+      "en": "elif is checked when previous conditions were false."
+    }
+  },
+  {
+    "lessonId": "1.6",
+    "unit": 1,
+    "id": "1.6-T",
+    "kind": "T",
+    "prompt": {
+      "es": "¿Cuál afirmación es correcta?",
+      "en": "Which statement is correct?"
+    },
+    "options": [
+      "Un while necesita una condición que pueda volverse falsa.",
+      "while siempre se ejecuta una vez."
+    ],
+    "optionsEn": [
+      "A while loop needs a condition that can become false.",
+      "while always runs once."
+    ],
+    "answer": "Un while necesita una condición que pueda volverse falsa.",
+    "explanation": {
+      "es": "Un while necesita una condición que pueda volverse falsa.",
+      "en": "A while loop needs a condition that can become false."
+    }
+  },
+  {
+    "lessonId": "1.6",
+    "unit": 1,
+    "id": "1.6-R0",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "x = 0\nwhile x < 3:\n x += 1\nprint(x)",
+    "answer": "3",
+    "explanation": {
+      "es": "Un while necesita una condición que pueda volverse falsa.",
+      "en": "A while loop needs a condition that can become false."
+    }
+  },
+  {
+    "lessonId": "1.6",
+    "unit": 1,
+    "id": "1.6-R1",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "x = 2\nwhile x > 0:\n x -= 1\nprint(x)",
+    "answer": "0",
+    "explanation": {
+      "es": "Un while necesita una condición que pueda volverse falsa.",
+      "en": "A while loop needs a condition that can become false."
+    }
+  },
+  {
+    "lessonId": "1.6",
+    "unit": 1,
+    "id": "1.6-C",
+    "kind": "C",
+    "prompt": {
+      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
+      "en": "Fix the code: replace ___ with the missing fragment."
+    },
+    "code": "x = 3\nwhile x > 0:\n x ___ 1",
+    "answer": "-=",
+    "explanation": {
+      "es": "Un while necesita una condición que pueda volverse falsa.",
+      "en": "A while loop needs a condition that can become false."
+    }
+  },
+  {
+    "lessonId": "1.7",
+    "unit": 1,
+    "id": "1.7-T",
+    "kind": "T",
+    "prompt": {
+      "es": "¿Cuál afirmación es correcta?",
+      "en": "Which statement is correct?"
+    },
+    "options": [
+      "range(3) incluye el número 3.",
+      "El límite final de range no se incluye."
+    ],
+    "optionsEn": [
+      "range(3) includes 3.",
+      "The stop value of range is excluded."
+    ],
+    "answer": "El límite final de range no se incluye.",
+    "explanation": {
+      "es": "El límite final de range no se incluye.",
+      "en": "The stop value of range is excluded."
+    }
+  },
+  {
+    "lessonId": "1.7",
+    "unit": 1,
+    "id": "1.7-R0",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "print(list(range(3)))",
+    "answer": "[0, 1, 2]",
+    "explanation": {
+      "es": "El límite final de range no se incluye.",
+      "en": "The stop value of range is excluded."
+    }
+  },
+  {
+    "lessonId": "1.7",
+    "unit": 1,
+    "id": "1.7-R1",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "total = 0\nfor n in range(1,4):\n total += n\nprint(total)",
+    "answer": "6",
+    "explanation": {
+      "es": "El límite final de range no se incluye.",
+      "en": "The stop value of range is excluded."
+    }
+  },
+  {
+    "lessonId": "1.7",
+    "unit": 1,
+    "id": "1.7-C",
+    "kind": "C",
+    "prompt": {
+      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
+      "en": "Fix the code: replace ___ with the missing fragment."
+    },
+    "code": "for x ___ range(2):\n print(x)",
+    "answer": "in",
+    "explanation": {
+      "es": "El límite final de range no se incluye.",
+      "en": "The stop value of range is excluded."
+    }
+  },
+  {
+    "lessonId": "1.8",
+    "unit": 1,
+    "id": "1.8-T",
+    "kind": "T",
+    "prompt": {
+      "es": "¿Cuál afirmación es correcta?",
+      "en": "Which statement is correct?"
+    },
+    "options": [
+      "append modifica la lista original.",
+      "append devuelve una lista nueva."
+    ],
+    "optionsEn": [
+      "append modifies the original list.",
+      "append returns a new list."
+    ],
+    "answer": "append modifica la lista original.",
+    "explanation": {
+      "es": "append modifica la lista original.",
+      "en": "append modifies the original list."
+    }
+  },
+  {
+    "lessonId": "1.8",
+    "unit": 1,
+    "id": "1.8-R0",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "a = [1,2]\na.append(3)\nprint(len(a))",
+    "answer": "3",
+    "explanation": {
+      "es": "append modifica la lista original.",
+      "en": "append modifies the original list."
+    }
+  },
+  {
+    "lessonId": "1.8",
+    "unit": 1,
+    "id": "1.8-R1",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "print([10,20,30][-1])",
+    "answer": "30",
+    "explanation": {
+      "es": "append modifica la lista original.",
+      "en": "append modifies the original list."
+    }
+  },
+  {
+    "lessonId": "1.8",
+    "unit": 1,
+    "id": "1.8-C",
+    "kind": "C",
+    "prompt": {
+      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
+      "en": "Fix the code: replace ___ with the missing fragment."
+    },
+    "code": "a = []\na.___(4)\nprint(a)",
+    "answer": "append",
+    "explanation": {
+      "es": "append modifica la lista original.",
+      "en": "append modifies the original list."
+    }
+  },
+  {
+    "lessonId": "1.9",
+    "unit": 1,
+    "id": "1.9-T",
+    "kind": "T",
+    "prompt": {
+      "es": "¿Cuál afirmación es correcta?",
+      "en": "Which statement is correct?"
+    },
+    "options": [
+      "return entrega un resultado al llamador.",
+      "print y return son equivalentes."
+    ],
+    "optionsEn": [
+      "return gives a result to the caller.",
+      "print and return are equivalent."
+    ],
+    "answer": "return entrega un resultado al llamador.",
+    "explanation": {
+      "es": "return entrega un resultado al llamador.",
+      "en": "return gives a result to the caller."
+    }
+  },
+  {
+    "lessonId": "1.9",
+    "unit": 1,
+    "id": "1.9-R0",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "def double(x):\n return x * 2\nprint(double(3))",
+    "answer": "6",
+    "explanation": {
+      "es": "return entrega un resultado al llamador.",
+      "en": "return gives a result to the caller."
+    }
+  },
+  {
+    "lessonId": "1.9",
+    "unit": 1,
+    "id": "1.9-R1",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "def f():\n x = 1\nprint(f())",
+    "answer": "None",
+    "explanation": {
+      "es": "return entrega un resultado al llamador.",
+      "en": "return gives a result to the caller."
+    }
+  },
+  {
+    "lessonId": "1.9",
+    "unit": 1,
+    "id": "1.9-C",
+    "kind": "C",
+    "prompt": {
+      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
+      "en": "Fix the code: replace ___ with the missing fragment."
+    },
+    "code": "def add(a,b):\n ___ a+b",
+    "answer": "return",
+    "explanation": {
+      "es": "return entrega un resultado al llamador.",
+      "en": "return gives a result to the caller."
+    }
+  },
+  {
+    "lessonId": "1.10",
+    "unit": 1,
+    "id": "1.10-T",
+    "kind": "T",
+    "prompt": {
+      "es": "¿Cuál afirmación es correcta?",
+      "en": "Which statement is correct?"
+    },
+    "options": [
+      "Todos los errores son errores de sintaxis.",
+      "Un traceback ayuda a localizar la línea que falló."
+    ],
+    "optionsEn": [
+      "All errors are syntax errors.",
+      "A traceback helps locate the failing line."
+    ],
+    "answer": "Un traceback ayuda a localizar la línea que falló.",
+    "explanation": {
+      "es": "Un traceback ayuda a localizar la línea que falló.",
+      "en": "A traceback helps locate the failing line."
+    }
+  },
+  {
+    "lessonId": "1.10",
+    "unit": 1,
+    "id": "1.10-R0",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "try:\n print(1 + \"2\")\nexcept TypeError:\n print(\"type\")",
+    "answer": "type",
+    "explanation": {
+      "es": "Un traceback ayuda a localizar la línea que falló.",
+      "en": "A traceback helps locate the failing line."
+    }
+  },
+  {
+    "lessonId": "1.10",
+    "unit": 1,
+    "id": "1.10-R1",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "try:\n print(missing)\nexcept NameError:\n print(\"name\")",
+    "answer": "name",
+    "explanation": {
+      "es": "Un traceback ayuda a localizar la línea que falló.",
+      "en": "A traceback helps locate the failing line."
+    }
+  },
+  {
+    "lessonId": "1.10",
+    "unit": 1,
+    "id": "1.10-C",
+    "kind": "C",
+    "prompt": {
+      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
+      "en": "Fix the code: replace ___ with the missing fragment."
+    },
+    "code": "try:\n int(\"x\")\nexcept ___:\n print(\"invalid\")",
+    "answer": "ValueError",
+    "explanation": {
+      "es": "Un traceback ayuda a localizar la línea que falló.",
+      "en": "A traceback helps locate the failing line."
+    }
+  },
+  {
+    "lessonId": "2.1",
+    "unit": 2,
+    "id": "2.1-T",
+    "kind": "T",
+    "prompt": {
+      "es": "¿Cuál afirmación es correcta?",
+      "en": "Which statement is correct?"
+    },
+    "options": [
+      "Una copia superficial conserva las referencias anidadas.",
+      "Asignar una lista siempre la copia."
+    ],
+    "optionsEn": [
+      "A shallow copy preserves nested references.",
+      "Assigning a list always copies it."
+    ],
+    "answer": "Una copia superficial conserva las referencias anidadas.",
+    "explanation": {
+      "es": "Una copia superficial conserva las referencias anidadas.",
+      "en": "A shallow copy preserves nested references."
+    }
+  },
+  {
+    "lessonId": "2.1",
+    "unit": 2,
+    "id": "2.1-R0",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "a = [1]\nb = a\nb.append(2)\nprint(a)",
+    "answer": "[1, 2]",
+    "explanation": {
+      "es": "Una copia superficial conserva las referencias anidadas.",
+      "en": "A shallow copy preserves nested references."
+    }
+  },
+  {
+    "lessonId": "2.1",
+    "unit": 2,
+    "id": "2.1-R1",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "a = [1]\nb = a.copy()\nb.append(2)\nprint(a)",
+    "answer": "[1]",
+    "explanation": {
+      "es": "Una copia superficial conserva las referencias anidadas.",
+      "en": "A shallow copy preserves nested references."
+    }
+  },
+  {
+    "lessonId": "2.1",
+    "unit": 2,
+    "id": "2.1-C",
+    "kind": "C",
+    "prompt": {
+      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
+      "en": "Fix the code: replace ___ with the missing fragment."
+    },
+    "code": "a = [1]\nb = a.___()\nb.append(2) # a remains [1]",
+    "answer": "copy",
+    "explanation": {
+      "es": "Una copia superficial conserva las referencias anidadas.",
+      "en": "A shallow copy preserves nested references."
+    }
+  },
+  {
+    "lessonId": "2.2",
+    "unit": 2,
+    "id": "2.2-T",
+    "kind": "T",
+    "prompt": {
+      "es": "¿Cuál afirmación es correcta?",
+      "en": "Which statement is correct?"
+    },
+    "options": [
+      "Un set elimina duplicados y requiere elementos hashables.",
+      "Un set conserva siempre el orden de inserción."
+    ],
+    "optionsEn": [
+      "A set removes duplicates and requires hashable elements.",
+      "A set always preserves insertion order."
+    ],
+    "answer": "Un set elimina duplicados y requiere elementos hashables.",
+    "explanation": {
+      "es": "Un set elimina duplicados y requiere elementos hashables.",
+      "en": "A set removes duplicates and requires hashable elements."
+    }
+  },
+  {
+    "lessonId": "2.2",
+    "unit": 2,
+    "id": "2.2-R0",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "print(len({1,1,2}))",
+    "answer": "2",
+    "explanation": {
+      "es": "Un set elimina duplicados y requiere elementos hashables.",
+      "en": "A set removes duplicates and requires hashable elements."
+    }
+  },
+  {
+    "lessonId": "2.2",
+    "unit": 2,
+    "id": "2.2-R1",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "print((1,2)[0])",
+    "answer": "1",
+    "explanation": {
+      "es": "Un set elimina duplicados y requiere elementos hashables.",
+      "en": "A set removes duplicates and requires hashable elements."
+    }
+  },
+  {
+    "lessonId": "2.2",
+    "unit": 2,
+    "id": "2.2-C",
+    "kind": "C",
+    "prompt": {
+      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
+      "en": "Fix the code: replace ___ with the missing fragment."
+    },
+    "code": "s = {1}\ns.___(2)",
+    "answer": "add",
+    "explanation": {
+      "es": "Un set elimina duplicados y requiere elementos hashables.",
+      "en": "A set removes duplicates and requires hashable elements."
+    }
+  },
+  {
+    "lessonId": "2.3",
+    "unit": 2,
+    "id": "2.3-T",
+    "kind": "T",
+    "prompt": {
+      "es": "¿Cuál afirmación es correcta?",
+      "en": "Which statement is correct?"
+    },
+    "options": [
+      "Un diccionario permite claves de tipo lista.",
+      "Las claves de un diccionario son únicas."
+    ],
+    "optionsEn": [
+      "A dictionary allows list keys.",
+      "Dictionary keys are unique."
+    ],
+    "answer": "Las claves de un diccionario son únicas.",
+    "explanation": {
+      "es": "Las claves de un diccionario son únicas.",
+      "en": "Dictionary keys are unique."
+    }
+  },
+  {
+    "lessonId": "2.3",
+    "unit": 2,
+    "id": "2.3-R0",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "print({\"a\":2}.get(\"b\",0))",
+    "answer": "0",
+    "explanation": {
+      "es": "Las claves de un diccionario son únicas.",
+      "en": "Dictionary keys are unique."
+    }
+  },
+  {
+    "lessonId": "2.3",
+    "unit": 2,
+    "id": "2.3-R1",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "d = {\"a\":1}\nd[\"a\"] = 3\nprint(len(d))",
+    "answer": "1",
+    "explanation": {
+      "es": "Las claves de un diccionario son únicas.",
+      "en": "Dictionary keys are unique."
+    }
+  },
+  {
+    "lessonId": "2.3",
+    "unit": 2,
+    "id": "2.3-C",
+    "kind": "C",
+    "prompt": {
+      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
+      "en": "Fix the code: replace ___ with the missing fragment."
+    },
+    "code": "d = {}\nprint(d.___(\"x\",0))",
+    "answer": "get",
+    "explanation": {
+      "es": "Las claves de un diccionario son únicas.",
+      "en": "Dictionary keys are unique."
+    }
+  },
+  {
+    "lessonId": "2.4",
+    "unit": 2,
+    "id": "2.4-T",
+    "kind": "T",
+    "prompt": {
+      "es": "¿Cuál afirmación es correcta?",
+      "en": "Which statement is correct?"
+    },
+    "options": [
+      "Una comprensión de listas construye una lista nueva.",
+      "Una comprensión siempre es perezosa."
+    ],
+    "optionsEn": [
+      "A list comprehension builds a new list.",
+      "A comprehension is always lazy."
+    ],
+    "answer": "Una comprensión de listas construye una lista nueva.",
+    "explanation": {
+      "es": "Una comprensión de listas construye una lista nueva.",
+      "en": "A list comprehension builds a new list."
+    }
+  },
+  {
+    "lessonId": "2.4",
+    "unit": 2,
+    "id": "2.4-R0",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "print([x*x for x in range(3)])",
+    "answer": "[0, 1, 4]",
+    "explanation": {
+      "es": "Una comprensión de listas construye una lista nueva.",
+      "en": "A list comprehension builds a new list."
+    }
+  },
+  {
+    "lessonId": "2.4",
+    "unit": 2,
+    "id": "2.4-R1",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "print([x for x in range(4) if x%2 == 0])",
+    "answer": "[0, 2]",
+    "explanation": {
+      "es": "Una comprensión de listas construye una lista nueva.",
+      "en": "A list comprehension builds a new list."
+    }
+  },
+  {
+    "lessonId": "2.4",
+    "unit": 2,
+    "id": "2.4-C",
+    "kind": "C",
+    "prompt": {
+      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
+      "en": "Fix the code: replace ___ with the missing fragment."
+    },
+    "code": "print([x*2 ___ x in range(3)])",
+    "answer": "for",
+    "explanation": {
+      "es": "Una comprensión de listas construye una lista nueva.",
+      "en": "A list comprehension builds a new list."
+    }
+  },
+  {
+    "lessonId": "2.5",
+    "unit": 2,
+    "id": "2.5-T",
+    "kind": "T",
+    "prompt": {
+      "es": "¿Cuál afirmación es correcta?",
+      "en": "Which statement is correct?"
+    },
+    "options": [
+      "Los argumentos por defecto se evalúan al definir la función.",
+      "*args es siempre un diccionario."
+    ],
+    "optionsEn": [
+      "Default arguments are evaluated when defining the function.",
+      "*args is always a dictionary."
+    ],
+    "answer": "Los argumentos por defecto se evalúan al definir la función.",
+    "explanation": {
+      "es": "Los argumentos por defecto se evalúan al definir la función.",
+      "en": "Default arguments are evaluated when defining the function."
+    }
+  },
+  {
+    "lessonId": "2.5",
+    "unit": 2,
+    "id": "2.5-R0",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "def f(*args):\n return len(args)\nprint(f(1,2,3))",
+    "answer": "3",
+    "explanation": {
+      "es": "Los argumentos por defecto se evalúan al definir la función.",
+      "en": "Default arguments are evaluated when defining the function."
+    }
+  },
+  {
+    "lessonId": "2.5",
+    "unit": 2,
+    "id": "2.5-R1",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "def f(x=2):\n return x+1\nprint(f())",
+    "answer": "3",
+    "explanation": {
+      "es": "Los argumentos por defecto se evalúan al definir la función.",
+      "en": "Default arguments are evaluated when defining the function."
+    }
+  },
+  {
+    "lessonId": "2.5",
+    "unit": 2,
+    "id": "2.5-C",
+    "kind": "C",
+    "prompt": {
+      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
+      "en": "Fix the code: replace ___ with the missing fragment."
+    },
+    "code": "def f(___args):\n return sum(args)",
+    "answer": "*",
+    "explanation": {
+      "es": "Los argumentos por defecto se evalúan al definir la función.",
+      "en": "Default arguments are evaluated when defining the function."
+    }
+  },
+  {
+    "lessonId": "2.6",
+    "unit": 2,
+    "id": "2.6-T",
+    "kind": "T",
+    "prompt": {
+      "es": "¿Cuál afirmación es correcta?",
+      "en": "Which statement is correct?"
+    },
+    "options": [
+      "Asignar dentro de una función modifica siempre el global.",
+      "La búsqueda LEGB empieza en el ámbito local."
+    ],
+    "optionsEn": [
+      "Assignment inside a function always changes the global.",
+      "LEGB lookup starts in local scope."
+    ],
+    "answer": "La búsqueda LEGB empieza en el ámbito local.",
+    "explanation": {
+      "es": "La búsqueda LEGB empieza en el ámbito local.",
+      "en": "LEGB lookup starts in local scope."
+    }
+  },
+  {
+    "lessonId": "2.6",
+    "unit": 2,
+    "id": "2.6-R0",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "x = 1\ndef f():\n x = 2\n return x\nprint(f(), x)",
+    "answer": "2 1",
+    "explanation": {
+      "es": "La búsqueda LEGB empieza en el ámbito local.",
+      "en": "LEGB lookup starts in local scope."
+    }
+  },
+  {
+    "lessonId": "2.6",
+    "unit": 2,
+    "id": "2.6-R1",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "x = 3\ndef f():\n return x\nprint(f())",
+    "answer": "3",
+    "explanation": {
+      "es": "La búsqueda LEGB empieza en el ámbito local.",
+      "en": "LEGB lookup starts in local scope."
+    }
+  },
+  {
+    "lessonId": "2.6",
+    "unit": 2,
+    "id": "2.6-C",
+    "kind": "C",
+    "prompt": {
+      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
+      "en": "Fix the code: replace ___ with the missing fragment."
+    },
+    "code": "x = 1\ndef f():\n ___ x\n x = 2",
+    "answer": "global",
+    "explanation": {
+      "es": "La búsqueda LEGB empieza en el ámbito local.",
+      "en": "LEGB lookup starts in local scope."
+    }
+  },
+  {
+    "lessonId": "2.7",
+    "unit": 2,
+    "id": "2.7-T",
+    "kind": "T",
+    "prompt": {
+      "es": "¿Cuál afirmación es correcta?",
+      "en": "Which statement is correct?"
+    },
+    "options": [
+      "finally se ejecuta al salir del bloque try.",
+      "except captura solo errores de sintaxis."
+    ],
+    "optionsEn": [
+      "finally runs when leaving the try block.",
+      "except only catches syntax errors."
+    ],
+    "answer": "finally se ejecuta al salir del bloque try.",
+    "explanation": {
+      "es": "finally se ejecuta al salir del bloque try.",
+      "en": "finally runs when leaving the try block."
+    }
+  },
+  {
+    "lessonId": "2.7",
+    "unit": 2,
+    "id": "2.7-R0",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "try:\n int(\"x\")\nexcept ValueError:\n print(\"bad\")",
+    "answer": "bad",
+    "explanation": {
+      "es": "finally se ejecuta al salir del bloque try.",
+      "en": "finally runs when leaving the try block."
+    }
+  },
+  {
+    "lessonId": "2.7",
+    "unit": 2,
+    "id": "2.7-R1",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "try:\n x = 1\nexcept ValueError:\n print(\"bad\")\nelse:\n print(\"ok\")",
+    "answer": "ok",
+    "explanation": {
+      "es": "finally se ejecuta al salir del bloque try.",
+      "en": "finally runs when leaving the try block."
+    }
+  },
+  {
+    "lessonId": "2.7",
+    "unit": 2,
+    "id": "2.7-C",
+    "kind": "C",
+    "prompt": {
+      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
+      "en": "Fix the code: replace ___ with the missing fragment."
+    },
+    "code": "try:\n int(\"x\")\n___ ValueError:\n print(\"bad\")",
+    "answer": "except",
+    "explanation": {
+      "es": "finally se ejecuta al salir del bloque try.",
+      "en": "finally runs when leaving the try block."
+    }
+  },
+  {
+    "lessonId": "2.8",
+    "unit": 2,
+    "id": "2.8-T",
+    "kind": "T",
+    "prompt": {
+      "es": "¿Cuál afirmación es correcta?",
+      "en": "Which statement is correct?"
+    },
+    "options": [
+      "with cierra el archivo incluso si hay una excepción.",
+      "El modo w conserva siempre el contenido anterior."
+    ],
+    "optionsEn": [
+      "with closes the file even if an exception occurs.",
+      "Mode w always preserves existing content."
+    ],
+    "answer": "with cierra el archivo incluso si hay una excepción.",
+    "explanation": {
+      "es": "with cierra el archivo incluso si hay una excepción.",
+      "en": "with closes the file even if an exception occurs."
+    }
+  },
+  {
+    "lessonId": "2.8",
+    "unit": 2,
+    "id": "2.8-R0",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "from io import StringIO\nf = StringIO(\"abc\")\nprint(f.read(2))",
+    "answer": "ab",
+    "explanation": {
+      "es": "with cierra el archivo incluso si hay una excepción.",
+      "en": "with closes the file even if an exception occurs."
+    }
+  },
+  {
+    "lessonId": "2.8",
+    "unit": 2,
+    "id": "2.8-R1",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "from io import StringIO\nwith StringIO(\"hi\") as f:\n print(f.read())",
+    "answer": "hi",
+    "explanation": {
+      "es": "with cierra el archivo incluso si hay una excepción.",
+      "en": "with closes the file even if an exception occurs."
+    }
+  },
+  {
+    "lessonId": "2.8",
+    "unit": 2,
+    "id": "2.8-C",
+    "kind": "C",
+    "prompt": {
+      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
+      "en": "Fix the code: replace ___ with the missing fragment."
+    },
+    "code": "from io import StringIO\n___ StringIO(\"hi\") as f:\n print(f.read())",
+    "answer": "with",
+    "explanation": {
+      "es": "with cierra el archivo incluso si hay una excepción.",
+      "en": "with closes the file even if an exception occurs."
+    }
+  },
+  {
+    "lessonId": "2.9",
+    "unit": 2,
+    "id": "2.9-T",
+    "kind": "T",
+    "prompt": {
+      "es": "¿Cuál afirmación es correcta?",
+      "en": "Which statement is correct?"
+    },
+    "options": [
+      "import ejecuta el módulo cada vez sin caché.",
+      "__name__ vale __main__ al ejecutar un archivo directamente."
+    ],
+    "optionsEn": [
+      "import runs a module each time without caching.",
+      "__name__ is __main__ when running a file directly."
+    ],
+    "answer": "__name__ vale __main__ al ejecutar un archivo directamente.",
+    "explanation": {
+      "es": "__name__ vale __main__ al ejecutar un archivo directamente.",
+      "en": "__name__ is __main__ when running a file directly."
+    }
+  },
+  {
+    "lessonId": "2.9",
+    "unit": 2,
+    "id": "2.9-R0",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "import math\nprint(math.isqrt(9))",
+    "answer": "3",
+    "explanation": {
+      "es": "__name__ vale __main__ al ejecutar un archivo directamente.",
+      "en": "__name__ is __main__ when running a file directly."
+    }
+  },
+  {
+    "lessonId": "2.9",
+    "unit": 2,
+    "id": "2.9-R1",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "from math import ceil\nprint(ceil(2.1))",
+    "answer": "3",
+    "explanation": {
+      "es": "__name__ vale __main__ al ejecutar un archivo directamente.",
+      "en": "__name__ is __main__ when running a file directly."
+    }
+  },
+  {
+    "lessonId": "2.9",
+    "unit": 2,
+    "id": "2.9-C",
+    "kind": "C",
+    "prompt": {
+      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
+      "en": "Fix the code: replace ___ with the missing fragment."
+    },
+    "code": "___ math\nprint(math.pi)",
+    "answer": "import",
+    "explanation": {
+      "es": "__name__ vale __main__ al ejecutar un archivo directamente.",
+      "en": "__name__ is __main__ when running a file directly."
+    }
+  },
+  {
+    "lessonId": "2.10",
+    "unit": 2,
+    "id": "2.10-T",
+    "kind": "T",
+    "prompt": {
+      "es": "¿Cuál afirmación es correcta?",
+      "en": "Which statement is correct?"
+    },
+    "options": [
+      "Separar funciones pequeñas facilita probar un programa.",
+      "Un proyecto no necesita manejar entradas inválidas."
+    ],
+    "optionsEn": [
+      "Small separate functions make a program easier to test.",
+      "A project does not need to handle invalid input."
+    ],
+    "answer": "Separar funciones pequeñas facilita probar un programa.",
+    "explanation": {
+      "es": "Separar funciones pequeñas facilita probar un programa.",
+      "en": "Small separate functions make a program easier to test."
+    }
+  },
+  {
+    "lessonId": "2.10",
+    "unit": 2,
+    "id": "2.10-R0",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "def total(xs):\n return sum(xs)\nprint(total([2,3]))",
+    "answer": "5",
+    "explanation": {
+      "es": "Separar funciones pequeñas facilita probar un programa.",
+      "en": "Small separate functions make a program easier to test."
+    }
+  },
+  {
+    "lessonId": "2.10",
+    "unit": 2,
+    "id": "2.10-R1",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "d = {}\nfor x in [\"a\",\"a\"]:\n d[x] = d.get(x,0)+1\nprint(d[\"a\"])",
+    "answer": "2",
+    "explanation": {
+      "es": "Separar funciones pequeñas facilita probar un programa.",
+      "en": "Small separate functions make a program easier to test."
+    }
+  },
+  {
+    "lessonId": "2.10",
+    "unit": 2,
+    "id": "2.10-C",
+    "kind": "C",
+    "prompt": {
+      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
+      "en": "Fix the code: replace ___ with the missing fragment."
+    },
+    "code": "def total(xs):\n ___ sum(xs)",
+    "answer": "return",
+    "explanation": {
+      "es": "Separar funciones pequeñas facilita probar un programa.",
+      "en": "Small separate functions make a program easier to test."
+    }
+  },
+  {
+    "lessonId": "3.1",
+    "unit": 3,
+    "id": "3.1-T",
+    "kind": "T",
+    "prompt": {
+      "es": "¿Cuál afirmación es correcta?",
+      "en": "Which statement is correct?"
+    },
+    "options": [
+      "Un generador se consume y calcula bajo demanda.",
+      "Un generador guarda siempre todos sus valores."
+    ],
+    "optionsEn": [
+      "A generator is consumed and computes on demand.",
+      "A generator always stores all values."
+    ],
+    "answer": "Un generador se consume y calcula bajo demanda.",
+    "explanation": {
+      "es": "Un generador se consume y calcula bajo demanda.",
+      "en": "A generator is consumed and computes on demand."
+    }
+  },
+  {
+    "lessonId": "3.1",
+    "unit": 3,
+    "id": "3.1-R0",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "g = (x*x for x in range(3))\nprint(next(g))",
+    "answer": "0",
+    "explanation": {
+      "es": "Un generador se consume y calcula bajo demanda.",
+      "en": "A generator is consumed and computes on demand."
+    }
+  },
+  {
+    "lessonId": "3.1",
+    "unit": 3,
+    "id": "3.1-R1",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "g = (x for x in range(3))\nprint(list(g))\nprint(list(g))",
+    "answer": "[0, 1, 2]\n[]",
+    "explanation": {
+      "es": "Un generador se consume y calcula bajo demanda.",
+      "en": "A generator is consumed and computes on demand."
+    }
+  },
+  {
+    "lessonId": "3.1",
+    "unit": 3,
+    "id": "3.1-C",
+    "kind": "C",
+    "prompt": {
+      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
+      "en": "Fix the code: replace ___ with the missing fragment."
+    },
+    "code": "def g():\n ___ 1",
+    "answer": "yield",
+    "explanation": {
+      "es": "Un generador se consume y calcula bajo demanda.",
+      "en": "A generator is consumed and computes on demand."
+    }
+  },
+  {
+    "lessonId": "3.2",
+    "unit": 3,
+    "id": "3.2-T",
+    "kind": "T",
+    "prompt": {
+      "es": "¿Cuál afirmación es correcta?",
+      "en": "Which statement is correct?"
+    },
+    "options": [
+      "Cada lambda de un bucle copia automáticamente i.",
+      "Los closures capturan nombres, no copias automáticas del valor."
+    ],
+    "optionsEn": [
+      "Every lambda in a loop automatically copies i.",
+      "Closures capture names, not automatic value copies."
+    ],
+    "answer": "Los closures capturan nombres, no copias automáticas del valor.",
+    "explanation": {
+      "es": "Los closures capturan nombres, no copias automáticas del valor.",
+      "en": "Closures capture names, not automatic value copies."
+    }
+  },
+  {
+    "lessonId": "3.2",
+    "unit": 3,
+    "id": "3.2-R0",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "def outer(x):\n def inner(y):\n  return x+y\n return inner\nprint(outer(2)(3))",
+    "answer": "5",
+    "explanation": {
+      "es": "Los closures capturan nombres, no copias automáticas del valor.",
+      "en": "Closures capture names, not automatic value copies."
+    }
+  },
+  {
+    "lessonId": "3.2",
+    "unit": 3,
+    "id": "3.2-R1",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "fs = [lambda: i for i in range(3)]\nprint(fs[0]())",
+    "answer": "2",
+    "explanation": {
+      "es": "Los closures capturan nombres, no copias automáticas del valor.",
+      "en": "Closures capture names, not automatic value copies."
+    }
+  },
+  {
+    "lessonId": "3.2",
+    "unit": 3,
+    "id": "3.2-C",
+    "kind": "C",
+    "prompt": {
+      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
+      "en": "Fix the code: replace ___ with the missing fragment."
+    },
+    "code": "fs = [lambda i___i: i for i in range(3)]",
+    "answer": "=",
+    "explanation": {
+      "es": "Los closures capturan nombres, no copias automáticas del valor.",
+      "en": "Closures capture names, not automatic value copies."
+    }
+  },
+  {
+    "lessonId": "3.3",
+    "unit": 3,
+    "id": "3.3-T",
+    "kind": "T",
+    "prompt": {
+      "es": "¿Cuál afirmación es correcta?",
+      "en": "Which statement is correct?"
+    },
+    "options": [
+      "wraps preserva metadatos de la función decorada.",
+      "Un decorador solo puede aplicarse a métodos."
+    ],
+    "optionsEn": [
+      "wraps preserves decorated function metadata.",
+      "A decorator can only apply to methods."
+    ],
+    "answer": "wraps preserva metadatos de la función decorada.",
+    "explanation": {
+      "es": "wraps preserva metadatos de la función decorada.",
+      "en": "wraps preserves decorated function metadata."
+    }
+  },
+  {
+    "lessonId": "3.3",
+    "unit": 3,
+    "id": "3.3-R0",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "def deco(f):\n return lambda: f()+1\n@deco\ndef f():\n return 2\nprint(f())",
+    "answer": "3",
+    "explanation": {
+      "es": "wraps preserva metadatos de la función decorada.",
+      "en": "wraps preserves decorated function metadata."
+    }
+  },
+  {
+    "lessonId": "3.3",
+    "unit": 3,
+    "id": "3.3-R1",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "from functools import wraps\ndef d(f):\n @wraps(f)\n def w(): return f()\n return w\n@d\ndef hello(): return 1\nprint(hello.__name__)",
+    "answer": "hello",
+    "explanation": {
+      "es": "wraps preserva metadatos de la función decorada.",
+      "en": "wraps preserves decorated function metadata."
+    }
+  },
+  {
+    "lessonId": "3.3",
+    "unit": 3,
+    "id": "3.3-C",
+    "kind": "C",
+    "prompt": {
+      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
+      "en": "Fix the code: replace ___ with the missing fragment."
+    },
+    "code": "from functools import ___\n@wraps(print)\ndef w(*a): print(*a)",
+    "answer": "wraps",
+    "explanation": {
+      "es": "wraps preserva metadatos de la función decorada.",
+      "en": "wraps preserves decorated function metadata."
+    }
+  },
+  {
+    "lessonId": "3.4",
+    "unit": 3,
+    "id": "3.4-T",
+    "kind": "T",
+    "prompt": {
+      "es": "¿Cuál afirmación es correcta?",
+      "en": "Which statement is correct?"
+    },
+    "options": [
+      "__exit__ puede suprimir una excepción devolviendo True.",
+      "__enter__ debe devolver siempre self."
+    ],
+    "optionsEn": [
+      "__exit__ can suppress an exception by returning True.",
+      "__enter__ must always return self."
+    ],
+    "answer": "__exit__ puede suprimir una excepción devolviendo True.",
+    "explanation": {
+      "es": "__exit__ puede suprimir una excepción devolviendo True.",
+      "en": "__exit__ can suppress an exception by returning True."
+    }
+  },
+  {
+    "lessonId": "3.4",
+    "unit": 3,
+    "id": "3.4-R0",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "from contextlib import nullcontext\nwith nullcontext(3) as x:\n print(x)",
+    "answer": "3",
+    "explanation": {
+      "es": "__exit__ puede suprimir una excepción devolviendo True.",
+      "en": "__exit__ can suppress an exception by returning True."
+    }
+  },
+  {
+    "lessonId": "3.4",
+    "unit": 3,
+    "id": "3.4-R1",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "from contextlib import suppress\nwith suppress(ValueError):\n int(\"x\")\nprint(\"ok\")",
+    "answer": "ok",
+    "explanation": {
+      "es": "__exit__ puede suprimir una excepción devolviendo True.",
+      "en": "__exit__ can suppress an exception by returning True."
+    }
+  },
+  {
+    "lessonId": "3.4",
+    "unit": 3,
+    "id": "3.4-C",
+    "kind": "C",
+    "prompt": {
+      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
+      "en": "Fix the code: replace ___ with the missing fragment."
+    },
+    "code": "class C:\n def __enter__(self): return self\n def ___(self, *args): pass",
+    "answer": "__exit__",
+    "explanation": {
+      "es": "__exit__ puede suprimir una excepción devolviendo True.",
+      "en": "__exit__ can suppress an exception by returning True."
+    }
+  },
+  {
+    "lessonId": "3.5",
+    "unit": 3,
+    "id": "3.5-T",
+    "kind": "T",
+    "prompt": {
+      "es": "¿Cuál afirmación es correcta?",
+      "en": "Which statement is correct?"
+    },
+    "options": [
+      "Los atributos de instancia son siempre globales.",
+      "self referencia la instancia que recibe la llamada."
+    ],
+    "optionsEn": [
+      "Instance attributes are always global.",
+      "self refers to the instance receiving the call."
+    ],
+    "answer": "self referencia la instancia que recibe la llamada.",
+    "explanation": {
+      "es": "self referencia la instancia que recibe la llamada.",
+      "en": "self refers to the instance receiving the call."
+    }
+  },
+  {
+    "lessonId": "3.5",
+    "unit": 3,
+    "id": "3.5-R0",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "class C:\n def __init__(self,x): self.x=x\nprint(C(4).x)",
+    "answer": "4",
+    "explanation": {
+      "es": "self referencia la instancia que recibe la llamada.",
+      "en": "self refers to the instance receiving the call."
+    }
+  },
+  {
+    "lessonId": "3.5",
+    "unit": 3,
+    "id": "3.5-R1",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "class C:\n n=2\na=C()\na.n=5\nprint(C.n)",
+    "answer": "2",
+    "explanation": {
+      "es": "self referencia la instancia que recibe la llamada.",
+      "en": "self refers to the instance receiving the call."
+    }
+  },
+  {
+    "lessonId": "3.5",
+    "unit": 3,
+    "id": "3.5-C",
+    "kind": "C",
+    "prompt": {
+      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
+      "en": "Fix the code: replace ___ with the missing fragment."
+    },
+    "code": "class C:\n def ___(self,x): self.x=x",
+    "answer": "__init__",
+    "explanation": {
+      "es": "self referencia la instancia que recibe la llamada.",
+      "en": "self refers to the instance receiving the call."
+    }
+  },
+  {
+    "lessonId": "3.6",
+    "unit": 3,
+    "id": "3.6-T",
+    "kind": "T",
+    "prompt": {
+      "es": "¿Cuál afirmación es correcta?",
+      "en": "Which statement is correct?"
+    },
+    "options": [
+      "La composición delega trabajo a objetos colaboradores.",
+      "La herencia copia todos los objetos de la clase padre."
+    ],
+    "optionsEn": [
+      "Composition delegates work to collaborating objects.",
+      "Inheritance copies all parent class objects."
+    ],
+    "answer": "La composición delega trabajo a objetos colaboradores.",
+    "explanation": {
+      "es": "La composición delega trabajo a objetos colaboradores.",
+      "en": "Composition delegates work to collaborating objects."
+    }
+  },
+  {
+    "lessonId": "3.6",
+    "unit": 3,
+    "id": "3.6-R0",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "class A:\n def f(self): return 1\nclass B(A):\n def f(self): return super().f()+1\nprint(B().f())",
+    "answer": "2",
+    "explanation": {
+      "es": "La composición delega trabajo a objetos colaboradores.",
+      "en": "Composition delegates work to collaborating objects."
+    }
+  },
+  {
+    "lessonId": "3.6",
+    "unit": 3,
+    "id": "3.6-R1",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "class A: pass\nclass B(A): pass\nprint(isinstance(B(),A))",
+    "answer": "True",
+    "explanation": {
+      "es": "La composición delega trabajo a objetos colaboradores.",
+      "en": "Composition delegates work to collaborating objects."
+    }
+  },
+  {
+    "lessonId": "3.6",
+    "unit": 3,
+    "id": "3.6-C",
+    "kind": "C",
+    "prompt": {
+      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
+      "en": "Fix the code: replace ___ with the missing fragment."
+    },
+    "code": "class A: pass\nclass B(___): pass",
+    "answer": "A",
+    "explanation": {
+      "es": "La composición delega trabajo a objetos colaboradores.",
+      "en": "Composition delegates work to collaborating objects."
+    }
+  },
+  {
+    "lessonId": "3.7",
+    "unit": 3,
+    "id": "3.7-T",
+    "kind": "T",
+    "prompt": {
+      "es": "¿Cuál afirmación es correcta?",
+      "en": "Which statement is correct?"
+    },
+    "options": [
+      "__repr__ busca una representación útil para depuración.",
+      "__len__ puede devolver cualquier string."
+    ],
+    "optionsEn": [
+      "__repr__ aims for a useful debugging representation.",
+      "__len__ can return any string."
+    ],
+    "answer": "__repr__ busca una representación útil para depuración.",
+    "explanation": {
+      "es": "__repr__ busca una representación útil para depuración.",
+      "en": "__repr__ aims for a useful debugging representation."
+    }
+  },
+  {
+    "lessonId": "3.7",
+    "unit": 3,
+    "id": "3.7-R0",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "class C:\n def __len__(self): return 4\nprint(len(C()))",
+    "answer": "4",
+    "explanation": {
+      "es": "__repr__ busca una representación útil para depuración.",
+      "en": "__repr__ aims for a useful debugging representation."
+    }
+  },
+  {
+    "lessonId": "3.7",
+    "unit": 3,
+    "id": "3.7-R1",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "class C:\n def __str__(self): return \"hi\"\nprint(C())",
+    "answer": "hi",
+    "explanation": {
+      "es": "__repr__ busca una representación útil para depuración.",
+      "en": "__repr__ aims for a useful debugging representation."
+    }
+  },
+  {
+    "lessonId": "3.7",
+    "unit": 3,
+    "id": "3.7-C",
+    "kind": "C",
+    "prompt": {
+      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
+      "en": "Fix the code: replace ___ with the missing fragment."
+    },
+    "code": "class C:\n def ___(self): return 3\nprint(len(C()))",
+    "answer": "__len__",
+    "explanation": {
+      "es": "__repr__ busca una representación útil para depuración.",
+      "en": "__repr__ aims for a useful debugging representation."
+    }
+  },
+  {
+    "lessonId": "3.8",
+    "unit": 3,
+    "id": "3.8-T",
+    "kind": "T",
+    "prompt": {
+      "es": "¿Cuál afirmación es correcta?",
+      "en": "Which statement is correct?"
+    },
+    "options": [
+      "__next__ reinicia siempre el iterador.",
+      "Un iterador señala su fin con StopIteration."
+    ],
+    "optionsEn": [
+      "__next__ always restarts the iterator.",
+      "An iterator signals its end with StopIteration."
+    ],
+    "answer": "Un iterador señala su fin con StopIteration.",
+    "explanation": {
+      "es": "Un iterador señala su fin con StopIteration.",
+      "en": "An iterator signals its end with StopIteration."
+    }
+  },
+  {
+    "lessonId": "3.8",
+    "unit": 3,
+    "id": "3.8-R0",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "it = iter([4,5])\nprint(next(it))",
+    "answer": "4",
+    "explanation": {
+      "es": "Un iterador señala su fin con StopIteration.",
+      "en": "An iterator signals its end with StopIteration."
+    }
+  },
+  {
+    "lessonId": "3.8",
+    "unit": 3,
+    "id": "3.8-R1",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "it = iter([])\nprint(next(it,\"end\"))",
+    "answer": "end",
+    "explanation": {
+      "es": "Un iterador señala su fin con StopIteration.",
+      "en": "An iterator signals its end with StopIteration."
+    }
+  },
+  {
+    "lessonId": "3.8",
+    "unit": 3,
+    "id": "3.8-C",
+    "kind": "C",
+    "prompt": {
+      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
+      "en": "Fix the code: replace ___ with the missing fragment."
+    },
+    "code": "class I:\n def ___(self): return self\n def __next__(self): raise StopIteration",
+    "answer": "__iter__",
+    "explanation": {
+      "es": "Un iterador señala su fin con StopIteration.",
+      "en": "An iterator signals its end with StopIteration."
+    }
+  },
+  {
+    "lessonId": "3.9",
+    "unit": 3,
+    "id": "3.9-T",
+    "kind": "T",
+    "prompt": {
+      "es": "¿Cuál afirmación es correcta?",
+      "en": "Which statement is correct?"
+    },
+    "options": [
+      "Las anotaciones por sí solas no validan tipos en ejecución.",
+      "Python rechaza automáticamente un argumento con tipo distinto."
+    ],
+    "optionsEn": [
+      "Annotations alone do not validate runtime types.",
+      "Python automatically rejects a differently typed argument."
+    ],
+    "answer": "Las anotaciones por sí solas no validan tipos en ejecución.",
+    "explanation": {
+      "es": "Las anotaciones por sí solas no validan tipos en ejecución.",
+      "en": "Annotations alone do not validate runtime types."
+    }
+  },
+  {
+    "lessonId": "3.9",
+    "unit": 3,
+    "id": "3.9-R0",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "def f(x: int) -> int:\n return x\nprint(f(\"hi\"))",
+    "answer": "hi",
+    "explanation": {
+      "es": "Las anotaciones por sí solas no validan tipos en ejecución.",
+      "en": "Annotations alone do not validate runtime types."
+    }
+  },
+  {
+    "lessonId": "3.9",
+    "unit": 3,
+    "id": "3.9-R1",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "from typing import get_args\nprint(get_args(list[str])[0].__name__)",
+    "answer": "str",
+    "explanation": {
+      "es": "Las anotaciones por sí solas no validan tipos en ejecución.",
+      "en": "Annotations alone do not validate runtime types."
+    }
+  },
+  {
+    "lessonId": "3.9",
+    "unit": 3,
+    "id": "3.9-C",
+    "kind": "C",
+    "prompt": {
+      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
+      "en": "Fix the code: replace ___ with the missing fragment."
+    },
+    "code": "def f(x: int) ___ int:\n return x",
+    "answer": "->",
+    "explanation": {
+      "es": "Las anotaciones por sí solas no validan tipos en ejecución.",
+      "en": "Annotations alone do not validate runtime types."
+    }
+  },
+  {
+    "lessonId": "3.10",
+    "unit": 3,
+    "id": "3.10-T",
+    "kind": "T",
+    "prompt": {
+      "es": "¿Cuál afirmación es correcta?",
+      "en": "Which statement is correct?"
+    },
+    "options": [
+      "Una fixture proporciona preparación reutilizable para tests.",
+      "Un test que nunca hace asserts siempre comprueba el resultado."
+    ],
+    "optionsEn": [
+      "A fixture provides reusable test setup.",
+      "A test without assertions always verifies the result."
+    ],
+    "answer": "Una fixture proporciona preparación reutilizable para tests.",
+    "explanation": {
+      "es": "Una fixture proporciona preparación reutilizable para tests.",
+      "en": "A fixture provides reusable test setup."
+    }
+  },
+  {
+    "lessonId": "3.10",
+    "unit": 3,
+    "id": "3.10-R0",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "assert 2+2 == 4\nprint(\"ok\")",
+    "answer": "ok",
+    "explanation": {
+      "es": "Una fixture proporciona preparación reutilizable para tests.",
+      "en": "A fixture provides reusable test setup."
+    }
+  },
+  {
+    "lessonId": "3.10",
+    "unit": 3,
+    "id": "3.10-R1",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "try:\n assert 1 == 2\nexcept AssertionError:\n print(\"failed\")",
+    "answer": "failed",
+    "explanation": {
+      "es": "Una fixture proporciona preparación reutilizable para tests.",
+      "en": "A fixture provides reusable test setup."
+    }
+  },
+  {
+    "lessonId": "3.10",
+    "unit": 3,
+    "id": "3.10-C",
+    "kind": "C",
+    "prompt": {
+      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
+      "en": "Fix the code: replace ___ with the missing fragment."
+    },
+    "code": "import pytest\n@pytest.___\ndef sample():\n return [1,2]",
+    "answer": "fixture",
+    "explanation": {
+      "es": "Una fixture proporciona preparación reutilizable para tests.",
+      "en": "A fixture provides reusable test setup."
+    }
+  },
+  {
+    "lessonId": "3.11",
+    "unit": 3,
+    "id": "3.11-T",
+    "kind": "T",
+    "prompt": {
+      "es": "¿Cuál afirmación es correcta?",
+      "en": "Which statement is correct?"
+    },
+    "options": [
+      "__init__.py instala paquetes desde Internet.",
+      "Un entorno virtual aísla dependencias del proyecto."
+    ],
+    "optionsEn": [
+      "__init__.py installs packages from the Internet.",
+      "A virtual environment isolates project dependencies."
+    ],
+    "answer": "Un entorno virtual aísla dependencias del proyecto.",
+    "explanation": {
+      "es": "Un entorno virtual aísla dependencias del proyecto.",
+      "en": "A virtual environment isolates project dependencies."
+    }
+  },
+  {
+    "lessonId": "3.11",
+    "unit": 3,
+    "id": "3.11-R0",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "from pathlib import PurePath\nprint(PurePath(\"pkg/mod.py\").suffix)",
+    "answer": ".py",
+    "explanation": {
+      "es": "Un entorno virtual aísla dependencias del proyecto.",
+      "en": "A virtual environment isolates project dependencies."
+    }
+  },
+  {
+    "lessonId": "3.11",
+    "unit": 3,
+    "id": "3.11-R1",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "import os.path\nprint(os.path.basename(\"pkg/mod.py\"))",
+    "answer": "mod.py",
+    "explanation": {
+      "es": "Un entorno virtual aísla dependencias del proyecto.",
+      "en": "A virtual environment isolates project dependencies."
+    }
+  },
+  {
+    "lessonId": "3.11",
+    "unit": 3,
+    "id": "3.11-C",
+    "kind": "C",
+    "prompt": {
+      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
+      "en": "Fix the code: replace ___ with the missing fragment."
+    },
+    "code": "if __name__ == \"___\":\n print(\"entry\")",
+    "answer": "__main__",
+    "explanation": {
+      "es": "Un entorno virtual aísla dependencias del proyecto.",
+      "en": "A virtual environment isolates project dependencies."
+    }
+  },
+  {
+    "lessonId": "4.1",
+    "unit": 4,
+    "id": "4.1-T",
+    "kind": "T",
+    "prompt": {
+      "es": "¿Cuál afirmación es correcta?",
+      "en": "Which statement is correct?"
+    },
+    "options": [
+      "deepcopy copia recursivamente los objetos anidados.",
+      "Una tupla impide mutar las listas que contiene."
+    ],
+    "optionsEn": [
+      "deepcopy recursively copies nested objects.",
+      "A tuple prevents mutation of lists it contains."
+    ],
+    "answer": "deepcopy copia recursivamente los objetos anidados.",
+    "explanation": {
+      "es": "deepcopy copia recursivamente los objetos anidados.",
+      "en": "deepcopy recursively copies nested objects."
+    }
+  },
+  {
+    "lessonId": "4.1",
+    "unit": 4,
+    "id": "4.1-R0",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "import copy\na=[[1]]\nb=copy.deepcopy(a)\nb[0].append(2)\nprint(a)",
+    "answer": "[[1]]",
+    "explanation": {
+      "es": "deepcopy copia recursivamente los objetos anidados.",
+      "en": "deepcopy recursively copies nested objects."
+    }
+  },
+  {
+    "lessonId": "4.1",
+    "unit": 4,
+    "id": "4.1-R1",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "a=[[1]]\nb=a.copy()\nb[0].append(2)\nprint(a)",
+    "answer": "[[1, 2]]",
+    "explanation": {
+      "es": "deepcopy copia recursivamente los objetos anidados.",
+      "en": "deepcopy recursively copies nested objects."
+    }
+  },
+  {
+    "lessonId": "4.1",
+    "unit": 4,
+    "id": "4.1-C",
+    "kind": "C",
+    "prompt": {
+      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
+      "en": "Fix the code: replace ___ with the missing fragment."
+    },
+    "code": "import copy\na=[[1]]\nb=copy.___(a) # independent nested lists",
+    "answer": "deepcopy",
+    "explanation": {
+      "es": "deepcopy copia recursivamente los objetos anidados.",
+      "en": "deepcopy recursively copies nested objects."
+    }
+  },
+  {
+    "lessonId": "4.2",
+    "unit": 4,
+    "id": "4.2-T",
+    "kind": "T",
+    "prompt": {
+      "es": "¿Cuál afirmación es correcta?",
+      "en": "Which statement is correct?"
+    },
+    "options": [
+      "Un descriptor implementa acceso mediante __get__, __set__ o __delete__.",
+      "__slots__ elimina todas las restricciones de atributos."
+    ],
+    "optionsEn": [
+      "A descriptor implements access with __get__, __set__ or __delete__.",
+      "__slots__ removes all attribute restrictions."
+    ],
+    "answer": "Un descriptor implementa acceso mediante __get__, __set__ o __delete__.",
+    "explanation": {
+      "es": "Un descriptor implementa acceso mediante __get__, __set__ o __delete__.",
+      "en": "A descriptor implements access with __get__, __set__ or __delete__."
+    }
+  },
+  {
+    "lessonId": "4.2",
+    "unit": 4,
+    "id": "4.2-R0",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "class C:\n __slots__=(\"x\",)\nc=C()\nc.x=2\nprint(c.x)",
+    "answer": "2",
+    "explanation": {
+      "es": "Un descriptor implementa acceso mediante __get__, __set__ o __delete__.",
+      "en": "A descriptor implements access with __get__, __set__ or __delete__."
+    }
+  },
+  {
+    "lessonId": "4.2",
+    "unit": 4,
+    "id": "4.2-R1",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "class C:\n @property\n def x(self): return 5\nprint(C().x)",
+    "answer": "5",
+    "explanation": {
+      "es": "Un descriptor implementa acceso mediante __get__, __set__ o __delete__.",
+      "en": "A descriptor implements access with __get__, __set__ or __delete__."
+    }
+  },
+  {
+    "lessonId": "4.2",
+    "unit": 4,
+    "id": "4.2-C",
+    "kind": "C",
+    "prompt": {
+      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
+      "en": "Fix the code: replace ___ with the missing fragment."
+    },
+    "code": "class D:\n def ___(self,obj,owner=None): return 3",
+    "answer": "__get__",
+    "explanation": {
+      "es": "Un descriptor implementa acceso mediante __get__, __set__ o __delete__.",
+      "en": "A descriptor implements access with __get__, __set__ or __delete__."
+    }
+  },
+  {
+    "lessonId": "4.3",
+    "unit": 4,
+    "id": "4.3-T",
+    "kind": "T",
+    "prompt": {
+      "es": "¿Cuál afirmación es correcta?",
+      "en": "Which statement is correct?"
+    },
+    "options": [
+      "Una metaclase es siempre una instancia de list.",
+      "Una metaclase controla la construcción de clases."
+    ],
+    "optionsEn": [
+      "A metaclass is always a list instance.",
+      "A metaclass controls class construction."
+    ],
+    "answer": "Una metaclase controla la construcción de clases.",
+    "explanation": {
+      "es": "Una metaclase controla la construcción de clases.",
+      "en": "A metaclass controls class construction."
+    }
+  },
+  {
+    "lessonId": "4.3",
+    "unit": 4,
+    "id": "4.3-R0",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "C=type(\"C\",(),{\"x\":3})\nprint(C().x)",
+    "answer": "3",
+    "explanation": {
+      "es": "Una metaclase controla la construcción de clases.",
+      "en": "A metaclass controls class construction."
+    }
+  },
+  {
+    "lessonId": "4.3",
+    "unit": 4,
+    "id": "4.3-R1",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "class C: pass\nprint(type(C).__name__)",
+    "answer": "type",
+    "explanation": {
+      "es": "Una metaclase controla la construcción de clases.",
+      "en": "A metaclass controls class construction."
+    }
+  },
+  {
+    "lessonId": "4.3",
+    "unit": 4,
+    "id": "4.3-C",
+    "kind": "C",
+    "prompt": {
+      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
+      "en": "Fix the code: replace ___ with the missing fragment."
+    },
+    "code": "class Meta(type): pass\nclass C(___=Meta): pass",
+    "answer": "metaclass",
+    "explanation": {
+      "es": "Una metaclase controla la construcción de clases.",
+      "en": "A metaclass controls class construction."
+    }
+  },
+  {
+    "lessonId": "4.4",
+    "unit": 4,
+    "id": "4.4-T",
+    "kind": "T",
+    "prompt": {
+      "es": "¿Cuál afirmación es correcta?",
+      "en": "Which statement is correct?"
+    },
+    "options": [
+      "yield from delega el protocolo al subgenerador.",
+      "yield from y return son equivalentes."
+    ],
+    "optionsEn": [
+      "yield from delegates the protocol to a subgenerator.",
+      "yield from and return are equivalent."
+    ],
+    "answer": "yield from delega el protocolo al subgenerador.",
+    "explanation": {
+      "es": "yield from delega el protocolo al subgenerador.",
+      "en": "yield from delegates the protocol to a subgenerator."
+    }
+  },
+  {
+    "lessonId": "4.4",
+    "unit": 4,
+    "id": "4.4-R0",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "def g():\n yield from [1,2]\nprint(list(g()))",
+    "answer": "[1, 2]",
+    "explanation": {
+      "es": "yield from delega el protocolo al subgenerador.",
+      "en": "yield from delegates the protocol to a subgenerator."
+    }
+  },
+  {
+    "lessonId": "4.4",
+    "unit": 4,
+    "id": "4.4-R1",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "def sub():\n yield 1\n return 7\ndef g():\n x=yield from sub()\n yield x\nprint(list(g()))",
+    "answer": "[1, 7]",
+    "explanation": {
+      "es": "yield from delega el protocolo al subgenerador.",
+      "en": "yield from delegates the protocol to a subgenerator."
+    }
+  },
+  {
+    "lessonId": "4.4",
+    "unit": 4,
+    "id": "4.4-C",
+    "kind": "C",
+    "prompt": {
+      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
+      "en": "Fix the code: replace ___ with the missing fragment."
+    },
+    "code": "def g():\n yield ___ [1,2]",
+    "answer": "from",
+    "explanation": {
+      "es": "yield from delega el protocolo al subgenerador.",
+      "en": "yield from delegates the protocol to a subgenerator."
+    }
+  },
+  {
+    "lessonId": "4.5",
+    "unit": 4,
+    "id": "4.5-T",
+    "kind": "T",
+    "prompt": {
+      "es": "¿Cuál afirmación es correcta?",
+      "en": "Which statement is correct?"
+    },
+    "options": [
+      "await cede el control al esperar una operación asíncrona.",
+      "asyncio ejecuta automáticamente CPU en varios núcleos."
+    ],
+    "optionsEn": [
+      "await yields control while waiting for an async operation.",
+      "asyncio automatically runs CPU work on multiple cores."
+    ],
+    "answer": "await cede el control al esperar una operación asíncrona.",
+    "explanation": {
+      "es": "await cede el control al esperar una operación asíncrona.",
+      "en": "await yields control while waiting for an async operation."
+    }
+  },
+  {
+    "lessonId": "4.5",
+    "unit": 4,
+    "id": "4.5-R0",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "import asyncio\nasync def f(): return 3\nprint(asyncio.run(f()))",
+    "answer": "3",
+    "explanation": {
+      "es": "await cede el control al esperar una operación asíncrona.",
+      "en": "await yields control while waiting for an async operation."
+    }
+  },
+  {
+    "lessonId": "4.5",
+    "unit": 4,
+    "id": "4.5-R1",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "import asyncio\nasync def f():\n await asyncio.sleep(0)\n return \"ok\"\nprint(asyncio.run(f()))",
+    "answer": "ok",
+    "explanation": {
+      "es": "await cede el control al esperar una operación asíncrona.",
+      "en": "await yields control while waiting for an async operation."
+    }
+  },
+  {
+    "lessonId": "4.5",
+    "unit": 4,
+    "id": "4.5-C",
+    "kind": "C",
+    "prompt": {
+      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
+      "en": "Fix the code: replace ___ with the missing fragment."
+    },
+    "code": "import asyncio\nasync def f():\n ___ asyncio.sleep(0)",
+    "answer": "await",
+    "explanation": {
+      "es": "await cede el control al esperar una operación asíncrona.",
+      "en": "await yields control while waiting for an async operation."
+    }
+  },
+  {
+    "lessonId": "4.6",
+    "unit": 4,
+    "id": "4.6-T",
+    "kind": "T",
+    "prompt": {
+      "es": "¿Cuál afirmación es correcta?",
+      "en": "Which statement is correct?"
+    },
+    "options": [
+      "Los hilos siempre aceleran código Python de CPU.",
+      "Los procesos permiten paralelismo de CPU en Python tradicional."
+    ],
+    "optionsEn": [
+      "Threads always accelerate CPU-bound Python code.",
+      "Processes enable CPU parallelism in traditional Python."
+    ],
+    "answer": "Los procesos permiten paralelismo de CPU en Python tradicional.",
+    "explanation": {
+      "es": "Los procesos permiten paralelismo de CPU en Python tradicional.",
+      "en": "Processes enable CPU parallelism in traditional Python."
+    }
+  },
+  {
+    "lessonId": "4.6",
+    "unit": 4,
+    "id": "4.6-R0",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "from concurrent.futures import ThreadPoolExecutor\nwith ThreadPoolExecutor(1) as p:\n print(p.submit(abs,-3).result())",
+    "answer": "3",
+    "explanation": {
+      "es": "Los procesos permiten paralelismo de CPU en Python tradicional.",
+      "en": "Processes enable CPU parallelism in traditional Python."
+    }
+  },
+  {
+    "lessonId": "4.6",
+    "unit": 4,
+    "id": "4.6-R1",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "import threading\nprint(threading.current_thread().name)",
+    "answer": "MainThread",
+    "explanation": {
+      "es": "Los procesos permiten paralelismo de CPU en Python tradicional.",
+      "en": "Processes enable CPU parallelism in traditional Python."
+    }
+  },
+  {
+    "lessonId": "4.6",
+    "unit": 4,
+    "id": "4.6-C",
+    "kind": "C",
+    "prompt": {
+      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
+      "en": "Fix the code: replace ___ with the missing fragment."
+    },
+    "code": "from concurrent.futures import ___\nwith ThreadPoolExecutor(1) as p: pass",
+    "answer": "ThreadPoolExecutor",
+    "explanation": {
+      "es": "Los procesos permiten paralelismo de CPU en Python tradicional.",
+      "en": "Processes enable CPU parallelism in traditional Python."
+    }
+  },
+  {
+    "lessonId": "4.7",
+    "unit": 4,
+    "id": "4.7-T",
+    "kind": "T",
+    "prompt": {
+      "es": "¿Cuál afirmación es correcta?",
+      "en": "Which statement is correct?"
+    },
+    "options": [
+      "Protocol describe contratos estructurales sin herencia obligatoria.",
+      "TypeVar convierte objetos a un tipo en ejecución."
+    ],
+    "optionsEn": [
+      "Protocol describes structural contracts without mandatory inheritance.",
+      "TypeVar converts objects to a runtime type."
+    ],
+    "answer": "Protocol describe contratos estructurales sin herencia obligatoria.",
+    "explanation": {
+      "es": "Protocol describe contratos estructurales sin herencia obligatoria.",
+      "en": "Protocol describes structural contracts without mandatory inheritance."
+    }
+  },
+  {
+    "lessonId": "4.7",
+    "unit": 4,
+    "id": "4.7-R0",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "from typing import TypeVar\nT=TypeVar(\"T\")\nprint(T.__name__)",
+    "answer": "T",
+    "explanation": {
+      "es": "Protocol describe contratos estructurales sin herencia obligatoria.",
+      "en": "Protocol describes structural contracts without mandatory inheritance."
+    }
+  },
+  {
+    "lessonId": "4.7",
+    "unit": 4,
+    "id": "4.7-R1",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "from typing import Protocol, runtime_checkable\n@runtime_checkable\nclass P(Protocol):\n def __len__(self): ...\nprint(isinstance([],P))",
+    "answer": "True",
+    "explanation": {
+      "es": "Protocol describe contratos estructurales sin herencia obligatoria.",
+      "en": "Protocol describes structural contracts without mandatory inheritance."
+    }
+  },
+  {
+    "lessonId": "4.7",
+    "unit": 4,
+    "id": "4.7-C",
+    "kind": "C",
+    "prompt": {
+      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
+      "en": "Fix the code: replace ___ with the missing fragment."
+    },
+    "code": "from typing import ___\nT=TypeVar(\"T\")",
+    "answer": "TypeVar",
+    "explanation": {
+      "es": "Protocol describe contratos estructurales sin herencia obligatoria.",
+      "en": "Protocol describes structural contracts without mandatory inheritance."
+    }
+  },
+  {
+    "lessonId": "4.8",
+    "unit": 4,
+    "id": "4.8-T",
+    "kind": "T",
+    "prompt": {
+      "es": "¿Cuál afirmación es correcta?",
+      "en": "Which statement is correct?"
+    },
+    "options": [
+      "Los decoradores apilados se aplican de abajo hacia arriba.",
+      "Un decorador nunca puede mantener estado."
+    ],
+    "optionsEn": [
+      "Stacked decorators apply from bottom to top.",
+      "A decorator can never maintain state."
+    ],
+    "answer": "Los decoradores apilados se aplican de abajo hacia arriba.",
+    "explanation": {
+      "es": "Los decoradores apilados se aplican de abajo hacia arriba.",
+      "en": "Stacked decorators apply from bottom to top."
+    }
+  },
+  {
+    "lessonId": "4.8",
+    "unit": 4,
+    "id": "4.8-R0",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "def plus(f): return lambda: f()+1\ndef twice(f): return lambda: f()*2\n@plus\n@twice\ndef f(): return 3\nprint(f())",
+    "answer": "7",
+    "explanation": {
+      "es": "Los decoradores apilados se aplican de abajo hacia arriba.",
+      "en": "Stacked decorators apply from bottom to top."
+    }
+  },
+  {
+    "lessonId": "4.8",
+    "unit": 4,
+    "id": "4.8-R1",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "def d(cls):\n cls.tag=\"ok\"\n return cls\n@d\nclass C: pass\nprint(C.tag)",
+    "answer": "ok",
+    "explanation": {
+      "es": "Los decoradores apilados se aplican de abajo hacia arriba.",
+      "en": "Stacked decorators apply from bottom to top."
+    }
+  },
+  {
+    "lessonId": "4.8",
+    "unit": 4,
+    "id": "4.8-C",
+    "kind": "C",
+    "prompt": {
+      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
+      "en": "Fix the code: replace ___ with the missing fragment."
+    },
+    "code": "from functools import ___\n@lru_cache\ndef f(x): return x*x",
+    "answer": "lru_cache",
+    "explanation": {
+      "es": "Los decoradores apilados se aplican de abajo hacia arriba.",
+      "en": "Stacked decorators apply from bottom to top."
+    }
+  },
+  {
+    "lessonId": "4.9",
+    "unit": 4,
+    "id": "4.9-T",
+    "kind": "T",
+    "prompt": {
+      "es": "¿Cuál afirmación es correcta?",
+      "en": "Which statement is correct?"
+    },
+    "options": [
+      "contextmanager permite hacer yield arbitrariamente muchas veces.",
+      "ExitStack gestiona una cantidad dinámica de recursos."
+    ],
+    "optionsEn": [
+      "contextmanager allows yielding arbitrarily many times.",
+      "ExitStack manages a dynamic number of resources."
+    ],
+    "answer": "ExitStack gestiona una cantidad dinámica de recursos.",
+    "explanation": {
+      "es": "ExitStack gestiona una cantidad dinámica de recursos.",
+      "en": "ExitStack manages a dynamic number of resources."
+    }
+  },
+  {
+    "lessonId": "4.9",
+    "unit": 4,
+    "id": "4.9-R0",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "from contextlib import contextmanager\n@contextmanager\ndef c():\n yield 5\nwith c() as x: print(x)",
+    "answer": "5",
+    "explanation": {
+      "es": "ExitStack gestiona una cantidad dinámica de recursos.",
+      "en": "ExitStack manages a dynamic number of resources."
+    }
+  },
+  {
+    "lessonId": "4.9",
+    "unit": 4,
+    "id": "4.9-R1",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "from contextlib import ExitStack, nullcontext\nwith ExitStack() as s:\n x=s.enter_context(nullcontext(2))\n print(x)",
+    "answer": "2",
+    "explanation": {
+      "es": "ExitStack gestiona una cantidad dinámica de recursos.",
+      "en": "ExitStack manages a dynamic number of resources."
+    }
+  },
+  {
+    "lessonId": "4.9",
+    "unit": 4,
+    "id": "4.9-C",
+    "kind": "C",
+    "prompt": {
+      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
+      "en": "Fix the code: replace ___ with the missing fragment."
+    },
+    "code": "from contextlib import ___\n@contextmanager\ndef c():\n yield 1",
+    "answer": "contextmanager",
+    "explanation": {
+      "es": "ExitStack gestiona una cantidad dinámica de recursos.",
+      "en": "ExitStack manages a dynamic number of resources."
+    }
+  },
+  {
+    "lessonId": "4.10",
+    "unit": 4,
+    "id": "4.10-T",
+    "kind": "T",
+    "prompt": {
+      "es": "¿Cuál afirmación es correcta?",
+      "en": "Which statement is correct?"
+    },
+    "options": [
+      "Usar None como valor por defecto evita compartir una lista accidentalmente.",
+      "Los valores por defecto mutables se recrean en cada llamada."
+    ],
+    "optionsEn": [
+      "Using None as a default avoids accidentally sharing a list.",
+      "Mutable defaults are recreated on every call."
+    ],
+    "answer": "Usar None como valor por defecto evita compartir una lista accidentalmente.",
+    "explanation": {
+      "es": "Usar None como valor por defecto evita compartir una lista accidentalmente.",
+      "en": "Using None as a default avoids accidentally sharing a list."
+    }
+  },
+  {
+    "lessonId": "4.10",
+    "unit": 4,
+    "id": "4.10-R0",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "def f(x=[]):\n x.append(1)\n return len(x)\nf()\nprint(f())",
+    "answer": "2",
+    "explanation": {
+      "es": "Usar None como valor por defecto evita compartir una lista accidentalmente.",
+      "en": "Using None as a default avoids accidentally sharing a list."
+    }
+  },
+  {
+    "lessonId": "4.10",
+    "unit": 4,
+    "id": "4.10-R1",
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código? Escribe la salida exacta.",
+      "en": "What does this code print? Enter the exact output."
+    },
+    "code": "fs=[lambda x=x:x for x in range(3)]\nprint(fs[0]())",
+    "answer": "0",
+    "explanation": {
+      "es": "Usar None como valor por defecto evita compartir una lista accidentalmente.",
+      "en": "Using None as a default avoids accidentally sharing a list."
+    }
+  },
+  {
+    "lessonId": "4.10",
+    "unit": 4,
+    "id": "4.10-C",
+    "kind": "C",
+    "prompt": {
+      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
+      "en": "Fix the code: replace ___ with the missing fragment."
+    },
+    "code": "def f(x=None):\n if x is ___: x=[]\n return x",
+    "answer": "None",
+    "explanation": {
+      "es": "Usar None como valor por defecto evita compartir una lista accidentalmente.",
+      "en": "Using None as a default avoids accidentally sharing a list."
+    }
+  }
+]
