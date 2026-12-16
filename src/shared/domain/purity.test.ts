@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 
 describe("domain purity", () => {
   it("does not import ai, db, content or app from production modules", () => {
-    const directory = join(process.cwd(), "src/domain");
+    const directory = join(process.cwd(), "src/shared/domain");
     const files = readdirSync(directory).filter(
       (file) => file.endsWith(".ts") && !file.endsWith(".test.ts"),
     );

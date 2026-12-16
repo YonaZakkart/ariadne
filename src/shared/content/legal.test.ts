@@ -32,8 +32,7 @@ describe("legal pages", () => {
 
   it.each(LEGAL_ORDER)("%s points to an existing route", (slug) => {
     const route = legalPages[slug].href.slice(1);
-    expect(existsSync(join(__dirname, "..", "app", route, "page.tsx"))).toBe(
-      true,
-    );
+    const appDir = join(process.cwd(), "src", "app");
+    expect(existsSync(join(appDir, route, "page.tsx"))).toBe(true);
   });
 });
