@@ -7,6 +7,7 @@ import {
 } from "next/font/google";
 import { cookies } from "next/headers";
 import { ToastProvider } from "@/frontend/components/ui/toast";
+import { DegradationBoot } from "@/frontend/layout/degradation-status";
 import { PreferencesBoot } from "@/frontend/layout/preferences-boot";
 import { DESIGN_TOKENS } from "@/frontend/shared/lib/design-tokens";
 import { LOCALE_COOKIE, normalizeLocale } from "@/frontend/shared/lib/locale";
@@ -139,6 +140,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       <body className="bg-surface font-body text-on-surface antialiased">
         <I18nProvider initialLocale={locale}>
           <PreferencesBoot initialLocale={locale} />
+          <DegradationBoot />
           <ToastProvider />
           {children}
         </I18nProvider>

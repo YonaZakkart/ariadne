@@ -1,5 +1,4 @@
 import { NextResponse } from "next/server";
-
 import { buildCriticPrompt } from "@/backend/ai/prompts/critic";
 import { generateStructured } from "@/backend/ai/provider";
 import { criticVerdictSchema } from "@/backend/ai/schemas";
@@ -25,6 +24,7 @@ import {
   attemptRequestSchema,
   attemptResponseSchema,
 } from "@/shared/contracts/api-contract";
+import { readOwnGroqKey } from "@/shared/contracts/own-key";
 import type { MasteryStatus } from "@/shared/domain/types";
 
 export async function POST(request: Request) {
@@ -52,6 +52,9 @@ export async function POST(request: Request) {
 
     const locale = normalizeLocale(session.locale);
     const copy = getApiCopy(locale).unit;
+    const key = readOwnGroqKey(request);
+    if (!key.success) return invalidBody(copy.invalidOwnKey);
+    const groqApiKey = key.data;
     const concept = findConcept(String(body.conceptId));
     const stored = session.units?.[String(body.conceptId)];
     const exercise = [stored?.exerciseA, stored?.exerciseB].find(
@@ -67,7 +70,8 @@ export async function POST(request: Request) {
 
     const deterministic =
       exercise.format === "mcq" || exercise.format === "predict_output";
-    const budget = deterministic ? null : await reserveAiCall(sessionId);
+    const budget =
+      deterministic || groqApiKey ? null : await reserveAiCall(sessionId);
     if (budget && !budget.allowed) {
       return apiError(
         API_ERROR_CODES.AI_LIMIT_REACHED,
@@ -92,6 +96,7 @@ export async function POST(request: Request) {
       {
         critic: async (openExercise, answer) => {
           const result = await generateStructured({
+            groqApiKey,
             schema: criticVerdictSchema,
             ...buildCriticPrompt({
               conceptTitle: concept.title[locale],

@@ -51,9 +51,13 @@ function failing(statusCode: number) {
 const models = vi.hoisted(() => ({
   groq: null as unknown,
   gemini: null as unknown,
+  own: null as unknown,
 }));
 
-vi.mock("@ai-sdk/groq", () => ({ groq: () => models.groq }));
+vi.mock("@ai-sdk/groq", () => ({
+  groq: () => models.groq,
+  createGroq: () => () => models.own,
+}));
 vi.mock("@ai-sdk/google", () => ({ google: () => models.gemini }));
 
 const { streamLesson } = await import("./provider");
@@ -66,6 +70,25 @@ async function collect(stream: AsyncIterable<string>) {
 
 describe("streamLesson", () => {
   afterEach(() => vi.restoreAllMocks());
+
+  it("isolates a personal key from shared clients and does not use shared Gemini", async () => {
+    models.own = failing(401);
+    models.groq = streaming(["Shared lesson"]);
+    models.gemini = streaming(["Must not spend shared quota"]);
+    const [personal, shared] = await Promise.all([
+      streamLesson({
+        system: "s",
+        prompt: "p",
+        groqApiKey: "personal-key-for-test",
+      }),
+      streamLesson({ system: "s", prompt: "p" }),
+    ]);
+    expect(personal.ok).toBe(false);
+    expect(personal.attempts).toBe(1);
+    expect(shared.ok).toBe(true);
+    if (shared.ok)
+      expect(await collect(shared.value.textStream)).toBe("Shared lesson");
+  });
 
   it("reports a timeout after the first chunk so the handler can serve saved content", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});

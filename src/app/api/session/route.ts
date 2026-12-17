@@ -4,9 +4,11 @@ import {
   createSession,
   deleteSession,
   findSession,
+  isSessionId,
 } from "@/backend/db/repos/sessions.repo";
 import {
   databaseUnavailable,
+  invalidBody,
   sessionRequired,
 } from "@/backend/server/api-response";
 import {
@@ -16,6 +18,7 @@ import {
 } from "@/backend/server/session";
 import { LOCALE_COOKIE, normalizeLocale } from "@/frontend/shared/lib/locale";
 import { sessionResponseSchema } from "@/shared/contracts/api-contract";
+import { SESSION_DELETE_TOKEN_HEADER } from "@/shared/contracts/own-key";
 
 export async function POST(request: NextRequest) {
   try {
@@ -34,11 +37,15 @@ export async function POST(request: NextRequest) {
 }
 
 export async function DELETE(request: Request) {
-  const sessionId = parseSessionId(request.headers.get("cookie"));
+  const cookieId = parseSessionId(request.headers.get("cookie"));
+  const token = request.headers.get(SESSION_DELETE_TOKEN_HEADER);
+  if (token !== null && !isSessionId(token))
+    return invalidBody("Invalid deletion token.");
+  const sessionId = token ?? cookieId;
   if (!sessionId) return sessionRequired();
 
   try {
-    const session = await findSession(sessionId);
+    const session = token ? true : await findSession(sessionId);
     if (!session) {
       const response = sessionRequired();
       clearSessionCookie(response);
@@ -47,9 +54,11 @@ export async function DELETE(request: Request) {
 
     await deleteSession(sessionId);
     const response = new NextResponse(null, { status: 204 });
-    clearSessionCookie(response);
+    if (sessionId === cookieId) clearSessionCookie(response);
     return response;
   } catch (error) {
-    return databaseUnavailable(error);
+    const response = databaseUnavailable(error);
+    response.headers.set(SESSION_DELETE_TOKEN_HEADER, sessionId);
+    return response;
   }
 }

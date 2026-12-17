@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { DELETE_QUEUE_KEY } from "@/frontend/services/degradation";
 
 import {
   APP_STORAGE_PREFIX,
@@ -154,12 +155,14 @@ export function resetPreferences() {
 
 export function clearUserData() {
   try {
+    const pending = window.sessionStorage.getItem(DELETE_QUEUE_KEY);
     for (const key of Object.keys(window.localStorage)) {
       if (key.startsWith(APP_STORAGE_PREFIX)) {
         window.localStorage.removeItem(key);
       }
     }
     window.sessionStorage.clear();
+    if (pending) window.sessionStorage.setItem(DELETE_QUEUE_KEY, pending);
   } catch {
     // Nothing to clear when storage is unavailable.
   }

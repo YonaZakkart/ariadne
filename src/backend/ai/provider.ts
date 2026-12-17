@@ -1,5 +1,5 @@
 import { google } from "@ai-sdk/google";
-import { groq } from "@ai-sdk/groq";
+import { createGroq, groq } from "@ai-sdk/groq";
 import {
   APICallError,
   generateObject,
@@ -30,8 +30,11 @@ export const MODELS: Record<ProviderName, string> = {
   gemini: process.env.GEMINI_MODEL ?? "gemini-flash-lite-latest",
 };
 
-export function getModel(provider: ProviderName) {
-  return provider === "groq" ? groq(MODELS.groq) : google(MODELS.gemini);
+export function getModel(provider: ProviderName, groqApiKey?: string) {
+  if (provider === "gemini") return google(MODELS.gemini);
+  return groqApiKey
+    ? createGroq({ apiKey: groqApiKey })(MODELS.groq)
+    : groq(MODELS.groq);
 }
 
 /**
@@ -110,10 +113,11 @@ function describeError(error: unknown): string {
  */
 export async function withFallback<T>(
   attempt: (provider: ProviderName, context: AttemptContext) => Promise<T>,
+  personalKey = false,
 ): Promise<FallbackResult<T>> {
   let attempts = 0;
 
-  for (const provider of PROVIDER_CHAIN) {
+  for (const provider of personalKey ? ["groq" as const] : PROVIDER_CHAIN) {
     let previousError: unknown;
 
     for (let sameProviderTry = 0; sameProviderTry < 2; sameProviderTry += 1) {
@@ -148,6 +152,7 @@ export async function withFallback<T>(
 }
 
 export interface GenerateStructuredOptions<T> {
+  groqApiKey?: string;
   schema: ZodType<T>;
   system: string;
   prompt: string;
@@ -170,7 +175,7 @@ export async function generateStructured<T>(
       : "";
 
     const result = await generateObject({
-      model: getModel(provider),
+      model: getModel(provider, options.groqApiKey),
       schema: options.schema,
       system: options.system,
       prompt: `${options.prompt}${correction}`,
@@ -181,7 +186,7 @@ export async function generateStructured<T>(
     });
 
     return result.object;
-  });
+  }, Boolean(options.groqApiKey));
 }
 
 export interface LessonStream {
@@ -190,6 +195,7 @@ export interface LessonStream {
 }
 
 export interface StreamLessonOptions {
+  groqApiKey?: string;
   system: string;
   prompt: string;
   maxOutputTokens?: number;
@@ -212,7 +218,7 @@ export async function streamLesson(
   return withFallback(async (provider) => {
     let streamError: unknown;
     const result = streamText({
-      model: getModel(provider),
+      model: getModel(provider, options.groqApiKey),
       system: options.system,
       prompt: options.prompt,
       maxOutputTokens: options.maxOutputTokens ?? 700,
@@ -253,5 +259,5 @@ export async function streamLesson(
     }
 
     return { textStream: textStream(), provider };
-  });
+  }, Boolean(options.groqApiKey));
 }

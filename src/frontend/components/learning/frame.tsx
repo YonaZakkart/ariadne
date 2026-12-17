@@ -12,6 +12,7 @@ import { useTranslations } from "next-intl";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { AccessibilityMenu } from "@/frontend/layout/accessibility-menu";
 import { AriadneMark, Brand } from "@/frontend/layout/brand";
+import { ConnectionNotice } from "@/frontend/layout/degradation-status";
 import { LocaleSwitch } from "@/frontend/layout/locale-switch";
 import { ThemeToggle } from "@/frontend/layout/theme-toggle";
 import { useLearning } from "@/frontend/shared/stores/learning-store";
@@ -211,6 +212,7 @@ export function LearningFrame({
           id="main"
           className={`mx-auto w-full min-w-0 space-y-8 px-5 py-8 sm:px-8 lg:px-12 lg:py-12 ${landing ? "max-w-7xl" : "max-w-6xl"}`}
         >
+          <ConnectionNotice />
           {children}
         </main>
       </div>

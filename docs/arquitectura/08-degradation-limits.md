@@ -3,8 +3,9 @@
 **Last updated**: 2026-12-16
 **Code**: `src/backend/ai/provider.ts`, `src/backend/ai/budget.ts`,
 `src/backend/db/repos/ai-budget.repo.ts`
-**Status**: backend fallback, atomic shared budget and safe logs implemented.
-Client local retry queue, local-mode indicator and custom-key flow remain T17 integration work.
+**Status**: backend budget, local-mode notices, bound deletion retries and
+request-scoped personal Groq keys implemented. Integrated visual/accessibility
+checks remain release verification.
 
 ## 1. Principle
 
@@ -26,21 +27,24 @@ Raw errors, request bodies, answers, keys and session IDs are never logged. The 
 `source: "groq" | "gemini" | "cache" | "static"` field that the UI can use for a
 discreet notice.
 
-## 3. Persistence chain
+## 3. Persistence and recovery
 
-```text
-1. Neon available   → normal write
-2. Neon unavailable → localStorage session + retry queue
-```
+The current curriculum stores profile, diagnostic history and lesson progress
+in localStorage. It does not synchronize that snapshot to Neon, so a database
+outage does not block learning. Names and photos remain in the browser.
 
-The following client integration is planned, not implemented by the backend slice:
+The server operation initiated by settings is anonymous-session deletion.
+When it fails, its original UUID capability is retained in a sessionStorage
+queue. Retry uses that same capability, not whatever cookie a later tab/session
+may have created. The queue contains no answers, names, photos or API keys.
+Unknown offline capabilities are not guessed: the settings panel explains that
+server deletion could not be queued and offers retry through the existing
+reset control. Pending deletion is visible and requires keeping the tab open.
 
-- The queue will live in `sessionStorage` and flush on the next successful change.
-- In local mode, the UI shows a "local mode" chip in the header.
-- The map and the mastery state keep working from memory.
+A discreet local-mode notice uses existing tokens and components. Availability
+is checked with `/api/health?probe=0` on entry, online/focus, and every 30 seconds
+while degraded. Recovery flushes queued deletions; no model probes are needed.
 
-The current UI is already local-first: progress and diagnostic answers survive
-without a database.
 
 ## 4. Error classification
 
@@ -80,11 +84,13 @@ recoverable `DATABASE_UNAVAILABLE` response.
 
 ## 6. Bring your own key
 
-Planned frontend/backend integration (outside the approved backend slice):
+Settings provide a personal Groq key for existing tutor AI requests:
 
 - Settings → "Use my own key".
 - The key is stored in `sessionStorage`, never in the database or logs.
-- The server uses it for that session and does not persist it.
+- The server uses it only for that request and does not persist it.
+- It bypasses shared quota and does not fall back to shared Gemini.
+- It does not change local curriculum grading or call providers in mock mode.
 - It disappears when the browser closes.
 
 It is the last resort and is not mentioned in the video unless necessary.

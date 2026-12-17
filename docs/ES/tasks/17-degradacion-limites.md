@@ -1,6 +1,6 @@
 # Tarea 17 — Degradación y límites de uso
 
-**Estado**: En curso — backend implementado; integración frontend pendiente
+**Estado**: En curso — implementación y pruebas HTTP listas; revisión visual pendiente
 **Versión**: 1.0.0
 **Hito**: R04
 **Responsable sugerido**: Yona / Evelin
@@ -85,3 +85,23 @@ Para cerrar T17 faltan: cola local e indicador frontend, clave propia
 Neon real para las reservas de cuota y verificación del despliegue de producción.
 T18 puede avanzar con el evaluador del Critic; sus diez ejecuciones integradas
 quedan pendientes de la integración de T17.
+
+## Complemento implementado
+
+Se implementaron aviso discreto de modo local, reintentos de borrado ligados a
+la sesión original y clave personal Groq en Ajustes/sessionStorage. Los datos
+del currículo siguen locales; no se sincronizan perfiles ni se repiten intentos
+del estudiante. La clave usa exclusivamente Groq por petición, sin gastar la
+cuota compartida. La teoría y ejemplos 1.1/1.2 se simplificaron con el mismo
+layout. Se corrigió y probó el borrado seguro entre pestañas.
+
+Las cuatro pruebas HTTP reales pasaron: Groq inválido a Gemini; ambas claves
+inválidas a caché; límite1 a429 localizado; Neon inválido a caché/borrado pendiente
+y recuperación sin borrar otra sesión. Se usaron sesiones sintéticas y se
+eliminaron después. Evidencia en docs/tasks/17-degradation-limits.md.
+
+280 tests, tipos y build correctos; lint conserva cuatro avisos CSS anteriores.
+Faltan revisión visual/teclado a360px/escritorio y verificación de producción: no
+hay navegador ni servicio DevTools instalado en este entorno. T17 sigue abierto
+por ese cierre, no por código pendiente. La cola vive en sessionStorage y se
+pierde al cerrar la pestaña; el aviso indica mantenerla abierta hasta el borrado.

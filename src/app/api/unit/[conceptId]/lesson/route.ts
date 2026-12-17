@@ -19,6 +19,7 @@ import {
   type ContentSource,
   unitLessonRequestSchema,
 } from "@/shared/contracts/api-contract";
+import { readOwnGroqKey } from "@/shared/contracts/own-key";
 
 const HEADERS = {
   "Content-Type": "text/plain; charset=utf-8",
@@ -107,8 +108,13 @@ export async function POST(
     : [null, null];
   const locale = normalizeLocale(body.locale ?? session?.locale);
   if (!session || !sessionId) return savedLesson(concept, locale);
+  const key = readOwnGroqKey(request);
+  if (!key.success) return invalidBody(getApiCopy(locale).unit.invalidOwnKey);
+  const groqApiKey = key.data;
 
-  const budget = await reserveAiCall(sessionId).catch(() => null);
+  const budget = groqApiKey
+    ? { allowed: true as const }
+    : await reserveAiCall(sessionId).catch(() => null);
   if (!budget) return savedLesson(concept, locale);
   if (!budget.allowed) {
     return savedLesson(concept, locale, { "X-AI-Limit": budget.reason });
@@ -123,7 +129,7 @@ export async function POST(
     recentMisconceptions: mastery?.unresolvedMisconceptions ?? [],
   });
 
-  const result = await streamLesson(prompt);
+  const result = await streamLesson({ ...prompt, groqApiKey });
 
   if (!result.ok) {
     console.warn(

@@ -1,6 +1,6 @@
 # Task 17 — Degradation and usage limits
 
-**Status**: In progress — approved backend scope implemented; frontend integration pending
+**Status**: In progress — implementation and HTTP verification done; visual release checks pending
 **Version**: 1.0.0
 **Milestone**: R04
 **Suggested owner**: Yona / Evelin
@@ -13,11 +13,11 @@ Make the demo survive any external service failure without showing an error.
 
 ## Scope
 
-- [ ] Full Groq → Gemini → cache → static chain verified end to end.
-- [ ] Local mode when Neon does not respond: retry queue and header chip.
+- [x] Full Groq → Gemini → cache → static chain verified end to end.
+- [x] Local mode when Neon does not respond: retry queue and header chip.
 - [x] Per-session (40) and per-day (400) limits with correct messages.
-- [ ] "Use my own key" in settings, stored in `sessionStorage`.
-- [ ] The four degradation tests documented and executed.
+- [x] "Use my own key" in settings, stored in `sessionStorage`.
+- [x] The four degradation tests documented and executed.
 - [x] Log review: no student answer or personal identifier.
 
 ## Out of scope
@@ -27,11 +27,11 @@ Make the demo survive any external service failure without showing an error.
 
 ## Acceptance criteria
 
-- [ ] With an invalid `GROQ_API_KEY`, Gemini serves.
-- [ ] With both keys invalid, the cache serves and the UI does not break.
-- [ ] With an invalid `DATABASE_URL`, local mode keeps the flow working.
-- [ ] Forced 429 (limit set to 1) shows the correct message, no exception.
-- [ ] No endpoint returns a 500 with a stack trace.
+- [x] With an invalid `GROQ_API_KEY`, Gemini serves.
+- [x] With both keys invalid, the cache serves and the UI does not break.
+- [x] With an invalid `DATABASE_URL`, local mode keeps the flow working.
+- [x] Forced 429 (limit set to 1) shows the correct message, no exception.
+- [x] No endpoint returns a 500 with a stack trace.
 
 ## Verification
 
@@ -77,10 +77,10 @@ page generation. Lint retains four existing reduced-motion CSS warnings.
   Provider retries/fallback share that reservation. Deterministic grading spends none.
 - No frontend files or API response shapes changed. Existing `X-AI-Limit`,
   `X-Content-Source`, `AI_LIMIT_REACHED` and `DATABASE_UNAVAILABLE` remain the integration points.
-- Frontend retry queue, header chip and bring-your-own-key flow remain pending.
-  Backend custom-key handling is also outside this approved slice.
-- Full browser outage rehearsals with invalid environment credentials remain
-  pending. T17 as a whole is not marked completed.
+- The initial backend slice left retry/notice/key integration pending; the
+  frontend follow-up below implements it without changing the current layout.
+- HTTP rehearsals with invalid environment credentials are now recorded below.
+  Visual/keyboard browser release checks remain pending, so T17 stays open.
 
 ## References
 
@@ -96,8 +96,66 @@ it does not verify provider availability, actual Neon quota transactions, or a
 successful production build/deployment. The agent subsequently verified the
 build independently on the T18 branch, as recorded above.
 
-Remaining T17 work: client local retry queue/indicator, custom-key UI and backend
-handling, integrated rehearsals of all four degradation scenarios, real Neon
-quota transport verification, and production deployment verification. T18's Critic
-evaluation can proceed independently; its ten integrated regression runs remain
-dependent on that frontend integration.
+The follow-up below completes the local-mode/key integration and real HTTP
+rehearsals. Remaining release work is visual/keyboard inspection at 360px and
+desktop, and production deployment verification. T18 still needs its separate
+ten full-flow regression runs.
+
+## Frontend follow-up and real HTTP verification
+
+Current curriculum progress/profile/history already persist locally; no Neon
+progress synchronization was added. A discreet mode notice and deletion-intent
+queue cover the current server interaction. Only the original anonymous-session
+capability is queued in sessionStorage. Successful API activity, reconnect,
+focus or 30-second recovery probes retry it. Closing the tab loses a pending
+queue, which the notice explicitly explains; unknown offline capabilities are
+not guessed, and settings shows a recoverable message instead.
+
+The existing settings dialog now accepts/removes a personal Groq key stored only
+in sessionStorage. It is sent only to the three same-origin tutor AI routes.
+The server validates it, creates a request-scoped Groq client and bypasses shared
+quota without falling back to shared Gemini. No key is logged or stored in Neon.
+The key does not affect local curriculum grading or provider-free mock mode.
+Reset clears the key/local profile while preserving outstanding deletion intents.
+
+Existing lesson 1.1/1.2 text and examples now start with assignment, print, text
+and basic arithmetic. Existing components, styles, content IDs and grading rules
+are retained. Saved-content and quota messages use the existing unit layout.
+
+Real production-handler checks ran against local `next start` servers using
+synthetic sessions in the configured Neon database; all created sessions were
+deleted after the checks. API secrets and session capabilities were not printed.
+
+UTC: 2026-12-17T02:21:30.641Z
+
+- Invalid Groq key -> live Gemini stream: PASS (200, nonempty lesson).
+- Both provider keys invalid -> cached exercises: PASS (200, source cache).
+- Session limit 1 -> saved lesson with limit header and localized open-attempt 429: PASS.
+- Invalid database -> health 503, cached lesson 200, bound deletion recovery preserves later session: PASS.
+
+These checks exercise real Neon HTTP writes, quota reservations and live Gemini
+fallback. Client queue/recovery/key-entry behavior is covered by component and
+service tests. No installed browser/DevTools service was available for rendered
+mobile/desktop, keyboard or screen-reader inspection. This is the remaining
+visual release gate; it is not represented as completed.
+
+Validation: 280 tests, types and production build passed; lint retains four
+existing CSS warnings. Independent review identified a cross-tab initial
+deletion binding issue; its regression failed before the fix and passes after
+sending the original capability on the first request as well as retries.
+
+Compatible header extensions are documented in ADR 20, linked from ADR 17/18,
+and in the mock API README.
+
+To reproduce the HTTP scenarios, build once and run isolated `next start`
+processes on separate localhost ports. Override only `GROQ_API_KEY` for the
+Gemini case; override both provider keys and set `AI_SESSION_CALL_LIMIT=1` for
+the cache/quota case; override only `DATABASE_URL` with an invalid URL for the
+local-mode case. Use fresh synthetic sessions from POST `/api/session`. Call
+POST `/api/unit/4/exercises`, then the lesson and open-attempt endpoints. Assert
+`source: cache`, `X-AI-Limit: session` and localized `429 AI_LIMIT_REACHED` in
+the exhausted scenario. For recovery, obtain the failed DELETE's token and
+retry it against the healthy server with a different session cookie; POST
+`/api/path` for that later session must still give `409 GOAL_REQUIRED`, not
+`401 SESSION_REQUIRED`. Finally delete all synthetic sessions by their tokens.
+Never alter production environment variables or print returned capabilities.
