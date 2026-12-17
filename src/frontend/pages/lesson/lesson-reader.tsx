@@ -5,13 +5,12 @@ import {
   ArrowRight,
   BookOpen,
   Check,
-  CircleCheck,
   Lightbulb,
   Terminal,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { SpeakButton } from "@/frontend/components/a11y/speak-button";
 import { Button } from "@/frontend/components/ui/button";
 import { highlightPython } from "@/frontend/components/ui/code-block";
@@ -19,6 +18,7 @@ import { markViewed } from "@/frontend/shared/stores/learning-store";
 import { usePreferences } from "@/frontend/shared/stores/preferences";
 import { lessonPages } from "@/shared/content/lesson-pages";
 import type { Lesson } from "@/shared/domain/learning";
+import { AriadneChatMark, LessonChatPreview } from "./lesson-chat-preview";
 import styles from "./lesson-reader.module.css";
 
 export function LessonReader({ lesson }: { lesson: Lesson }) {
@@ -28,6 +28,9 @@ export function LessonReader({ lesson }: { lesson: Lesson }) {
   const [index, setIndex] = useState(0);
   const [furthest, setFurthest] = useState(0);
   const [error, setError] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
+  const chatId = useId();
+  const chatToggle = useRef<HTMLButtonElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const mounted = useRef(false);
   const reading = lessonPages[lesson.id];
@@ -57,7 +60,10 @@ export function LessonReader({ lesson }: { lesson: Lesson }) {
   }
   return (
     <div className="space-y-7">
-      <nav aria-label={t("steps")} className="grid grid-cols-3 gap-2 sm:gap-4">
+      <nav
+        aria-label={t("steps")}
+        className="grid grid-cols-[repeat(3,minmax(0,1fr))_3.5rem] gap-2 sm:gap-4"
+      >
         {labels.map((label, step) => (
           <button
             key={label}
@@ -80,8 +86,22 @@ export function LessonReader({ lesson }: { lesson: Lesson }) {
             <span>{label}</span>
           </button>
         ))}
+        <button
+          ref={chatToggle}
+          type="button"
+          aria-label={t("openChat")}
+          title={t("openChat")}
+          aria-expanded={chatOpen}
+          aria-controls={chatOpen ? chatId : undefined}
+          onClick={() => setChatOpen((open) => !open)}
+          className={`flex min-h-12 items-center justify-center rounded-xl border text-accent transition-colors hover:bg-accent/10 ${chatOpen ? "border-accent/60 bg-accent/10" : "border-ink-800 bg-bg-secondary"}`}
+        >
+          <AriadneChatMark className="size-8" />
+        </button>
       </nav>
-      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_240px]">
+      <div
+        className={`grid items-start gap-6 ${chatOpen ? "xl:grid-cols-[minmax(0,1fr)_minmax(320px,0.7fr)]" : "grid-cols-1"}`}
+      >
         <article className="min-w-0 overflow-hidden rounded-2xl border border-ink-800 bg-bg-secondary">
           <div className="flex items-center justify-between gap-4 border-b border-ink-800 px-6 py-4 sm:px-9">
             <p className="font-mono text-xs tracking-wide text-accent">
@@ -199,36 +219,16 @@ export function LessonReader({ lesson }: { lesson: Lesson }) {
             )}
           </footer>
         </article>
-        <section className="space-y-6 rounded-2xl border border-ink-800 bg-bg-secondary p-6">
-          <p className="font-mono text-xs uppercase tracking-widest text-accent">
-            {t("yourGoal")}
-          </p>
-          <h3 className="font-display text-2xl font-semibold leading-snug text-txt-primary">
-            {reading.goal[locale]}
-          </h3>
-          <ul className="space-y-4">
-            {reading.outcomes.map((outcome) => (
-              <li
-                key={outcome.en}
-                className="flex items-start gap-2.5 text-sm leading-6 text-txt-secondary"
-              >
-                <CircleCheck
-                  aria-hidden="true"
-                  className="mt-0.5 size-4 shrink-0 text-accent"
-                />
-                {outcome[locale]}
-              </li>
-            ))}
-          </ul>
-          <div className="space-y-2 border-t border-ink-800 pt-5">
-            <p className="text-sm font-semibold text-txt-primary">
-              {t("atYourPace")}
-            </p>
-            <p className="text-sm leading-6 text-txt-tertiary">
-              {t("atYourPaceHint")}
-            </p>
-          </div>
-        </section>
+        {chatOpen && (
+          <LessonChatPreview
+            id={chatId}
+            context={page.title[locale]}
+            onClose={() => {
+              setChatOpen(false);
+              chatToggle.current?.focus();
+            }}
+          />
+        )}
       </div>
     </div>
   );

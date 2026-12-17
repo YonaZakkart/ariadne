@@ -276,8 +276,6 @@
     "exampleOutput": "Salida del ejemplo",
     "explanation": "Ejemplo explicado",
     "yourGoal": "Tu objetivo",
-    "atYourPace": "A tu ritmo",
-    "atYourPaceHint": "Puedes volver a los pasos anteriores antes de realizar la prueba.",
     "backToMap": "Volver al mapa",
     "lessonNumber": "Lección {number}",
     "comingSoon": "Contenido en preparación",
@@ -285,6 +283,16 @@
     "testHeading": "Ponlo en práctica",
     "reviewLesson": "Repasar lección",
     "repeatTest": "Repetir prueba",
-    "storageError": "No pudimos guardar la lectura. Revisa el almacenamiento del navegador e inténtalo de nuevo."
+    "storageError": "No pudimos guardar la lectura. Revisa el almacenamiento del navegador e inténtalo de nuevo.",
+    "openChat": "Abrir o cerrar asistente de Ariadne",
+    "closeChat": "Cerrar asistente",
+    "chatTitle": "Tu asistente",
+    "chatPreview": "Vista previa",
+    "chatContext": "Estás leyendo",
+    "chatGreeting": "Este será tu espacio para preguntar sobre la lección, pedir otro ejemplo o repasar un paso.",
+    "chatQuestion": "¿Qué te gustaría preguntar?",
+    "chatPlaceholder": "Por ejemplo: ¿qué ocurre si cambio el valor?",
+    "chatSend": "Enviar",
+    "chatNotice": "Diseño de muestra: la IA aún no está conectada. Tu borrador no se envía ni se guarda."
   }
 }

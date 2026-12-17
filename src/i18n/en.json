@@ -276,8 +276,6 @@
     "exampleOutput": "Example output",
     "explanation": "Example walkthrough",
     "yourGoal": "Your goal",
-    "atYourPace": "At your own pace",
-    "atYourPaceHint": "You can revisit earlier steps before taking the test.",
     "backToMap": "Back to map",
     "lessonNumber": "Lesson {number}",
     "comingSoon": "Content in preparation",
@@ -285,6 +283,16 @@
     "testHeading": "Put it into practice",
     "reviewLesson": "Review lesson",
     "repeatTest": "Repeat test",
-    "storageError": "We could not save your reading progress. Check browser storage and try again."
+    "storageError": "We could not save your reading progress. Check browser storage and try again.",
+    "openChat": "Open or close Ariadne assistant",
+    "closeChat": "Close assistant",
+    "chatTitle": "Your assistant",
+    "chatPreview": "Preview",
+    "chatContext": "You are reading",
+    "chatGreeting": "This will be your space to ask about the lesson, request another example, or review a step.",
+    "chatQuestion": "What would you like to ask?",
+    "chatPlaceholder": "For example: what happens if I change the value?",
+    "chatSend": "Send",
+    "chatNotice": "Design preview: AI is not connected yet. Your draft is not sent or saved."
   }
 }

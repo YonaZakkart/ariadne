@@ -104,3 +104,34 @@ it("renders the lesson sequence in English", () => {
   ).toHaveFocus();
   expect(screen.getByLabelText("Example output")).toHaveTextContent("5");
 });
+
+it("opens a contextual chat preview and restores focus when closing it", () => {
+  reader();
+  expect(
+    screen.queryByRole("region", { name: "Tu asistente" }),
+  ).not.toBeInTheDocument();
+  expect(screen.queryByText("Tu objetivo")).not.toBeInTheDocument();
+  const toggle = screen.getByRole("button", {
+    name: "Abrir o cerrar asistente de Ariadne",
+  });
+  expect(toggle).toHaveAttribute("aria-expanded", "false");
+  fireEvent.click(toggle);
+  expect(toggle).toHaveAttribute("aria-expanded", "true");
+  const panel = screen.getByRole("region", { name: "Tu asistente" });
+  expect(panel).toHaveAttribute("id", toggle.getAttribute("aria-controls"));
+  expect(screen.getByRole("heading", { name: "Tu asistente" })).toHaveFocus();
+  expect(screen.getByRole("button", { name: "Enviar" })).toBeDisabled();
+  fireEvent.change(
+    screen.getByRole("textbox", { name: "¿Qué te gustaría preguntar?" }),
+    { target: { value: "¿Qué es un valor?" } },
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Siguiente" }));
+  expect(panel).toHaveTextContent("Tu primera variable");
+  expect(screen.getByRole("textbox")).toHaveValue("¿Qué es un valor?");
+  fireEvent.click(screen.getByRole("button", { name: "Cerrar asistente" }));
+  expect(
+    screen.queryByRole("region", { name: "Tu asistente" }),
+  ).not.toBeInTheDocument();
+  expect(toggle).toHaveAttribute("aria-expanded", "false");
+  expect(toggle).toHaveFocus();
+});

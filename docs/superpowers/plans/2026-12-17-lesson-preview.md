@@ -12,7 +12,7 @@ Retain the existing background and tokens. UI/UX Pro Max's system search returne
 a generic marketing pattern, so its palette/layout was not adopted; the specific
 keyboard/focus guidance and the supplied application references govern this view.
 
-Only the lesson view changes. Reuse the branch's shared frame/sidebar and keep
+The lesson view and the current-lesson card in the legacy progress view change. Reuse the branch's shared frame/sidebar and keep
 landing, map, diagnostic and home screens untouched. The lesson has a local mobile
 layout with a compact back/settings row; desktop uses the existing sidebar.
 No shared navigation redesign or global CSS edits are included.
@@ -32,11 +32,18 @@ No shared navigation redesign or global CSS edits are included.
 
 ## Scope and verification
 
-This iteration is local design and reading navigation. No AI field is presented
-as functional and no model calls are added. Existing tutor integration can be
+This iteration is local design and reading navigation. The Ariadne SVG button opens a wider preview chat beside the theory (stacked on
+mobile); closing it restores full-width reading. The context follows the reading
+page. A draft field is available, with sending disabled and an explicit notice
+that AI is not connected. No model calls are added. Existing tutor integration can be
 considered after the lesson design is accepted.
 
-Tests cover reading steps, focus, save failure, English text, route gating,
+The progress card keeps its unit/title/description and actions, and replaces the
+intro sentence and question counts with the lesson goal/outcomes. The reader
+no longer has the goal sidebar or the pace reminder. Home, diagnostic, map
+rendering and shared navigation remain untouched.
+
+Tests cover chat disclosure/focus, reading steps, focus, save failure, English text, route gating,
 reset on slug changes, result-to-repeat flow and retained completion. Curated
 examples were executed with Python and all four outputs match the display.
 Primary/body/muted text, accent CTA and code colors were checked against the

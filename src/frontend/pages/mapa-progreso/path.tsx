@@ -6,6 +6,7 @@ import {
   ChevronDown,
   ChevronUp,
   CircleAlert,
+  CircleCheck,
   FlaskConical,
   LockKeyhole,
   RotateCcw,
@@ -17,6 +18,7 @@ import { LearningFrame, panel } from "@/frontend/components/learning/frame";
 import { Button, buttonVariants } from "@/frontend/components/ui/button";
 import { useLearning } from "@/frontend/shared/stores/learning-store";
 import { usePreferences } from "@/frontend/shared/stores/preferences";
+import { lessonPages } from "@/shared/content/lesson-pages";
 import { progression, unitTitles } from "@/shared/content/progression";
 import { learningMap, learningRoute } from "@/shared/domain/learning";
 
@@ -35,6 +37,7 @@ const icons = {
   locked: LockKeyhole,
 };
 export function LearningPath({ progress = false }: { progress?: boolean }) {
+  const reader = useTranslations("lessonReader");
   const t = useTranslations("learning"),
     data = useLearning(),
     { locale } = usePreferences(),
@@ -42,6 +45,7 @@ export function LearningPath({ progress = false }: { progress?: boolean }) {
   const states = learningMap(progression, data),
     next = learningRoute(progression, data)[0],
     currentUnit = next?.unit ?? data.baseline?.unit ?? 1;
+  const reading = next ? lessonPages[next.id] : undefined;
   function unitMap(unit: number) {
     return (
       <section key={unit} className={`${panel} space-y-8`}>
@@ -150,19 +154,36 @@ export function LearningPath({ progress = false }: { progress?: boolean }) {
               <p className="text-lg leading-8 text-on-surface-variant">
                 {next.description[locale]}
               </p>
-              <p className="leading-7 text-on-surface-variant">
-                {t("readFirst")}
-              </p>
-              <div className="flex flex-wrap gap-3 border-y border-outline py-5">
-                {(["T", "R", "C"] as const).map((kind) => (
-                  <span
-                    key={kind}
-                    className="rounded-lg bg-surface-elevated px-3 py-2 text-sm"
+              {reading && (
+                <section
+                  aria-labelledby="lesson-goal"
+                  className="space-y-5 rounded-2xl border border-ink-800 bg-bg-secondary p-6"
+                >
+                  <h3
+                    id="lesson-goal"
+                    className="font-mono text-xs uppercase tracking-widest text-accent"
                   >
-                    {next.mix[kind]} · {t(kind)}
-                  </span>
-                ))}
-              </div>
+                    {reader("yourGoal")}
+                  </h3>
+                  <p className="font-display text-2xl font-semibold leading-snug text-txt-primary">
+                    {reading.goal[locale]}
+                  </p>
+                  <ul className="space-y-4">
+                    {reading.outcomes.map((outcome) => (
+                      <li
+                        key={outcome.en}
+                        className="flex items-start gap-2.5 text-sm leading-6 text-txt-secondary"
+                      >
+                        <CircleCheck
+                          aria-hidden="true"
+                          className="mt-0.5 size-4 shrink-0 text-accent"
+                        />
+                        {outcome[locale]}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
               {next.ready ? (
                 <div className="flex flex-wrap gap-3">
                   <Link
