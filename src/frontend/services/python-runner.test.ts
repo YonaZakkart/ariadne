@@ -1,82 +1,95 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { runPython } from "./python-runner";
 
-class MockWorker {
-  static current: MockWorker;
-  onmessage?: (event: { data: Record<string, unknown> }) => void;
-  onerror?: (event: { preventDefault: () => void }) => void;
+class Port {
+  onmessage?: (event: { data: unknown }) => void;
   postMessage = vi.fn();
-  terminate = vi.fn();
+  close = vi.fn();
+}
+class Channel {
+  static current: Channel;
+  port1 = new Port();
+  port2 = new Port();
   constructor() {
-    MockWorker.current = this;
-  }
-  send(data: Record<string, unknown>) {
-    this.onmessage?.({ data });
+    Channel.current = this;
   }
 }
 beforeEach(() => {
   vi.useFakeTimers();
-  vi.stubGlobal("Worker", MockWorker);
+  vi.stubGlobal("MessageChannel", Channel);
+  vi.stubGlobal(
+    "fetch",
+    vi
+      .fn()
+      .mockResolvedValue({ ok: true, text: async () => "// static worker" }),
+  );
 });
 afterEach(() => {
   vi.useRealTimers();
   vi.unstubAllGlobals();
+  document.querySelectorAll("iframe").forEach((f) => {
+    f.remove();
+  });
 });
-it("waits for Python then returns actual output and terminates the worker", async () => {
+function send(data: unknown) {
+  Channel.current.port1.onmessage?.({ data });
+}
+it("isolates code in an opaque-origin frame and sends it only over a private port", async () => {
   const pending = runPython(
     "print(4)",
     "print(5)",
     new AbortController().signal,
   );
-  const worker = MockWorker.current;
-  expect(worker.postMessage).not.toHaveBeenCalled();
-  worker.send({ type: "ready" });
-  expect(worker.postMessage).toHaveBeenCalledWith({
+  await vi.advanceTimersByTimeAsync(0);
+  const frame = document.querySelector("iframe");
+  expect(frame?.getAttribute("sandbox")).toBe("allow-scripts");
+  expect(frame?.srcdoc).toContain("default-src 'none'");
+  expect(frame?.srcdoc).not.toContain("print(4)");
+  send({ type: "ready" });
+  expect(Channel.current.port1.postMessage).toHaveBeenCalledWith({
     source: "print(4)",
     reference: "print(5)",
   });
-  worker.send({
+  send({
     type: "result",
     stdout: "4\n",
     stderr: "",
     expected: "5\n",
     failed: false,
+    meetsTask: false,
   });
-  expect(await pending).toMatchObject({ stdout: "4\n", expected: "5\n" });
-  expect(worker.terminate).toHaveBeenCalledOnce();
+  expect(await pending).toMatchObject({ stdout: "4\n", meetsTask: false });
+  expect(document.querySelector("iframe")).toBeNull();
+  expect(Channel.current.port1.close).toHaveBeenCalledOnce();
 });
-it("stops a stalled runtime load without recording an answer", async () => {
+it.each([
+  [false, "loadTimeout", 60000],
+  [true, "executionTimeout", 5000],
+] as const)("bounds loading/execution (%s)", async (ready, error, time) => {
   const pending = runPython("", "", new AbortController().signal);
-  const assertion = expect(pending).rejects.toThrow("loadTimeout");
-  vi.advanceTimersByTime(60000);
+  const assertion = expect(pending).rejects.toThrow(error);
+  if (ready) send({ type: "ready" });
+  await vi.advanceTimersByTimeAsync(time);
   await assertion;
-  expect(MockWorker.current.terminate).toHaveBeenCalledOnce();
+  expect(document.querySelector("iframe")).toBeNull();
 });
-it("terminates long-running code after the load has finished", async () => {
-  const pending = runPython(
-    "while True: pass",
-    "print(5)",
-    new AbortController().signal,
-  );
-  const assertion = expect(pending).rejects.toThrow("executionTimeout");
-  MockWorker.current.send({ type: "ready" });
-  vi.advanceTimersByTime(5000);
-  await assertion;
-  expect(MockWorker.current.terminate).toHaveBeenCalledOnce();
-});
-it("cancels navigation in flight and releases the worker", async () => {
+it("cancels in flight and removes the frame and ports", async () => {
   const controller = new AbortController();
   const pending = runPython("", "", controller.signal);
   const assertion = expect(pending).rejects.toThrow("cancelled");
   controller.abort();
   await assertion;
-  expect(MockWorker.current.terminate).toHaveBeenCalledOnce();
   expect(vi.getTimerCount()).toBe(0);
+  expect(Channel.current.port1.close).toHaveBeenCalledOnce();
 });
-it("reports a CDN/worker error as unavailable", async () => {
+it.each([
+  { type: "restricted" },
+  { type: "result", stdout: "forged" },
+])("rejects restricted code and malformed worker output", async (data) => {
   const pending = runPython("", "", new AbortController().signal);
-  const assertion = expect(pending).rejects.toThrow("unavailable");
-  MockWorker.current.onerror?.({ preventDefault: vi.fn() });
+  const assertion = expect(pending).rejects.toThrow(
+    data.type === "restricted" ? "restricted" : "unavailable",
+  );
+  send(data);
   await assertion;
-  expect(MockWorker.current.terminate).toHaveBeenCalledOnce();
 });
