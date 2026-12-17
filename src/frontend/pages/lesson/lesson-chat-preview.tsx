@@ -1,33 +1,7 @@
 import { Send, X } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useRef } from "react";
-
-export function AriadneChatMark({ className }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 40 40"
-      fill="none"
-      className={className}
-    >
-      <path
-        d="M31 26a14 14 0 1 0-21 5l-2 6 8-3a14 14 0 0 0 15-8Z"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M13 25V15h14v10h-9v-5h4"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="13" cy="25" r="2" fill="currentColor" />
-      <path d="m30 5 1-3 1 3 3 1-3 1-1 3-1-3-3-1 3-1Z" fill="currentColor" />
-    </svg>
-  );
-}
+import { useEffect, useRef, useState } from "react";
+import { Yoro } from "./yoro";
 
 export function LessonChatPreview({
   id,
@@ -39,6 +13,8 @@ export function LessonChatPreview({
   onClose: () => void;
 }) {
   const t = useTranslations("lessonReader");
+  const [variant, setVariant] = useState<"a" | "b">("a");
+  const [sample, setSample] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     heading.current?.focus();
@@ -47,74 +23,115 @@ export function LessonChatPreview({
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-accent/25 bg-bg-secondary xl:min-h-[560px]"
+      className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-accent/25 bg-bg-secondary"
     >
-      <header className="flex items-center justify-between gap-3 border-b border-ink-800 px-5 py-4">
-        <div className="flex min-w-0 items-center gap-3">
-          <AriadneChatMark className="size-9 shrink-0 text-accent" />
-          <div>
-            <h2
-              id={`${id}-title`}
-              ref={heading}
-              tabIndex={-1}
-              className="font-display text-2xl font-semibold text-txt-primary"
-            >
-              {t("chatTitle")}
-            </h2>
-            <p className="text-xs text-txt-tertiary">{t("chatPreview")}</p>
-          </div>
+      <header className="flex items-center justify-between gap-3 border-b border-ink-800 px-5 py-3">
+        <div className="flex items-center gap-3">
+          <Yoro className="size-10" />
+          <h2
+            id={`${id}-title`}
+            ref={heading}
+            tabIndex={-1}
+            className="font-display text-2xl font-semibold text-txt-primary"
+          >
+            Yoro
+          </h2>
         </div>
         <button
           type="button"
           onClick={onClose}
           aria-label={t("closeChat")}
-          className="flex size-11 shrink-0 items-center justify-center rounded-xl text-txt-tertiary transition-colors hover:bg-ink-800 hover:text-txt-primary"
+          className="flex size-11 items-center justify-center rounded-xl text-txt-tertiary hover:bg-ink-800 hover:text-txt-primary"
         >
           <X aria-hidden="true" className="size-4" />
         </button>
       </header>
-      <div className="space-y-6 p-5 xl:flex-1">
-        <div className="space-y-2 border-l-2 border-accent/50 pl-3">
-          <p className="font-mono text-xs uppercase tracking-widest text-accent">
-            {t("chatContext")}
-          </p>
-          <p className="text-sm leading-6 text-txt-secondary">{context}</p>
-        </div>
-        <div className="rounded-xl rounded-tl-sm border border-ink-800 bg-ink-950 p-4">
-          <p className="text-sm leading-7 text-txt-secondary">
-            {t("chatGreeting")}
-          </p>
-        </div>
+      <div className="space-y-1 border-b border-ink-800 px-5 py-4">
+        <p className="text-xs text-txt-tertiary">{t("chatContext")}</p>
+        <p className="text-sm leading-6 text-txt-secondary">{context}</p>
       </div>
-      <div className="space-y-3 border-t border-ink-800 p-5">
-        <label
-          htmlFor={`${id}-question`}
-          className="block text-sm text-txt-secondary"
+      <div className="flex items-center justify-between gap-2 px-5 py-3">
+        <button
+          type="button"
+          aria-pressed={sample}
+          onClick={() => setSample((value) => !value)}
+          className="min-h-11 text-left text-xs text-txt-tertiary hover:text-txt-primary"
         >
-          {t("chatQuestion")}
-        </label>
-        <textarea
-          id={`${id}-question`}
-          rows={3}
-          maxLength={2000}
-          aria-describedby={`${id}-notice`}
-          placeholder={t("chatPlaceholder")}
-          className="w-full resize-y rounded-xl border border-ink-700 bg-ink-950 p-3 text-sm leading-6 text-txt-primary placeholder:text-txt-tertiary"
-        />
-        <div className="flex justify-end">
-          <button
-            type="button"
-            disabled
-            className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-ink-800 px-4 text-sm text-txt-tertiary"
-          >
-            <Send aria-hidden="true" className="size-4" />
-            {t("chatSend")}
-          </button>
-        </div>
-        <p id={`${id}-notice`} className="text-xs leading-5 text-txt-tertiary">
-          {t("chatNotice")}
-        </p>
+          {t(sample ? "chatHideSample" : "chatShowSample")}
+        </button>
+        <fieldset className="flex gap-1">
+          <legend className="sr-only">{t("chatVariants")}</legend>
+          {(["a", "b"] as const).map((item) => (
+            <button
+              key={item}
+              type="button"
+              aria-pressed={variant === item}
+              onClick={() => setVariant(item)}
+              className={`min-h-11 min-w-11 rounded-xl border px-3 text-xs ${variant === item ? "border-accent/60 bg-accent/10 text-accent" : "border-ink-800 text-txt-secondary"}`}
+            >
+              {item.toUpperCase()}
+            </button>
+          ))}
+        </fieldset>
       </div>
+      <div className="m-3 mt-0 flex flex-col rounded-xl border border-ink-800 bg-ink-950">
+        <div className="min-h-72 space-y-5 p-4 text-sm leading-6">
+          {!sample ? (
+            <p className="text-txt-tertiary">{t("chatGreeting")}</p>
+          ) : (
+            <>
+              <div className="ml-7 rounded-2xl rounded-br-sm bg-ink-800 px-4 py-3 text-txt-primary">
+                {t("chatSampleQuestion")}
+              </div>
+              <div className="flex items-end gap-2">
+                {variant === "a" && <Yoro className="size-9" />}
+                <p className="rounded-2xl rounded-bl-sm border border-ink-800 bg-bg-secondary px-4 py-3 text-txt-secondary">
+                  {t("chatSampleAnswer")}
+                </p>
+              </div>
+              <div className="ml-7 rounded-2xl rounded-br-sm bg-ink-800 px-4 py-3 text-txt-primary">
+                {t("chatSampleFollowup")}
+              </div>
+              <div className="flex items-end gap-2">
+                {variant === "a" && <Yoro className="size-9" />}
+                <p className="rounded-2xl rounded-bl-sm border border-ink-800 bg-bg-secondary px-4 py-3 text-txt-secondary">
+                  {t("chatSampleReply")}
+                </p>
+                {variant === "b" && <Yoro className="size-9" />}
+              </div>
+            </>
+          )}
+        </div>
+        <div className="space-y-3 border-t border-ink-800 p-4">
+          <label htmlFor={`${id}-question`} className="sr-only">
+            {t("chatQuestion")}
+          </label>
+          <textarea
+            id={`${id}-question`}
+            rows={3}
+            maxLength={2000}
+            aria-describedby={`${id}-notice`}
+            placeholder={t("chatPlaceholder")}
+            className="w-full resize-y rounded-xl border border-ink-700 bg-bg-secondary p-3 text-sm leading-6 text-txt-primary placeholder:text-txt-tertiary"
+          />
+          <div className="flex justify-end">
+            <button
+              type="button"
+              disabled
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-ink-800 px-4 text-sm text-txt-tertiary"
+            >
+              <Send aria-hidden="true" className="size-4" />
+              {t("chatSend")}
+            </button>
+          </div>
+        </div>
+      </div>
+      <p
+        id={`${id}-notice`}
+        className="px-5 pb-4 text-xs leading-5 text-txt-tertiary"
+      >
+        {t("chatNotice")}
+      </p>
     </section>
   );
 }

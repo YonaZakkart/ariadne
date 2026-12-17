@@ -18,9 +18,9 @@ import {
   learningMap,
   learningRoute,
 } from "@/shared/domain/learning";
+import { LessonQuiz } from "./lesson-quiz";
 import { LessonReader } from "./lesson-reader";
 import styles from "./lesson-reader.module.css";
-import { LearningQuiz } from "./quiz";
 
 export function LearningLesson({
   id,
@@ -144,11 +144,10 @@ export function LearningLesson({
                 </div>
               </section>
             ) : canTakeLesson(lesson, progression, data) ? (
-              <LearningQuiz
+              <LessonQuiz
                 key={id}
                 questions={lessonQuestions(id)}
                 unit={lesson.unit}
-                mode="lesson"
                 lessonId={id}
                 onDone={setResult}
               />

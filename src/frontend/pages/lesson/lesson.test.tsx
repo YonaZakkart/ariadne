@@ -1,7 +1,14 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
 import type { ReactNode } from "react";
 import { beforeEach, expect, it, vi } from "vitest";
+import { runPython } from "@/frontend/services/python-runner";
 import {
   LEARNING_KEY,
   startFromZero,
@@ -12,6 +19,7 @@ import es from "@/i18n/es.json";
 import { lessonQuestions } from "@/shared/content/learning-bank";
 import { LearningLesson } from "./lesson";
 
+vi.mock("@/frontend/services/python-runner", () => ({ runPython: vi.fn() }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock("@/frontend/components/learning/frame", () => ({
   LearningFrame: ({ children }: { children: ReactNode }) => (
@@ -41,7 +49,10 @@ function passFirst() {
   const qs = lessonQuestions("1.1");
   return submitEvaluation(
     qs,
-    qs.map((q) => ({ value: q.answer, confidence: "sure" as const })),
+    qs.map((q) => ({
+      value: q.answer,
+      confidence: "sure" as const,
+    })),
     1,
     "lesson",
     "1.1",
@@ -71,7 +82,13 @@ it("starts a new reading sequence when navigating between lesson slugs", () => {
   expect(screen.getByRole("button", { name: /02.*Ejemplo/ })).toBeDisabled();
 });
 
-it("repeats a passed lesson test without removing its completion", () => {
+it("repeats a passed lesson test without removing its completion", async () => {
+  vi.mocked(runPython).mockResolvedValue({
+    stdout: "10\n",
+    stderr: "",
+    expected: "10\n",
+    failed: false,
+  });
   expect(passFirst()?.score).toBe(100);
   render(view("1.1", true));
   for (const [index, q] of lessonQuestions("1.1").entries()) {
@@ -79,10 +96,25 @@ it("repeats a passed lesson test without removing its completion", () => {
       fireEvent.click(screen.getByRole("radio", { name: q.answer }));
     else
       fireEvent.change(
-        screen.getByRole("textbox", { name: es.learning.answer }),
-        { target: { value: q.answer } },
+        screen.getByRole("textbox", {
+          name: q.kind === "C" ? es.lessonQuiz.editor : es.learning.answer,
+        }),
+        {
+          target: {
+            value:
+              q.kind === "C"
+                ? (q.code ?? "").replaceAll("___", q.answer)
+                : q.answer,
+          },
+        },
       );
-    fireEvent.click(screen.getByRole("button", { name: es.learning.sure }));
+    fireEvent.change(screen.getByRole("slider"), { target: { value: "2" } });
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: q.kind === "C" ? "Run Code" : es.lessonQuiz.verify,
+      }),
+    );
+    await waitFor(() => expect(screen.getByRole("status")).toBeInTheDocument());
     fireEvent.click(
       screen.getByRole("button", {
         name:

@@ -108,18 +108,18 @@ it("renders the lesson sequence in English", () => {
 it("opens a contextual chat preview and restores focus when closing it", () => {
   reader();
   expect(
-    screen.queryByRole("region", { name: "Tu asistente" }),
+    screen.queryByRole("region", { name: "Yoro" }),
   ).not.toBeInTheDocument();
   expect(screen.queryByText("Tu objetivo")).not.toBeInTheDocument();
   const toggle = screen.getByRole("button", {
-    name: "Abrir o cerrar asistente de Ariadne",
+    name: "Abrir o cerrar Yoro",
   });
   expect(toggle).toHaveAttribute("aria-expanded", "false");
   fireEvent.click(toggle);
   expect(toggle).toHaveAttribute("aria-expanded", "true");
-  const panel = screen.getByRole("region", { name: "Tu asistente" });
+  const panel = screen.getByRole("region", { name: "Yoro" });
   expect(panel).toHaveAttribute("id", toggle.getAttribute("aria-controls"));
-  expect(screen.getByRole("heading", { name: "Tu asistente" })).toHaveFocus();
+  expect(screen.getByRole("heading", { name: "Yoro" })).toHaveFocus();
   expect(screen.getByRole("button", { name: "Enviar" })).toBeDisabled();
   fireEvent.change(
     screen.getByRole("textbox", { name: "¿Qué te gustaría preguntar?" }),
@@ -128,10 +128,37 @@ it("opens a contextual chat preview and restores focus when closing it", () => {
   fireEvent.click(screen.getByRole("button", { name: "Siguiente" }));
   expect(panel).toHaveTextContent("Tu primera variable");
   expect(screen.getByRole("textbox")).toHaveValue("¿Qué es un valor?");
-  fireEvent.click(screen.getByRole("button", { name: "Cerrar asistente" }));
+  fireEvent.click(screen.getByRole("button", { name: "Cerrar Yoro" }));
   expect(
-    screen.queryByRole("region", { name: "Tu asistente" }),
+    screen.queryByRole("region", { name: "Yoro" }),
   ).not.toBeInTheDocument();
   expect(toggle).toHaveAttribute("aria-expanded", "false");
   expect(toggle).toHaveFocus();
+});
+
+it("switches the two Yoro sample layouts without presenting a live AI", () => {
+  reader();
+  fireEvent.click(screen.getByRole("button", { name: "Abrir o cerrar Yoro" }));
+  expect(
+    screen.getByText(
+      "Puedes preguntar sobre la lección, pedir otro ejemplo o repasar un paso.",
+    ),
+  ).toBeInTheDocument();
+  fireEvent.click(
+    screen.getByRole("button", { name: "Ver conversación de ejemplo" }),
+  );
+  expect(
+    screen.queryByText(
+      "Puedes preguntar sobre la lección, pedir otro ejemplo o repasar un paso.",
+    ),
+  ).not.toBeInTheDocument();
+  expect(
+    screen.getByText("¿Puedes mostrarme otro ejemplo?"),
+  ).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "B" }));
+  expect(screen.getByRole("button", { name: "B" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  expect(screen.getByRole("button", { name: "Enviar" })).toBeDisabled();
 });
