@@ -1,6 +1,12 @@
 "use client";
 
-import { Home, ListChecks, Map as MapIcon, TrendingUp } from "lucide-react";
+import {
+  Home,
+  ListChecks,
+  Map as MapIcon,
+  TrendingUp,
+  UserRound,
+} from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -11,11 +17,12 @@ import { LocaleSwitch } from "@/frontend/layout/locale-switch";
 import { ThemeToggle } from "@/frontend/layout/theme-toggle";
 import { useUiCopy } from "@/frontend/shared/lib/ui-copy";
 import { cn } from "@/frontend/shared/lib/utils";
+import { useLearning } from "@/frontend/shared/stores/learning-store";
 
 function useNavigation() {
   const t = useTranslations("ui.nav");
   return [
-    { href: "/", label: t("home"), icon: Home },
+    { href: "/home", label: t("home"), icon: Home },
     { href: "/diagnostico", label: t("diagnostic"), icon: ListChecks },
     { href: "/mapa", label: t("map"), icon: MapIcon },
     { href: "/progreso", label: t("progress"), icon: TrendingUp },
@@ -23,7 +30,7 @@ function useNavigation() {
 }
 
 function isActive(pathname: string, href: string) {
-  if (href === "/") return pathname === "/";
+  if (href === "/home") return pathname === "/home";
   if (href === "/mapa")
     return pathname === "/mapa" || pathname.startsWith("/lecciones");
   return pathname === href || pathname.startsWith(`${href}/`);
@@ -34,6 +41,8 @@ export function Sidebar({ children }: { children: ReactNode }) {
   const navigation = useNavigation();
   const copy = useUiCopy();
   const t = useTranslations("ui.nav");
+  const data = useLearning();
+  const profileName = data.name || "Zakkart";
 
   return (
     <div className="flex min-h-dvh flex-row bg-ink-950">
@@ -65,15 +74,36 @@ export function Sidebar({ children }: { children: ReactNode }) {
             })}
           </nav>
         </div>
+
         <div className="flex flex-col gap-3 border-t border-ink-800 pt-4">
           <AccessibilityMenu />
-          <div className="flex items-center justify-between gap-2">
+
+          <div className="flex items-center justify-between gap-2 text-txt-secondary">
             <LocaleSwitch />
             <ThemeToggle />
           </div>
+
           <p className="font-body text-body-sm text-txt-tertiary">
             {copy.settings.storageNote}
           </p>
+
+          <Link
+            href="/perfil"
+            className="flex items-center gap-4 border-t border-ink-800 pt-5"
+            aria-label={`Perfil de ${profileName}`}
+          >
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-full border-2 border-gold-500 text-gold-500">
+              <UserRound className="size-6" aria-hidden="true" />
+            </span>
+            <span className="min-w-0">
+              <span className="block truncate font-label text-label-lg text-gold-300">
+                {profileName}
+              </span>
+              <span className="block truncate font-body text-body-sm text-xs text-txt-secondary">
+                Python Professional
+              </span>
+            </span>
+          </Link>
         </div>
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">{children}</div>

@@ -42,7 +42,7 @@ function ToggleRow({
       role="switch"
       aria-checked={checked}
       onClick={() => onChange(!checked)}
-      className="flex min-h-11 w-full items-center justify-between gap-4 rounded-md px-1 py-2 text-left transition-colors hover:bg-surface-elevated"
+      className="flex min-h-11 w-full items-center justify-between gap-4 rounded-md px-1 py-2 text-left transition-colors hover:bg-ink-800"
     >
       <span className="flex min-w-0 flex-col gap-0.5">
         <span className="font-label text-label-lg text-on-surface">
@@ -57,14 +57,14 @@ function ToggleRow({
         className={cn(
           "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition-colors",
           checked
-            ? "border-primary bg-primary"
-            : "border-outline-strong bg-surface-elevated",
+            ? "border-green-500 bg-green-500"
+            : "border-ink-600 bg-ink-800",
         )}
       >
         <span
           className={cn(
-            "inline-block size-4 rounded-full bg-surface transition-transform",
-            checked ? "translate-x-6" : "translate-x-1",
+            "inline-block size-4 rounded-full transition-transform",
+            checked ? "translate-x-6 bg-ink-950" : "translate-x-1 bg-ink-200",
           )}
         />
       </span>
@@ -119,6 +119,7 @@ export function AccessibilityMenu({
         className={cn(
           variant === "sidebar" && "w-full justify-start",
           variant === "compact" && "px-2.5",
+          variant === "sidebar" && "hover:bg-ink-800 hover:text-txt-primary",
         )}
       >
         <Settings className="size-[18px]" aria-hidden="true" />
@@ -135,19 +136,19 @@ export function AccessibilityMenu({
         onKeyDown={(event) => {
           if (event.key === "Escape") close();
         }}
-        className="m-auto w-[min(94vw,520px)] rounded-lg border border-outline bg-surface-card p-0 text-on-surface shadow-elevated"
+        className="m-auto w-[min(94vw,520px)] rounded-lg border border-ink-700 bg-ink-900 p-0 text-txt-primary shadow-2xl backdrop:bg-ink-950/75"
       >
-        <div className="flex items-start justify-between gap-4 border-b border-outline p-5">
+        <div className="flex items-start justify-between gap-4 border-b border-ink-700 p-5">
           <div className="flex flex-col gap-1">
             <h2
               id={titleId}
-              className="font-display text-[26px] font-semibold leading-tight text-on-surface"
+              className="font-display text-[26px] font-semibold leading-tight text-txt-primary"
             >
               {copy.settings.title}
             </h2>
             <p
               id={descriptionId}
-              className="font-body text-body-sm text-on-surface-variant"
+              className="font-body text-body-sm text-txt-secondary"
             >
               {copy.settings.description}
             </p>
@@ -182,7 +183,7 @@ export function AccessibilityMenu({
                       "flex min-h-11 items-center justify-center gap-2 rounded-md border px-2 font-label text-label-sm transition-colors",
                       active
                         ? "border-primary bg-primary-container text-on-primary-container"
-                        : "border-outline bg-surface-elevated text-on-surface-variant hover:text-on-surface",
+                        : "border-ink-700 bg-ink-800 text-txt-secondary hover:bg-ink-700 hover:text-txt-primary",
                     )}
                   >
                     <Icon className="size-4" aria-hidden="true" />
@@ -232,7 +233,7 @@ export function AccessibilityMenu({
                       "flex min-h-11 min-w-16 items-center justify-center gap-2 rounded-md border px-4 font-mono text-mono-sm uppercase transition-colors",
                       active
                         ? "border-primary bg-primary-container text-on-primary-container"
-                        : "border-outline bg-surface-elevated text-on-surface-variant hover:text-on-surface",
+                        : "border-ink-700 bg-ink-800 text-txt-secondary hover:bg-ink-700 hover:text-txt-primary",
                     )}
                   >
                     {active ? (
@@ -243,7 +244,7 @@ export function AccessibilityMenu({
                 );
               })}
             </fieldset>
-            <p className="font-body text-body-sm text-on-surface-variant">
+            <p className="font-body text-body-sm text-txt-secondary">
               {copy.settings.languageHint}
             </p>
           </section>
@@ -254,7 +255,7 @@ export function AccessibilityMenu({
             <Button
               variant="subtle"
               onClick={reset}
-              className="w-full justify-start border-error/35 text-on-error-container hover:bg-error-container"
+              className="w-full justify-start border-red-500 text-red-500 hover:bg-red-500 hover:text-ink-950"
             >
               <Trash2 className="size-4" aria-hidden="true" />
               {copy.settings.reset}
