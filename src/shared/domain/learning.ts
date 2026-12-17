@@ -179,11 +179,12 @@ export function canTakeLesson(
   lessons: readonly Lesson[],
   data: LearningData,
 ): boolean {
+  const handled = learningMap(lessons, data)[lesson.id] === "handled";
   return (
     lesson.ready &&
-    !data.completed.includes(lesson.id) &&
-    learningRoute(lessons, data)[0]?.id === lesson.id &&
-    (!data.history.some((e) => e.lessonId === lesson.id && e.score < 70) ||
+    (handled || learningRoute(lessons, data)[0]?.id === lesson.id) &&
+    (handled ||
+      !data.history.some((e) => e.lessonId === lesson.id && e.score < 70) ||
       data.viewed.includes(lesson.id))
   );
 }

@@ -23,7 +23,7 @@ it("persists a local profile and complete diagnostic across reloads", () => {
   expect(saved.name).toBe("Ana");
   expect(saved.baseline.answers).toHaveLength(10);
 });
-it("blocks failed unread tests, unlocks after reading and locks passed tests", () => {
+it("blocks failed unread tests, unlocks after reading and permits passed-test review", () => {
   updateProfile("Ana");
   startFromZero();
   const qs = lessonQuestions("1.1");
@@ -62,6 +62,6 @@ it("blocks failed unread tests, unlocks after reading and locks passed tests", (
       1,
       "lesson",
       "1.1",
-    ),
-  ).toBeNull();
+    )?.score,
+  ).toBe(100);
 });

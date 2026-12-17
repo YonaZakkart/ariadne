@@ -1,0 +1,137 @@
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { NextIntlClientProvider } from "next-intl";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import {
+  LEARNING_KEY,
+  startFromZero,
+  updateProfile,
+} from "@/frontend/shared/stores/learning-store";
+import en from "@/i18n/en.json";
+import es from "@/i18n/es.json";
+import { progression } from "@/shared/content/progression";
+import { LessonReader } from "./lesson-reader";
+
+const navigate = vi.hoisted(() => vi.fn());
+const preferences = vi.hoisted(() => ({
+  locale: "es" as "es" | "en",
+  voice: false,
+}));
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: navigate }) }));
+vi.mock("@/frontend/shared/stores/preferences", () => ({
+  usePreferences: () => preferences,
+}));
+const lesson = progression.find((item) => item.id === "1.1");
+if (!lesson) throw new Error("Expected first lesson");
+
+beforeEach(() => {
+  localStorage.clear();
+  preferences.locale = "es";
+  navigate.mockReset();
+  updateProfile("Preview");
+  startFromZero();
+});
+afterEach(() => vi.restoreAllMocks());
+function reader() {
+  if (!lesson) throw new Error("Expected first lesson");
+  return render(
+    <NextIntlClientProvider locale="es" messages={es} timeZone="UTC">
+      <LessonReader lesson={lesson} />
+    </NextIntlClientProvider>,
+  );
+}
+
+it("reveals one page at a time and marks reading only when starting the test", () => {
+  reader();
+  expect(
+    screen.getByRole("heading", { name: "Un nombre para guardar un valor" }),
+  ).toBeInTheDocument();
+  expect(
+    screen.queryByText("puntos = 5", { exact: true }),
+  ).not.toBeInTheDocument();
+  expect(screen.getByRole("button", { name: /02.*Ejemplo/ })).toBeDisabled();
+  fireEvent.click(screen.getByRole("button", { name: "Siguiente" }));
+  expect(
+    screen.getByRole("heading", { name: "Tu primera variable" }),
+  ).toHaveFocus();
+  expect(screen.getByLabelText("Salida del ejemplo")).toHaveTextContent("5");
+  fireEvent.click(screen.getByRole("button", { name: "Siguiente" }));
+  expect(
+    screen.getByRole("heading", { name: "Sigue el valor, paso a paso" }),
+  ).toBeInTheDocument();
+  expect(JSON.parse(localStorage.getItem(LEARNING_KEY) ?? "{}").viewed).toEqual(
+    [],
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Atrás" }));
+  expect(
+    screen.getByRole("heading", { name: "Tu primera variable" }),
+  ).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Siguiente" }));
+  fireEvent.click(screen.getByRole("button", { name: "Realizar prueba" }));
+  expect(navigate).toHaveBeenCalledWith("/lecciones/1.1/quiz");
+  expect(
+    JSON.parse(localStorage.getItem(LEARNING_KEY) ?? "{}").viewed,
+  ).toContain("1.1");
+});
+
+it("keeps the final page and reports a storage failure instead of pretending reading was saved", () => {
+  reader();
+  fireEvent.click(screen.getByRole("button", { name: "Siguiente" }));
+  fireEvent.click(screen.getByRole("button", { name: "Siguiente" }));
+  vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+    throw new Error("storage blocked");
+  });
+  act(() =>
+    fireEvent.click(screen.getByRole("button", { name: "Realizar prueba" })),
+  );
+  expect(screen.getByRole("alert")).toBeInTheDocument();
+  expect(navigate).not.toHaveBeenCalled();
+});
+
+it("renders the lesson sequence in English", () => {
+  if (!lesson) throw new Error("Expected first lesson");
+  preferences.locale = "en";
+  render(
+    <NextIntlClientProvider locale="en" messages={en} timeZone="UTC">
+      <LessonReader lesson={lesson} />
+    </NextIntlClientProvider>,
+  );
+  expect(
+    screen.getByRole("heading", { name: "A name for storing a value" }),
+  ).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Next" }));
+  expect(
+    screen.getByRole("heading", { name: "Your first variable" }),
+  ).toHaveFocus();
+  expect(screen.getByLabelText("Example output")).toHaveTextContent("5");
+});
+
+it("opens a contextual chat preview and restores focus when closing it", () => {
+  reader();
+  expect(
+    screen.queryByRole("region", { name: "Tu asistente" }),
+  ).not.toBeInTheDocument();
+  expect(screen.queryByText("Tu objetivo")).not.toBeInTheDocument();
+  const toggle = screen.getByRole("button", {
+    name: "Abrir o cerrar asistente de Ariadne",
+  });
+  expect(toggle).toHaveAttribute("aria-expanded", "false");
+  fireEvent.click(toggle);
+  expect(toggle).toHaveAttribute("aria-expanded", "true");
+  const panel = screen.getByRole("region", { name: "Tu asistente" });
+  expect(panel).toHaveAttribute("id", toggle.getAttribute("aria-controls"));
+  expect(screen.getByRole("heading", { name: "Tu asistente" })).toHaveFocus();
+  expect(screen.getByRole("button", { name: "Enviar" })).toBeDisabled();
+  fireEvent.change(
+    screen.getByRole("textbox", { name: "¿Qué te gustaría preguntar?" }),
+    { target: { value: "¿Qué es un valor?" } },
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Siguiente" }));
+  expect(panel).toHaveTextContent("Tu primera variable");
+  expect(screen.getByRole("textbox")).toHaveValue("¿Qué es un valor?");
+  fireEvent.click(screen.getByRole("button", { name: "Cerrar asistente" }));
+  expect(
+    screen.queryByRole("region", { name: "Tu asistente" }),
+  ).not.toBeInTheDocument();
+  expect(toggle).toHaveAttribute("aria-expanded", "false");
+  expect(toggle).toHaveFocus();
+});

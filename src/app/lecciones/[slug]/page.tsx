@@ -4,5 +4,5 @@ import { progression } from "@/shared/content/progression";
 export default async function Page({ params }: PageProps<"/lecciones/[slug]">) {
   const { slug } = await params;
   if (!progression.some((l) => l.id === slug)) notFound();
-  return <LearningLesson id={slug} />;
+  return <LearningLesson key={slug} id={slug} />;
 }

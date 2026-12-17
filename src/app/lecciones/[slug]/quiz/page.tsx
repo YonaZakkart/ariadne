@@ -6,5 +6,5 @@ export default async function Page({
 }: PageProps<"/lecciones/[slug]/quiz">) {
   const { slug } = await params;
   if (!progression.some((l) => l.id === slug)) notFound();
-  return <LearningLesson id={slug} quiz />;
+  return <LearningLesson key={slug} id={slug} quiz />;
 }
