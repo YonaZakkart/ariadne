@@ -60,7 +60,7 @@ export function HomeLanding({ initialLocale }: { initialLocale: Locale }) {
 
   return (
     <div className="min-h-dvh bg-bg">
-      <SiteHeader landing />
+      <SiteHeader />
 
       <main
         id="main"

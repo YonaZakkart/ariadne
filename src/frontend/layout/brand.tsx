@@ -28,11 +28,17 @@ export function BrandLockup({ className }: { className?: string }) {
   );
 }
 
-export function Brand({ className }: { className?: string }) {
+export function Brand({
+  href = "/home",
+  className,
+}: {
+  href?: string;
+  className?: string;
+}) {
   const t = useTranslations("ui.nav");
   return (
     <Link
-      href="/home"
+      href={href}
       aria-label={t("homeLink")}
       className={cn("inline-flex min-h-11 items-center rounded-sm", className)}
     >
