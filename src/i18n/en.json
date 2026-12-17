@@ -303,7 +303,9 @@
     "chatSampleFollowup": "How can I check that I understood?",
     "chatSampleReply": "Try changing a value and predicting what will happen. Then compare it with the example.",
     "chatShowSample": "Show sample conversation",
-    "chatHideSample": "Show empty chat"
+    "chatHideSample": "Show empty chat",
+    "previewHint": "Design review: load a local example to explore Progress, lessons, and tests. This option only appears in previews without existing progress.",
+    "loadPreview": "Load design review example"
   },
   "lessonQuiz": {
     "T": "Multiple choice",

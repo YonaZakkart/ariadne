@@ -303,7 +303,9 @@
     "chatSampleFollowup": "¿Y cómo puedo comprobar que lo entendí?",
     "chatSampleReply": "Prueba a cambiar un valor y anticipar qué ocurrirá. Después compáralo con el ejemplo.",
     "chatShowSample": "Ver conversación de ejemplo",
-    "chatHideSample": "Ver chat vacío"
+    "chatHideSample": "Ver chat vacío",
+    "previewHint": "Revisión de diseño: carga un ejemplo local para explorar Progreso, lecciones y pruebas. Esta opción solo aparece en previews sin progreso previo.",
+    "loadPreview": "Cargar ejemplo para revisar diseño"
   },
   "lessonQuiz": {
     "T": "Opción múltiple",

@@ -45,7 +45,7 @@ La primera ejecución requiere conexión para descargar Python. Fuentes:
 
 ## Evidencia
 
-293 pruebas, lint, tipos y build de producción correctos. Chromium real: recorrido de lección 1.1,
+295 pruebas, lint, tipos y build de producción correctos. Chromium real: recorrido de lección 1.1,
 respuesta incorrecta de opción múltiple, salida escrita, solución Python equivalente
 (`puntos = 5 + 5`), evaluación guardada sin perder historial, SyntaxError real,
 bucle infinito cortado a los 5 s, editor disponible para restablecer/reintentar
@@ -55,3 +55,9 @@ bloqueos. Capturas de revisión locales en `/tmp/ariadne-previews/`.
 
 El ajuste móvil de Progreso tiene CSS local: conserva el escritorio y no toca
 el Sidebar compartido. Se mantiene sin PR/merge durante la revisión del diseño.
+
+
+La página `/progreso` habilita carga explícita de ejemplo solo con
+`VERCEL_ENV=preview` o `NODE_ENV=development`, sin historial, baseline,
+lecciones completadas ni vistas previas. No sobrescribe progreso existente.
+Así una URL nueva puede revisarse sin depender del onboarding de otras vistas.

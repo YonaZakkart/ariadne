@@ -1,12 +1,15 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
 import type { ReactNode } from "react";
 import { beforeEach, expect, it, vi } from "vitest";
 import {
+  LEARNING_KEY,
+  saveLearning,
   startFromZero,
   updateProfile,
 } from "@/frontend/shared/stores/learning-store";
 import es from "@/i18n/es.json";
+import { EMPTY_LEARNING } from "@/shared/domain/learning";
 import { LearningPath } from "./path";
 
 vi.mock("@/frontend/components/learning/frame", () => ({
@@ -61,4 +64,40 @@ it("keeps the objective card out of the map view", () => {
   expect(
     screen.getByRole("heading", { name: es.learning.map }),
   ).toBeInTheDocument();
+});
+
+it("loads an explicit sample only for a preview without existing progress", () => {
+  saveLearning(EMPTY_LEARNING);
+  const { rerender } = render(
+    <NextIntlClientProvider locale="es" messages={es} timeZone="UTC">
+      <LearningPath progress designPreview />
+    </NextIntlClientProvider>,
+  );
+  fireEvent.click(
+    screen.getByRole("button", { name: es.lessonReader.loadPreview }),
+  );
+  expect(
+    screen.getByRole("heading", { name: "Operadores y expresiones" }),
+  ).toBeInTheDocument();
+  expect(
+    screen.queryByRole("button", { name: es.lessonReader.loadPreview }),
+  ).not.toBeInTheDocument();
+  const saved = localStorage.getItem(LEARNING_KEY);
+  rerender(
+    <NextIntlClientProvider locale="es" messages={es} timeZone="UTC">
+      <LearningPath progress designPreview />
+    </NextIntlClientProvider>,
+  );
+  expect(localStorage.getItem(LEARNING_KEY)).toBe(saved);
+});
+it("does not offer demo data in the regular progress view", () => {
+  saveLearning(EMPTY_LEARNING);
+  render(
+    <NextIntlClientProvider locale="es" messages={es} timeZone="UTC">
+      <LearningPath progress />
+    </NextIntlClientProvider>,
+  );
+  expect(
+    screen.queryByRole("button", { name: es.lessonReader.loadPreview }),
+  ).not.toBeInTheDocument();
 });

@@ -18,7 +18,10 @@ import { useState } from "react";
 import { LearningFrame, panel } from "@/frontend/components/learning/frame";
 import { Button, buttonVariants } from "@/frontend/components/ui/button";
 import { AccessibilityMenu } from "@/frontend/layout/accessibility-menu";
-import { useLearning } from "@/frontend/shared/stores/learning-store";
+import {
+  saveLearning,
+  useLearning,
+} from "@/frontend/shared/stores/learning-store";
 import { usePreferences } from "@/frontend/shared/stores/preferences";
 import { lessonPages } from "@/shared/content/lesson-pages";
 import { progression, unitTitles } from "@/shared/content/progression";
@@ -39,12 +42,19 @@ const icons = {
   available: BookOpen,
   locked: LockKeyhole,
 };
-export function LearningPath({ progress = false }: { progress?: boolean }) {
+export function LearningPath({
+  progress = false,
+  designPreview = false,
+}: {
+  progress?: boolean;
+  designPreview?: boolean;
+}) {
   const reader = useTranslations("lessonReader");
   const t = useTranslations("learning"),
     data = useLearning(),
     { locale } = usePreferences(),
     [showNext, setShowNext] = useState(false);
+  const [previewError, setPreviewError] = useState(false);
   const states = learningMap(progression, data),
     next = learningRoute(progression, data)[0],
     currentUnit = next?.unit ?? data.baseline?.unit ?? 1;
@@ -148,9 +158,42 @@ export function LearningPath({ progress = false }: { progress?: boolean }) {
         </p>
       </header>
       {!data.started ? (
-        <Link className={buttonVariants()} href="/">
-          {t("zero")}
-        </Link>
+        progress &&
+        designPreview &&
+        !data.baseline &&
+        !data.history.length &&
+        !data.completed.length &&
+        !data.viewed.length ? (
+          <section className={`${panel} space-y-4`}>
+            <p className="max-w-2xl text-sm leading-7 text-txt-secondary">
+              {reader("previewHint")}
+            </p>
+            <Button
+              onClick={() =>
+                setPreviewError(
+                  !saveLearning({
+                    ...data,
+                    name: data.name || "Preview",
+                    started: true,
+                    completed: ["1.1"],
+                  }),
+                )
+              }
+              className="min-h-12 rounded-xl bg-accent px-6 font-semibold text-ink-950 hover:bg-gold-400"
+            >
+              {reader("loadPreview")}
+            </Button>
+            {previewError && (
+              <p role="alert" className="text-sm text-rose-300">
+                {t("storageError")}
+              </p>
+            )}
+          </section>
+        ) : (
+          <Link className={buttonVariants()} href="/">
+            {t("zero")}
+          </Link>
+        )
       ) : progress ? (
         next ? (
           <section className={`${panel} relative overflow-hidden`}>
