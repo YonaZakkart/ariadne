@@ -1,21 +1,28 @@
 "use client";
 
-import { Home, ListChecks, Map as MapIcon, TrendingUp } from "lucide-react";
+import {
+  Home,
+  ListChecks,
+  Map as MapIcon,
+  TrendingUp,
+  UserRound,
+} from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
-
+import type { ReactNode } from "react";
 import { AccessibilityMenu } from "@/frontend/layout/accessibility-menu";
 import { Brand } from "@/frontend/layout/brand";
 import { LocaleSwitch } from "@/frontend/layout/locale-switch";
 import { ThemeToggle } from "@/frontend/layout/theme-toggle";
 import { useUiCopy } from "@/frontend/shared/lib/ui-copy";
 import { cn } from "@/frontend/shared/lib/utils";
+import { useLearning } from "@/frontend/shared/stores/learning-store";
 
 function useNavigation() {
   const t = useTranslations("ui.nav");
   return [
-    { href: "/", label: t("home"), icon: Home },
+    { href: "/home", label: t("home"), icon: Home },
     { href: "/diagnostico", label: t("diagnostic"), icon: ListChecks },
     { href: "/mapa", label: t("map"), icon: MapIcon },
     { href: "/progreso", label: t("progress"), icon: TrendingUp },
@@ -23,115 +30,83 @@ function useNavigation() {
 }
 
 function isActive(pathname: string, href: string) {
-  if (href === "/") return pathname === "/";
-  if (href === "/mapa") {
+  if (href === "/home") return pathname === "/home";
+  if (href === "/mapa")
     return pathname === "/mapa" || pathname.startsWith("/lecciones");
-  }
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function Sidebar() {
+export function Sidebar({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const navigation = useNavigation();
   const copy = useUiCopy();
   const t = useTranslations("ui.nav");
+  const data = useLearning();
+  const profileName = data.name || "Zakkart";
 
   return (
-    <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col justify-between border-r border-outline bg-surface-sidebar p-5 lg:flex">
-      <div className="flex flex-col gap-8">
-        <Brand />
-
-        <nav
-          aria-label={t("primaryNavigation")}
-          className="flex flex-col gap-1"
-        >
-          {navigation.map(({ href, label, icon: Icon }) => {
-            const active = isActive(pathname, href);
-            return (
-              <Link
-                key={href}
-                href={href}
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  "flex min-h-10 items-center gap-3 rounded-md px-3 font-label text-label-lg transition-colors",
-                  active
-                    ? "bg-primary-container text-on-primary-container"
-                    : "text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface",
-                )}
-              >
-                <Icon
+    <div className="flex min-h-dvh flex-row bg-ink-950">
+      <aside className="sticky top-0 flex h-dvh w-64 shrink-0 flex-col justify-between border-r border-ink-800 bg-ink-900 p-5">
+        <div className="flex flex-col gap-8">
+          <Brand />
+          <nav
+            aria-label={t("primaryNavigation")}
+            className="flex flex-col gap-1"
+          >
+            {navigation.map(({ href, label, icon: Icon }) => {
+              const active = isActive(pathname, href);
+              return (
+                <Link
+                  key={href}
+                  href={href}
+                  aria-current={active ? "page" : undefined}
                   className={cn(
-                    "size-[18px]",
-                    active ? "text-primary" : undefined,
+                    "flex min-h-10 items-center gap-3 rounded-md px-3 font-label text-label-lg transition-colors",
+                    active
+                      ? "bg-ink-800 text-txt-primary"
+                      : "text-txt-secondary hover:bg-ink-800 hover:text-txt-primary",
                   )}
-                  aria-hidden="true"
-                />
-                <span>{label}</span>
-              </Link>
-            );
-          })}
-        </nav>
-      </div>
-
-      <div className="flex flex-col gap-3 border-t border-outline pt-4">
-        <AccessibilityMenu />
-        <div className="flex items-center justify-between gap-2">
-          <LocaleSwitch />
-          <ThemeToggle />
+                >
+                  <Icon className="size-[18px]" aria-hidden="true" />
+                  <span>{label}</span>
+                </Link>
+              );
+            })}
+          </nav>
         </div>
-        <p className="font-body text-body-sm text-on-surface-muted">
-          {copy.settings.storageNote}
-        </p>
-      </div>
-    </aside>
-  );
-}
 
-export function MobileTopNav() {
-  return (
-    <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-outline bg-surface-sidebar/95 px-4 backdrop-blur lg:hidden">
-      <Brand />
-      <div className="flex items-center gap-1">
-        <LocaleSwitch compact />
-        <ThemeToggle />
-        <AccessibilityMenu variant="compact" />
-      </div>
-    </header>
-  );
-}
+        <div className="flex flex-col gap-3 border-t border-ink-800 pt-4">
+          <AccessibilityMenu />
 
-export function MobileBottomNav() {
-  const pathname = usePathname();
-  const navigation = useNavigation();
-  const t = useTranslations("ui.nav");
+          <div className="flex items-center justify-between gap-2 text-txt-secondary">
+            <LocaleSwitch />
+            <ThemeToggle />
+          </div>
 
-  return (
-    <nav
-      aria-label={t("primaryNavigation")}
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-outline bg-surface-sidebar/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
-    >
-      <ul className="grid grid-cols-4">
-        {navigation.map(({ href, label, icon: Icon }) => {
-          const active = isActive(pathname, href);
-          return (
-            <li key={href}>
-              <Link
-                href={href}
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  "flex min-h-14 flex-col items-center justify-center gap-1 px-1 font-label text-label-sm transition-colors",
-                  active
-                    ? "text-primary"
-                    : "text-on-surface-variant hover:text-on-surface",
-                )}
-              >
-                <Icon className="size-[18px]" aria-hidden="true" />
-                <span className="truncate">{label}</span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-    </nav>
+          <p className="font-body text-body-sm text-txt-tertiary">
+            {copy.settings.storageNote}
+          </p>
+
+          <Link
+            href="/perfil"
+            className="flex items-center gap-4 border-t border-ink-800 pt-5"
+            aria-label={`Perfil de ${profileName}`}
+          >
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-full border-2 border-gold-500 text-gold-500">
+              <UserRound className="size-6" aria-hidden="true" />
+            </span>
+            <span className="min-w-0">
+              <span className="block truncate font-label text-label-lg text-gold-300">
+                {profileName}
+              </span>
+              <span className="block truncate font-body text-body-sm text-xs text-txt-secondary">
+                Python Professional
+              </span>
+            </span>
+          </Link>
+        </div>
+      </aside>
+      <div className="flex min-w-0 flex-1 flex-col">{children}</div>
+    </div>
   );
 }

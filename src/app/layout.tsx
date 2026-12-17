@@ -113,10 +113,10 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   colorScheme: "dark light",
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: DESIGN_TOKENS.surface },
+    { media: "(prefers-color-scheme: dark)", color: DESIGN_TOKENS.bg },
     {
       media: "(prefers-color-scheme: light)",
-      color: DESIGN_TOKENS.surfaceLight,
+      color: DESIGN_TOKENS.bgSecondary,
     },
   ],
 };
@@ -137,7 +137,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         {/* biome-ignore lint/security/noDangerouslySetInnerHtml: static bootstrap script with no user input. */}
         <script dangerouslySetInnerHTML={{ __html: PREFERENCES_SCRIPT }} />
       </head>
-      <body className="bg-surface font-body text-on-surface antialiased">
+      <body className="bg-bg font-body text-txt-primary antialiased">
         <I18nProvider initialLocale={locale}>
           <PreferencesBoot initialLocale={locale} />
           <DegradationBoot />

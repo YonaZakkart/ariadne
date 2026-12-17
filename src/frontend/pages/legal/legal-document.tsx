@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { RichText } from "@/frontend/components/ui/rich-text";
-import { MobileBottomNav } from "@/frontend/layout/sidebar";
 import { SiteFooter, SiteHeader } from "@/frontend/layout/site-chrome";
 import { normalizeLocale } from "@/frontend/shared/lib/locale";
 import { cn } from "@/frontend/shared/lib/utils";
@@ -30,7 +29,7 @@ export function LegalDocument({ slug }: { slug: LegalSlug }) {
       <main
         id="main"
         tabIndex={-1}
-        className="mx-auto w-full max-w-6xl px-page-x pb-28 pt-8 sm:px-8 lg:px-10 lg:pb-20 lg:pt-14"
+        className="mx-auto w-full max-w-6xl px-page-x pt-8 sm:px-8 lg:px-10 lg:pb-20 lg:pt-14"
       >
         <div className="grid gap-10 lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-16">
           <nav aria-label={t("navigation")} className="lg:pt-2">
@@ -113,7 +112,6 @@ export function LegalDocument({ slug }: { slug: LegalSlug }) {
       </main>
 
       <SiteFooter />
-      <MobileBottomNav />
     </div>
   );
 }
