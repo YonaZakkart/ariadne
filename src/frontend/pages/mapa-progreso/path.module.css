@@ -1,8 +1,0 @@
-@media (max-width: 1023px) {
-  .progress > div > aside {
-    display: none;
-  }
-  .progress > div > div > main {
-    padding: 1.5rem 1rem;
-  }
-}

@@ -16,6 +16,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { LearningFrame, panel } from "@/frontend/components/learning/frame";
+import styles from "@/frontend/components/learning/page-layout.module.css";
 import { Button, buttonVariants } from "@/frontend/components/ui/button";
 import { AccessibilityMenu } from "@/frontend/layout/accessibility-menu";
 import {
@@ -26,7 +27,6 @@ import { usePreferences } from "@/frontend/shared/stores/preferences";
 import { lessonPages } from "@/shared/content/lesson-pages";
 import { progression, unitTitles } from "@/shared/content/progression";
 import { learningMap, learningRoute } from "@/shared/domain/learning";
-import styles from "./path.module.css";
 
 const treatments = {
   handled: "border-success/40 bg-success-container text-on-success-container",
@@ -144,7 +144,13 @@ export function LearningPath({
           <AccessibilityMenu variant="compact" />
         </div>
       )}
-      <header className="space-y-3">
+      <header
+        className={
+          progress
+            ? "flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3"
+            : "space-y-3"
+        }
+      >
         {!progress && (
           <p className="font-mono text-xs uppercase tracking-widest text-primary">
             {t("currentUnit")}
@@ -331,5 +337,5 @@ export function LearningPath({
       )}
     </LearningFrame>
   );
-  return progress ? <div className={styles.progress}>{content}</div> : content;
+  return progress ? <div className={styles.screen}>{content}</div> : content;
 }

@@ -323,7 +323,30 @@
     "unavailable": "Python could not start. Check your connection and try again. Your answer has not been evaluated.",
     "confidenceHint": "How sure are you that your answer is correct?",
     "continue": "Continue",
-    "feedbackLabel": "Yoro feedback",
-    "runAgain": "You changed the code. Run it again before verifying."
+    "feedbackLabel": "{name} feedback",
+    "runAgain": "You changed the code. Run it again before verifying.",
+    "fillBlank": "Complete “___”",
+    "blankPrompt": "Fill the blank in the code above:",
+    "blankPlaceholder": "Type only the replacement for ___"
+  },
+  "diagnosticView": {
+    "back": "Back",
+    "unit": "Unit to assess",
+    "difficulty": "Test difficulty",
+    "easy": "Easy",
+    "medium": "Regular",
+    "hard": "Hard",
+    "easyDescription": "Easier questions to review the fundamentals.",
+    "mediumDescription": "Regular questions to check your current level.",
+    "hardDescription": "More complex questions on advanced topics.",
+    "questionCount": "There will be {count} questions.",
+    "start": "Start test",
+    "history": "Test history",
+    "latest": "Latest test",
+    "viewResult": "View results",
+    "viewResultFor": "View results for {unit}, {date}",
+    "more": "Show more",
+    "less": "Show less",
+    "empty": "No tests have been completed yet."
   }
 }

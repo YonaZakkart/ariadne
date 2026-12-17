@@ -19,6 +19,7 @@ import type {
   Evaluation,
   Question,
 } from "@/shared/domain/learning";
+import { Ariadne } from "./ariadne";
 import styles from "./lesson-reader.module.css";
 import { Yoro } from "./yoro";
 
@@ -32,11 +33,13 @@ export function LessonQuiz({
   questions,
   unit,
   lessonId,
+  mode = "lesson",
   onDone,
 }: {
   questions: Question[];
   unit: number;
-  lessonId: string;
+  lessonId?: string;
+  mode?: Evaluation["mode"];
   onDone: (result: Evaluation) => void;
 }) {
   const t = useTranslations("learning");
@@ -47,7 +50,7 @@ export function LessonQuiz({
   function next(answer: Answer) {
     const all = [...answers, answer];
     if (all.length === questions.length) {
-      const result = submitEvaluation(questions, all, unit, "lesson", lessonId);
+      const result = submitEvaluation(questions, all, unit, mode, lessonId);
       if (result) onDone(result);
       else setError(true);
     } else {
@@ -59,6 +62,7 @@ export function LessonQuiz({
     <QuestionCard
       key={q.id}
       q={q}
+      mode={mode}
       position={answers.length}
       total={questions.length}
       onNext={next}
@@ -72,13 +76,16 @@ function Feedback({
   text,
   label,
   onNext,
+  guide,
 }: {
   correct: boolean;
+  guide: "Yoro" | "Ariadne";
   text: string;
   label: string;
   onNext: () => void;
 }) {
   const t = useTranslations("lessonQuiz");
+  const Character = guide === "Ariadne" ? Ariadne : Yoro;
   const card = useRef<HTMLElement>(null);
   useEffect(() => {
     card.current?.focus();
@@ -88,14 +95,14 @@ function Feedback({
     <section
       ref={card}
       tabIndex={-1}
-      aria-label={t("feedbackLabel")}
+      aria-label={t("feedbackLabel", { name: guide })}
       className="grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-2 rounded-2xl border border-ink-800 bg-ink-950 p-4 sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:gap-4 sm:p-5"
     >
-      <Yoro className="col-start-1 row-start-1 size-10 sm:size-12" />
+      <Character className="col-start-1 row-start-1 size-10 sm:size-12" />
       <output
         className={`min-w-0 space-y-2 ${long ? "col-span-3 row-start-2 sm:col-span-1 sm:col-start-2 sm:row-start-1" : "col-start-2 row-start-1"}`}
       >
-        <span className="sr-only">Yoro</span>
+        <span className="sr-only">{guide}</span>
         <span
           className={`block text-sm font-semibold ${correct ? "text-green-300" : "text-gold-300"}`}
         >
@@ -121,12 +128,14 @@ function Feedback({
 
 function QuestionCard({
   q,
+  mode,
   position,
   total,
   onNext,
   error,
 }: {
   q: Question;
+  mode: Evaluation["mode"];
   position: number;
   total: number;
   onNext: (answer: Answer) => void;
@@ -136,7 +145,8 @@ function QuestionCard({
   const learning = useTranslations("learning");
   const { locale } = usePreferences();
   const id = useId();
-  const [value, setValue] = useState(q.kind === "C" ? (q.code ?? "") : "");
+  const codeExercise = q.kind === "C" && mode === "lesson";
+  const [value, setValue] = useState(codeExercise ? (q.code ?? "") : "");
   const [confidence, setConfidence] = useState<Confidence>();
   const [correct, setCorrect] = useState<boolean>();
   const [execution, setExecution] = useState<
@@ -147,8 +157,7 @@ function QuestionCard({
   const controller = useRef<AbortController | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const verified = correct !== undefined;
-  const hasAnswer =
-    q.kind === "C" ? execution?.source === value : !!value.trim();
+  const hasAnswer = codeExercise ? execution?.source === value : !!value.trim();
   const needsConfidence = hasAnswer && !confidence && !verified && !running;
   const expectedOutput =
     lessonCodeOutput[q.id] ?? execution?.expected.trimEnd();
@@ -169,7 +178,7 @@ function QuestionCard({
   function verify() {
     if (!hasAnswer || !confidence || running) return;
     setCorrect(
-      q.kind === "C"
+      codeExercise
         ? !!execution &&
             !execution.failed &&
             !execution.stderr &&
@@ -218,7 +227,7 @@ function QuestionCard({
     if (!confidence || correct === undefined) return;
     // The existing store grades symbolic answers; execution verifies full source here.
     onNext({
-      value: q.kind === "C" ? (correct ? q.answer : "") : value,
+      value: codeExercise ? (correct ? q.answer : "") : value,
       confidence,
     });
   }
@@ -252,20 +261,20 @@ function QuestionCard({
         >
           {q.prompt[locale]}
         </h2>
-        {q.kind === "C" && (
+        {codeExercise && (
           <p className="text-sm leading-6 text-txt-tertiary">
             {t("replaceHint")}
           </p>
         )}
         {q.code && (
           <div
-            className={`overflow-hidden rounded-xl border border-ink-800 bg-ink-950 ${q.kind === "C" && value === q.code && !verified ? styles.attention : ""}`}
+            className={`overflow-hidden rounded-xl border border-ink-800 bg-ink-950 ${codeExercise && value === q.code && !verified ? styles.attention : ""}`}
           >
             <div className="flex items-center justify-between gap-3 border-b border-ink-800 px-4 py-2">
               <span className="font-mono text-xs text-txt-tertiary">
                 main.py
               </span>
-              {q.kind === "C" && (
+              {codeExercise && (
                 <button
                   type="button"
                   disabled={running || verified}
@@ -287,13 +296,12 @@ function QuestionCard({
               >
                 {Array.from(
                   {
-                    length: (q.kind === "C" ? value : q.code).split("\n")
-                      .length,
+                    length: (codeExercise ? value : q.code).split("\n").length,
                   },
                   (_, index) => index + 1,
                 ).join("\n")}
               </div>
-              {q.kind === "C" ? (
+              {codeExercise ? (
                 <textarea
                   aria-label={t("editor")}
                   spellCheck={false}
@@ -347,20 +355,29 @@ function QuestionCard({
               </label>
             ))}
           </fieldset>
-        ) : q.kind !== "C" ? (
+        ) : !codeExercise ? (
           <div
             className={`overflow-hidden rounded-xl border border-ink-800 bg-ink-950 ${!value.trim() && !verified ? styles.attention : ""}`}
           >
             <div className="border-b border-ink-800 px-4 py-3 text-xs text-txt-tertiary">
-              {t("terminal")}
+              {t(q.kind === "C" ? "fillBlank" : "terminal")}
             </div>
             <div className="space-y-3 p-4 font-mono text-sm">
               <p>
-                <span className="text-green-300">Ariadne$</span> python main.py
+                {q.kind === "C" ? (
+                  t("blankPrompt")
+                ) : (
+                  <>
+                    <span className="text-green-300">Ariadne$</span> python
+                    main.py
+                  </>
+                )}
               </p>
               <textarea
                 aria-label={learning("answer")}
-                placeholder={t("outputPlaceholder")}
+                placeholder={t(
+                  q.kind === "C" ? "blankPlaceholder" : "outputPlaceholder",
+                )}
                 spellCheck={false}
                 disabled={verified}
                 rows={3}
@@ -503,6 +520,7 @@ function QuestionCard({
         {verified ? (
           <Feedback
             correct={correct}
+            guide={mode === "lesson" ? "Yoro" : "Ariadne"}
             text={feedback}
             onNext={next}
             label={position + 1 === total ? learning("finish") : t("continue")}

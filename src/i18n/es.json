@@ -323,7 +323,30 @@
     "unavailable": "No se pudo iniciar Python. Revisa tu conexión y vuelve a intentarlo. Tu respuesta no se ha evaluado.",
     "confidenceHint": "¿Qué tan seguro estás de que la respuesta es correcta?",
     "continue": "Continuar",
-    "feedbackLabel": "Feedback de Yoro",
-    "runAgain": "Has modificado el código. Ejecútalo de nuevo antes de verificar."
+    "feedbackLabel": "Feedback de {name}",
+    "runAgain": "Has modificado el código. Ejecútalo de nuevo antes de verificar.",
+    "fillBlank": "Completa «___»",
+    "blankPrompt": "Reemplaza el hueco del código anterior:",
+    "blankPlaceholder": "Escribe solo el reemplazo de ___"
+  },
+  "diagnosticView": {
+    "back": "Volver",
+    "unit": "Unidad a evaluar",
+    "difficulty": "Dificultad del test",
+    "easy": "Fácil",
+    "medium": "Regular",
+    "hard": "Difícil",
+    "easyDescription": "Preguntas más fáciles para repasar los fundamentos.",
+    "mediumDescription": "Preguntas normales para comprobar tu nivel actual.",
+    "hardDescription": "Preguntas más complejas sobre temas avanzados.",
+    "questionCount": "Serán {count} preguntas.",
+    "start": "Empezar el test",
+    "history": "Historial de tests",
+    "latest": "Último Test",
+    "viewResult": "Ver resultados",
+    "viewResultFor": "Ver resultados de {unit}, {date}",
+    "more": "Ver más",
+    "less": "Ver menos",
+    "empty": "Todavía no hay tests realizados."
   }
 }
