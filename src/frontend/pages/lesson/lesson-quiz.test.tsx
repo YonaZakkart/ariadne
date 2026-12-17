@@ -8,6 +8,7 @@ import {
 import { NextIntlClientProvider } from "next-intl";
 import { beforeEach, expect, it, vi } from "vitest";
 import { runPython } from "@/frontend/services/python-runner";
+import { reviewCode } from "@/frontend/services/yoro";
 import {
   LEARNING_KEY,
   startFromZero,
@@ -19,6 +20,7 @@ import { lessonQuestions } from "@/shared/content/learning-bank";
 import type { Question } from "@/shared/domain/learning";
 import { LessonQuiz } from "./lesson-quiz";
 
+vi.mock("@/frontend/services/yoro", () => ({ reviewCode: vi.fn() }));
 vi.mock("@/frontend/services/python-runner", () => ({ runPython: vi.fn() }));
 const preferences = vi.hoisted(() => ({ locale: "es" as "es" | "en" }));
 vi.mock("@/frontend/shared/stores/preferences", () => ({
@@ -30,6 +32,12 @@ beforeEach(() => {
   startFromZero();
   preferences.locale = "es";
   vi.mocked(runPython).mockReset();
+  vi.mocked(reviewCode).mockReset().mockResolvedValue({
+    correct: null,
+    feedback: "Respaldo",
+    source: "static",
+    status: "unavailable",
+  });
 });
 function view(questions: Question[], done = vi.fn(), locale = "es") {
   return render(
@@ -131,6 +139,7 @@ it("allows repeated code runs before confidence and verification, rejecting stal
     stderr: "",
     expected: "10\n",
     failed: false,
+    meetsTask: true,
   });
   fireEvent.click(screen.getByRole("button", { name: "Run Code" }));
   await waitFor(() => expect(screen.getByRole("log")).toHaveTextContent("10"));
@@ -138,7 +147,9 @@ it("allows repeated code runs before confidence and verification, rejecting stal
   expect(runPython).toHaveBeenCalledTimes(2);
   confidence();
   fireEvent.click(screen.getByRole("button", { name: "Verificar" }));
-  expect(screen.getByRole("status")).toHaveTextContent("Correcto");
+  await waitFor(() =>
+    expect(screen.getByRole("status")).toHaveTextContent("Correcto"),
+  );
   expect(screen.getByRole("textbox")).toBeDisabled();
 });
 it("resets code and invalidates its run, and only reveals incorrect feedback after verifying", async () => {
@@ -149,6 +160,7 @@ it("resets code and invalidates its run, and only reveals incorrect feedback aft
     stderr: "",
     expected: "10\n",
     failed: false,
+    meetsTask: true,
   });
   fireEvent.change(screen.getByRole("textbox"), {
     target: { value: "print(4)" },
@@ -166,7 +178,9 @@ it("resets code and invalidates its run, and only reveals incorrect feedback aft
   await waitFor(() => expect(screen.getByRole("slider")).toBeEnabled());
   confidence();
   fireEvent.click(screen.getByRole("button", { name: "Verificar" }));
-  expect(screen.getByRole("status")).toHaveTextContent("Vamos a repasarlo");
+  await waitFor(() =>
+    expect(screen.getByRole("status")).toHaveTextContent("Vamos a repasarlo"),
+  );
 });
 it("retains verified code and the final action when storage fails", async () => {
   vi.mocked(runPython).mockResolvedValue({
@@ -174,6 +188,7 @@ it("retains verified code and the final action when storage fails", async () => 
     stderr: "",
     expected: "10\n",
     failed: false,
+    meetsTask: true,
   });
   const done = vi.fn();
   view([codeQuestion()], done);
@@ -184,6 +199,7 @@ it("retains verified code and the final action when storage fails", async () => 
   await waitFor(() => expect(screen.getByRole("slider")).toBeEnabled());
   confidence();
   fireEvent.click(screen.getByRole("button", { name: "Verificar" }));
+  await screen.findByRole("button", { name: "Finalizar" });
   const fail = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
     throw new Error("blocked");
   });
@@ -233,4 +249,57 @@ it("uses deliberate keyboard confidence selection and English feedback", () => {
   ).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Verify" }));
   expect(screen.getByRole("status")).toHaveTextContent("Correct");
+});
+
+it("uses AI intent feedback even when the printed output matches", async () => {
+  vi.mocked(reviewCode).mockResolvedValue({
+    correct: false,
+    feedback: "Imprime el valor de la variable pedida, no un literal.",
+    source: "groq",
+    status: "reviewed",
+  });
+  vi.mocked(runPython).mockResolvedValue({
+    stdout: "10\n",
+    expected: "10\n",
+    stderr: "",
+    failed: false,
+    meetsTask: false,
+  });
+  view([codeQuestion()]);
+  fireEvent.change(screen.getByRole("textbox"), {
+    target: { value: "print(10)" },
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Run Code" }));
+  await waitFor(() => expect(screen.getByRole("slider")).toBeEnabled());
+  confidence();
+  fireEvent.click(screen.getByRole("button", { name: "Verificar" }));
+  await waitFor(() =>
+    expect(screen.getByRole("status")).toHaveTextContent("no un literal"),
+  );
+  expect(screen.getByRole("status")).toHaveTextContent("Vamos a repasarlo");
+  expect(reviewCode).toHaveBeenCalledWith(
+    expect.objectContaining({ code: "print(10)", questionId: "1.1-C" }),
+    expect.any(AbortSignal),
+  );
+});
+it("does not accept matching output alone when AI is unavailable", async () => {
+  vi.mocked(reviewCode).mockRejectedValue(new Error("offline"));
+  vi.mocked(runPython).mockResolvedValue({
+    stdout: "10\n",
+    expected: "10\n",
+    stderr: "",
+    failed: false,
+    meetsTask: false,
+  });
+  view([codeQuestion()]);
+  fireEvent.change(screen.getByRole("textbox"), {
+    target: { value: "print(10)" },
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Run Code" }));
+  await waitFor(() => expect(screen.getByRole("slider")).toBeEnabled());
+  confidence();
+  fireEvent.click(screen.getByRole("button", { name: "Verificar" }));
+  await waitFor(() =>
+    expect(screen.getByRole("status")).toHaveTextContent("Vamos a repasarlo"),
+  );
 });

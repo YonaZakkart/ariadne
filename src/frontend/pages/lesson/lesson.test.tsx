@@ -19,6 +19,14 @@ import es from "@/i18n/es.json";
 import { lessonQuestions } from "@/shared/content/learning-bank";
 import { LearningLesson } from "./lesson";
 
+vi.mock("@/frontend/services/yoro", () => ({
+  reviewCode: vi.fn().mockResolvedValue({
+    correct: null,
+    feedback: "Respaldo",
+    source: "static",
+    status: "unavailable",
+  }),
+}));
 vi.mock("@/frontend/services/python-runner", () => ({ runPython: vi.fn() }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock("@/frontend/components/learning/frame", () => ({
@@ -131,6 +139,7 @@ it("repeats a passed lesson test without removing its completion", async () => {
     stderr: "",
     expected: "10\n",
     failed: false,
+    meetsTask: true,
   });
   expect(passFirst()?.score).toBe(100);
   const { unmount } = render(view("1.1", true));
@@ -160,6 +169,7 @@ it("returns a failed lesson to its reading instead of unlocking the next one", a
     stderr: "",
     expected: "10\n",
     failed: false,
+    meetsTask: true,
   });
   render(view("1.1", true));
   await completeLesson("1.1", true);
@@ -178,6 +188,7 @@ it("sends the learner to the map when the next lesson is not ready", async () =>
     stderr: "",
     expected: "5\n",
     failed: false,
+    meetsTask: true,
   });
   render(view("1.2", true));
   await completeLesson("1.2");

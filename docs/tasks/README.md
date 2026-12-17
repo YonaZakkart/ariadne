@@ -1,7 +1,7 @@
 # MVP tasks — 1.0.0
 
 **Version**: `1.0.0`
-**Range**: T01–T19
+**Range**: T01–T20
 **Status**: T01–T10 and T16 completed; the rest pending.
 
 > "Suggested owner" is not ownership. Anyone in the vertical can take the task;
@@ -52,6 +52,7 @@
 | T17 | `17-degradation-limits.md` | Yona / Evelin | In progress |
 | T18 | `18-critic-evaluation-regression.md` | Yona | In progress |
 | T19 | `19-video-writeup-delivery.md` | Anyone | Pending |
+| T20 | `20-contextual-yoro.md` | Yona | Completed (review pending) |
 
 ## Task states
 

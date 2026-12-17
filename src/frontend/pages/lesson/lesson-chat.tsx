@@ -1,22 +1,87 @@
 import { Send, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
+import { askYoro } from "@/frontend/services/yoro";
+import { usePreferences } from "@/frontend/shared/stores/preferences";
+import { yoroCopy } from "@/shared/content/yoro-copy";
+import type { YoroMessage } from "@/shared/contracts/yoro";
 import { Yoro } from "./yoro";
 
-export function LessonChatPreview({
+export function LessonChat({
   id,
   context,
+  lessonId,
+  page,
   suggestion,
   onClose,
 }: {
   id: string;
   context: string;
+  lessonId: string;
+  page: number;
   suggestion: string;
   onClose: () => void;
 }) {
   const t = useTranslations("lessonReader");
   const [draft, setDraft] = useState("");
-  const [messages, setMessages] = useState<string[]>([]);
+  const [messages, setMessages] = useState<YoroMessage[]>([]);
+  const [pending, setPending] = useState(false);
+  const { locale, plainLanguage } = usePreferences();
+  const active = useRef<AbortController | null>(null);
+  const transcript = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (messages.length && transcript.current) {
+      transcript.current.scrollTop = transcript.current.scrollHeight;
+    }
+  }, [messages]);
+  useEffect(() => () => active.current?.abort(), []);
+  async function send() {
+    if (!draft.trim() || pending) return;
+    const message = draft.trim();
+    const history = messages.slice(-6).map((message) => ({
+      ...message,
+      content: message.content.slice(0, 800),
+    }));
+    const controller = new AbortController();
+    active.current = controller;
+    const timer = setTimeout(() => controller.abort(), 35000);
+    setPending(true);
+    setMessages((current) => [
+      ...current.slice(-19),
+      { role: "user", content: message },
+    ]);
+    setDraft("");
+    try {
+      const result = await askYoro(
+        {
+          lessonId,
+          page,
+          message,
+          history,
+          locale,
+          plainLanguage: !!plainLanguage,
+        },
+        controller.signal,
+      );
+      if (!controller.signal.aborted)
+        setMessages((current) => [
+          ...current,
+          { role: "assistant", content: result.reply },
+        ]);
+    } catch {
+      if (active.current === controller)
+        setMessages((current) => [
+          ...current,
+          { role: "assistant", content: yoroCopy[locale].unavailable },
+        ]);
+    } finally {
+      clearTimeout(timer);
+      if (active.current === controller) {
+        setPending(false);
+        active.current = null;
+      }
+    }
+  }
   const heading = useRef<HTMLHeadingElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
@@ -50,9 +115,11 @@ export function LessonChatPreview({
       </header>
       <div className="m-3 flex flex-col rounded-xl border border-ink-800 bg-ink-950">
         <div
-          className="min-h-72 space-y-5 p-4 text-sm leading-6"
+          className="max-h-[32rem] min-h-72 space-y-5 overflow-y-auto p-4 text-sm leading-6"
+          ref={transcript}
           role="log"
           aria-label={t("chatMessages")}
+          aria-busy={pending}
         >
           {messages.length === 0 ? (
             <div className="flex items-end gap-2">
@@ -64,21 +131,24 @@ export function LessonChatPreview({
           ) : (
             messages.map((message, index) => (
               <p
-                key={`${index}-${message}`}
-                className="ml-7 whitespace-pre-wrap break-words rounded-2xl rounded-br-sm bg-ink-800 px-4 py-3 text-txt-primary"
+                key={`${index}-${message.role}`}
+                className={`whitespace-pre-wrap break-words rounded-2xl px-4 py-3 ${message.role === "user" ? "ml-7 rounded-br-sm bg-ink-800 text-txt-primary" : "mr-7 rounded-bl-sm border border-blue-300/25 bg-bg-secondary text-txt-secondary"}`}
               >
-                {message}
+                {message.content}
               </p>
             ))
           )}
         </div>
+        {pending && (
+          <output className="block px-4 pb-3 text-sm text-txt-tertiary">
+            {t("chatThinking")}
+          </output>
+        )}
         <form
           className="space-y-2 border-t border-ink-800 p-4"
           onSubmit={(event) => {
             event.preventDefault();
-            if (!draft.trim()) return;
-            setMessages((current) => [...current, draft.trim()]);
-            setDraft("");
+            void send();
             input.current?.focus();
           }}
         >
@@ -92,7 +162,6 @@ export function LessonChatPreview({
             maxLength={2000}
             value={draft}
             onChange={(event) => setDraft(event.target.value)}
-            aria-describedby={`${id}-notice`}
             placeholder={t("chatQuestion")}
             className="w-full resize-y rounded-xl border border-ink-700 bg-bg-secondary p-3 text-sm leading-6 text-txt-primary placeholder:text-txt-tertiary"
           />
@@ -113,7 +182,7 @@ export function LessonChatPreview({
             </button>
             <button
               type="submit"
-              disabled={!draft.trim()}
+              disabled={!draft.trim() || pending}
               className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-blue-400 px-4 text-sm font-semibold text-ink-950 transition-colors hover:bg-blue-300 disabled:bg-ink-800 disabled:text-txt-tertiary"
             >
               <Send aria-hidden="true" className="size-4" />
@@ -122,12 +191,6 @@ export function LessonChatPreview({
           </div>
         </form>
       </div>
-      <p
-        id={`${id}-notice`}
-        className="px-5 pb-4 text-xs leading-5 text-txt-tertiary"
-      >
-        {t("chatNotice")}
-      </p>
     </section>
   );
 }

@@ -18,7 +18,7 @@ import { markViewed } from "@/frontend/shared/stores/learning-store";
 import { usePreferences } from "@/frontend/shared/stores/preferences";
 import { lessonPages } from "@/shared/content/lesson-pages";
 import type { Lesson } from "@/shared/domain/learning";
-import { LessonChatPreview } from "./lesson-chat-preview";
+import { LessonChat } from "./lesson-chat";
 import styles from "./lesson-reader.module.css";
 import { Yoro } from "./yoro";
 
@@ -221,8 +221,10 @@ export function LessonReader({ lesson }: { lesson: Lesson }) {
           </footer>
         </article>
         {chatOpen && (
-          <LessonChatPreview
+          <LessonChat
             id={chatId}
+            lessonId={lesson.id}
+            page={index}
             context={page.title[locale]}
             suggestion={page.suggestion[locale]}
             onClose={() => {

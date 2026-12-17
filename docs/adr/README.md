@@ -71,3 +71,5 @@ the old one as superseded.
 | 18 | `18-unit-attempt-contract.md` | Unit and attempt contract, server-side exercises | Accepted |
 | 19 | `19-attempt-criterion-feedback.md` | Return rubric results only after an attempt | Accepted |
 | 20 | `20-client-degradation-recovery.md` | Recover local-first flow and isolate personal Groq credentials | Accepted |
+
+| 21 | `21-ai-contextual-yoro.md` | Contextual tutoring, code-intent review and isolated beginner execution | Accepted |

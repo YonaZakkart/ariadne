@@ -21,7 +21,7 @@ formats, and sees the map change according to what they demonstrated.
   and advanced Python). See `adr/16-demo-curriculum-advanced-track.md`.
 - **Long-term target**: the 18-concept beginner graph in
   `arquitectura/06-curated-content.md`.
-- **No free chat** in the MVP.
+- **Contextual Yoro assistant** on lessons (ADR 21), limited to Python and verified product information.
 - **No accounts or personal data**: the session is anonymous.
 
 ## 2. Stack
@@ -60,7 +60,7 @@ formats, and sees the map change according to what they demonstrated.
 9. The demo must not break. Every generated piece of content has a fallback.
    A visible 500 is the highest severity.
 10. No API key in the client. No `NEXT_PUBLIC_` variable with a secret.
-11. The side chat is out of scope. Do not implement it.
+11. Yoro follows ADR 21: contextual Python help, curated product facts and a fixed off-topic refusal. No general-purpose chat.
 12. Do not add features outside the MVP without an ADR and approval.
 13. Commit atomically: one logical, verified block per commit.
 14. Do not add `Co-authored-by` trailers; configure authorship locally.
