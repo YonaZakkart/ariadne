@@ -69,3 +69,27 @@ recorded as proposed in ADR 16. The beginner graph remains the post-MVP target.
 - `docs/adr/07-curated-python-content.md`
 - `docs/adr/12-misconception-taxonomy.md`
 - `docs/adr/16-demo-curriculum-advanced-track.md`
+
+## Fundamentals assessment follow-up
+
+The current student flow uses `src/shared/content/learning-bank.json` for the
+unit diagnostic and `lessonQuestions()` for lesson checks. Unit 1 now starts
+with concrete values, assignment, `print()` and basic arithmetic, then introduces
+strings, conditions, loops, lists and functions gradually. Prompts give context
+for an unfamiliar operation instead of requiring object introspection, implicit
+`None` returns, slicing tricks or exception handling from a new learner.
+
+- All 40 unit-1 questions have direct bilingual prompts and specific explanations.
+- Supplemental checks for available lessons 1.1/1.2 use the same beginner scope.
+- Question IDs, lesson links, formats, counts, confidence scoring and pass rules
+  are retained; stored history is not recalculated when question wording changes.
+- Units 2–4 and the separate approved Critic evaluation baseline are unchanged.
+- No frontend component edits. The existing lesson theory still contains early
+  object-model detail and should be simplified by the frontend/content workstream
+  to match this gentler assessment entry point.
+
+Verification includes curriculum/sampling/mix tests, a regression guard against
+advanced constructs in the initial assessments, and a Python check of all 20
+unit-1 output answers and syntax of all ten correction solutions.
+
+Follow-up checks: 250 tests, typecheck and production build passed. Lint retains four existing CSS warnings; independent content review found no blocking issue.

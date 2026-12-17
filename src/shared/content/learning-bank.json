@@ -5,22 +5,20 @@
     "id": "1.1-T",
     "kind": "T",
     "prompt": {
-      "es": "¿Cuál afirmación es correcta?",
-      "en": "Which statement is correct?"
+      "es": "¿Qué hace la instrucción puntos = 5?",
+      "en": "What does puntos = 5 do?"
     },
-    "options": [
-      "Todas las variables contienen texto.",
-      "Asignar un nombre no cambia el tipo del objeto."
-    ],
+    "options": ["Guarda 5 con el nombre puntos.", "Muestra 5 en pantalla."],
     "optionsEn": [
-      "All variables contain text.",
-      "Assignment does not change an object's type."
+      "Stores 5 under the name puntos.",
+      "Displays 5 on the screen."
     ],
-    "answer": "Asignar un nombre no cambia el tipo del objeto.",
+    "answer": "Guarda 5 con el nombre puntos.",
     "explanation": {
-      "es": "Asignar un nombre no cambia el tipo del objeto.",
-      "en": "Assignment does not change an object's type."
-    }
+      "es": "= guarda el valor 5 con el nombre puntos.",
+      "en": "= stores the value 5 under the name puntos."
+    },
+    "code": "puntos = 5"
   },
   {
     "lessonId": "1.1",
@@ -28,14 +26,14 @@
     "id": "1.1-R0",
     "kind": "R",
     "prompt": {
-      "es": "¿Qué imprime este código? Escribe la salida exacta.",
-      "en": "What does this code print? Enter the exact output."
+      "es": "¿Qué valor muestra print(x) al final?",
+      "en": "What value does print(x) display at the end?"
     },
     "code": "x = 3\nx = 5\nprint(x)",
     "answer": "5",
     "explanation": {
-      "es": "Asignar un nombre no cambia el tipo del objeto.",
-      "en": "Assignment does not change an object's type."
+      "es": "La segunda asignación cambia x de 3 a 5.",
+      "en": "The second assignment changes x from 3 to 5."
     }
   },
   {
@@ -44,14 +42,14 @@
     "id": "1.1-R1",
     "kind": "R",
     "prompt": {
-      "es": "¿Qué imprime este código? Escribe la salida exacta.",
-      "en": "What does this code print? Enter the exact output."
+      "es": "¿Qué mensaje muestra este código?",
+      "en": "What message does this code display?"
     },
-    "code": "x = \"4\"\nprint(type(x).__name__)",
-    "answer": "str",
+    "code": "print(\"Hola\")",
+    "answer": "Hola",
     "explanation": {
-      "es": "Asignar un nombre no cambia el tipo del objeto.",
-      "en": "Assignment does not change an object's type."
+      "es": "print muestra el texto entre comillas; las comillas no se imprimen.",
+      "en": "print displays the text inside the quotes; it does not print the quotes."
     }
   },
   {
@@ -60,14 +58,14 @@
     "id": "1.1-C",
     "kind": "C",
     "prompt": {
-      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
-      "en": "Fix the code: replace ___ with the missing fragment."
+      "es": "Completa el símbolo que guarda 10 en puntos.",
+      "en": "Complete the symbol that stores 10 in puntos."
     },
-    "code": "age = ___(\"18\")\nprint(age + 1)",
-    "answer": "int",
+    "code": "puntos ___ 10\nprint(puntos)",
+    "answer": "=",
     "explanation": {
-      "es": "Asignar un nombre no cambia el tipo del objeto.",
-      "en": "Assignment does not change an object's type."
+      "es": "El símbolo = asigna un valor a una variable.",
+      "en": "The = symbol assigns a value to a variable."
     }
   },
   {
@@ -76,21 +74,15 @@
     "id": "1.2-T",
     "kind": "T",
     "prompt": {
-      "es": "¿Cuál afirmación es correcta?",
-      "en": "Which statement is correct?"
+      "es": "¿Qué expresión suma 2 y 3?",
+      "en": "Which expression adds 2 and 3?"
     },
-    "options": [
-      "La multiplicación tiene precedencia sobre la suma.",
-      "/ siempre devuelve un entero."
-    ],
-    "optionsEn": [
-      "Multiplication takes precedence over addition.",
-      "/ always returns an integer."
-    ],
-    "answer": "La multiplicación tiene precedencia sobre la suma.",
+    "options": ["2 + 3", "2 - 3"],
+    "optionsEn": ["2 + 3", "2 - 3"],
+    "answer": "2 + 3",
     "explanation": {
-      "es": "La multiplicación tiene precedencia sobre la suma.",
-      "en": "Multiplication takes precedence over addition."
+      "es": "El símbolo + suma dos números.",
+      "en": "The + symbol adds two numbers."
     }
   },
   {
@@ -99,14 +91,14 @@
     "id": "1.2-R0",
     "kind": "R",
     "prompt": {
-      "es": "¿Qué imprime este código? Escribe la salida exacta.",
-      "en": "What does this code print? Enter the exact output."
+      "es": "¿Qué resultado muestra esta suma?",
+      "en": "What result does this addition display?"
     },
-    "code": "print(7 // 2)",
-    "answer": "3",
+    "code": "print(6 + 2)",
+    "answer": "8",
     "explanation": {
-      "es": "La multiplicación tiene precedencia sobre la suma.",
-      "en": "Multiplication takes precedence over addition."
+      "es": "6 + 2 da 8.",
+      "en": "6 + 2 equals 8."
     }
   },
   {
@@ -115,14 +107,14 @@
     "id": "1.2-R1",
     "kind": "R",
     "prompt": {
-      "es": "¿Qué imprime este código? Escribe la salida exacta.",
-      "en": "What does this code print? Enter the exact output."
+      "es": "¿Qué resultado muestra esta resta?",
+      "en": "What result does this subtraction display?"
     },
-    "code": "print(2 + 3 * 4)",
-    "answer": "14",
+    "code": "print(4 - 1)",
+    "answer": "3",
     "explanation": {
-      "es": "La multiplicación tiene precedencia sobre la suma.",
-      "en": "Multiplication takes precedence over addition."
+      "es": "4 - 1 da 3.",
+      "en": "4 - 1 equals 3."
     }
   },
   {
@@ -131,14 +123,14 @@
     "id": "1.2-C",
     "kind": "C",
     "prompt": {
-      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
-      "en": "Fix the code: replace ___ with the missing fragment."
+      "es": "Completa el operador para que el resultado sea 5.",
+      "en": "Complete the operator so the result is 5."
     },
-    "code": "print(7 ___ 2) # Resultado: 1 / Output: 1",
-    "answer": "%",
+    "code": "print(3 ___ 2)",
+    "answer": "+",
     "explanation": {
-      "es": "La multiplicación tiene precedencia sobre la suma.",
-      "en": "Multiplication takes precedence over addition."
+      "es": "3 + 2 da 5: falta el símbolo +.",
+      "en": "3 + 2 equals 5: the missing symbol is +."
     }
   },
   {
@@ -147,15 +139,15 @@
     "id": "1.3-T",
     "kind": "T",
     "prompt": {
-      "es": "¿Cuál afirmación es correcta?",
-      "en": "Which statement is correct?"
+      "es": "¿Cuál de estos valores es texto?",
+      "en": "Which of these values is text?"
     },
-    "options": ["Los strings son inmutables.", "El primer índice es 1."],
-    "optionsEn": ["Strings are immutable.", "The first index is 1."],
-    "answer": "Los strings son inmutables.",
+    "options": ["\"Hola\"", "25"],
+    "optionsEn": ["\"Hola\"", "25"],
+    "answer": "\"Hola\"",
     "explanation": {
-      "es": "Los strings son inmutables.",
-      "en": "Strings are immutable."
+      "es": "Las comillas indican que Hola es texto.",
+      "en": "The quotes indicate that Hola is text."
     }
   },
   {
@@ -164,14 +156,14 @@
     "id": "1.3-R0",
     "kind": "R",
     "prompt": {
-      "es": "¿Qué imprime este código? Escribe la salida exacta.",
-      "en": "What does this code print? Enter the exact output."
+      "es": "El símbolo + une estos textos. ¿Qué mensaje aparece?",
+      "en": "The + symbol joins these pieces of text. What message appears?"
     },
-    "code": "print(\"Python\"[1:4])",
-    "answer": "yth",
+    "code": "print(\"Hola\" + \" Ana\")",
+    "answer": "Hola Ana",
     "explanation": {
-      "es": "Los strings son inmutables.",
-      "en": "Strings are immutable."
+      "es": "Se unen Hola y Ana con el espacio que está dentro de las comillas.",
+      "en": "Hola and Ana are joined with the space inside the quotes."
     }
   },
   {
@@ -180,14 +172,14 @@
     "id": "1.3-R1",
     "kind": "R",
     "prompt": {
-      "es": "¿Qué imprime este código? Escribe la salida exacta.",
-      "en": "What does this code print? Enter the exact output."
+      "es": "len cuenta los caracteres de un texto. ¿Qué número aparece?",
+      "en": "len counts the characters in a piece of text. What number appears?"
     },
-    "code": "print(\"ab\".upper())",
-    "answer": "AB",
+    "code": "print(len(\"sol\"))",
+    "answer": "3",
     "explanation": {
-      "es": "Los strings son inmutables.",
-      "en": "Strings are immutable."
+      "es": "sol tiene tres letras.",
+      "en": "sol has three letters."
     }
   },
   {
@@ -196,14 +188,14 @@
     "id": "1.3-C",
     "kind": "C",
     "prompt": {
-      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
-      "en": "Fix the code: replace ___ with the missing fragment."
+      "es": "Completa el símbolo que une los textos para mostrar Hola Ana.",
+      "en": "Complete the symbol that joins the text to display Hola Ana."
     },
-    "code": "print(\"hi\".___()) # HI",
-    "answer": "upper",
+    "code": "print(\"Hola\" ___ \" Ana\")",
+    "answer": "+",
     "explanation": {
-      "es": "Los strings son inmutables.",
-      "en": "Strings are immutable."
+      "es": "+ une dos textos. El espacio ya está en el segundo texto.",
+      "en": "+ joins two pieces of text. The space is already in the second one."
     }
   },
   {
@@ -212,21 +204,21 @@
     "id": "1.4-T",
     "kind": "T",
     "prompt": {
-      "es": "¿Cuál afirmación es correcta?",
-      "en": "Which statement is correct?"
+      "es": "¿Para qué sirve print()?",
+      "en": "What is print() used for?"
     },
     "options": [
-      "input() siempre devuelve un número.",
-      "input() devuelve un string."
+      "Mostrar información en pantalla.",
+      "Pedir al usuario que escriba una respuesta."
     ],
     "optionsEn": [
-      "input() always returns a number.",
-      "input() returns a string."
+      "Displaying information on the screen.",
+      "Asking the user to type a response."
     ],
-    "answer": "input() devuelve un string.",
+    "answer": "Mostrar información en pantalla.",
     "explanation": {
-      "es": "input() devuelve un string.",
-      "en": "input() returns a string."
+      "es": "print muestra información en pantalla. input pide una respuesta.",
+      "en": "print displays information. input asks for a response."
     }
   },
   {
@@ -235,14 +227,14 @@
     "id": "1.4-R0",
     "kind": "R",
     "prompt": {
-      "es": "¿Qué imprime este código? Escribe la salida exacta.",
-      "en": "What does this code print? Enter the exact output."
+      "es": "¿Qué nombre aparece en pantalla?",
+      "en": "Which name appears on the screen?"
     },
-    "code": "name = \"Ana\"\nprint(f\"Hi {name}\")",
-    "answer": "Hi Ana",
+    "code": "name = \"Ana\"\nprint(name)",
+    "answer": "Ana",
     "explanation": {
-      "es": "input() devuelve un string.",
-      "en": "input() returns a string."
+      "es": "La variable name contiene el texto Ana.",
+      "en": "The variable name contains the text Ana."
     }
   },
   {
@@ -251,14 +243,14 @@
     "id": "1.4-R1",
     "kind": "R",
     "prompt": {
-      "es": "¿Qué imprime este código? Escribe la salida exacta.",
-      "en": "What does this code print? Enter the exact output."
+      "es": "print separa sus valores con espacios. ¿Qué mensaje muestra?",
+      "en": "print separates its values with spaces. What message does it display?"
     },
-    "code": "print(int(\"3\") + 2)",
-    "answer": "5",
+    "code": "print(\"Tengo\", 3, \"libros\")",
+    "answer": "Tengo 3 libros",
     "explanation": {
-      "es": "input() devuelve un string.",
-      "en": "input() returns a string."
+      "es": "print muestra cada valor en orden y deja un espacio entre ellos.",
+      "en": "print displays each value in order with a space between them."
     }
   },
   {
@@ -267,14 +259,14 @@
     "id": "1.4-C",
     "kind": "C",
     "prompt": {
-      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
-      "en": "Fix the code: replace ___ with the missing fragment."
+      "es": "Completa la función que pide al usuario su nombre.",
+      "en": "Complete the function that asks the user for their name."
     },
-    "code": "n = \"4\"\nprint(___(n) + 1)",
-    "answer": "int",
+    "code": "name = ___(\"Nombre / Name: \")",
+    "answer": "input",
     "explanation": {
-      "es": "input() devuelve un string.",
-      "en": "input() returns a string."
+      "es": "input muestra la pregunta y recibe lo que escribe el usuario.",
+      "en": "input displays the question and receives what the user types."
     }
   },
   {
@@ -283,21 +275,21 @@
     "id": "1.5-T",
     "kind": "T",
     "prompt": {
-      "es": "¿Cuál afirmación es correcta?",
-      "en": "Which statement is correct?"
+      "es": "¿Para qué sirve if?",
+      "en": "What is if used for?"
     },
     "options": [
-      "elif se evalúa si las condiciones anteriores fueron falsas.",
-      "Una lista vacía es verdadera."
+      "Ejecutar instrucciones si se cumple una condición.",
+      "Repetir siempre una instrucción."
     ],
     "optionsEn": [
-      "elif is checked when previous conditions were false.",
-      "An empty list is truthy."
+      "Running instructions when a condition is true.",
+      "Always repeating an instruction."
     ],
-    "answer": "elif se evalúa si las condiciones anteriores fueron falsas.",
+    "answer": "Ejecutar instrucciones si se cumple una condición.",
     "explanation": {
-      "es": "elif se evalúa si las condiciones anteriores fueron falsas.",
-      "en": "elif is checked when previous conditions were false."
+      "es": "if ejecuta un bloque cuando su condición es verdadera.",
+      "en": "if runs a block when its condition is true."
     }
   },
   {
@@ -306,14 +298,14 @@
     "id": "1.5-R0",
     "kind": "R",
     "prompt": {
-      "es": "¿Qué imprime este código? Escribe la salida exacta.",
-      "en": "What does this code print? Enter the exact output."
+      "es": "Si x vale 2, ¿qué letra muestra este código?",
+      "en": "If x is 2, which letter does this code display?"
     },
     "code": "x = 2\nif x > 3:\n print(\"A\")\nelse:\n print(\"B\")",
     "answer": "B",
     "explanation": {
-      "es": "elif se evalúa si las condiciones anteriores fueron falsas.",
-      "en": "elif is checked when previous conditions were false."
+      "es": "2 no es mayor que 3, por eso se ejecuta else y se muestra B.",
+      "en": "2 is not greater than 3, so the else branch displays B."
     }
   },
   {
@@ -322,14 +314,14 @@
     "id": "1.5-R1",
     "kind": "R",
     "prompt": {
-      "es": "¿Qué imprime este código? Escribe la salida exacta.",
-      "en": "What does this code print? Enter the exact output."
+      "es": "Si x vale 5, ¿qué mensaje aparece?",
+      "en": "If x is 5, what message appears?"
     },
-    "code": "print(bool([]))",
-    "answer": "False",
+    "code": "x = 5\nif x > 3:\n print(\"Mayor\")\nelse:\n print(\"Menor\")",
+    "answer": "Mayor",
     "explanation": {
-      "es": "elif se evalúa si las condiciones anteriores fueron falsas.",
-      "en": "elif is checked when previous conditions were false."
+      "es": "5 es mayor que 3, así que se muestra Mayor.",
+      "en": "5 is greater than 3, so Mayor is displayed."
     }
   },
   {
@@ -338,14 +330,14 @@
     "id": "1.5-C",
     "kind": "C",
     "prompt": {
-      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
-      "en": "Fix the code: replace ___ with the missing fragment."
+      "es": "Completa el símbolo que comprueba si x es igual a 3.",
+      "en": "Complete the symbol that checks whether x equals 3."
     },
     "code": "x = 3\nif x ___ 3:\n print(\"equal\")",
     "answer": "==",
     "explanation": {
-      "es": "elif se evalúa si las condiciones anteriores fueron falsas.",
-      "en": "elif is checked when previous conditions were false."
+      "es": "== compara dos valores; = se usa para asignar.",
+      "en": "== compares two values; = is used for assignment."
     }
   },
   {
@@ -354,21 +346,21 @@
     "id": "1.6-T",
     "kind": "T",
     "prompt": {
-      "es": "¿Cuál afirmación es correcta?",
-      "en": "Which statement is correct?"
+      "es": "¿Qué hace un bucle while?",
+      "en": "What does a while loop do?"
     },
     "options": [
-      "Un while necesita una condición que pueda volverse falsa.",
-      "while siempre se ejecuta una vez."
+      "Repite instrucciones mientras se cumple una condición.",
+      "Ejecuta siempre el bloque una sola vez."
     ],
     "optionsEn": [
-      "A while loop needs a condition that can become false.",
-      "while always runs once."
+      "Repeats instructions while a condition is true.",
+      "Always runs the block exactly once."
     ],
-    "answer": "Un while necesita una condición que pueda volverse falsa.",
+    "answer": "Repite instrucciones mientras se cumple una condición.",
     "explanation": {
-      "es": "Un while necesita una condición que pueda volverse falsa.",
-      "en": "A while loop needs a condition that can become false."
+      "es": "while repite su bloque mientras la condición sea verdadera.",
+      "en": "while repeats its block while its condition is true."
     }
   },
   {
@@ -377,14 +369,14 @@
     "id": "1.6-R0",
     "kind": "R",
     "prompt": {
-      "es": "¿Qué imprime este código? Escribe la salida exacta.",
-      "en": "What does this code print? Enter the exact output."
+      "es": "El bucle aumenta x de uno en uno. ¿Con qué valor termina?",
+      "en": "The loop increases x one at a time. What value does x end with?"
     },
-    "code": "x = 0\nwhile x < 3:\n x += 1\nprint(x)",
+    "code": "x = 0\nwhile x < 3:\n x = x + 1\nprint(x)",
     "answer": "3",
     "explanation": {
-      "es": "Un while necesita una condición que pueda volverse falsa.",
-      "en": "A while loop needs a condition that can become false."
+      "es": "x pasa por 1, 2 y 3. Al llegar a 3, x < 3 es falso.",
+      "en": "x goes through 1, 2 and 3. At 3, x < 3 is false."
     }
   },
   {
@@ -393,14 +385,14 @@
     "id": "1.6-R1",
     "kind": "R",
     "prompt": {
-      "es": "¿Qué imprime este código? Escribe la salida exacta.",
-      "en": "What does this code print? Enter the exact output."
+      "es": "El bucle resta uno en cada vuelta. ¿Qué valor se muestra al final?",
+      "en": "The loop subtracts one each time. What value is displayed at the end?"
     },
-    "code": "x = 2\nwhile x > 0:\n x -= 1\nprint(x)",
+    "code": "x = 2\nwhile x > 0:\n x = x - 1\nprint(x)",
     "answer": "0",
     "explanation": {
-      "es": "Un while necesita una condición que pueda volverse falsa.",
-      "en": "A while loop needs a condition that can become false."
+      "es": "x baja de 2 a 1 y después a 0; entonces el bucle se detiene.",
+      "en": "x decreases from 2 to 1 and then 0; the loop then stops."
     }
   },
   {
@@ -409,14 +401,14 @@
     "id": "1.6-C",
     "kind": "C",
     "prompt": {
-      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
-      "en": "Fix the code: replace ___ with the missing fragment."
+      "es": "Completa el signo para que x disminuya de uno en uno.",
+      "en": "Complete the sign so x decreases one at a time."
     },
-    "code": "x = 3\nwhile x > 0:\n x ___ 1",
-    "answer": "-=",
+    "code": "x = 3\nwhile x > 0:\n x = x ___ 1",
+    "answer": "-",
     "explanation": {
-      "es": "Un while necesita una condición que pueda volverse falsa.",
-      "en": "A while loop needs a condition that can become false."
+      "es": "Restar 1 hace que x se acerque a 0 y el bucle termine.",
+      "en": "Subtracting 1 brings x closer to 0 so the loop ends."
     }
   },
   {
@@ -425,21 +417,21 @@
     "id": "1.7-T",
     "kind": "T",
     "prompt": {
-      "es": "¿Cuál afirmación es correcta?",
-      "en": "Which statement is correct?"
+      "es": "¿Para qué sirve un bucle for?",
+      "en": "What is a for loop used for?"
     },
     "options": [
-      "range(3) incluye el número 3.",
-      "El límite final de range no se incluye."
+      "Repetir instrucciones para cada elemento.",
+      "Convertir todos los valores en texto."
     ],
     "optionsEn": [
-      "range(3) includes 3.",
-      "The stop value of range is excluded."
+      "Repeating instructions for each item.",
+      "Converting every value into text."
     ],
-    "answer": "El límite final de range no se incluye.",
+    "answer": "Repetir instrucciones para cada elemento.",
     "explanation": {
-      "es": "El límite final de range no se incluye.",
-      "en": "The stop value of range is excluded."
+      "es": "for recorre los elementos de una colección, uno por uno.",
+      "en": "for visits the items in a collection one at a time."
     }
   },
   {
@@ -448,14 +440,14 @@
     "id": "1.7-R0",
     "kind": "R",
     "prompt": {
-      "es": "¿Qué imprime este código? Escribe la salida exacta.",
-      "en": "What does this code print? Enter the exact output."
+      "es": "El bucle guarda cada número en ultimo. ¿Qué valor queda al final?",
+      "en": "The loop stores each number in ultimo. Which value remains at the end?"
     },
-    "code": "print(list(range(3)))",
-    "answer": "[0, 1, 2]",
+    "code": "ultimo = 0\nfor numero in [1, 2, 3]:\n ultimo = numero\nprint(ultimo)",
+    "answer": "3",
     "explanation": {
-      "es": "El límite final de range no se incluye.",
-      "en": "The stop value of range is excluded."
+      "es": "El último número de la lista es 3.",
+      "en": "The last number in the list is 3."
     }
   },
   {
@@ -464,14 +456,14 @@
     "id": "1.7-R1",
     "kind": "R",
     "prompt": {
-      "es": "¿Qué imprime este código? Escribe la salida exacta.",
-      "en": "What does this code print? Enter the exact output."
+      "es": "El bucle suma los números 1, 2 y 3. ¿Qué total muestra?",
+      "en": "The loop adds 1, 2 and 3. What total does it display?"
     },
-    "code": "total = 0\nfor n in range(1,4):\n total += n\nprint(total)",
+    "code": "total = 0\nfor n in [1, 2, 3]:\n total = total + n\nprint(total)",
     "answer": "6",
     "explanation": {
-      "es": "El límite final de range no se incluye.",
-      "en": "The stop value of range is excluded."
+      "es": "El total pasa de 0 a 1, luego a 3 y finalmente a 6.",
+      "en": "The total changes from 0 to 1, then 3, then 6."
     }
   },
   {
@@ -480,14 +472,14 @@
     "id": "1.7-C",
     "kind": "C",
     "prompt": {
-      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
-      "en": "Fix the code: replace ___ with the missing fragment."
+      "es": "Completa la palabra que permite recorrer los números con for.",
+      "en": "Complete the word that lets for iterate over the numbers."
     },
     "code": "for x ___ range(2):\n print(x)",
     "answer": "in",
     "explanation": {
-      "es": "El límite final de range no se incluye.",
-      "en": "The stop value of range is excluded."
+      "es": "for usa in para indicar qué colección va a recorrer.",
+      "en": "for uses in to specify the collection it will visit."
     }
   },
   {
@@ -496,21 +488,21 @@
     "id": "1.8-T",
     "kind": "T",
     "prompt": {
-      "es": "¿Cuál afirmación es correcta?",
-      "en": "Which statement is correct?"
+      "es": "¿Para qué sirve una lista?",
+      "en": "What is a list used for?"
     },
     "options": [
-      "append modifica la lista original.",
-      "append devuelve una lista nueva."
+      "Guardar varios valores juntos.",
+      "Guardar solamente un número."
     ],
     "optionsEn": [
-      "append modifies the original list.",
-      "append returns a new list."
+      "Storing several values together.",
+      "Storing only one number."
     ],
-    "answer": "append modifica la lista original.",
+    "answer": "Guardar varios valores juntos.",
     "explanation": {
-      "es": "append modifica la lista original.",
-      "en": "append modifies the original list."
+      "es": "Una lista reúne varios valores en un mismo lugar.",
+      "en": "A list groups several values together."
     }
   },
   {
@@ -519,14 +511,14 @@
     "id": "1.8-R0",
     "kind": "R",
     "prompt": {
-      "es": "¿Qué imprime este código? Escribe la salida exacta.",
-      "en": "What does this code print? Enter the exact output."
+      "es": "append añade un elemento y len cuenta los elementos. ¿Qué número aparece?",
+      "en": "append adds an item and len counts the items. What number appears?"
     },
     "code": "a = [1,2]\na.append(3)\nprint(len(a))",
     "answer": "3",
     "explanation": {
-      "es": "append modifica la lista original.",
-      "en": "append modifies the original list."
+      "es": "La lista empieza con dos elementos y se añade uno: ahora tiene tres.",
+      "en": "The list starts with two items and one is added: it now has three."
     }
   },
   {
@@ -535,14 +527,14 @@
     "id": "1.8-R1",
     "kind": "R",
     "prompt": {
-      "es": "¿Qué imprime este código? Escribe la salida exacta.",
-      "en": "What does this code print? Enter the exact output."
+      "es": "Las posiciones de una lista empiezan en 0. ¿Qué valor aparece?",
+      "en": "List positions start at 0. Which value appears?"
     },
-    "code": "print([10,20,30][-1])",
-    "answer": "30",
+    "code": "print([10, 20, 30][0])",
+    "answer": "10",
     "explanation": {
-      "es": "append modifica la lista original.",
-      "en": "append modifies the original list."
+      "es": "La posición 0 es el primer elemento, que vale 10.",
+      "en": "Position 0 is the first item, whose value is 10."
     }
   },
   {
@@ -551,14 +543,14 @@
     "id": "1.8-C",
     "kind": "C",
     "prompt": {
-      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
-      "en": "Fix the code: replace ___ with the missing fragment."
+      "es": "Completa el método que añade 4 al final de la lista.",
+      "en": "Complete the method that adds 4 to the end of the list."
     },
     "code": "a = []\na.___(4)\nprint(a)",
     "answer": "append",
     "explanation": {
-      "es": "append modifica la lista original.",
-      "en": "append modifies the original list."
+      "es": "append añade un elemento al final de una lista.",
+      "en": "append adds an item at the end of a list."
     }
   },
   {
@@ -567,21 +559,15 @@
     "id": "1.9-T",
     "kind": "T",
     "prompt": {
-      "es": "¿Cuál afirmación es correcta?",
-      "en": "Which statement is correct?"
+      "es": "¿Qué palabra devuelve un resultado desde una función?",
+      "en": "Which keyword returns a result from a function?"
     },
-    "options": [
-      "return entrega un resultado al llamador.",
-      "print y return son equivalentes."
-    ],
-    "optionsEn": [
-      "return gives a result to the caller.",
-      "print and return are equivalent."
-    ],
-    "answer": "return entrega un resultado al llamador.",
+    "options": ["return", "print"],
+    "optionsEn": ["return", "print"],
+    "answer": "return",
     "explanation": {
-      "es": "return entrega un resultado al llamador.",
-      "en": "return gives a result to the caller."
+      "es": "return entrega el resultado; print solamente lo muestra.",
+      "en": "return gives back a result; print only displays it."
     }
   },
   {
@@ -590,14 +576,14 @@
     "id": "1.9-R0",
     "kind": "R",
     "prompt": {
-      "es": "¿Qué imprime este código? Escribe la salida exacta.",
-      "en": "What does this code print? Enter the exact output."
+      "es": "double multiplica su número por 2. ¿Qué resultado se muestra?",
+      "en": "double multiplies its number by 2. What result is displayed?"
     },
     "code": "def double(x):\n return x * 2\nprint(double(3))",
     "answer": "6",
     "explanation": {
-      "es": "return entrega un resultado al llamador.",
-      "en": "return gives a result to the caller."
+      "es": "double recibe 3 y devuelve 3 * 2, que es 6.",
+      "en": "double receives 3 and returns 3 * 2, which is 6."
     }
   },
   {
@@ -606,14 +592,14 @@
     "id": "1.9-R1",
     "kind": "R",
     "prompt": {
-      "es": "¿Qué imprime este código? Escribe la salida exacta.",
-      "en": "What does this code print? Enter the exact output."
+      "es": "La función devuelve un saludo. ¿Qué mensaje se muestra?",
+      "en": "The function returns a greeting. What message is displayed?"
     },
-    "code": "def f():\n x = 1\nprint(f())",
-    "answer": "None",
+    "code": "def greet():\n return \"Hola\"\nprint(greet())",
+    "answer": "Hola",
     "explanation": {
-      "es": "return entrega un resultado al llamador.",
-      "en": "return gives a result to the caller."
+      "es": "La función devuelve Hola y print lo muestra.",
+      "en": "The function returns Hola and print displays it."
     }
   },
   {
@@ -622,14 +608,14 @@
     "id": "1.9-C",
     "kind": "C",
     "prompt": {
-      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
-      "en": "Fix the code: replace ___ with the missing fragment."
+      "es": "Completa la palabra que devuelve la suma de a y b.",
+      "en": "Complete the keyword that returns the sum of a and b."
     },
     "code": "def add(a,b):\n ___ a+b",
     "answer": "return",
     "explanation": {
-      "es": "return entrega un resultado al llamador.",
-      "en": "return gives a result to the caller."
+      "es": "return entrega el resultado de a + b.",
+      "en": "return gives back the result of a + b."
     }
   },
   {
@@ -638,22 +624,23 @@
     "id": "1.10-T",
     "kind": "T",
     "prompt": {
-      "es": "¿Cuál afirmación es correcta?",
-      "en": "Which statement is correct?"
+      "es": "¿Qué falta para que esta instrucción esté completa?",
+      "en": "What is missing to complete this instruction?"
     },
     "options": [
-      "Todos los errores son errores de sintaxis.",
-      "Un traceback ayuda a localizar la línea que falló."
+      "Cerrar el paréntesis con ).",
+      "Cambiar el texto por un número."
     ],
     "optionsEn": [
-      "All errors are syntax errors.",
-      "A traceback helps locate the failing line."
+      "Closing the parenthesis with ).",
+      "Replacing the text with a number."
     ],
-    "answer": "Un traceback ayuda a localizar la línea que falló.",
+    "answer": "Cerrar el paréntesis con ).",
     "explanation": {
-      "es": "Un traceback ayuda a localizar la línea que falló.",
-      "en": "A traceback helps locate the failing line."
-    }
+      "es": "El paréntesis que se abre en print debe cerrarse.",
+      "en": "The opening parenthesis in print must be closed."
+    },
+    "code": "print(\"Hola\""
   },
   {
     "lessonId": "1.10",
@@ -661,14 +648,14 @@
     "id": "1.10-R0",
     "kind": "R",
     "prompt": {
-      "es": "¿Qué imprime este código? Escribe la salida exacta.",
-      "en": "What does this code print? Enter the exact output."
+      "es": "Tras corregir las comillas, ¿qué muestra este código?",
+      "en": "After fixing the quotes, what does this code display?"
     },
-    "code": "try:\n print(1 + \"2\")\nexcept TypeError:\n print(\"type\")",
-    "answer": "type",
+    "code": "print(\"Hola\")",
+    "answer": "Hola",
     "explanation": {
-      "es": "Un traceback ayuda a localizar la línea que falló.",
-      "en": "A traceback helps locate the failing line."
+      "es": "El texto Hola está entre comillas y print lo muestra sin ellas.",
+      "en": "Hola is inside quotes and print displays it without the quotes."
     }
   },
   {
@@ -677,14 +664,14 @@
     "id": "1.10-R1",
     "kind": "R",
     "prompt": {
-      "es": "¿Qué imprime este código? Escribe la salida exacta.",
-      "en": "What does this code print? Enter the exact output."
+      "es": "El código ya usa un número en vez de texto. ¿Qué resultado muestra?",
+      "en": "The code now uses a number instead of text. What result does it display?"
     },
-    "code": "try:\n print(missing)\nexcept NameError:\n print(\"name\")",
-    "answer": "name",
+    "code": "numero = 3\nprint(numero + 2)",
+    "answer": "5",
     "explanation": {
-      "es": "Un traceback ayuda a localizar la línea que falló.",
-      "en": "A traceback helps locate the failing line."
+      "es": "numero vale 3 y se suma 2, por eso se muestra 5.",
+      "en": "numero is 3 and 2 is added, so 5 is displayed."
     }
   },
   {
@@ -693,14 +680,14 @@
     "id": "1.10-C",
     "kind": "C",
     "prompt": {
-      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
-      "en": "Fix the code: replace ___ with the missing fragment."
+      "es": "Completa el nombre de la variable que contiene el saludo.",
+      "en": "Complete the name of the variable containing the greeting."
     },
-    "code": "try:\n int(\"x\")\nexcept ___:\n print(\"invalid\")",
-    "answer": "ValueError",
+    "code": "mensaje = \"Hola\"\nprint(___)",
+    "answer": "mensaje",
     "explanation": {
-      "es": "Un traceback ayuda a localizar la línea que falló.",
-      "en": "A traceback helps locate the failing line."
+      "es": "El nombre debe coincidir con mensaje, que es donde se guardó el texto.",
+      "en": "The name must match mensaje, where the text was stored."
     }
   },
   {
