@@ -1,11 +1,10 @@
 "use client";
 
-import { ArrowLeft, BookOpen, CheckCircle2, RotateCcw } from "lucide-react";
+import { ArrowLeft, BookOpen } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { LearningFrame } from "@/frontend/components/learning/frame";
-import { Button } from "@/frontend/components/ui/button";
 import { AccessibilityMenu } from "@/frontend/layout/accessibility-menu";
 import { useLearning } from "@/frontend/shared/stores/learning-store";
 import { usePreferences } from "@/frontend/shared/stores/preferences";
@@ -18,9 +17,10 @@ import {
   learningMap,
   learningRoute,
 } from "@/shared/domain/learning";
+import { LessonQuiz } from "./lesson-quiz";
 import { LessonReader } from "./lesson-reader";
 import styles from "./lesson-reader.module.css";
-import { LearningQuiz } from "./quiz";
+import { LearningResults } from "./results";
 
 export function LearningLesson({
   id,
@@ -40,6 +40,8 @@ export function LearningLesson({
     data.started &&
     (learningMap(progression, data)[id] === "handled" ||
       learningRoute(progression, data)[0]?.id === id);
+  const pending = learningRoute(progression, data)[0];
+  const nextHref = pending?.ready ? `/lecciones/${pending.id}` : "/mapa";
   const section =
     "rounded-2xl border border-ink-800 bg-bg-secondary p-6 sm:p-9";
   return (
@@ -99,56 +101,12 @@ export function LearningLesson({
             </section>
           ) : quiz ? (
             result ? (
-              <section className={`${section} space-y-6`}>
-                <CheckCircle2
-                  aria-hidden="true"
-                  className={`size-8 ${result.score >= 70 ? "text-green-400" : "text-accent"}`}
-                />
-                <h2 className="font-display text-3xl">
-                  {result.score}% ·{" "}
-                  {t(result.score >= 70 ? "passed" : "failed")}
-                </h2>
-                <ul className="space-y-2 text-sm text-txt-secondary">
-                  {result.answers.map((answer) => (
-                    <li key={answer.questionId}>
-                      {answer.questionId} ·{" "}
-                      {t(answer.correct ? "handled" : "necessary")} ·{" "}
-                      {t(answer.confidence)}
-                    </li>
-                  ))}
-                </ul>
-                <div className="flex flex-wrap gap-3">
-                  <Link
-                    href="/mapa"
-                    className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-accent px-5 font-semibold text-ink-950"
-                  >
-                    {reader("backToMap")}
-                  </Link>
-                  <Link
-                    href={`/lecciones/${id}`}
-                    className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-ink-700 px-5 text-txt-primary"
-                  >
-                    <BookOpen aria-hidden="true" className="size-4" />
-                    {reader("reviewLesson")}
-                  </Link>
-                  {canTakeLesson(lesson, progression, data) && (
-                    <Button
-                      variant="ghost"
-                      onClick={() => setResult(undefined)}
-                      className="min-h-12 text-txt-secondary"
-                    >
-                      <RotateCcw aria-hidden="true" className="size-4" />
-                      {reader("repeatTest")}
-                    </Button>
-                  )}
-                </div>
-              </section>
+              <LearningResults result={result} nextHref={nextHref} />
             ) : canTakeLesson(lesson, progression, data) ? (
-              <LearningQuiz
+              <LessonQuiz
                 key={id}
                 questions={lessonQuestions(id)}
                 unit={lesson.unit}
-                mode="lesson"
                 lessonId={id}
                 onDone={setResult}
               />

@@ -1,0 +1,181 @@
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import { NextIntlClientProvider } from "next-intl";
+import type { ReactNode } from "react";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import {
+  LEARNING_KEY,
+  saveLearning,
+  updateProfile,
+} from "@/frontend/shared/stores/learning-store";
+import es from "@/i18n/es.json";
+import { learningBank } from "@/shared/content/learning-bank";
+import {
+  EMPTY_LEARNING,
+  type Evaluation,
+  sampleQuestions,
+} from "@/shared/domain/learning";
+import { LearningDiagnostic } from "./diagnostic";
+
+vi.mock("@/frontend/components/learning/frame", () => ({
+  panel: "",
+  LearningFrame: ({ children }: { children: ReactNode }) => (
+    <main>{children}</main>
+  ),
+}));
+vi.mock("@/frontend/layout/accessibility-menu", () => ({
+  AccessibilityMenu: () => null,
+}));
+vi.mock("@/frontend/shared/stores/preferences", () => ({
+  usePreferences: () => ({ locale: "es" }),
+}));
+beforeEach(() => {
+  localStorage.clear();
+  saveLearning(EMPTY_LEARNING);
+  updateProfile("Ana");
+  vi.spyOn(Math, "random").mockReturnValue(0);
+});
+afterEach(() => vi.restoreAllMocks());
+function view() {
+  return render(
+    <NextIntlClientProvider locale="es" messages={es} timeZone="UTC">
+      <LearningDiagnostic />
+    </NextIntlClientProvider>,
+  );
+}
+function evaluation(id: string, score: number, date: string): Evaluation {
+  return {
+    id,
+    score,
+    date,
+    unit: 1,
+    mode: "diagnostic",
+    answers: Array.from({ length: 20 }, (_, index) => ({
+      questionId: `${id}-${index}`,
+      lessonId: "1.1",
+      confidence: "sure" as const,
+      correct: index < score / 5,
+    })),
+  };
+}
+function completeTest() {
+  const questions = sampleQuestions(learningBank, 1, 10, () => 0);
+  for (const [index, q] of questions.entries()) {
+    if (q.options)
+      fireEvent.click(screen.getByRole("radio", { name: q.answer }));
+    else
+      fireEvent.change(screen.getByRole("textbox"), {
+        target: { value: q.answer },
+      });
+    fireEvent.change(screen.getByRole("slider"), { target: { value: "2" } });
+    fireEvent.click(screen.getByRole("button", { name: "Verificar" }));
+    expect(
+      screen.getByRole("region", { name: "Feedback de Ariadne" }),
+    ).toBeInTheDocument();
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: index === questions.length - 1 ? "Finalizar" : "Continuar",
+      }),
+    );
+  }
+}
+it("uses the selected unit and difficulty count, and can leave a test without saving", () => {
+  view();
+  expect(
+    screen.getByRole("slider", { name: "Dificultad del test" }),
+  ).toHaveValue("1");
+  fireEvent.change(screen.getByRole("combobox", { name: "Unidad a evaluar" }), {
+    target: { value: "3" },
+  });
+  fireEvent.change(screen.getByRole("slider"), { target: { value: "2" } });
+  expect(screen.getByText("Serán 20 preguntas.")).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Empezar el test" }));
+  expect(screen.getByText("Pregunta 1 de 20")).toBeInTheDocument();
+  expect(
+    screen.getByRole("heading", { name: "Python Intermedio" }),
+  ).toBeInTheDocument();
+  expect(
+    screen.queryByRole("heading", { name: "Ponlo en práctica" }),
+  ).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Volver" }));
+  expect(
+    screen.getByRole("heading", { name: "Diagnóstico" }),
+  ).toBeInTheDocument();
+  expect(screen.getByRole("combobox")).toHaveValue("3");
+  expect(
+    JSON.parse(localStorage.getItem(LEARNING_KEY) ?? "{}").history,
+  ).toEqual([]);
+});
+it("opens the exact selected history entry and expands older tests", () => {
+  const first = evaluation("first", 80, "2026-12-17T14:00:00Z");
+  const second = evaluation("second", 25, "2026-12-16T14:00:00Z");
+  const records = [
+    first,
+    second,
+    evaluation("third", 40, "2026-12-15T14:00:00Z"),
+    evaluation("fourth", 60, "2026-12-14T14:00:00Z"),
+  ];
+  saveLearning({
+    ...EMPTY_LEARNING,
+    name: "Ana",
+    started: true,
+    baseline: first,
+    history: records,
+  });
+  view();
+  expect(screen.getByText("Último Test")).toBeInTheDocument();
+  expect(
+    screen.getAllByRole("button", { name: /Ver resultados de/ }),
+  ).toHaveLength(3);
+  fireEvent.click(screen.getByRole("button", { name: "Ver más" }));
+  expect(
+    screen.getAllByRole("button", { name: /Ver resultados de/ }),
+  ).toHaveLength(4);
+  const button = screen.getAllByRole("button", {
+    name: /Ver resultados de/,
+  })[1];
+  if (!button) throw new Error("Missing history");
+  fireEvent.click(button);
+  expect(screen.getByText("25%")).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Volver" }));
+  expect(
+    screen.getByRole("heading", { name: "Historial de tests" }),
+  ).toBeInTheDocument();
+});
+it("keeps the original symbolic grading and creates a baseline on completion", () => {
+  view();
+  fireEvent.change(screen.getByRole("slider"), { target: { value: "0" } });
+  fireEvent.click(screen.getByRole("button", { name: "Empezar el test" }));
+  completeTest();
+  expect(screen.getByText("100%")).toBeInTheDocument();
+  const saved = JSON.parse(localStorage.getItem(LEARNING_KEY) ?? "{}");
+  expect(saved.baseline.mode).toBe("diagnostic");
+  expect(saved.baseline.answers).toHaveLength(10);
+  expect(saved.baseline.score).toBe(100);
+  expect(saved.history).toHaveLength(1);
+  fireEvent.click(screen.getByRole("button", { name: "Volver" }));
+  expect(
+    within(
+      screen.getByText("Último Test").closest("article") ?? document.body,
+    ).getByRole("button", { name: /Ver resultados de/ }),
+  ).toBeInTheDocument();
+});
+it("records practice without replacing an existing baseline or lesson completion", () => {
+  const baseline = evaluation("baseline", 60, "2026-12-16T14:00:00Z");
+  saveLearning({
+    ...EMPTY_LEARNING,
+    name: "Ana",
+    started: true,
+    baseline,
+    history: [baseline],
+    completed: ["1.1"],
+  });
+  view();
+  fireEvent.change(screen.getByRole("slider"), { target: { value: "0" } });
+  fireEvent.click(screen.getByRole("button", { name: "Empezar el test" }));
+  completeTest();
+  const saved = JSON.parse(localStorage.getItem(LEARNING_KEY) ?? "{}");
+  expect(saved.baseline.id).toBe("baseline");
+  expect(saved.completed).toEqual(["1.1"]);
+  expect(saved.history).toHaveLength(2);
+  expect(saved.history[1].mode).toBe("practice");
+});

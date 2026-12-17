@@ -1,0 +1,547 @@
+"use client";
+
+import { ArrowRight, Check, Play, RotateCcw, Square } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { useEffect, useId, useRef, useState } from "react";
+import { highlightPython } from "@/frontend/components/ui/code-block";
+import {
+  type PythonResult,
+  runPython,
+} from "@/frontend/services/python-runner";
+import { submitEvaluation } from "@/frontend/shared/stores/learning-store";
+import { usePreferences } from "@/frontend/shared/stores/preferences";
+import {
+  lessonCodeOutput,
+  optionFeedback,
+} from "@/shared/content/lesson-feedback";
+import type {
+  Confidence,
+  Evaluation,
+  Question,
+} from "@/shared/domain/learning";
+import { Ariadne } from "./ariadne";
+import styles from "./lesson-reader.module.css";
+import { Yoro } from "./yoro";
+
+type Answer = { value: string; confidence: Confidence };
+const levels: Confidence[] = ["guessing", "somewhat", "sure"];
+const action =
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40";
+const normalize = (value: string) => value.trim().replace(/\r\n/g, "\n");
+
+export function LessonQuiz({
+  questions,
+  unit,
+  lessonId,
+  mode = "lesson",
+  onDone,
+}: {
+  questions: Question[];
+  unit: number;
+  lessonId?: string;
+  mode?: Evaluation["mode"];
+  onDone: (result: Evaluation) => void;
+}) {
+  const t = useTranslations("learning");
+  const [answers, setAnswers] = useState<Answer[]>([]);
+  const [error, setError] = useState(false);
+  const q = questions[answers.length];
+  if (!q) return null;
+  function next(answer: Answer) {
+    const all = [...answers, answer];
+    if (all.length === questions.length) {
+      const result = submitEvaluation(questions, all, unit, mode, lessonId);
+      if (result) onDone(result);
+      else setError(true);
+    } else {
+      setAnswers(all);
+      setError(false);
+    }
+  }
+  return (
+    <QuestionCard
+      key={q.id}
+      q={q}
+      mode={mode}
+      position={answers.length}
+      total={questions.length}
+      onNext={next}
+      error={error ? t("storageError") : undefined}
+    />
+  );
+}
+
+function Feedback({
+  correct,
+  text,
+  label,
+  onNext,
+  guide,
+}: {
+  correct: boolean;
+  guide: "Yoro" | "Ariadne";
+  text: string;
+  label: string;
+  onNext: () => void;
+}) {
+  const t = useTranslations("lessonQuiz");
+  const Character = guide === "Ariadne" ? Ariadne : Yoro;
+  const card = useRef<HTMLElement>(null);
+  useEffect(() => {
+    card.current?.focus();
+  }, []);
+  const long = !correct && text.length > 32;
+  return (
+    <section
+      ref={card}
+      tabIndex={-1}
+      aria-label={t("feedbackLabel", { name: guide })}
+      className="grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-2 rounded-2xl border border-ink-800 bg-ink-950 p-4 sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:gap-4 sm:p-5"
+    >
+      <Character className="col-start-1 row-start-1 size-10 sm:size-12" />
+      <output
+        className={`min-w-0 space-y-2 ${long ? "col-span-3 row-start-2 sm:col-span-1 sm:col-start-2 sm:row-start-1" : "col-start-2 row-start-1"}`}
+      >
+        <span className="sr-only">{guide}</span>
+        <span
+          className={`block text-sm font-semibold ${correct ? "text-green-300" : "text-gold-300"}`}
+        >
+          {t(correct ? "correct" : "review")}
+        </span>
+        {!correct && (
+          <span className="block text-sm leading-7 text-txt-secondary">
+            {text}
+          </span>
+        )}
+      </output>
+      <button
+        type="button"
+        onClick={onNext}
+        className="col-start-3 row-start-1 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-accent px-3 text-sm font-semibold text-ink-950 transition-colors hover:bg-gold-400 sm:px-4"
+      >
+        {label}
+        <ArrowRight aria-hidden="true" className="size-4" />
+      </button>
+    </section>
+  );
+}
+
+function QuestionCard({
+  q,
+  mode,
+  position,
+  total,
+  onNext,
+  error,
+}: {
+  q: Question;
+  mode: Evaluation["mode"];
+  position: number;
+  total: number;
+  onNext: (answer: Answer) => void;
+  error?: string;
+}) {
+  const t = useTranslations("lessonQuiz");
+  const learning = useTranslations("learning");
+  const { locale } = usePreferences();
+  const id = useId();
+  const codeExercise = q.kind === "C" && mode === "lesson";
+  const [value, setValue] = useState(codeExercise ? (q.code ?? "") : "");
+  const [confidence, setConfidence] = useState<Confidence>();
+  const [correct, setCorrect] = useState<boolean>();
+  const [execution, setExecution] = useState<
+    PythonResult & { source: string }
+  >();
+  const [runtimeError, setRuntimeError] = useState("");
+  const [running, setRunning] = useState(false);
+  const controller = useRef<AbortController | null>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const verified = correct !== undefined;
+  const hasAnswer = codeExercise ? execution?.source === value : !!value.trim();
+  const needsConfidence = hasAnswer && !confidence && !verified && !running;
+  const expectedOutput =
+    lessonCodeOutput[q.id] ?? execution?.expected.trimEnd();
+  function changeValue(next: string) {
+    setValue(next);
+    setConfidence(undefined);
+    setRuntimeError("");
+  }
+
+  useEffect(() => {
+    heading.current?.focus();
+    return () => controller.current?.abort();
+  }, []);
+  const feedback =
+    correct === false
+      ? (optionFeedback[q.id]?.[value]?.[locale] ?? q.explanation[locale])
+      : "";
+  function verify() {
+    if (!hasAnswer || !confidence || running) return;
+    setCorrect(
+      codeExercise
+        ? !!execution &&
+            !execution.failed &&
+            !execution.stderr &&
+            normalize(execution.stdout) === normalize(execution.expected)
+        : normalize(value) === normalize(q.answer),
+    );
+  }
+  async function execute() {
+    const pending = new AbortController();
+    controller.current = pending;
+    setRunning(true);
+    setRuntimeError("");
+    setExecution(undefined);
+    try {
+      const result = await runPython(
+        value,
+        (q.code ?? "").replaceAll("___", q.answer),
+        pending.signal,
+      );
+      if (pending.signal.aborted) return;
+      setExecution({ ...result, source: value });
+      setConfidence(undefined);
+    } catch (error) {
+      if (!pending.signal.aborted) {
+        const message = error instanceof Error ? error.message : "unavailable";
+        setRuntimeError(
+          t(
+            message === "executionTimeout"
+              ? "executionTimeout"
+              : message === "loadTimeout"
+                ? "loadTimeout"
+                : "unavailable",
+          ),
+        );
+      }
+    } finally {
+      if (!pending.signal.aborted) setRunning(false);
+    }
+  }
+  function stop() {
+    controller.current?.abort();
+    setRunning(false);
+    setRuntimeError(t("cancelled"));
+  }
+  function next() {
+    if (!confidence || correct === undefined) return;
+    // The existing store grades symbolic answers; execution verifies full source here.
+    onNext({
+      value: codeExercise ? (correct ? q.answer : "") : value,
+      confidence,
+    });
+  }
+  return (
+    <section className="mx-auto max-w-3xl overflow-hidden rounded-2xl border border-ink-800 bg-bg-secondary text-txt-primary">
+      <header className="space-y-4 border-b border-ink-800 px-6 py-6 sm:px-8">
+        <div className="flex flex-wrap justify-between gap-2 text-sm text-txt-tertiary">
+          <span>{t(q.kind)}</span>
+          <span>{t("questionCount", { current: position + 1, total })}</span>
+        </div>
+        <progress
+          className="sr-only"
+          value={position}
+          max={total}
+          aria-label={t("progress")}
+        />
+        <div className="flex gap-1.5" aria-hidden="true">
+          {Array.from({ length: total }, (_, index) => (
+            <span
+              key={`${q.id}-${index}`}
+              className={`h-2 min-w-0 flex-1 rounded-full ${index < position ? "bg-accent" : index === position ? "border-2 border-accent" : "bg-ink-800"}`}
+            />
+          ))}
+        </div>
+      </header>
+      <div className="space-y-6 px-6 py-7 sm:px-8">
+        <h2
+          ref={heading}
+          tabIndex={-1}
+          className="border-l-4 border-accent pl-4 text-xl font-medium leading-8"
+        >
+          {q.prompt[locale]}
+        </h2>
+        {codeExercise && (
+          <p className="text-sm leading-6 text-txt-tertiary">
+            {t("replaceHint")}
+          </p>
+        )}
+        {q.code && (
+          <div
+            className={`overflow-hidden rounded-xl border border-ink-800 bg-ink-950 ${codeExercise && value === q.code && !verified ? styles.attention : ""}`}
+          >
+            <div className="flex items-center justify-between gap-3 border-b border-ink-800 px-4 py-2">
+              <span className="font-mono text-xs text-txt-tertiary">
+                main.py
+              </span>
+              {codeExercise && (
+                <button
+                  type="button"
+                  disabled={running || verified}
+                  onClick={() => {
+                    changeValue(q.code ?? "");
+                    setExecution(undefined);
+                  }}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-xs text-txt-secondary hover:bg-ink-800 disabled:opacity-40"
+                >
+                  <RotateCcw aria-hidden="true" className="size-3.5" />
+                  {t("reset")}
+                </button>
+              )}
+            </div>
+            <div className="flex gap-4 px-4 py-4 font-mono text-sm leading-7">
+              <div
+                aria-hidden="true"
+                className="select-none whitespace-pre text-right text-txt-tertiary"
+              >
+                {Array.from(
+                  {
+                    length: (codeExercise ? value : q.code).split("\n").length,
+                  },
+                  (_, index) => index + 1,
+                ).join("\n")}
+              </div>
+              {codeExercise ? (
+                <textarea
+                  aria-label={t("editor")}
+                  spellCheck={false}
+                  wrap="off"
+                  disabled={running || verified}
+                  value={value}
+                  onChange={(event) => changeValue(event.target.value)}
+                  rows={Math.min(16, Math.max(4, value.split("\n").length))}
+                  maxLength={10000}
+                  className="min-w-0 flex-1 resize-y bg-transparent font-mono text-sm leading-7 text-txt-primary"
+                />
+              ) : (
+                <pre
+                  className={`${styles.code} min-w-0 overflow-x-auto font-mono text-sm leading-7`}
+                >
+                  <code>{highlightPython(q.code)}</code>
+                </pre>
+              )}
+            </div>
+          </div>
+        )}
+        {q.options ? (
+          <fieldset disabled={verified} className="space-y-3">
+            <legend className="sr-only">{learning("answer")}</legend>
+            {q.options.map((option, index) => (
+              <label
+                key={option}
+                className={`flex min-h-16 cursor-pointer items-center gap-4 rounded-xl border p-4 transition-colors focus-within:outline-2 focus-within:outline-accent ${value === option ? "border-accent/70 bg-accent/10" : "border-ink-800 bg-ink-950 hover:border-ink-600"}`}
+              >
+                <input
+                  type="radio"
+                  name={id}
+                  value={option}
+                  checked={value === option}
+                  onChange={() => changeValue(option)}
+                  className="sr-only"
+                />
+                <span
+                  aria-hidden="true"
+                  className={`flex size-9 shrink-0 items-center justify-center rounded-lg border font-mono text-sm ${value === option ? "border-accent bg-accent text-ink-950" : "border-ink-700 text-txt-tertiary"}`}
+                >
+                  {String.fromCharCode(65 + index)}
+                </span>
+                <span className="text-sm leading-6">
+                  {locale === "en"
+                    ? ((q as Question & { optionsEn?: string[] }).optionsEn?.[
+                        index
+                      ] ?? option)
+                    : option}
+                </span>
+              </label>
+            ))}
+          </fieldset>
+        ) : !codeExercise ? (
+          <div
+            className={`overflow-hidden rounded-xl border border-ink-800 bg-ink-950 ${!value.trim() && !verified ? styles.attention : ""}`}
+          >
+            <div className="border-b border-ink-800 px-4 py-3 text-xs text-txt-tertiary">
+              {t(q.kind === "C" ? "fillBlank" : "terminal")}
+            </div>
+            <div className="space-y-3 p-4 font-mono text-sm">
+              <p>
+                {q.kind === "C" ? (
+                  t("blankPrompt")
+                ) : (
+                  <>
+                    <span className="text-green-300">Ariadne$</span> python
+                    main.py
+                  </>
+                )}
+              </p>
+              <textarea
+                aria-label={learning("answer")}
+                placeholder={t(
+                  q.kind === "C" ? "blankPlaceholder" : "outputPlaceholder",
+                )}
+                spellCheck={false}
+                disabled={verified}
+                rows={3}
+                maxLength={10000}
+                value={value}
+                onChange={(event) => changeValue(event.target.value)}
+                className="w-full resize-y bg-transparent font-mono text-sm leading-7 text-txt-primary placeholder:text-txt-tertiary"
+              />
+            </div>
+          </div>
+        ) : (
+          <>
+            <div className="overflow-hidden rounded-xl border border-ink-800 bg-ink-950">
+              <div className="flex items-center justify-between gap-3 border-b border-ink-800 px-4 py-2">
+                <span className="text-xs text-txt-tertiary">
+                  {t("terminal")}
+                </span>
+                {running ? (
+                  <button
+                    type="button"
+                    onClick={stop}
+                    className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm text-txt-secondary hover:bg-ink-800"
+                  >
+                    <Square aria-hidden="true" className="size-3.5" />
+                    {t("stop")}
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={verified || !value.trim() || value === q.code}
+                    onClick={execute}
+                    className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm text-accent hover:bg-accent/10 disabled:opacity-40"
+                  >
+                    <Play aria-hidden="true" className="size-3.5" />
+                    Run Code
+                  </button>
+                )}
+              </div>
+              <div className="space-y-3 p-4 font-mono text-sm leading-7">
+                <p>
+                  <span className="text-green-300">Ariadne$</span> python
+                  main.py
+                </p>
+                <div
+                  role="log"
+                  aria-label={t("executionOutput")}
+                  className="max-h-64 overflow-auto whitespace-pre-wrap break-words"
+                >
+                  {running ? (
+                    t("running")
+                  ) : execution ? (
+                    <>
+                      {execution.stdout}
+                      <span className="text-rose-300">{execution.stderr}</span>
+                    </>
+                  ) : null}
+                </div>
+              </div>
+            </div>
+            {runtimeError && (
+              <p role="alert" className="text-sm leading-6 text-gold-300">
+                {runtimeError}
+              </p>
+            )}
+            {expectedOutput !== undefined && (
+              <div className="space-y-2 text-sm text-txt-secondary">
+                <p>{t("expectedOutput")}</p>
+                <pre className="whitespace-pre-wrap rounded-xl border border-ink-800 bg-ink-950 px-4 py-3 font-mono text-txt-primary">
+                  <code>{expectedOutput}</code>
+                </pre>
+              </div>
+            )}
+            {execution && execution.source !== value && (
+              <p className="text-xs text-txt-tertiary">{t("runAgain")}</p>
+            )}
+          </>
+        )}
+        <div
+          className={`space-y-3 rounded-xl p-3 ${needsConfidence ? styles.attention : ""}`}
+        >
+          <label
+            htmlFor={`${id}-confidence`}
+            className="text-sm text-txt-secondary"
+          >
+            {learning("confidence")}
+          </label>
+          <p className="text-sm leading-6 text-txt-tertiary">
+            {t("confidenceHint")}
+          </p>
+          <input
+            id={`${id}-confidence`}
+            type="range"
+            min={0}
+            max={2}
+            step={1}
+            value={Math.max(0, levels.indexOf(confidence ?? "somewhat"))}
+            disabled={running || verified || !hasAnswer}
+            aria-valuetext={
+              confidence ? learning(confidence) : t("chooseConfidence")
+            }
+            onChange={(event) =>
+              setConfidence(levels[Number(event.target.value)])
+            }
+            onPointerUp={(event) =>
+              setConfidence(levels[Number(event.currentTarget.value)])
+            }
+            onKeyUp={(event) => {
+              if (
+                [
+                  "ArrowLeft",
+                  "ArrowRight",
+                  "ArrowUp",
+                  "ArrowDown",
+                  "Home",
+                  "End",
+                  "PageUp",
+                  "PageDown",
+                ].includes(event.key)
+              )
+                setConfidence(levels[Number(event.currentTarget.value)]);
+            }}
+            className="min-h-11 w-full cursor-pointer accent-accent disabled:opacity-60"
+          />
+          <div
+            className="flex justify-between gap-3 text-xs text-txt-tertiary"
+            aria-hidden="true"
+          >
+            {levels.map((level) => (
+              <span key={level}>{learning(level)}</span>
+            ))}
+          </div>
+          {!confidence && (
+            <p className="text-xs text-txt-tertiary" aria-live="polite">
+              {t("chooseConfidence")}
+            </p>
+          )}
+        </div>
+      </div>
+      <footer className="space-y-4 border-t border-ink-800 px-4 py-5 sm:px-8">
+        {verified ? (
+          <Feedback
+            correct={correct}
+            guide={mode === "lesson" ? "Yoro" : "Ariadne"}
+            text={feedback}
+            onNext={next}
+            label={position + 1 === total ? learning("finish") : t("continue")}
+          />
+        ) : (
+          <button
+            type="button"
+            disabled={!hasAnswer || !confidence || running}
+            onClick={verify}
+            className={`${action} border border-ink-700 text-txt-primary hover:border-accent/60`}
+          >
+            <Check aria-hidden="true" className="size-4" />
+            {t("verify")}
+          </button>
+        )}
+        {error && (
+          <p role="alert" className="text-sm text-rose-300">
+            {error}
+          </p>
+        )}
+      </footer>
+    </section>
+  );
+}

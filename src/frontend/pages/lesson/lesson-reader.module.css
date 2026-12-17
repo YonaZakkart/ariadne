@@ -44,3 +44,25 @@
 .shell nav a[href="/progreso"] {
   display: none;
 }
+
+/* A single quiet cue points to the next unanswered step. */
+.attention {
+  animation: next-step 3s ease-in-out infinite;
+}
+
+@keyframes next-step {
+  0%,
+  100% {
+    box-shadow: 0 0 0 1px transparent;
+  }
+  50% {
+    box-shadow: 0 0 0 2px var(--color-gold-400);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .attention {
+    animation: none;
+    box-shadow: 0 0 0 1px var(--color-gold-400);
+  }
+}

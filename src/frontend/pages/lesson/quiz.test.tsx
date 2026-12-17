@@ -36,18 +36,70 @@ it("requires confidence, then saves and displays a completed evaluation", () => 
     </NextIntlClientProvider>,
   );
   expect(
-    (screen.getByRole("button", { name: "Finalizar" }) as HTMLButtonElement)
-      .disabled,
-  ).toBe(true);
+    screen.queryByRole("button", { name: "Finalizar" }),
+  ).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("radio", { name: "int" }));
   expect(
-    (screen.getByRole("button", { name: "Finalizar" }) as HTMLButtonElement)
-      .disabled,
-  ).toBe(true);
-  fireEvent.click(screen.getByRole("button", { name: "Muy seguro" }));
+    screen.queryByRole("button", { name: "Finalizar" }),
+  ).not.toBeInTheDocument();
+  fireEvent.change(screen.getByRole("slider"), { target: { value: "2" } });
+  fireEvent.click(screen.getByRole("button", { name: "Verificar" }));
+  expect(
+    screen.getByRole("region", { name: "Feedback de Ariadne" }),
+  ).toBeInTheDocument();
+  expect(screen.getByRole("status")).toHaveTextContent("Ariadne");
   fireEvent.click(screen.getByRole("button", { name: "Finalizar" }));
   expect(done).toHaveBeenCalledOnce();
   expect(
     JSON.parse(localStorage.getItem(LEARNING_KEY) ?? "{}").baseline.score,
   ).toBe(100);
+});
+
+it("keeps advanced diagnostic blanks symbolic instead of executing code", () => {
+  localStorage.clear();
+  updateProfile("Ana");
+  startFromZero();
+  const done = vi.fn();
+  render(
+    <NextIntlClientProvider locale="es" messages={es} timeZone="UTC">
+      <LearningQuiz
+        questions={[
+          {
+            id: "3.10-C",
+            lessonId: "3.10",
+            unit: 3,
+            kind: "C",
+            prompt: {
+              es: "Completa el decorador",
+              en: "Complete the decorator",
+            },
+            code: "import pytest\n@pytest.___\ndef sample():\n return [1,2]",
+            answer: "fixture",
+            explanation: {
+              es: "fixture prepara datos de prueba.",
+              en: "fixture prepares test data.",
+            },
+          },
+        ]}
+        unit={3}
+        mode="practice"
+        onDone={done}
+      />
+    </NextIntlClientProvider>,
+  );
+  expect(
+    screen.queryByRole("button", { name: "Run Code" }),
+  ).not.toBeInTheDocument();
+  fireEvent.change(screen.getByRole("textbox", { name: "Respuesta" }), {
+    target: { value: "fixture" },
+  });
+  fireEvent.change(screen.getByRole("slider"), { target: { value: "2" } });
+  fireEvent.click(screen.getByRole("button", { name: "Verificar" }));
+  expect(
+    screen.getByRole("region", { name: "Feedback de Ariadne" }),
+  ).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Finalizar" }));
+  expect(done).toHaveBeenCalledWith(
+    expect.objectContaining({ mode: "practice", score: 100 }),
+  );
 });

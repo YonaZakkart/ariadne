@@ -53,7 +53,13 @@ it("shows only the current unit until upcoming units are requested", () => {
 it("keeps progress focused on the current lesson", () => {
   wrap(<LearningPath progress />);
   expect(
-    screen.getByRole("heading", { name: /1.1 · Variables/ }),
+    screen.getByText("Tu lección actual en tu mapa de aprendizaje"),
+  ).toBeInTheDocument();
+  expect(screen.getByText("Lección 1.1")).toBeInTheDocument();
+  expect(
+    screen.getByRole("heading", {
+      name: "Variables, tipos básicos y asignación",
+    }),
   ).toBeInTheDocument();
   expect(
     screen.queryByText(/Operadores y expresiones/),
@@ -91,7 +97,7 @@ it("distinguishes weighted score from the number of correct answers", () => {
   );
   expect(screen.getByText("40%")).toBeInTheDocument();
   expect(
-    screen.getByRole("img", { name: "Correctas: 1 / 2" }),
+    screen.getByRole("img", { name: "Puntuación ponderada: 40%" }),
   ).toBeInTheDocument();
   expect(screen.getByText("Incorrectas")).toBeInTheDocument();
 });

@@ -1,5 +1,6 @@
 "use client";
 import {
+  ArrowLeft,
   ArrowUpRight,
   BookOpen,
   Check,
@@ -7,16 +8,21 @@ import {
   ChevronUp,
   CircleAlert,
   CircleCheck,
-  FlaskConical,
   LockKeyhole,
+  PencilLine,
   RotateCcw,
 } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { LearningFrame, panel } from "@/frontend/components/learning/frame";
+import styles from "@/frontend/components/learning/page-layout.module.css";
 import { Button, buttonVariants } from "@/frontend/components/ui/button";
-import { useLearning } from "@/frontend/shared/stores/learning-store";
+import { AccessibilityMenu } from "@/frontend/layout/accessibility-menu";
+import {
+  saveLearning,
+  useLearning,
+} from "@/frontend/shared/stores/learning-store";
 import { usePreferences } from "@/frontend/shared/stores/preferences";
 import { lessonPages } from "@/shared/content/lesson-pages";
 import { progression, unitTitles } from "@/shared/content/progression";
@@ -36,12 +42,19 @@ const icons = {
   available: BookOpen,
   locked: LockKeyhole,
 };
-export function LearningPath({ progress = false }: { progress?: boolean }) {
+export function LearningPath({
+  progress = false,
+  designPreview = false,
+}: {
+  progress?: boolean;
+  designPreview?: boolean;
+}) {
   const reader = useTranslations("lessonReader");
   const t = useTranslations("learning"),
     data = useLearning(),
     { locale } = usePreferences(),
     [showNext, setShowNext] = useState(false);
+  const [previewError, setPreviewError] = useState(false);
   const states = learningMap(progression, data),
     next = learningRoute(progression, data)[0],
     currentUnit = next?.unit ?? data.baseline?.unit ?? 1;
@@ -117,90 +130,153 @@ export function LearningPath({ progress = false }: { progress?: boolean }) {
       </section>
     );
   }
-  return (
+  const content = (
     <LearningFrame>
-      <header className="space-y-3">
-        <p className="font-mono text-xs uppercase tracking-widest text-primary">
-          {t(progress ? "currentLesson" : "currentUnit")}
-        </p>
+      {progress && (
+        <div className="flex items-center justify-between gap-3 lg:hidden">
+          <Link
+            href="/mapa"
+            className="inline-flex min-h-11 items-center gap-2 text-sm text-txt-tertiary"
+          >
+            <ArrowLeft aria-hidden="true" className="size-4" />
+            {reader("backToMap")}
+          </Link>
+          <AccessibilityMenu variant="compact" />
+        </div>
+      )}
+      <header
+        className={
+          progress
+            ? "flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3"
+            : "space-y-3"
+        }
+      >
+        {!progress && (
+          <p className="font-mono text-xs uppercase tracking-widest text-primary">
+            {t("currentUnit")}
+          </p>
+        )}
         <h1 className="font-display text-4xl sm:text-5xl">
           {t(progress ? "progress" : "map")}
         </h1>
         <p className="max-w-2xl leading-7 text-on-surface-variant">
-          {t(progress ? "progressIntro" : "pathIntro")}
+          {progress ? reader("progressSubtitle") : t("pathIntro")}
         </p>
       </header>
       {!data.started ? (
-        <Link className={buttonVariants()} href="/">
-          {t("zero")}
-        </Link>
+        progress &&
+        designPreview &&
+        !data.baseline &&
+        !data.history.length &&
+        !data.completed.length &&
+        !data.viewed.length ? (
+          <section className={`${panel} space-y-4`}>
+            <p className="max-w-2xl text-sm leading-7 text-txt-secondary">
+              {reader("previewHint")}
+            </p>
+            <Button
+              onClick={() =>
+                setPreviewError(
+                  !saveLearning({
+                    ...data,
+                    name: data.name || "Preview",
+                    started: true,
+                    completed: ["1.1"],
+                  }),
+                )
+              }
+              className="min-h-12 rounded-xl bg-accent px-6 font-semibold text-ink-950 hover:bg-gold-400"
+            >
+              {reader("loadPreview")}
+            </Button>
+            {previewError && (
+              <p role="alert" className="text-sm text-rose-300">
+                {t("storageError")}
+              </p>
+            )}
+          </section>
+        ) : (
+          <Link className={buttonVariants()} href="/">
+            {t("zero")}
+          </Link>
+        )
       ) : progress ? (
         next ? (
           <section className={`${panel} relative overflow-hidden`}>
-            <span
-              className="pointer-events-none absolute -right-3 -top-6 font-display text-[140px] text-primary/10"
-              aria-hidden="true"
-            >
-              {next.id}
-            </span>
-            <div className="relative max-w-2xl space-y-6">
-              <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary-container px-3 py-2 text-sm text-on-primary-container">
-                <BookOpen className="size-4" aria-hidden="true" />
-                {unitTitles[locale][next.unit - 1]}
-              </span>
-              <h2 className="font-display text-3xl sm:text-5xl">
-                {next.id} · {next.title[locale]}
-              </h2>
-              <p className="text-lg leading-8 text-on-surface-variant">
-                {next.description[locale]}
-              </p>
+            <div className="space-y-6">
+              <div className="flex items-start justify-between gap-5 border-b border-ink-800 pb-6">
+                <div className="min-w-0 space-y-4">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary-container px-3 py-2 text-sm text-on-primary-container">
+                    <BookOpen className="size-4" aria-hidden="true" />
+                    {unitTitles[locale][next.unit - 1]}
+                  </span>
+                  <h2 className="font-display text-3xl sm:text-5xl">
+                    {next.title[locale]}
+                  </h2>
+                  <p className="text-lg leading-8 text-on-surface-variant">
+                    {next.description[locale]}
+                  </p>
+                </div>
+                <span className="shrink-0 font-display text-5xl font-semibold leading-none text-accent sm:text-7xl">
+                  <span className="sr-only">
+                    {reader("lessonNumber", { number: next.id })}
+                  </span>
+                  <span aria-hidden="true">{next.id}</span>
+                </span>
+              </div>
               {reading && (
                 <section
                   aria-labelledby="lesson-goal"
                   className="space-y-5 rounded-2xl border border-ink-800 bg-bg-secondary p-6"
                 >
-                  <h3
-                    id="lesson-goal"
-                    className="font-mono text-xs uppercase tracking-widest text-accent"
-                  >
-                    {reader("yourGoal")}
-                  </h3>
-                  <p className="font-display text-2xl font-semibold leading-snug text-txt-primary">
-                    {reading.goal[locale]}
-                  </p>
-                  <ul className="space-y-4">
-                    {reading.outcomes.map((outcome) => (
-                      <li
-                        key={outcome.en}
-                        className="flex items-start gap-2.5 text-sm leading-6 text-txt-secondary"
+                  <div className="grid gap-7 md:grid-cols-2">
+                    <div className="space-y-4">
+                      <h3
+                        id="lesson-goal"
+                        className="font-mono text-xs uppercase tracking-widest text-accent"
                       >
-                        <CircleCheck
-                          aria-hidden="true"
-                          className="mt-0.5 size-4 shrink-0 text-accent"
-                        />
-                        {outcome[locale]}
-                      </li>
-                    ))}
-                  </ul>
+                        {reader("yourGoal")}
+                      </h3>
+                      <p className="font-display text-2xl font-semibold leading-snug text-txt-primary">
+                        {reading.goal[locale]}
+                      </p>
+                    </div>
+                    <div className="space-y-4">
+                      <h3 className="font-mono text-xs uppercase tracking-widest text-accent">
+                        {reader("outcomes")}
+                      </h3>
+                      <ul className="space-y-4">
+                        {reading.outcomes.map((outcome) => (
+                          <li
+                            key={outcome.en}
+                            className="flex items-start gap-2.5 text-sm leading-6 text-txt-secondary"
+                          >
+                            <CircleCheck
+                              aria-hidden="true"
+                              className="mt-0.5 size-4 shrink-0 text-accent"
+                            />
+                            {outcome[locale]}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
                 </section>
               )}
               {next.ready ? (
-                <div className="flex flex-wrap gap-3">
+                <div className="flex flex-wrap justify-end gap-3 sm:pr-6">
                   <Link
-                    className={buttonVariants({ size: "lg" })}
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-accent px-6 font-semibold text-ink-950 transition-colors hover:bg-gold-400"
                     href={`/lecciones/${next.id}`}
                   >
                     <BookOpen className="size-4" aria-hidden="true" />
                     {t("read")}
                   </Link>
                   <Link
-                    className={buttonVariants({
-                      variant: "secondary",
-                      size: "lg",
-                    })}
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-ink-700 px-6 text-txt-primary transition-colors hover:border-accent/60 hover:bg-accent/5"
                     href={`/lecciones/${next.id}/quiz`}
                   >
-                    <FlaskConical className="size-4" aria-hidden="true" />
+                    <PencilLine className="size-4" aria-hidden="true" />
                     {t("test")}
                   </Link>
                 </div>
@@ -261,4 +337,5 @@ export function LearningPath({ progress = false }: { progress?: boolean }) {
       )}
     </LearningFrame>
   );
+  return progress ? <div className={styles.screen}>{content}</div> : content;
 }
