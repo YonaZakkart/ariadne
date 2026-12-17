@@ -1,5 +1,4 @@
 import { NextResponse } from "next/server";
-
 import { buildTeacherPrompt } from "@/backend/ai/prompts/teacher";
 import { generateStructured } from "@/backend/ai/provider";
 import {
@@ -36,6 +35,7 @@ import {
   unitExercisesRequestSchema,
   unitExercisesResponseSchema,
 } from "@/shared/contracts/api-contract";
+import { readOwnGroqKey } from "@/shared/contracts/own-key";
 
 export async function POST(
   request: Request,
@@ -64,6 +64,9 @@ export async function POST(
 
     const locale = normalizeLocale(body.locale ?? session.locale);
     const copy = getApiCopy(locale).unit;
+    const key = readOwnGroqKey(request);
+    if (!key.success) return invalidBody(copy.invalidOwnKey);
+    const groqApiKey = key.data;
     const concept = findConcept(conceptId);
     if (!concept) {
       return apiError(
@@ -77,7 +80,9 @@ export async function POST(
     let unit: { exerciseA: Exercise; exerciseB: Exercise } | null = null;
     let source: UnitSource = "cache";
 
-    const budget = await reserveAiCall(sessionId);
+    const budget = groqApiKey
+      ? { allowed: true as const }
+      : await reserveAiCall(sessionId);
     if (budget.allowed) {
       const allowed = allowedMisconceptionsFor(concept.id);
       const prompt = buildTeacherPrompt({
@@ -90,6 +95,7 @@ export async function POST(
         allowedMisconceptions: allowed,
       });
       const result = await generateStructured({
+        groqApiKey,
         schema: unitWireSchema,
         ...prompt,
         maxOutputTokens: 1600,

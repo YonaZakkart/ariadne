@@ -41,7 +41,8 @@
       "limitSession": "Alcanzaste el límite de esta sesión. Puedes seguir con el contenido guardado.",
       "limitDaily": "El tutor alcanzó su límite diario. El contenido guardado sigue disponible.",
       "exerciseNotFound": "Pide los ejercicios de este concepto antes de responder.",
-      "conceptNotFound": "El concepto no existe."
+      "conceptNotFound": "El concepto no existe.",
+      "invalidOwnKey": "La clave personal de Groq no tiene un formato válido."
     }
   },
   "ui": {
@@ -244,5 +245,22 @@
     "returnMap": "Explorar el mapa",
     "allDone": "Tu ruta está al día",
     "identity": "Tu perfil de aprendizaje"
+  },
+  "degradation": {
+    "local": "Modo local",
+    "localHint": "Tu progreso sigue guardado en este navegador.",
+    "pending": "El borrado del servidor está pendiente. Mantén esta pestaña abierta para reintentarlo.",
+    "saved": "Contenido guardado",
+    "keyTitle": "Usar mi propia clave de Groq",
+    "keyHint": "Solo se usa en las llamadas de IA al tutor. Se guarda en esta pestaña y desaparece al cerrarla; consume la cuota de tu cuenta de Groq. No cambia la calificación de los tests locales.",
+    "keyLabel": "Clave de API de Groq",
+    "save": "Guardar clave",
+    "remove": "Quitar clave",
+    "keySaved": "Clave guardada en esta pestaña.",
+    "keyRemoved": "Clave eliminada.",
+    "keyError": "No se pudo guardar. Revisa la clave y permite el almacenamiento de la pestaña.",
+    "resetError": "Los datos locales se borraron, pero no se pudo confirmar ni poner en cola el borrado del servidor. Reinténtalo al recuperar la conexión.",
+    "limitSession": "Alcanzaste el límite de esta sesión. Puedes seguir con el contenido guardado.",
+    "limitDaily": "El tutor alcanzó su límite diario. El contenido guardado sigue disponible."
   }
 }

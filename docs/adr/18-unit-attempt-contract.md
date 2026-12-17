@@ -73,3 +73,5 @@ must not reach the client, and the demo must keep working without a model.
 - `docs/adr/17-api-contract.md`
 - `docs/tasks/11-unit-evaluation.md`
 - `docs/arquitectura/05-ai-layer.md`, `08-degradation-limits.md`
+
+Compatible T17 request-header extensions are documented in [ADR 20](20-client-degradation-recovery.md); existing request and response bodies remain unchanged.

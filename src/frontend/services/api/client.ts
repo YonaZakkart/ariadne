@@ -13,6 +13,14 @@ import {
   type SessionResponse,
   type UnitExercisesResponse,
 } from "@/shared/contracts/api-contract";
+import {
+  deleteServerSession,
+  getPendingDeletions,
+  rememberServerSession,
+  retryPendingDeletions,
+  setLocalMode,
+} from "../degradation";
+import { getOwnKeyHeaders } from "../own-key";
 import { mockFor } from "./mocks/index";
 
 export type {
@@ -37,17 +45,24 @@ async function request<T>(
   url: string,
   method: string,
   body?: unknown,
+  extraHeaders: Record<string, string> = {},
 ): Promise<T> {
   if (usingMocks) return mockFor<T>(url, method, body);
 
   const response = await fetch(url, {
     method,
-    headers:
-      body === undefined ? undefined : { "content-type": "application/json" },
+    headers: {
+      ...(body === undefined ? {} : { "content-type": "application/json" }),
+      ...extraHeaders,
+    },
     body: body === undefined ? undefined : JSON.stringify(body),
+  }).catch((error: unknown) => {
+    setLocalMode(true);
+    throw error;
   });
 
   if (!response.ok) {
+    if (response.status === 503) setLocalMode(true);
     const parsed = apiErrorSchema.safeParse(
       await response.json().catch(() => null),
     );
@@ -58,16 +73,21 @@ async function request<T>(
     );
   }
 
+  if (getPendingDeletions().length) void retryPendingDeletions();
   if (response.status === 204) return undefined as T;
   return (await response.json()) as T;
 }
 
-export function createSession(): Promise<SessionResponse> {
-  return request<SessionResponse>("/api/session", "POST");
+export async function createSession(): Promise<SessionResponse> {
+  const session = await request<SessionResponse>("/api/session", "POST");
+  if (!usingMocks) rememberServerSession(session.sessionId);
+  return session;
 }
 
 export function deleteSession(): Promise<void> {
-  return request<void>("/api/session", "DELETE");
+  return usingMocks
+    ? request<void>("/api/session", "DELETE")
+    : deleteServerSession();
 }
 
 export function setGoal(
@@ -105,6 +125,7 @@ export function getUnitExercises(
     `/api/unit/${conceptId}/exercises`,
     "POST",
     input,
+    getOwnKeyHeaders(),
   );
 }
 
@@ -116,6 +137,7 @@ export function submitAttempt(
     "/api/attempt",
     "POST",
     usingMocks ? { ...input, mockLocale: locale } : input,
+    getOwnKeyHeaders(),
   );
 }
 
@@ -152,7 +174,7 @@ export async function streamUnitLesson(
 
   const response = await fetch(`/api/unit/${conceptId}/lesson`, {
     method: "POST",
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", ...getOwnKeyHeaders() },
     body: JSON.stringify(input),
     signal,
   });

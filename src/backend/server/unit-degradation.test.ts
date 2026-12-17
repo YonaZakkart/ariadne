@@ -84,6 +84,24 @@ beforeEach(() => {
 afterEach(() => vi.restoreAllMocks());
 
 describe("lesson degradation", () => {
+  it("uses a valid personal key without reserving shared quota", async () => {
+    const req = request();
+    req.headers.set("X-Groq-API-Key", "personal-key-for-test");
+    const res = await lesson(req, ctx);
+    expect(res.status).toBe(200);
+    expect(mocks.reserve).not.toHaveBeenCalled();
+    expect(mocks.stream).toHaveBeenCalledWith(
+      expect.objectContaining({ groqApiKey: "personal-key-for-test" }),
+    );
+  });
+
+  it("rejects malformed personal keys before invoking providers", async () => {
+    const req = request();
+    req.headers.set("X-Groq-API-Key", "short");
+    const res = await lesson(req, ctx);
+    expect(res.status).toBe(400);
+    expect(mocks.stream).not.toHaveBeenCalled();
+  });
   it("serves cache when both providers fail", async () => {
     const res = await lesson(request(), ctx);
     expect(res.status).toBe(200);
@@ -150,6 +168,32 @@ describe("lesson degradation", () => {
 });
 
 describe("exercises and attempts", () => {
+  it("keeps personal-key exercises outside shared quota", async () => {
+    const req = request();
+    req.headers.set("X-Groq-API-Key", "personal-key-for-test");
+    const res = await exercises(req, ctx);
+    expect(res.status).toBe(200);
+    expect(mocks.reserve).not.toHaveBeenCalled();
+    expect(mocks.generate).toHaveBeenCalledWith(
+      expect.objectContaining({ groqApiKey: "personal-key-for-test" }),
+    );
+  });
+
+  it("keeps personal-key Critic requests outside shared quota", async () => {
+    const req = request({
+      conceptId: 4,
+      exerciseId: cached.exerciseB.id,
+      answer: "Synthetic answer",
+      selfConfidence: "high",
+      hintsUsed: 0,
+    });
+    req.headers.set("X-Groq-API-Key", "personal-key-for-test");
+    await attempt(req);
+    expect(mocks.reserve).not.toHaveBeenCalled();
+    expect(mocks.generate).toHaveBeenCalledWith(
+      expect.objectContaining({ groqApiKey: "personal-key-for-test" }),
+    );
+  });
   it("serves and persists cached exercises when providers fail", async () => {
     const res = await exercises(request(), ctx);
     expect(res.status).toBe(200);

@@ -2,6 +2,7 @@
 
 import { ArrowRight, Check } from "lucide-react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 import { ExerciseCard } from "@/frontend/_review/units/exercise-card";
 import { SpeakButton } from "@/frontend/components/a11y/speak-button";
@@ -11,6 +12,7 @@ import { Card } from "@/frontend/components/ui/card";
 import { ErrorState } from "@/frontend/components/ui/error-state";
 import { RichText } from "@/frontend/components/ui/rich-text";
 import { Skeleton } from "@/frontend/components/ui/skeleton";
+import { ConnectionNotice } from "@/frontend/layout/degradation-status";
 import { FocusBar } from "@/frontend/layout/focus-bar";
 import {
   ApiError,
@@ -34,6 +36,10 @@ function errorMessage(error: unknown, fallback: string): string {
 }
 
 export function UnitScreen({ conceptId }: { conceptId: number }) {
+  const degradation = useTranslations("degradation");
+  const [notice, setNotice] = useState<
+    "saved" | "limitSession" | "limitDaily" | null
+  >(null);
   const copy = useUiCopy();
   const preferences = usePreferences();
   const conceptTitle =
@@ -57,6 +63,7 @@ export function UnitScreen({ conceptId }: { conceptId: number }) {
     const controller = new AbortController();
     let active = true;
     setLesson("");
+    setNotice(null);
     setLessonState("loading");
     setLessonError(null);
     setExercises(null);
@@ -78,6 +85,18 @@ export function UnitScreen({ conceptId }: { conceptId: number }) {
           controller.signal,
         );
         if (!response.body) throw new Error(copy.unit.lessonError);
+        const limit = response.headers.get("X-AI-Limit");
+        const source = response.headers.get("X-Content-Source");
+        if (active)
+          setNotice(
+            limit === "session"
+              ? "limitSession"
+              : limit === "daily"
+                ? "limitDaily"
+                : source === "cache" || source === "static"
+                  ? "saved"
+                  : null,
+          );
         const reader = response.body.getReader();
         const decoder = new TextDecoder();
         if (active) setLessonState("streaming");
@@ -203,6 +222,12 @@ export function UnitScreen({ conceptId }: { conceptId: number }) {
         className="flex flex-1 flex-col items-center px-5 py-8 sm:px-8 sm:py-10"
       >
         <div className="flex w-full max-w-[880px] flex-col gap-7">
+          <ConnectionNotice />
+          {notice && (
+            <output className="text-sm text-on-surface-variant">
+              {degradation(notice)}
+            </output>
+          )}
           <header className="flex flex-col gap-3 border-b border-outline pb-6">
             <Badge variant="warning" className="self-start">
               {copy.unit.title}

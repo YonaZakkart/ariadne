@@ -1,8 +1,8 @@
 "use client";
 
 import { Check, Monitor, Moon, Settings, Sun, Trash2, X } from "lucide-react";
-import { useId, useRef } from "react";
-
+import { useTranslations } from "next-intl";
+import { useId, useRef, useState } from "react";
 import { Button } from "@/frontend/components/ui/button";
 import { deleteSession } from "@/frontend/services/api/client";
 import { useUiCopy } from "@/frontend/shared/lib/ui-copy";
@@ -13,6 +13,7 @@ import {
   type ThemePreference,
   usePreferences,
 } from "@/frontend/shared/stores/preferences";
+import { OwnKeySettings } from "./own-key-settings";
 
 const THEMES: {
   value: ThemePreference;
@@ -81,6 +82,8 @@ export function AccessibilityMenu({
   const descriptionId = useId();
   const preferences = usePreferences();
   const copy = useUiCopy();
+  const t = useTranslations("degradation");
+  const [resetError, setResetError] = useState(false);
 
   function open() {
     dialog.current?.showModal();
@@ -92,9 +95,15 @@ export function AccessibilityMenu({
 
   async function reset() {
     if (!window.confirm(copy.settings.resetConfirm)) return;
-    // The server session may not exist (401); local data is cleared anyway.
-    await deleteSession().catch(() => undefined);
+    setResetError(false);
+    const deletion = deleteSession();
     clearUserData();
+    try {
+      await deletion;
+    } catch {
+      setResetError(true);
+      return;
+    }
     close();
     window.location.assign("/");
   }
@@ -239,6 +248,8 @@ export function AccessibilityMenu({
             </p>
           </section>
 
+          <OwnKeySettings />
+
           <section className="flex flex-col gap-2 border-t border-outline pt-5">
             <Button
               variant="subtle"
@@ -251,6 +262,11 @@ export function AccessibilityMenu({
             <p className="font-body text-body-sm text-on-surface-variant">
               {copy.settings.resetHint}
             </p>
+            {resetError && (
+              <p role="alert" className="text-sm text-error">
+                {t("resetError")}
+              </p>
+            )}
           </section>
         </div>
       </dialog>

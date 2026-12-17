@@ -70,3 +70,5 @@ Freeze the initial-flow contract:
 - `docs/tasks/08-api-contract.md`
 - `docs/arquitectura/02-data-model.md`
 - `docs/arquitectura/04-prerequisite-thread.md`
+
+Compatible T17 request-header extensions are documented in [ADR 20](20-client-degradation-recovery.md); existing request and response bodies remain unchanged.

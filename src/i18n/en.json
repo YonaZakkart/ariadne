@@ -41,7 +41,8 @@
       "limitSession": "You reached this session's limit. You can keep going with saved content.",
       "limitDaily": "The tutor reached its daily limit. Saved content is still available.",
       "exerciseNotFound": "Request this concept's exercises before answering.",
-      "conceptNotFound": "The concept does not exist."
+      "conceptNotFound": "The concept does not exist.",
+      "invalidOwnKey": "The personal Groq key has an invalid format."
     }
   },
   "ui": {
@@ -244,5 +245,22 @@
     "returnMap": "Explore the map",
     "allDone": "Your path is up to date",
     "identity": "Your learner profile"
+  },
+  "degradation": {
+    "local": "Local mode",
+    "localHint": "Your progress is still saved in this browser.",
+    "pending": "Server deletion is pending. Keep this tab open so it can retry.",
+    "saved": "Saved content",
+    "keyTitle": "Use my own Groq key",
+    "keyHint": "Used only for tutor AI requests. Stored in this tab until it closes; it uses your Groq account quota. It does not change local test grading.",
+    "keyLabel": "Groq API key",
+    "save": "Save key",
+    "remove": "Remove key",
+    "keySaved": "Key saved in this tab.",
+    "keyRemoved": "Key removed.",
+    "keyError": "Could not save. Check the key and allow tab storage.",
+    "resetError": "Local data was cleared, but server deletion could not be confirmed or queued. Retry when connected.",
+    "limitSession": "You reached this session's limit. You can keep going with saved content.",
+    "limitDaily": "The tutor reached its daily limit. Saved content is still available."
   }
 }
