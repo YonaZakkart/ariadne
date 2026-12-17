@@ -1,9 +1,9 @@
 {
   "version": 1,
   "humanReview": {
-    "status": "pending",
-    "reviewedBy": null,
-    "reviewedAt": null
+    "status": "reviewed",
+    "reviewedBy": "YonaZakkart",
+    "reviewedAt": "2026-12-16"
   },
   "cases": [
     {

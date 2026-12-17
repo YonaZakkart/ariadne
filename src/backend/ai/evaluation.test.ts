@@ -42,9 +42,19 @@ describe("Critic evaluation baseline", () => {
 
   it("requires human approval before invoking the model", async () => {
     const judge = vi.fn();
-    await expect(evaluateCriticCases(baseline, judge)).rejects.toThrow(
-      /human review/i,
-    );
+    await expect(
+      evaluateCriticCases(
+        {
+          ...baseline,
+          humanReview: {
+            status: "pending",
+            reviewedBy: null,
+            reviewedAt: null,
+          },
+        },
+        judge,
+      ),
+    ).rejects.toThrow(/human review/i);
     expect(judge).not.toHaveBeenCalled();
   });
 });

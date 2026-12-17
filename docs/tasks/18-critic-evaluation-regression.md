@@ -1,6 +1,6 @@
 # Task 18 — Critic evaluation and regression
 
-**Status**: In progress — evaluation tooling ready; human baseline review pending
+**Status**: In progress — approved baseline evaluated; integrated regression pending
 **Version**: 1.0.0
 **Milestone**: R04
 **Suggested owner**: Yona
@@ -14,13 +14,13 @@ survives ten consecutive runs.
 
 ## Scope
 
-- [ ] `content/eval/critic-cases.json` with 20 cases and a human verdict.
-- [ ] Distribution: 8 correct, 12 incorrect, at least 6 with a labelable
+- [x] `src/shared/content/eval/critic-cases.json` with 20 cases and a human verdict.
+- [x] Distribution: 8 correct, 12 incorrect, at least 6 with a labelable
   misconception, 2 that must return `null`.
-- [ ] `scripts/eval-critic.ts` running the real Critic and comparing with the
+- [x] `scripts/eval-critic.ts` running the real Critic and comparing with the
   human verdict.
-- [ ] `content/eval/REPORT.md` generated with the table and percentage.
-- [ ] Agreement ≥ 85%. If not, adjust the rubric and prompt — **never the case
+- [x] `src/shared/content/eval/REPORT.md` generated with the table and percentage.
+- [x] Agreement ≥ 85%. If not, adjust the rubric and prompt — **never the case
   set**.
 - [ ] Ten regression runs with distinct profiles, documented.
 
@@ -30,8 +30,8 @@ survives ten consecutive runs.
 
 ## Acceptance criteria
 
-- [ ] `pnpm eval:critic` produces a reproducible report.
-- [ ] Global agreement is ≥ 85%.
+- [x] `pnpm eval:critic` produces a reproducible report.
+- [x] Global agreement is ≥ 85%.
 - [ ] The ten regression runs pass without errors and with coherent paths.
 - [ ] The report is committed and linked from the write-up.
 
@@ -48,14 +48,13 @@ pnpm eval:critic
 
 ## Backend evaluation progress
 
-`src/shared/content/eval/critic-cases.json` contains 20 **proposed** synthetic
-cases (8 correct, 12 incorrect; 8 labelled errors, 4 incorrect unlabelled).
-Expected verdicts are not human ground truth until reviewed. Review the prompts,
-rubrics and answers in [`REVIEW.md`](../../src/shared/content/eval/REVIEW.md).
-The script refuses to call the model or produce an official report until
-`humanReview` records explicit human approval.
+`src/shared/content/eval/critic-cases.json` contains 20 synthetic cases approved
+by YonaZakkart in the project conversation on 2026-12-16 (8 correct, 12 incorrect;
+8 labelled errors, 4 incorrect unlabelled). The approved baseline is frozen.
+See [`REVIEW.md`](../../src/shared/content/eval/REVIEW.md) for the cases and
+[`REPORT.md`](../../src/shared/content/eval/REPORT.md) for the live measurement.
 
-After review, `pnpm eval:critic` loads `.env.local`, runs the production prompt,
+`pnpm eval:critic` loads `.env.local`, runs the production prompt,
 provider chain and rubric normalization, and writes
 `src/shared/content/eval/REPORT.md`. It exits unsuccessfully below 17/20 joint
 matches. A case agrees only when **both** correctness and misconception match;
@@ -63,13 +62,21 @@ provider failures remain in the denominator. Metadata includes UTC time,
 provider/model names and a SHA-256 of baseline, prompts and configured models.
 CLI evaluations use synthetic data and bypass anonymous-session quotas.
 
-No official score or live-provider result is claimed yet. The baseline must be
-frozen before measurement; adjust prompts/rubrics rather than the cases after a
-run. Ten integrated browser runs and the write-up link remain pending.
+Live evaluation completed: correctness, misconception and joint agreement are
+all **20/20 (100%)**, with **0 unavailable**. Groq served 13 cases and Gemini
+served 7 via the existing fallback. UTC run time and input/prompt/model SHA-256
+are recorded in the report. This is one run on 20 synthetic cases, not a general
+claim about all learner answers.
+
+The first sandboxed attempt had 20 unavailable cases; rerunning with network
+permission produced the measured report. Expected verdicts and answers were not
+changed between runs. Ten integrated browser runs and the T19 write-up link
+remain pending. Difficulty changes to student assessments must not rewrite this
+approved Critic evaluation baseline to improve its measured score.
 
 Content finding: cached exercise B-6 concerns shallow/deep copies, while its
 allowed label m08 describes `*args`. Copying errors must not be labelled m08.
-The draft uses null for the unlabelled copy error; the existing cache/taxonomy
+The approved baseline uses null for the unlabelled copy error; the existing cache/taxonomy
 mismatch is recorded for separate review.
 
 ## Tooling verification
@@ -79,5 +86,7 @@ mismatch is recorded for separate review.
 - `pnpm lint`: no errors; four existing CSS warnings.
 - `pnpm build`: passed with Turbopack, TypeScript and static-page generation.
 - `pnpm eval:critic` with pending baseline: expected exit 1 before model calls
-  and report writing; no live score claimed.
+  and report writing; checked before approval. The real approved run is recorded above.
 - Independent review found no blocking issues.
+
+Human approval follow-up: the pending-baseline unit test constructs its own pending state, so recording real approval does not remove coverage of the pre-evaluation gate.

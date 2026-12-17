@@ -1,10 +1,10 @@
-# Critic baseline review — pending human approval
+# Critic baseline review — approved
 
-These are AI-drafted synthetic examples and proposed expected verdicts, not human-reviewed ground truth. No live model evaluation has run.
+These synthetic examples were drafted by AI and approved by YonaZakkart on 2026-12-16 in the project conversation. The expected verdicts are the reviewed baseline for T18.
 
-Review the exercise, rubric, student answer and proposed correct/label pair for each case. Correct any proposal before approving the baseline. The file contains 8 correct and 12 incorrect cases, 8 labelled errors and 4 incorrect answers without a label.
+The approved reference includes each exercise, rubric, student answer and expected correct/label pair. The file contains 8 correct and 12 incorrect cases, 8 labelled errors and 4 incorrect answers without a label.
 
-After explicit human approval, record the reviewer and date in `critic-cases.json` and change `humanReview.status` to `reviewed`. Freeze this baseline before running `pnpm eval:critic`. Never change cases or expected verdicts to improve a measured score.
+Human approval is recorded in `critic-cases.json`. This baseline is frozen for measurement. Never change cases or expected verdicts to improve a measured score.
 
 The evaluator uses production rubric normalization: a criterion weighted >=0.5 decides correctness; both 0.5 criteria must pass. Any active allowed misconception invalidates correctness.
 
