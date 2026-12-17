@@ -56,3 +56,4 @@ prefix is only an inbox.
 | 998 | trap | `streamText` errors do not throw, so the stream never fell back | Resolved |
 | 999 | trap | Groq strict mode rejects schemas with optional properties | Resolved |
 | 9910 | error | The Critic only saw misconception IDs | Resolved |
+| 011 | error | Cached copy exercise allows unrelated *args label m08 | Open |

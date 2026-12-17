@@ -64,9 +64,9 @@ The PostgreSQL test executes repository SQL with the real transaction lock using
 local `psql`; it substitutes Neon's HTTP transport and does not validate live
 Neon batch response decoding. Removing the lock makes the regression check fail.
 
-Production build was attempted with `pnpm build`: Turbopack cannot bind its local
-worker port (`Operation not permitted`) in this environment, including the
-escalated attempt. Lint retains four existing reduced-motion CSS warnings.
+The initial `pnpm build` was blocked by a Turbopack worker port permission.
+A subsequent build on the T18 branch succeeded, including TypeScript and static
+page generation. Lint retains four existing reduced-motion CSS warnings.
 
 ## Deployment and coordination
 
@@ -86,3 +86,18 @@ escalated attempt. Lint retains four existing reduced-motion CSS warnings.
 
 - `docs/arquitectura/08-degradation-limits.md`
 - `docs/adr/09-degradation-chain.md`
+
+## User-reported verification after merge
+
+After PR #38 was merged, the user reported that the Neon verification produced
+no error. Local `/api/health?probe=0` returned `db: ok` (463 ms), with both
+providers `skipped` as expected. This confirms local database connectivity;
+it does not verify provider availability, actual Neon quota transactions, or a
+successful production build/deployment. The agent subsequently verified the
+build independently on the T18 branch, as recorded above.
+
+Remaining T17 work: client local retry queue/indicator, custom-key UI and backend
+handling, integrated rehearsals of all four degradation scenarios, real Neon
+quota transport verification, and production deployment verification. T18's Critic
+evaluation can proceed independently; its ten integrated regression runs remain
+dependent on that frontend integration.

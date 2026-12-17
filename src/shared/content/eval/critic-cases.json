@@ -1,0 +1,250 @@
+{
+  "version": 1,
+  "humanReview": {
+    "status": "reviewed",
+    "reviewedBy": "YonaZakkart",
+    "reviewedAt": "2026-12-16"
+  },
+  "cases": [
+    {
+      "id": "C01",
+      "conceptId": 1,
+      "locale": "es",
+      "exerciseId": "B-1",
+      "studentAnswer": "== compara valores e is comprueba si es el mismo objeto. Para comprobar ausencia uso x is None.",
+      "expectedVerdict": {
+        "correct": true,
+        "misconception": null
+      },
+      "rationale": "Distinguishes value/identity and gives the None singleton use."
+    },
+    {
+      "id": "C02",
+      "conceptId": 1,
+      "locale": "es",
+      "exerciseId": "B-1",
+      "studentAnswer": "Dos listas distintas pueden tener igual contenido con == y distinto resultado con is; uso is para None.",
+      "expectedVerdict": {
+        "correct": true,
+        "misconception": null
+      },
+      "rationale": "Correct identity distinction and appropriate singleton example."
+    },
+    {
+      "id": "C03",
+      "conceptId": 2,
+      "locale": "es",
+      "exerciseId": "B-2",
+      "studentAnswer": "bool hereda de int. True vale 1 y False vale 0 en aritmética; por eso True + True da 2.",
+      "expectedVerdict": {
+        "correct": true,
+        "misconception": null
+      },
+      "rationale": "Both rubric criteria are met."
+    },
+    {
+      "id": "C04",
+      "conceptId": 3,
+      "locale": "es",
+      "exerciseId": "B-3",
+      "studentAnswer": "b = a da otro nombre al mismo objeto; uso b = a.copy() para separar estas listas de enteros.",
+      "expectedVerdict": {
+        "correct": true,
+        "misconception": null
+      },
+      "rationale": "Explains aliasing and an explicit shallow copy sufficient for this input."
+    },
+    {
+      "id": "C05",
+      "conceptId": 3,
+      "locale": "es",
+      "exerciseId": "B-3",
+      "studentAnswer": "La asignación no copia: a y b apuntan a la misma lista. Escribiría b = list(a).",
+      "expectedVerdict": {
+        "correct": true,
+        "misconception": null
+      },
+      "rationale": "Correct aliasing explanation and valid copy."
+    },
+    {
+      "id": "C06",
+      "conceptId": 4,
+      "locale": "es",
+      "exerciseId": "B-4",
+      "studentAnswer": "La lista por defecto se crea una sola vez al definir f y queda compartida entre llamadas. Con None y if lista is None: lista = [] creo una nueva cuando no se pasa lista.",
+      "expectedVerdict": {
+        "correct": true,
+        "misconception": null
+      },
+      "rationale": "One-time evaluation and per-call allocation with a sentinel."
+    },
+    {
+      "id": "C07",
+      "conceptId": 5,
+      "locale": "es",
+      "exerciseId": "B-5",
+      "studentAnswer": "El hash de la tupla depende de sus elementos, que deben ser hashables. Una lista es mutable y no tiene hash; la tupla que la contiene tampoco.",
+      "expectedVerdict": {
+        "correct": true,
+        "misconception": null
+      },
+      "rationale": "Explains the recursive hashability requirement."
+    },
+    {
+      "id": "C08",
+      "conceptId": 6,
+      "locale": "es",
+      "exerciseId": "B-6",
+      "studentAnswer": "copy.copy crea otra lista exterior pero comparte las sublistas. deepcopy copia recursivamente las sublistas; un cambio interno ya no se refleja en el original.",
+      "expectedVerdict": {
+        "correct": true,
+        "misconception": null
+      },
+      "rationale": "Both equally weighted criteria are met."
+    },
+    {
+      "id": "C09",
+      "conceptId": 1,
+      "locale": "es",
+      "exerciseId": "B-1",
+      "studentAnswer": "== comprueba que sea el mismo objeto e is compara el contenido. Para comparar dos listas por contenido uso is.",
+      "expectedVerdict": {
+        "correct": false,
+        "misconception": null
+      },
+      "rationale": "Wrong equality/identity semantics; no allowed label describes this claim."
+    },
+    {
+      "id": "C10",
+      "conceptId": 2,
+      "locale": "es",
+      "exerciseId": "B-2",
+      "studentAnswer": "No sé por qué suma dos; no entiendo cómo funciona bool.",
+      "expectedVerdict": {
+        "correct": false,
+        "misconception": null
+      },
+      "rationale": "Missing knowledge without evidence of an allowed misconception."
+    },
+    {
+      "id": "C11",
+      "conceptId": 3,
+      "locale": "es",
+      "exerciseId": "B-3",
+      "studentAnswer": "b = a crea automáticamente una copia independiente; por eso puedo modificar b sin cambiar a.",
+      "expectedVerdict": {
+        "correct": false,
+        "misconception": "m02"
+      },
+      "rationale": "Explicitly claims that assignment copies a list."
+    },
+    {
+      "id": "C12",
+      "conceptId": 3,
+      "locale": "es",
+      "exerciseId": "B-3",
+      "studentAnswer": "a.copy() no es necesario: asignar b = a ya duplica todos los valores y genera otra lista.",
+      "expectedVerdict": {
+        "correct": false,
+        "misconception": "m02"
+      },
+      "rationale": "Explicit aliasing misconception."
+    },
+    {
+      "id": "C13",
+      "conceptId": 4,
+      "locale": "es",
+      "exerciseId": "B-4",
+      "studentAnswer": "lista=[] se ejecuta en cada llamada, así que siempre se obtiene una lista nueva. None no cambia nada.",
+      "expectedVerdict": {
+        "correct": false,
+        "misconception": "m01"
+      },
+      "rationale": "Claims mutable defaults are recreated on every call."
+    },
+    {
+      "id": "C14",
+      "conceptId": 4,
+      "locale": "es",
+      "exerciseId": "B-4",
+      "studentAnswer": "El argumento por defecto se vuelve a evaluar cada vez que llamo a f; nunca se comparte.",
+      "expectedVerdict": {
+        "correct": false,
+        "misconception": "m01"
+      },
+      "rationale": "Denies one-time default evaluation."
+    },
+    {
+      "id": "C15",
+      "conceptId": 5,
+      "locale": "es",
+      "exerciseId": "B-5",
+      "studentAnswer": "Toda tupla es hashable por ser inmutable, incluso cuando contiene listas.",
+      "expectedVerdict": {
+        "correct": false,
+        "misconception": "m03"
+      },
+      "rationale": "Explicitly ignores element hashability."
+    },
+    {
+      "id": "C16",
+      "conceptId": 5,
+      "locale": "es",
+      "exerciseId": "B-5",
+      "studentAnswer": "Sí puede usarse como clave: Python ignora las listas internas al calcular el hash de una tupla.",
+      "expectedVerdict": {
+        "correct": false,
+        "misconception": "m03"
+      },
+      "rationale": "Claims a tuple containing unhashable elements remains hashable."
+    },
+    {
+      "id": "C17",
+      "conceptId": 2,
+      "locale": "es",
+      "exerciseId": "B-2",
+      "studentAnswer": "bool es un tipo completamente independiente de int y no hereda de él; True + True da 2 solo por una regla especial sin relación con los enteros.",
+      "expectedVerdict": {
+        "correct": false,
+        "misconception": "m06"
+      },
+      "rationale": "Explicitly denies that bool is a subclass of int, matching m06."
+    },
+    {
+      "id": "C18",
+      "conceptId": 2,
+      "locale": "es",
+      "exerciseId": "B-2",
+      "studentAnswer": "True se comporta como 1 pero bool no es una subclase de int: son jerarquías separadas.",
+      "expectedVerdict": {
+        "correct": false,
+        "misconception": "m06"
+      },
+      "rationale": "Explicitly denies that bool is a subclass of int, matching m06."
+    },
+    {
+      "id": "C19",
+      "conceptId": 4,
+      "locale": "es",
+      "exerciseId": "B-4",
+      "studentAnswer": "None es preferible porque da un código más corto. No sé cuándo se crea la lista ni si las llamadas la comparten.",
+      "expectedVerdict": {
+        "correct": false,
+        "misconception": null
+      },
+      "rationale": "Style-only answer fails the main criterion without a specific false claim."
+    },
+    {
+      "id": "C20",
+      "conceptId": 6,
+      "locale": "es",
+      "exerciseId": "B-6",
+      "studentAnswer": "deepcopy devuelve siempre el mismo objeto original, mientras copy.copy crea una lista exterior nueva que comparte las sublistas.",
+      "expectedVerdict": {
+        "correct": false,
+        "misconception": null
+      },
+      "rationale": "False deepcopy claim fails c2; the only allowed label m08 concerns *args and does not describe it."
+    }
+  ]
+}
