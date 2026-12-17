@@ -1,9 +1,9 @@
 import {
-  act,
   fireEvent,
   render,
   screen,
   waitFor,
+  within,
 } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
 import type { ReactNode } from "react";
@@ -59,6 +59,49 @@ function passFirst() {
   );
 }
 
+async function completeLesson(id: string, wrong = false) {
+  for (const [index, q] of lessonQuestions(id).entries()) {
+    if (q.options)
+      fireEvent.click(
+        screen.getByRole("radio", {
+          name: wrong
+            ? q.options.find((option) => option !== q.answer)
+            : q.answer,
+        }),
+      );
+    else
+      fireEvent.change(
+        screen.getByRole("textbox", {
+          name: q.kind === "C" ? es.lessonQuiz.editor : es.learning.answer,
+        }),
+        {
+          target: {
+            value: wrong
+              ? "incorrecta"
+              : q.kind === "C"
+                ? (q.code ?? "").replaceAll("___", q.answer)
+                : q.answer,
+          },
+        },
+      );
+    if (q.kind === "C") {
+      fireEvent.click(screen.getByRole("button", { name: "Run Code" }));
+      await waitFor(() => expect(screen.getByRole("slider")).toBeEnabled());
+    }
+    fireEvent.change(screen.getByRole("slider"), { target: { value: "2" } });
+    fireEvent.click(screen.getByRole("button", { name: es.lessonQuiz.verify }));
+    await waitFor(() => expect(screen.getByRole("status")).toBeInTheDocument());
+    fireEvent.click(
+      screen.getByRole("button", {
+        name:
+          index === lessonQuestions(id).length - 1
+            ? es.learning.finish
+            : es.lessonQuiz.continue,
+      }),
+    );
+  }
+}
+
 it("blocks a later lesson and sends the reader back to the map", () => {
   render(view("1.2"));
   expect(
@@ -90,50 +133,58 @@ it("repeats a passed lesson test without removing its completion", async () => {
     failed: false,
   });
   expect(passFirst()?.score).toBe(100);
+  const { unmount } = render(view("1.1", true));
+  await completeLesson("1.1");
+  expect(
+    screen.getByRole("img", { name: "Puntuación ponderada: 100%" }),
+  ).toBeInTheDocument();
+  const result = screen.getByRole("region", { name: "Resultados" });
+  expect(within(result).getAllByRole("link")).toHaveLength(2);
+  expect(
+    within(result).getByRole("link", { name: "Siguiente" }),
+  ).toHaveAttribute("href", "/lecciones/1.2");
+  expect(
+    screen.queryByRole("button", { name: es.lessonReader.repeatTest }),
+  ).not.toBeInTheDocument();
+  unmount();
   render(view("1.1", true));
-  for (const [index, q] of lessonQuestions("1.1").entries()) {
-    if (q.options)
-      fireEvent.click(screen.getByRole("radio", { name: q.answer }));
-    else
-      fireEvent.change(
-        screen.getByRole("textbox", {
-          name: q.kind === "C" ? es.lessonQuiz.editor : es.learning.answer,
-        }),
-        {
-          target: {
-            value:
-              q.kind === "C"
-                ? (q.code ?? "").replaceAll("___", q.answer)
-                : q.answer,
-          },
-        },
-      );
-    if (q.kind === "C") {
-      fireEvent.click(screen.getByRole("button", { name: "Run Code" }));
-      await waitFor(() =>
-        expect(screen.getByRole("log")).toHaveTextContent("10"),
-      );
-    }
-    fireEvent.change(screen.getByRole("slider"), { target: { value: "2" } });
-    fireEvent.click(screen.getByRole("button", { name: es.lessonQuiz.verify }));
-    await waitFor(() => expect(screen.getByRole("status")).toBeInTheDocument());
-    fireEvent.click(
-      screen.getByRole("button", {
-        name:
-          index === lessonQuestions("1.1").length - 1
-            ? es.learning.finish
-            : es.lessonQuiz.continue,
-      }),
-    );
-  }
-  expect(screen.getByRole("heading", { name: /100%/ })).toBeInTheDocument();
-  act(() =>
-    fireEvent.click(
-      screen.getByRole("button", { name: es.lessonReader.repeatTest }),
-    ),
-  );
   expect(screen.getAllByRole("radio").length).toBeGreaterThan(0);
   const saved = JSON.parse(localStorage.getItem(LEARNING_KEY) ?? "{}");
   expect(saved.completed).toContain("1.1");
   expect(saved.history).toHaveLength(2);
+});
+
+it("returns a failed lesson to its reading instead of unlocking the next one", async () => {
+  vi.mocked(runPython).mockResolvedValue({
+    stdout: "-1\n",
+    stderr: "",
+    expected: "10\n",
+    failed: false,
+  });
+  render(view("1.1", true));
+  await completeLesson("1.1", true);
+  const result = screen.getByRole("region", { name: "Resultados" });
+  expect(
+    within(result).getByRole("link", { name: "Siguiente" }),
+  ).toHaveAttribute("href", "/lecciones/1.1");
+  expect(
+    JSON.parse(localStorage.getItem(LEARNING_KEY) ?? "{}").completed,
+  ).toEqual([]);
+});
+it("sends the learner to the map when the next lesson is not ready", async () => {
+  passFirst();
+  vi.mocked(runPython).mockResolvedValue({
+    stdout: "5\n",
+    stderr: "",
+    expected: "5\n",
+    failed: false,
+  });
+  render(view("1.2", true));
+  await completeLesson("1.2");
+  expect(
+    within(screen.getByRole("region", { name: "Resultados" })).getByRole(
+      "link",
+      { name: "Siguiente" },
+    ),
+  ).toHaveAttribute("href", "/mapa");
 });

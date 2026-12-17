@@ -58,7 +58,7 @@ desbordamientos en lección, pruebas ni Progreso. Revisión independiente sin
 bloqueos. Capturas de revisión locales en `/tmp/ariadne-previews/`.
 
 El ajuste móvil de Progreso tiene CSS local: conserva el escritorio y no toca
-el Sidebar compartido. Se mantiene sin PR/merge durante la revisión del diseño.
+el Sidebar compartido. El usuario autorizó abrir PR a main tras resultados y rebase de chore/redesign; el merge sigue pendiente.
 
 
 La página `/progreso` habilita carga explícita de ejemplo solo con

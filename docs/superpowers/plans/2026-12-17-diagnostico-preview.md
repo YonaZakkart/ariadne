@@ -1,6 +1,6 @@
 # Diagnóstico y alineación de Progreso
 
-**Rama:** `hito-4/lecciones-yoro`. Misma preview, sin PR/merge durante revisión.
+**Rama:** `hito-4/lecciones-yoro`. Misma preview. PR a main autorizado tras la iteración de resultados; sin merge.
 **Referencia:** captura interna de Diagnóstico; tokens y fuentes del proyecto.
 
 - Altura compartida: 4rem de margen superior del contenido en Progreso y

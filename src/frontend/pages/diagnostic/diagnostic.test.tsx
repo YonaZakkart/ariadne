@@ -49,14 +49,12 @@ function evaluation(id: string, score: number, date: string): Evaluation {
     date,
     unit: 1,
     mode: "diagnostic",
-    answers: [
-      {
-        questionId: "1.1-T",
-        lessonId: "1.1",
-        confidence: "sure",
-        correct: true,
-      },
-    ],
+    answers: Array.from({ length: 20 }, (_, index) => ({
+      questionId: `${id}-${index}`,
+      lessonId: "1.1",
+      confidence: "sure" as const,
+      correct: index < score / 5,
+    })),
   };
 }
 function completeTest() {

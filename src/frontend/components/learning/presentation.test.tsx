@@ -97,7 +97,7 @@ it("distinguishes weighted score from the number of correct answers", () => {
   );
   expect(screen.getByText("40%")).toBeInTheDocument();
   expect(
-    screen.getByRole("img", { name: "Correctas: 1 / 2" }),
+    screen.getByRole("img", { name: "Puntuación ponderada: 40%" }),
   ).toBeInTheDocument();
   expect(screen.getByText("Incorrectas")).toBeInTheDocument();
 });

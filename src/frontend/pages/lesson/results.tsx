@@ -1,154 +1,209 @@
 "use client";
-import { ArrowUpRight, Check, ChevronDown, ShieldAlert, X } from "lucide-react";
+
+import { ArrowRight, ArrowUpRight, Check, ChevronDown, X } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { panel } from "@/frontend/components/learning/frame";
-import { buttonVariants } from "@/frontend/components/ui/button";
+import { useEffect, useRef } from "react";
 import { usePreferences } from "@/frontend/shared/stores/preferences";
-import { progression } from "@/shared/content/progression";
-import type { Evaluation } from "@/shared/domain/learning";
+import { progression, unitTitles } from "@/shared/content/progression";
+import {
+  type Evaluation,
+  evaluationScore,
+  evidenceScore,
+} from "@/shared/domain/learning";
+
+const tones = {
+  green: { text: "text-green-300", color: "var(--color-green-300)" },
+  orange: { text: "text-orange-300", color: "var(--color-orange-300)" },
+  red: { text: "text-red-400", color: "var(--color-red-400)" },
+};
+function scoreTone(score: number) {
+  return score >= 80 ? tones.green : score >= 50 ? tones.orange : tones.red;
+}
+const mapButton =
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-ink-700 px-4 text-sm font-semibold text-txt-primary transition-colors hover:border-accent/60 hover:bg-accent/5 sm:px-5";
+
 export function LearningResults({
   result,
-  baseline,
+  nextHref,
 }: {
   result: Evaluation;
-  baseline?: Evaluation;
+  nextHref?: string;
 }) {
-  const t = useTranslations("learning"),
-    { locale } = usePreferences();
-  const correct = result.answers.filter((a) => a.correct).length,
-    total = result.answers.length;
-  const groups = [...new Set(result.answers.map((a) => a.lessonId))].map(
-    (id) => ({ id, answers: result.answers.filter((a) => a.lessonId === id) }),
-  );
+  const t = useTranslations("learning");
+  const copy = useTranslations("resultsView");
+  const { locale } = usePreferences();
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    heading.current?.focus();
+  }, []);
+  const correct = result.answers.filter((answer) => answer.correct).length;
+  const total = result.answers.length;
+  const score = evaluationScore(result.answers);
+  const tone = scoreTone(score);
+  const format = (value: number) =>
+    new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(value);
+  const groups = [...new Set(result.answers.map((answer) => answer.lessonId))]
+    .sort((a, b) => a.localeCompare(b, locale, { numeric: true }))
+    .map((id) => ({
+      id,
+      answers: result.answers.filter((answer) => answer.lessonId === id),
+    }));
   return (
-    <section className={`${panel} space-y-8`}>
-      <header className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h2 className="font-display text-3xl">{t("results")}</h2>
-          <p className="mt-2 max-w-lg text-sm leading-6 text-on-surface-variant">
-            {t("resultIntro")}
-          </p>
-        </div>
-        <span className="rounded-full border border-outline px-3 py-2 font-mono text-xs">
-          {total} {t("questions")}
-        </span>
+    <section
+      className="rounded-2xl border border-ink-800 bg-bg-secondary p-6 text-txt-primary sm:p-8"
+      aria-label={t("results")}
+    >
+      <header className="space-y-2">
+        <p className="text-sm text-accent">
+          {unitTitles[locale][result.unit - 1]}
+        </p>
+        <h2
+          ref={heading}
+          tabIndex={-1}
+          className="font-display text-4xl font-semibold"
+        >
+          {t("results")}
+        </h2>
+        <p className="text-sm leading-7 text-txt-tertiary">
+          {t("resultIntro")}
+        </p>
       </header>
-      <div className="grid items-center gap-8 md:grid-cols-[auto_1fr]">
-        <div className="flex size-44 flex-col items-center justify-center rounded-full border-8 border-primary/25 bg-primary-container text-on-primary-container">
-          <strong className="font-display text-5xl">{result.score}%</strong>
-          <span className="mt-1 text-xs">{t("scoreLabel")}</span>
-        </div>
-        <div className="space-y-5">
-          <div className="grid grid-cols-2 gap-4">
-            {[
-              {
-                key: "correct",
-                count: correct,
-                Icon: Check,
-                color: "text-on-success-container bg-success-container",
-              },
-              {
-                key: "incorrect",
-                count: total - correct,
-                Icon: X,
-                color: "text-on-error-container bg-error-container",
-              },
-            ].map(({ key, count, Icon, color }) => (
-              <div className={`rounded-xl p-4 ${color}`} key={key}>
-                <Icon className="mb-2 size-5" aria-hidden="true" />
-                <strong className="text-3xl">{count}</strong>
-                <p className="mt-1 text-sm">{t(key)}</p>
-              </div>
-            ))}
-          </div>
-          <div
-            role="img"
-            aria-label={`${t("correct")}: ${correct} / ${total}`}
-            className="flex h-3 overflow-hidden rounded-full bg-error-container"
-          >
-            <div
-              style={{ width: `${total ? (100 * correct) / total : 0}%` }}
-              className="h-full bg-success"
-            />
-          </div>
-          <p className="flex items-center gap-2 text-sm text-on-surface-variant">
-            <ShieldAlert
-              className="size-4 shrink-0 text-error"
-              aria-hidden="true"
-            />
-            {t("confidentErrors")}:{" "}
-            <strong className="text-on-surface">
-              {
-                result.answers.filter(
-                  (a) => !a.correct && a.confidence === "sure",
-                ).length
-              }
-            </strong>
-          </p>
-          {baseline && (
-            <p className="text-sm text-on-surface-variant">
-              {t("baseline")}: {baseline.score}%
-            </p>
-          )}
-        </div>
-      </div>
-      <details className="group border-t border-outline pt-3">
-        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 font-medium">
-          {t("details")}
-          <ChevronDown
-            className="size-4 group-open:rotate-180"
-            aria-hidden="true"
-          />
-        </summary>
-        <div className="mt-3 space-y-3">
-          {groups.map((g) => (
-            <div
-              key={g.id}
-              className="rounded-xl border border-outline bg-surface p-4"
+      <div className="flex flex-wrap items-center gap-x-10 gap-y-6 border-b border-ink-800 py-7">
+        <div
+          role="img"
+          aria-label={`${t("scoreLabel")}: ${format(score)}%`}
+          className="grid size-[170px] shrink-0 place-items-center rounded-full"
+          style={{
+            background: `conic-gradient(${tone.color} ${score}%, var(--color-ink-800) 0)`,
+          }}
+        >
+          <div className="flex size-[148px] flex-col items-center justify-center rounded-full bg-bg-secondary px-3 text-center">
+            <strong
+              className={`font-display text-5xl font-semibold ${tone.text}`}
             >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="font-medium">
-                  {g.id} ·{" "}
-                  {progression.find((l) => l.id === g.id)?.title[locale]}
-                </h3>
-                <span className="font-mono text-sm">
-                  {g.answers.filter((a) => a.correct).length}/{g.answers.length}
+              {format(score)}%
+            </strong>
+            <span className="text-xs text-txt-tertiary">{t("scoreLabel")}</span>
+          </div>
+        </div>
+        <div className="flex flex-wrap gap-8">
+          <div className="space-y-1">
+            <strong className="block text-3xl text-green-300">{correct}</strong>
+            <p className="flex items-center gap-1.5 text-sm text-txt-secondary">
+              <Check aria-hidden="true" className="size-4 text-green-300" />
+              {t("correct")}
+            </p>
+          </div>
+          <div className="space-y-1">
+            <strong className="block text-3xl text-red-400">
+              {total - correct}
+            </strong>
+            <p className="flex items-center gap-1.5 text-sm text-txt-secondary">
+              <X aria-hidden="true" className="size-4 text-red-400" />
+              {t("incorrect")}
+            </p>
+          </div>
+        </div>
+        <p className="w-full text-sm leading-6 text-txt-tertiary">
+          {t("confidentErrors")}:{" "}
+          <strong className="text-red-400">
+            {
+              result.answers.filter(
+                (answer) => !answer.correct && answer.confidence === "sure",
+              ).length
+            }
+          </strong>{" "}
+          {copy("outOf", { count: total })}
+        </p>
+      </div>
+      <h3 className="mb-3 mt-6 font-medium">{t("details")}</h3>
+      <div className="space-y-3">
+        {groups.map((group) => {
+          const percent = evaluationScore(group.answers);
+          const groupTone = scoreTone(percent);
+          return (
+            <article
+              key={group.id}
+              className="rounded-xl border border-ink-800 border-l-[5px] p-4"
+              style={{ borderLeftColor: groupTone.color }}
+            >
+              <div className="flex flex-wrap items-start justify-between gap-3 text-sm font-medium">
+                <h4 className="min-w-0 flex-1">
+                  {group.id} ·{" "}
+                  {progression.find((lesson) => lesson.id === group.id)?.title[
+                    locale
+                  ] ?? copy("unknownTopic")}
+                </h4>
+                <span className={`shrink-0 ${groupTone.text}`}>
+                  {format(percent)}% ·{" "}
+                  {group.answers.filter((answer) => answer.correct).length}/
+                  {group.answers.length}
                 </span>
               </div>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {g.answers.map((a, i) => (
-                  <span
-                    key={a.questionId}
-                    className={`inline-flex items-center gap-2 rounded-md px-3 py-2 text-xs ${a.correct ? "bg-success-container text-on-success-container" : "bg-error-container text-on-error-container"}`}
+              <ul
+                className="mt-3 flex flex-wrap gap-2"
+                aria-label={copy("questionsFor", { topic: group.id })}
+              >
+                {group.answers.map((answer, index) => (
+                  <li
+                    key={answer.questionId}
+                    className={`inline-flex items-center gap-1.5 rounded-full border border-current px-2.5 py-1 text-xs ${scoreTone(evidenceScore(answer) * 100).text}`}
                   >
-                    {a.correct ? (
-                      <Check className="size-3" aria-hidden="true" />
+                    {answer.correct ? (
+                      <Check aria-hidden="true" className="size-3.5" />
                     ) : (
-                      <X className="size-3" aria-hidden="true" />
+                      <X aria-hidden="true" className="size-3.5" />
                     )}
-                    {i + 1} · {t(a.confidence)}
-                  </span>
+                    <span className="sr-only">
+                      {copy(
+                        answer.correct ? "correctAnswer" : "incorrectAnswer",
+                      )}
+                    </span>
+                    {index + 1} · {t(answer.confidence)}
+                  </li>
                 ))}
-              </div>
-            </div>
-          ))}
+              </ul>
+            </article>
+          );
+        })}
+      </div>
+      <details className="group mt-6 text-sm leading-7 text-txt-tertiary">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-txt-primary">
+          {t("how")}
+          <ChevronDown
+            aria-hidden="true"
+            className="size-4 group-open:rotate-180"
+          />
+        </summary>
+        <div className="space-y-2 pt-2">
+          <p>{copy("formula")}</p>
+          <p>{copy("legend")}</p>
+          {result.mode === "lesson" && <p>{copy("lessonRule")}</p>}
         </div>
       </details>
-      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-outline pt-5">
-        <details className="max-w-xl">
-          <summary className="min-h-11 cursor-pointer py-3 text-sm text-on-surface-variant">
-            {t("how")}
-          </summary>
-          <p className="text-sm leading-7 text-on-surface-variant">
-            {t("rules")}
-          </p>
-        </details>
-        <Link className={buttonVariants()} href="/mapa">
-          {t("map")}
-          <ArrowUpRight className="size-4" aria-hidden="true" />
+      <footer className="mt-4 flex flex-wrap justify-end gap-3">
+        {nextHref && (
+          <Link
+            href={nextHref}
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-accent px-5 text-sm font-semibold text-ink-950 transition-colors hover:bg-gold-400"
+          >
+            {t("next")}
+            <ArrowRight aria-hidden="true" className="size-4" />
+          </Link>
+        )}
+        <Link
+          href="/mapa"
+          className={
+            nextHref
+              ? mapButton
+              : "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-accent px-5 text-sm font-semibold text-ink-950 transition-colors hover:bg-gold-400"
+          }
+        >
+          {copy(result.mode === "lesson" ? "backToMap" : "goToMap")}
+          <ArrowUpRight aria-hidden="true" className="size-4" />
         </Link>
-      </div>
+      </footer>
     </section>
   );
 }

@@ -101,9 +101,7 @@ export function LearningDiagnostic() {
                 }}
               />
             ) : (
-              result && (
-                <LearningResults result={result} baseline={data.baseline} />
-              )
+              result && <LearningResults result={result} />
             )}
           </>
         ) : (
@@ -173,8 +171,17 @@ export function LearningDiagnostic() {
                         className="flex justify-between gap-3 text-xs text-txt-tertiary"
                         aria-hidden="true"
                       >
-                        {difficulties.map((level) => (
-                          <span key={level}>{copy(level)}</span>
+                        {difficulties.map((level, index) => (
+                          <span
+                            key={level}
+                            className={
+                              index === difficulty
+                                ? `${descriptionColors[index]} font-semibold`
+                                : undefined
+                            }
+                          >
+                            {copy(level)}
+                          </span>
                         ))}
                       </div>
                     </div>
