@@ -8,6 +8,7 @@ import {
   type PythonResult,
   runPython,
 } from "@/frontend/services/python-runner";
+import { reviewCode } from "@/frontend/services/yoro";
 import { submitEvaluation } from "@/frontend/shared/stores/learning-store";
 import { usePreferences } from "@/frontend/shared/stores/preferences";
 import {
@@ -108,7 +109,7 @@ function Feedback({
         >
           {t(correct ? "correct" : "review")}
         </span>
-        {!correct && (
+        {text && (
           <span className="block text-sm leading-7 text-txt-secondary">
             {text}
           </span>
@@ -143,7 +144,7 @@ function QuestionCard({
 }) {
   const t = useTranslations("lessonQuiz");
   const learning = useTranslations("learning");
-  const { locale } = usePreferences();
+  const { locale, plainLanguage } = usePreferences();
   const id = useId();
   const codeExercise = q.kind === "C" && mode === "lesson";
   const [value, setValue] = useState(codeExercise ? (q.code ?? "") : "");
@@ -153,6 +154,8 @@ function QuestionCard({
     PythonResult & { source: string }
   >();
   const [runtimeError, setRuntimeError] = useState("");
+  const [reviewing, setReviewing] = useState(false);
+  const [aiFeedback, setAiFeedback] = useState<string>();
   const [running, setRunning] = useState(false);
   const controller = useRef<AbortController | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -172,19 +175,61 @@ function QuestionCard({
     return () => controller.current?.abort();
   }, []);
   const feedback =
-    correct === false
+    aiFeedback ??
+    (correct === false
       ? (optionFeedback[q.id]?.[value]?.[locale] ?? q.explanation[locale])
-      : "";
-  function verify() {
-    if (!hasAnswer || !confidence || running) return;
-    setCorrect(
-      codeExercise
-        ? !!execution &&
-            !execution.failed &&
-            !execution.stderr &&
-            normalize(execution.stdout) === normalize(execution.expected)
-        : normalize(value) === normalize(q.answer),
-    );
+      : "");
+  async function verify() {
+    if (!hasAnswer || !confidence || running || reviewing) return;
+    if (!codeExercise) {
+      setCorrect(normalize(value) === normalize(q.answer));
+      return;
+    }
+    const outputMatches =
+      !!execution &&
+      !execution.failed &&
+      !execution.stderr &&
+      normalize(execution.stdout) === normalize(execution.expected);
+    // AI judges intent; actual execution must still succeed. On outages use the
+    // conservative AST task check, never output equivalence alone.
+    const fallback = outputMatches && execution?.meetsTask === true;
+    const pending = new AbortController();
+    controller.current = pending;
+    setReviewing(true);
+    const timer = setTimeout(() => pending.abort(), 35000);
+    try {
+      const verdict = await reviewCode(
+        {
+          lessonId: q.lessonId,
+          questionId: q.id,
+          code: value,
+          locale,
+          plainLanguage: !!plainLanguage,
+        },
+        pending.signal,
+      );
+      if (!pending.signal.aborted) {
+        setCorrect(
+          verdict.correct === null
+            ? fallback
+            : outputMatches && verdict.correct,
+        );
+        setAiFeedback(
+          verdict.correct === null || (!outputMatches && verdict.correct)
+            ? q.explanation[locale]
+            : verdict.feedback,
+        );
+      }
+    } catch {
+      setCorrect(fallback);
+      setAiFeedback(q.explanation[locale]);
+    } finally {
+      clearTimeout(timer);
+      if (controller.current === pending) {
+        controller.current = null;
+        setReviewing(false);
+      }
+    }
   }
   async function execute() {
     const pending = new AbortController();
@@ -210,7 +255,9 @@ function QuestionCard({
               ? "executionTimeout"
               : message === "loadTimeout"
                 ? "loadTimeout"
-                : "unavailable",
+                : message === "restricted"
+                  ? "restricted"
+                  : "unavailable",
           ),
         );
       }
@@ -277,7 +324,7 @@ function QuestionCard({
               {codeExercise && (
                 <button
                   type="button"
-                  disabled={running || verified}
+                  disabled={running || reviewing || verified}
                   onClick={() => {
                     changeValue(q.code ?? "");
                     setExecution(undefined);
@@ -306,7 +353,7 @@ function QuestionCard({
                   aria-label={t("editor")}
                   spellCheck={false}
                   wrap="off"
-                  disabled={running || verified}
+                  disabled={running || reviewing || verified}
                   value={value}
                   onChange={(event) => changeValue(event.target.value)}
                   rows={Math.min(16, Math.max(4, value.split("\n").length))}
@@ -407,7 +454,9 @@ function QuestionCard({
                 ) : (
                   <button
                     type="button"
-                    disabled={verified || !value.trim() || value === q.code}
+                    disabled={
+                      reviewing || verified || !value.trim() || value === q.code
+                    }
                     onClick={execute}
                     className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm text-accent hover:bg-accent/10 disabled:opacity-40"
                   >
@@ -474,7 +523,7 @@ function QuestionCard({
             max={2}
             step={1}
             value={Math.max(0, levels.indexOf(confidence ?? "somewhat"))}
-            disabled={running || verified || !hasAnswer}
+            disabled={running || reviewing || verified || !hasAnswer}
             aria-valuetext={
               confidence ? learning(confidence) : t("chooseConfidence")
             }
@@ -528,12 +577,12 @@ function QuestionCard({
         ) : (
           <button
             type="button"
-            disabled={!hasAnswer || !confidence || running}
+            disabled={!hasAnswer || !confidence || running || reviewing}
             onClick={verify}
             className={`${action} border border-ink-700 text-txt-primary hover:border-accent/60`}
           >
             <Check aria-hidden="true" className="size-4" />
-            {t("verify")}
+            {t(reviewing ? "reviewing" : "verify")}
           </button>
         )}
         {error && (

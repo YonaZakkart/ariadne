@@ -96,6 +96,10 @@ The curated content lives in `src/content/`:
 - `curriculum.ts`: the nine demo lessons grouped into three modules.
 - `lessons.ts`: theory and quizzes for the nine lessons.
 
+## Yoro
+
+The lesson assistant uses the configured AI providers for contextual Python help and code-intent review, with curated fallback. See [the API and execution boundary](arquitectura/11-yoro-api.md) and [ADR 21](adr/21-ai-contextual-yoro.md).
+
 ## Documentation
 
 - [`AGENTS.md`](AGENTS.md): contributor and agent guide.

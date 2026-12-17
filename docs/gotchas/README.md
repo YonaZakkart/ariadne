@@ -57,3 +57,5 @@ prefix is only an inbox.
 | 999 | trap | Groq strict mode rejects schemas with optional properties | Resolved |
 | 9910 | error | The Critic only saw misconception IDs | Resolved |
 | 011 | error | Cached copy exercise allows unrelated *args label m08 | Open |
+
+- [9912 — Opaque-origin Python workers](9912-opaque-origin-python-workers.md): use a classic blob worker with a dynamic runtime import, preserving sandbox isolation.

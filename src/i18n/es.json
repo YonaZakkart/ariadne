@@ -287,10 +287,10 @@
     "openChat": "Abrir o cerrar Yoro",
     "closeChat": "Cerrar Yoro",
     "chatContext": "Estás leyendo",
+    "chatThinking": "Yoro está pensando…",
     "chatGreeting": "Puedes preguntar sobre la lección, pedir otro ejemplo o repasar un paso.",
     "chatQuestion": "Pregúntale a Yoro",
     "chatSend": "Enviar",
-    "chatNotice": "Vista de diseño: los mensajes solo se muestran aquí. Yoro todavía no responde con IA.",
     "progressSubtitle": "Tu lección actual en tu mapa de aprendizaje",
     "outcomes": "Lo que vas a lograr",
     "previewHint": "Revisión de diseño: carga un ejemplo local para explorar Progreso, lecciones y pruebas. Esta opción solo aparece en previews sin progreso previo.",
@@ -299,6 +299,8 @@
     "chatMessages": "Mensajes del chat"
   },
   "lessonQuiz": {
+    "reviewing": "Yoro está revisando…",
+    "restricted": "Por seguridad, aquí solo puedes ejecutar asignaciones, print y expresiones básicas de esta lección. No se permiten imports, archivos, red ni acceso al sistema.",
     "T": "Opción múltiple",
     "R": "Qué imprime",
     "C": "Completa el código",

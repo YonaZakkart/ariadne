@@ -287,10 +287,10 @@
     "openChat": "Open or close Yoro",
     "closeChat": "Close Yoro",
     "chatContext": "You are reading",
+    "chatThinking": "Yoro is thinking…",
     "chatGreeting": "You can ask about the lesson, request another example, or review a step.",
     "chatQuestion": "Ask Yoro",
     "chatSend": "Send",
-    "chatNotice": "Design preview: messages are only displayed here. Yoro does not respond with AI yet.",
     "progressSubtitle": "Your current lesson on your learning map",
     "outcomes": "What you will achieve",
     "previewHint": "Design review: load a local example to explore Progress, lessons, and tests. This option only appears in previews without existing progress.",
@@ -299,6 +299,8 @@
     "chatMessages": "Chat messages"
   },
   "lessonQuiz": {
+    "reviewing": "Yoro is reviewing…",
+    "restricted": "For safety, this editor runs only assignments, print and basic expressions for this lesson. Imports, files, network and system access are not allowed.",
     "T": "Multiple choice",
     "R": "What prints",
     "C": "Complete the code",

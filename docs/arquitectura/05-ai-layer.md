@@ -249,3 +249,7 @@ both provider keys invalid.
 - `content/lessons-cache.json` (version 2) holds 12 reviewed units: concepts
   1–6 in ES and EN.
 - Contract and storage: `docs/adr/18-unit-attempt-contract.md`.
+
+## Contextual Yoro (2026-12-17)
+
+The lesson assistant and code correction now have dedicated contracts over the current progression IDs. They reuse the provider chain and quotas without mapping lesson IDs onto the legacy advanced concept graph. See [Yoro API](11-yoro-api.md) and [ADR 21](../adr/21-ai-contextual-yoro.md).

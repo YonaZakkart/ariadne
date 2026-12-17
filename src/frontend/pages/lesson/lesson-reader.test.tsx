@@ -11,6 +11,13 @@ import es from "@/i18n/es.json";
 import { progression } from "@/shared/content/progression";
 import { LessonReader } from "./lesson-reader";
 
+vi.mock("@/frontend/services/yoro", () => ({
+  askYoro: vi.fn().mockResolvedValue({
+    reply: "Una variable guarda un valor.",
+    status: "answered",
+    source: "groq",
+  }),
+}));
 const navigate = vi.hoisted(() => vi.fn());
 const preferences = vi.hoisted(() => ({
   locale: "es" as "es" | "en",
@@ -105,7 +112,7 @@ it("renders the lesson sequence in English", () => {
   expect(screen.getByLabelText("Example output")).toHaveTextContent("5");
 });
 
-it("opens a contextual chat preview and restores focus when closing it", () => {
+it("opens the contextual chat and restores focus when closing it", () => {
   reader();
   expect(
     screen.queryByRole("region", { name: "Chat con Yoro" }),
@@ -139,7 +146,7 @@ it("opens a contextual chat preview and restores focus when closing it", () => {
   expect(toggle).toHaveFocus();
 });
 
-it("fills the contextual suggestion without sending and hides it while typing", () => {
+it("fills the contextual suggestion without sending and hides it while typing", async () => {
   reader();
   fireEvent.click(screen.getByRole("button", { name: "Abrir o cerrar Yoro" }));
   const suggestion = "¿Qué diferencia hay entre el nombre y el valor?";
@@ -165,6 +172,7 @@ it("fills the contextual suggestion without sending and hides it while typing", 
   ).not.toBeInTheDocument();
   expect(input).toHaveValue("");
   expect(screen.getByRole("button", { name: "Enviar" })).toBeDisabled();
+  await screen.findByText("Una variable guarda un valor.");
   fireEvent.click(screen.getByRole("button", { name: "Siguiente" }));
   expect(
     screen.getByRole("button", { name: "¿Por qué print(puntos) muestra 5?" }),

@@ -185,6 +185,10 @@ export async function generateStructured<T>(
       abortSignal: AbortSignal.timeout(options.timeoutMs ?? 20_000),
     });
 
+    // A syntactically valid JSON string can still contain a cut-off answer.
+    if (result.finishReason === "length") {
+      throw new Error("Structured response exceeded its output budget");
+    }
     return result.object;
   }, Boolean(options.groqApiKey));
 }
