@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
+import { BackLink } from "@/frontend/components/ui/back-link";
 import { RichText } from "@/frontend/components/ui/rich-text";
 import { SiteFooter, SiteHeader } from "@/frontend/layout/site-chrome";
 import { normalizeLocale } from "@/frontend/shared/lib/locale";
@@ -32,7 +33,13 @@ export function LegalDocument({ slug }: { slug: LegalSlug }) {
         className="mx-auto w-full max-w-6xl px-page-x pt-8 sm:px-8 lg:px-10 lg:pb-20 lg:pt-14"
       >
         <div className="grid gap-10 lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-16">
-          <nav aria-label={t("navigation")} className="lg:pt-2">
+          <nav
+            aria-label={t("navigation")}
+            className="flex flex-col gap-4 lg:pt-2"
+          >
+            <div>
+              <BackLink href="/" label={locale === "en" ? "Back" : "Volver"} />
+            </div>
             <ul className="-mx-1 flex flex-wrap gap-x-4 gap-y-1 lg:flex-col lg:gap-1">
               {LEGAL_ORDER.map((item) => {
                 const active = item === slug;
@@ -42,10 +49,10 @@ export function LegalDocument({ slug }: { slug: LegalSlug }) {
                       href={legalPages[item].href}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "inline-flex min-h-11 items-center rounded-md px-1 font-label text-label-lg transition-colors lg:px-3",
+                        "flex min-h-10 items-center rounded-md px-3 font-label text-label-lg transition-colors",
                         active
-                          ? "text-primary lg:bg-primary-container lg:text-on-primary-container"
-                          : "text-on-surface-variant hover:text-on-surface",
+                          ? "bg-ink-800 text-txt-primary"
+                          : "text-txt-secondary hover:bg-ink-800 hover:text-txt-primary",
                       )}
                     >
                       {t(item)}
@@ -57,8 +64,8 @@ export function LegalDocument({ slug }: { slug: LegalSlug }) {
           </nav>
 
           <article className="flex max-w-[68ch] flex-col gap-8">
-            <header className="flex flex-col gap-3 border-b border-outline pb-6">
-              <h1 className="text-balance font-display text-display-md-mobile text-on-surface sm:text-display-md">
+            <header className="flex flex-col gap-3 border-b border-ink-800 pb-6">
+              <h1 className="text-balance font-display text-4xl font-semibold leading-[1.08] tracking-tight text-on-surface sm:text-6xl">
                 {page.title[locale]}
               </h1>
               <p className="font-mono text-mono-sm text-on-surface-muted">
@@ -71,7 +78,7 @@ export function LegalDocument({ slug }: { slug: LegalSlug }) {
 
             {page.sections.map((section) => (
               <section key={section.heading.en} className="flex flex-col gap-3">
-                <h2 className="font-headline text-headline-md text-on-surface">
+                <h2 className="font-headline text-xl font-bold tracking-tight text-on-surface sm:text-2xl">
                   {section.heading[locale]}
                 </h2>
                 {section.paragraphs?.map((paragraph) => (
@@ -83,7 +90,7 @@ export function LegalDocument({ slug }: { slug: LegalSlug }) {
                   </p>
                 ))}
                 {section.items ? (
-                  <ul className="flex flex-col gap-2 border-l border-outline pl-5">
+                  <ul className="flex flex-col gap-2 border-l border-ink-800 pl-5">
                     {section.items.map((item) => (
                       <li
                         key={item.en}
@@ -97,7 +104,7 @@ export function LegalDocument({ slug }: { slug: LegalSlug }) {
               </section>
             ))}
 
-            <p className="border-t border-outline pt-6 font-body text-body-md">
+            <p className="border-t border-ink-800 pt-6 font-body text-body-md">
               <a
                 href={LEGAL_CONTACT_URL}
                 target="_blank"

@@ -48,7 +48,7 @@ export function Sidebar({ children }: { children: ReactNode }) {
     <div className="flex min-h-dvh flex-row bg-ink-950">
       <aside className="sticky top-0 flex h-dvh w-64 shrink-0 flex-col justify-between border-r border-ink-800 bg-ink-900 p-5">
         <div className="flex flex-col gap-8">
-          <Brand />
+          <Brand href="/home" />
           <nav
             aria-label={t("primaryNavigation")}
             className="flex flex-col gap-1"

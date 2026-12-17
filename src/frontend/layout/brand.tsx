@@ -21,18 +21,24 @@ export function BrandLockup({ className }: { className?: string }) {
   return (
     <span className={cn("flex items-center gap-3", className)}>
       <AriadneMark />
-      <span className="truncate font-display text-[22px] font-semibold leading-tight tracking-tight text-on-surface">
+      <span className="truncate font-display text-[22px] font-semibold leading-tight tracking-tight text-txt-primary">
         Ariadne
       </span>
     </span>
   );
 }
 
-export function Brand({ className }: { className?: string }) {
+export function Brand({
+  href = "/home",
+  className,
+}: {
+  href?: string;
+  className?: string;
+}) {
   const t = useTranslations("ui.nav");
   return (
     <Link
-      href="/home"
+      href={href}
       aria-label={t("homeLink")}
       className={cn("inline-flex min-h-11 items-center rounded-sm", className)}
     >
