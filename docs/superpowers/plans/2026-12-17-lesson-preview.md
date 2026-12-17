@@ -2,7 +2,8 @@
 
 **Base:** `chore/design-rework` at `98f98aa`.
 **Branch:** `hito-4/leccion-preview`.
-**Delivery:** Push for a Vercel preview only. Do not open a pull request yet.
+**Delivery:** Initially a Vercel-only preview; the user approved opening and
+merging the pull request after reviewing the lesson design.
 
 ## Design contract
 
@@ -54,3 +55,12 @@ is available in this environment.
 Independent review found no blocking issue. Its route/reset/repeat coverage gaps
 were covered with integration tests. Mobile settings remain available even
 though the lesson hides the desktop sidebar at small widths.
+
+## Integration approval
+
+The approved lesson branch integrates main at `c3cb14f` (PR #42) without
+conflicts. All eight files changed by the teammate since the original base
+remain byte-identical to that main revision, including Home, Sidebar and
+Settings. Existing lesson-only styles remain scoped to the lesson shell.
+The assistant remains a visual preview; AI integration and remaining design
+decisions are separate follow-up work.
