@@ -39,3 +39,8 @@
   color: var(--color-txt-primary);
   border-color: var(--color-ink-800);
 }
+
+/* Keep this preview aligned with the three-item navigation in the references. */
+.shell nav a[href="/progreso"] {
+  display: none;
+}
