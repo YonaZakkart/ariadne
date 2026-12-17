@@ -21,7 +21,7 @@ export function BrandLockup({ className }: { className?: string }) {
   return (
     <span className={cn("flex items-center gap-3", className)}>
       <AriadneMark />
-      <span className="truncate font-display text-[22px] font-semibold leading-tight tracking-tight text-on-surface">
+      <span className="truncate font-display text-[22px] font-semibold leading-tight tracking-tight text-txt-primary">
         Ariadne
       </span>
     </span>

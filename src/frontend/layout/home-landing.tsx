@@ -1,33 +1,48 @@
 "use client";
 
+import { BookOpen, Compass, Sparkles } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { FormEvent } from "react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { buttonVariants } from "@/frontend/components/ui/button";
 import { SiteFooter, SiteHeader } from "@/frontend/layout/site-chrome";
-import { ThreadMotif } from "@/frontend/layout/thread-motif";
 import { createSession, setGoal } from "@/frontend/services/api/client";
 import type { Locale } from "@/frontend/shared/lib/locale";
 import { getUiCopy } from "@/frontend/shared/lib/ui-copy";
 import { cn } from "@/frontend/shared/lib/utils";
 import { usePreferences } from "@/frontend/shared/stores/preferences";
+import { progression, unitTitles } from "@/shared/content/progression";
+
+const stepIcons = [Compass, BookOpen, Sparkles];
 
 export function HomeLanding({ initialLocale }: { initialLocale: Locale }) {
   const router = useRouter();
   const preferences = usePreferences();
+  const goalRef = useRef<HTMLTextAreaElement>(null);
   const [hydrated, setHydrated] = useState(false);
   const [goalText, setGoalText] = useState("");
+  const [showGoal, setShowGoal] = useState(false);
   const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
 
   useEffect(() => {
     setHydrated(true);
   }, []);
 
-  const copy = getUiCopy(
-    hydrated ? preferences.locale : initialLocale,
-    preferences.plainLanguage,
-  );
+  useEffect(() => {
+    if (!showGoal) return;
+    goalRef.current?.focus();
+    goalRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [showGoal]);
+
+  const locale = hydrated ? preferences.locale : initialLocale;
+  const copy = getUiCopy(locale, preferences.plainLanguage);
+  const home = copy.home;
+
+  function openGoal() {
+    setShowGoal(true);
+  }
 
   async function startDiagnostic(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -36,10 +51,7 @@ export function HomeLanding({ initialLocale }: { initialLocale: Locale }) {
     setStatus("loading");
     try {
       await createSession();
-      await setGoal(
-        goalText.trim(),
-        hydrated ? preferences.locale : initialLocale,
-      );
+      await setGoal(goalText.trim(), locale);
       router.push("/diagnostico");
     } catch {
       setStatus("error");
@@ -47,36 +59,68 @@ export function HomeLanding({ initialLocale }: { initialLocale: Locale }) {
   }
 
   return (
-    <div className="min-h-dvh bg-surface">
-      <SiteHeader />
+    <div className="min-h-dvh bg-bg">
+      <SiteHeader landing />
 
       <main
         id="main"
-        className="mx-auto w-full max-w-6xl px-page-x pt-10 sm:px-8 lg:px-10 lg:pb-24 lg:pt-20"
+        className="mx-auto w-full max-w-6xl px-page-x sm:px-8 lg:px-10"
       >
-        <section className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
+        <section className="grid items-center gap-10 border-b border-bg-secondary py-14 sm:py-16 lg:min-h-[500px] lg:grid-cols-[1.2fr_0.8fr] lg:gap-12 lg:py-20">
           <div className="flex flex-col items-start">
-            <p className="font-mono text-mono-sm uppercase tracking-[0.18em] text-primary">
-              {copy.home.eyebrow}
+            <p className="font-mono text-mono-sm font-semibold uppercase tracking-[0.16em] text-accent">
+              {home.eyebrow}
             </p>
-            <h1 className="mt-5 text-balance font-display text-[clamp(2.75rem,8vw,5.5rem)] font-semibold leading-[0.95] tracking-tight text-on-surface">
-              {copy.home.titleLead}{" "}
-              <span className="text-primary">{copy.home.titleThread}</span>
+            <h1 className="mt-6 max-w-3xl text-balance font-display text-[clamp(3rem,7vw,5.25rem)] font-semibold leading-[0.98] tracking-tight text-txt-primary">
+              {home.titleLead}{" "}
+              <span className="text-accent">{home.titleThread}</span>
             </h1>
-            <p className="mt-6 max-w-xl text-pretty text-[18px] leading-8 text-on-surface-variant">
-              {copy.home.lede}
+            <p className="mt-6 max-w-2xl text-pretty text-[17px] leading-7 text-txt-secondary sm:text-lg sm:leading-8">
+              {home.lede}
             </p>
+            <button
+              type="button"
+              onClick={openGoal}
+              className={cn(
+                buttonVariants({ size: "lg" }),
+                "mt-7 bg-accent text-bg hover:bg-gold-400",
+              )}
+            >
+              {home.primaryCta}
+              <span aria-hidden="true" className="ml-2 text-lg">
+                →
+              </span>
+            </button>
+            <p className="mt-3 font-body text-body-sm text-txt-tertiary">
+              {home.hint}
+            </p>
+          </div>
+
+          <div className="hidden lg:flex lg:justify-end">
+            <Image
+              src="/brand/logo.svg"
+              alt=""
+              width={320}
+              height={320}
+              priority
+              className="h-auto w-52 sm:w-64 lg:w-full lg:max-w-[320px]"
+              aria-hidden="true"
+            />
+          </div>
+
+          {showGoal ? (
             <form
               onSubmit={startDiagnostic}
-              className="mt-8 flex w-full max-w-xl flex-col gap-3"
+              className="scroll-mt-8 rounded-xl border border-bg-secondary bg-bg-secondary p-5 sm:p-6 lg:col-span-2"
             >
               <label
                 htmlFor="goal"
-                className="font-label text-label-lg text-on-surface"
+                className="font-label text-label-lg font-semibold text-txt-primary"
               >
                 {copy.flow.goalLabel}
               </label>
               <textarea
+                ref={goalRef}
                 id="goal"
                 value={goalText}
                 onChange={(event) => setGoalText(event.target.value)}
@@ -84,78 +128,141 @@ export function HomeLanding({ initialLocale }: { initialLocale: Locale }) {
                 maxLength={500}
                 rows={3}
                 disabled={status === "loading"}
-                className="resize-y rounded-md border border-outline bg-surface-card px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/40"
+                className="mt-3 w-full resize-y rounded-md border border-bg-secondary bg-bg px-4 py-3 font-body text-body-md text-txt-primary placeholder:text-txt-tertiary focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
               />
-              <p className="font-body text-body-sm text-on-surface-muted">
+              <p className="mt-2 font-body text-body-sm text-txt-tertiary">
                 {copy.flow.goalHint}
               </p>
-              <div className="flex w-full flex-col gap-3 sm:flex-row">
+              <div className="mt-4 flex flex-col gap-3 sm:flex-row">
                 <button
                   type="submit"
                   disabled={!goalText.trim() || status === "loading"}
-                  className={buttonVariants({ size: "lg" })}
+                  className={cn(
+                    buttonVariants({ size: "lg" }),
+                    "bg-accent text-bg hover:bg-gold-400",
+                  )}
                 >
                   {status === "loading"
                     ? copy.flow.goalLoading
-                    : copy.home.primaryCta}
+                    : copy.flow.goalSubmit}
+                  <span aria-hidden="true" className="ml-2 text-lg">
+                    →
+                  </span>
                 </button>
                 <Link
                   href="/mapa"
-                  className={buttonVariants({
-                    variant: "secondary",
-                    size: "lg",
-                  })}
+                  className={cn(
+                    buttonVariants({ variant: "secondary", size: "lg" }),
+                    "border-txt-tertiary/30 bg-bg-secondary text-txt-primary hover:bg-bg",
+                  )}
                 >
-                  {copy.home.secondaryCta}
+                  {home.secondaryCta}
                 </Link>
               </div>
               {status === "error" ? (
-                <p role="alert" className="font-body text-body-sm text-error">
+                <p
+                  role="alert"
+                  className="mt-3 font-body text-body-sm text-red-400"
+                >
                   {copy.flow.goalError} {copy.flow.retry}
                 </p>
               ) : null}
             </form>
-            <p className="mt-4 font-mono text-mono-sm text-on-surface-muted">
-              {copy.home.hint}
-            </p>
-          </div>
-
-          <figure className="flex flex-col items-center gap-4">
-            <ThreadMotif className="w-full max-w-[240px] sm:max-w-[360px] lg:max-w-[420px]" />
-            <figcaption className="max-w-sm text-balance text-center font-body text-body-sm text-on-surface-muted">
-              {copy.home.motifCaption}
-            </figcaption>
-          </figure>
+          ) : null}
         </section>
 
-        <section className="mt-16 border-t border-outline pt-10 lg:mt-24">
-          <h2 className="font-headline text-headline-md text-on-surface">
-            {copy.home.stepsTitle}
+        <section className="border-b border-bg-secondary py-12 sm:py-14 lg:py-16">
+          <h2 className="font-headline text-headline-md text-txt-primary sm:text-2xl">
+            {home.stepsTitle}
           </h2>
-          <ol className="mt-8 grid sm:grid-cols-3">
-            {copy.home.steps.map((step, index) => (
-              <li
-                key={step.title}
-                className="relative flex flex-col gap-2 border-l border-primary/40 pb-8 pl-6 last:pb-0 sm:border-l-0 sm:border-t sm:pb-0 sm:pl-0 sm:pr-8 sm:pt-6"
-              >
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    "absolute -left-[5px] top-1 size-2.5 rounded-full sm:-top-[5px] sm:left-0",
-                    index === copy.home.steps.length - 1
-                      ? "bg-primary"
-                      : "border border-primary bg-surface",
-                  )}
-                />
-                <h3 className="font-title text-title-md text-on-surface">
-                  {step.title}
-                </h3>
-                <p className="text-pretty font-body text-body-sm text-on-surface-variant">
-                  {step.text}
-                </p>
-              </li>
-            ))}
+          <ol className="mt-6 grid gap-4 sm:grid-cols-3">
+            {home.steps.map((step, index) => {
+              const Icon = stepIcons[index] ?? Sparkles;
+              return (
+                <li
+                  key={step.title}
+                  className="rounded-lg bg-bg-secondary p-5 sm:p-6"
+                >
+                  <div className="flex items-center justify-between text-accent">
+                    <Icon className="size-5" aria-hidden="true" />
+                    <span className="font-mono text-label-lg font-semibold">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <h3 className="mt-5 font-title text-title-md font-semibold text-txt-primary">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2 text-pretty font-body text-body-sm leading-6 text-txt-secondary">
+                    {step.text}
+                  </p>
+                </li>
+              );
+            })}
           </ol>
+        </section>
+
+        <section className="border-b border-bg-secondary py-12 sm:py-14 lg:py-16">
+          <p className="font-mono text-mono-sm font-semibold uppercase tracking-[0.16em] text-accent">
+            {home.progressEyebrow}
+          </p>
+          <h2 className="mt-4 max-w-xl text-balance font-display text-3xl font-semibold leading-tight text-txt-primary sm:text-4xl">
+            {home.progressTitle}
+          </h2>
+          <p className="mt-4 max-w-lg text-pretty font-body text-body-md leading-7 text-txt-secondary">
+            {home.progressDescription}
+          </p>
+          <div className="mt-7 grid gap-4 sm:grid-cols-2">
+            {unitTitles[locale].map((title, index) => {
+              const lessons = progression.filter(
+                (lesson) => lesson.unit === index + 1,
+              );
+              return (
+                <article
+                  key={title}
+                  className="rounded-xl bg-bg-secondary p-5 sm:p-6"
+                >
+                  <p className="font-mono text-mono-sm font-semibold text-accent">
+                    {lessons.length} {home.lessonCount}
+                  </p>
+                  <h3 className="mt-2 font-display text-2xl font-semibold text-txt-primary">
+                    {title}
+                  </h3>
+                  <ul className="mt-4 space-y-1 border-t border-bg-secondary pt-4 font-body text-body-sm leading-6 text-txt-secondary">
+                    {lessons.slice(0, 3).map((lesson) => (
+                      <li key={lesson.id}>
+                        {lesson.id} {lesson.title[locale]}
+                      </li>
+                    ))}
+                    {lessons.length > 3 ? (
+                      <li aria-label={home.lessonCount}>…</li>
+                    ) : null}
+                  </ul>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+
+        <section className="my-8 rounded-xl bg-green-950 px-5 py-10 text-center text-green-50 sm:my-10 sm:px-8 sm:py-12">
+          <h2 className="text-balance font-display text-3xl font-semibold text-txt-primary sm:text-4xl">
+            {home.nextTitle}
+          </h2>
+          <p className="mt-3 font-body text-body-md text-txt-secondary">
+            {home.nextDescription}
+          </p>
+          <button
+            type="button"
+            onClick={openGoal}
+            className={cn(
+              buttonVariants({ size: "lg" }),
+              "mt-6 bg-accent text-bg hover:bg-gold-400",
+            )}
+          >
+            {home.primaryCta}
+            <span aria-hidden="true" className="ml-2 text-lg">
+              →
+            </span>
+          </button>
         </section>
       </main>
 

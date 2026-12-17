@@ -13,7 +13,12 @@ export interface HomeCopy {
   hint: string;
   stepsTitle: string;
   steps: { title: string; text: string }[];
-  motifCaption: string;
+  progressEyebrow: string;
+  progressTitle: string;
+  progressDescription: string;
+  lessonCount: string;
+  nextTitle: string;
+  nextDescription: string;
 }
 
 export interface UiCopy {
@@ -255,29 +260,36 @@ const ES: UiCopy = {
     storageNote: "Las preferencias se guardan en este navegador.",
   },
   home: {
-    eyebrow: "Python · diagnóstico adaptativo · sin registro",
-    titleLead: "Sigue el hilo hasta",
-    titleThread: "el concepto que no dominas",
-    lede: "Ariadne no te pregunta qué sabes: te lo demuestra con ejercicios reales. Cuando fallas, rastrea el error hasta el prerrequisito que falta y lo dibuja en el mapa.",
-    primaryCta: "Empezar diagnóstico",
+    eyebrow: "Aprende con evidencia",
+    titleLead: "Aprender Python,",
+    titleThread: "sin perder el hilo.",
+    lede: "Descubre qué sabes, entiende qué te falta y avanza con una ruta hecha para ti. Desde tu primera variable hasta Python avanzado.",
+    primaryCta: "Empezar a aprender",
     secondaryCta: "Ver el mapa",
-    hint: "10 ítems · unos 8 minutos · sin datos personales",
+    hint: "Sin registro · Tu progreso se guarda en este navegador",
     stepsTitle: "Cómo funciona",
     steps: [
       {
-        title: "Diagnóstico por evidencia",
-        text: "Diez ejercicios con código real y tu nivel de confianza. Nada de autoevaluación: código que se ejecuta o se predice.",
+        title: "Encuentra tu punto de partida",
+        text: "Empieza desde cero o descubre tu nivel con un diagnóstico.",
       },
       {
-        title: "Ruta sobre el grafo",
-        text: "Nueve lecciones con prerrequisitos. Se abren en orden, y el diagnóstico adelanta las que debes repasar.",
+        title: "Entiende, practica, conecta",
+        text: "Teoría clara y ejemplos para construir una base sólida.",
       },
       {
-        title: "El hilo del error",
-        text: "Un fallo se etiqueta con un malentendido y el mapa traza la línea hasta el concepto que lo causa.",
+        title: "Avanza con confianza",
+        text: "Tus respuestas marcan el camino. Cada error es una pista.",
       },
     ],
-    motifCaption: "El hilo de Ariadne: sale del laberinto, no lo rodea.",
+    progressEyebrow: "Mapa de progresión",
+    progressTitle: "Un camino claro. Un mundo por aprender.",
+    progressDescription:
+      "De los fundamentos a las herramientas avanzadas, cada unidad conecta con la anterior.",
+    lessonCount: "Lecciones",
+    nextTitle: "Tu próximo descubrimiento empieza aquí",
+    nextDescription:
+      "Elige cómo empezar. Ariadne te ayudará a encontrar el camino.",
   },
   lesson: {
     part1: "Parte 1: Teoría",
@@ -501,27 +513,26 @@ const ES_PLAIN: UiCopy = {
   },
   home: {
     ...ES.home,
-    eyebrow: "Aprende Python paso a paso",
-    titleLead: "Encuentra lo que",
-    titleThread: "todavía no entiendes",
-    lede: "Ariadne te hace preguntas cortas. Si fallas, te muestra qué tema necesitas repasar. Después te lleva a una lección corta.",
-    hint: "10 preguntas · 8 minutos · sin registro",
-    stepsTitle: "Cómo te ayuda",
+    eyebrow: "Aprende con ejemplos",
+    titleLead: "Aprende Python,",
+    titleThread: "sin perder el hilo.",
+    lede: "Descubre qué sabes y qué te falta. Avanza por una ruta hecha para ti, desde tu primera variable hasta los temas avanzados.",
+    hint: "Sin registro · Tu progreso se guarda en este navegador",
+    stepsTitle: "Cómo funciona",
     steps: [
       {
-        title: "Primero te conoce",
-        text: "Resuelves 10 ejercicios cortos. Así sabemos qué sabes y qué te falta.",
+        title: "Encuentra tu punto de partida",
+        text: "Empieza desde cero o descubre tu nivel con un diagnóstico.",
       },
       {
-        title: "Te ordena el camino",
-        text: "Las lecciones van de lo fácil a lo difícil. Nunca empiezas por algo que necesita otra base.",
+        title: "Entiende, practica, conecta",
+        text: "Teoría clara y ejemplos para construir una base sólida.",
       },
       {
-        title: "Te muestra el error",
-        text: "Si fallas, el mapa te enseña qué tema anterior tienes que repasar.",
+        title: "Avanza con confianza",
+        text: "Tus respuestas marcan el camino. Cada error es una pista.",
       },
     ],
-    motifCaption: "El hilo te saca del laberinto.",
   },
 };
 
@@ -568,30 +579,36 @@ const EN: UiCopy = {
     storageNote: "Preferences stay in this browser.",
   },
   home: {
-    eyebrow: "Python · adaptive diagnostic · no sign-up",
-    titleLead: "Follow the thread to",
-    titleThread: "the concept you're missing",
-    lede: "Ariadne doesn't ask what you know: it proves it with real exercises. When you fail, it traces the error back to the missing prerequisite and draws it on the map.",
-    primaryCta: "Start diagnostic",
+    eyebrow: "Learn with evidence",
+    titleLead: "Learn Python,",
+    titleThread: "without losing the thread.",
+    lede: "Discover what you know, understand what you are missing, and follow a path made for you. From your first variable to advanced Python.",
+    primaryCta: "Start learning",
     secondaryCta: "View the map",
-    hint: "10 items · about 8 minutes · no personal data",
+    hint: "No sign-up · Your progress stays in this browser",
     stepsTitle: "How it works",
     steps: [
       {
-        title: "Evidence-based diagnostic",
-        text: "Ten exercises with real code and your confidence level. No self-assessment: code you run or predict.",
+        title: "Find your starting point",
+        text: "Start from scratch or discover your level with a diagnostic.",
       },
       {
-        title: "Path over the graph",
-        text: "Nine lessons with prerequisites. They open in order, and the diagnostic brings forward the ones to review.",
+        title: "Understand, practice, connect",
+        text: "Clear theory and examples to build a strong foundation.",
       },
       {
-        title: "The thread of the error",
-        text: "A mistake is tagged with a misconception, and the map traces the line back to the concept that causes it.",
+        title: "Move forward with confidence",
+        text: "Your answers shape the path. Every mistake is a clue.",
       },
     ],
-    motifCaption:
-      "Ariadne's thread: it leaves the maze instead of walking around it.",
+    progressEyebrow: "Learning path",
+    progressTitle: "A clear path. A world to learn.",
+    progressDescription:
+      "From fundamentals to advanced tools, each unit builds on the last.",
+    lessonCount: "Lessons",
+    nextTitle: "Your next discovery starts here",
+    nextDescription:
+      "Choose how to begin. Ariadne will help you find your way.",
   },
   lesson: {
     part1: "Part 1: Theory",
@@ -814,27 +831,26 @@ const EN_PLAIN: UiCopy = {
   },
   home: {
     ...EN.home,
-    eyebrow: "Learn Python step by step",
-    titleLead: "Find what",
-    titleThread: "you don't understand yet",
-    lede: "Ariadne asks you short questions. If you fail, it shows which topic to review. Then it takes you to a short lesson.",
-    hint: "10 questions · 8 minutes · no sign-up",
-    stepsTitle: "How it helps",
+    eyebrow: "Learn with examples",
+    titleLead: "Learn Python,",
+    titleThread: "without losing the thread.",
+    lede: "Discover what you know and what is missing. Follow a path made for you, from your first variable to advanced topics.",
+    hint: "No sign-up · Your progress stays in this browser",
+    stepsTitle: "How it works",
     steps: [
       {
-        title: "First it gets to know you",
-        text: "You solve 10 short exercises. That shows what you know and what is missing.",
+        title: "Find your starting point",
+        text: "Start from scratch or discover your level with a diagnostic.",
       },
       {
-        title: "It orders the path",
-        text: "Lessons go from easy to hard. You never start with something that needs another base.",
+        title: "Understand, practice, connect",
+        text: "Clear theory and examples to build a strong foundation.",
       },
       {
-        title: "It shows the error",
-        text: "If you fail, the map shows which earlier topic to review.",
+        title: "Move forward with confidence",
+        text: "Your answers shape the path. Every mistake is a clue.",
       },
     ],
-    motifCaption: "The thread leads you out of the maze.",
   },
 };
 

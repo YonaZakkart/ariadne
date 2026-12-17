@@ -25,9 +25,9 @@ describe("ui copy", () => {
   });
 
   it("returns a plain-language variant", () => {
-    expect(getUiCopy("es", false).home.titleLead).toBe("Sigue el hilo hasta");
-    expect(getUiCopy("es", true).home.titleLead).toBe("Encuentra lo que");
-    expect(getUiCopy("en", true).home.titleLead).toBe("Find what");
+    expect(getUiCopy("es", false).home.titleLead).toBe("Aprender Python,");
+    expect(getUiCopy("es", true).home.titleLead).toBe("Aprende Python,");
+    expect(getUiCopy("en", true).home.titleLead).toBe("Learn Python,");
   });
 
   it("keeps the same structure across locales", () => {
