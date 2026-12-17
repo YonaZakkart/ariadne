@@ -84,9 +84,9 @@ for an unfamiliar operation instead of requiring object introspection, implicit
 - Question IDs, lesson links, formats, counts, confidence scoring and pass rules
   are retained; stored history is not recalculated when question wording changes.
 - Units 2–4 and the separate approved Critic evaluation baseline are unchanged.
-- No frontend component edits. The existing lesson theory still contains early
-  object-model detail and should be simplified by the frontend/content workstream
-  to match this gentler assessment entry point.
+- The subsequent T17 frontend follow-up simplifies the existing lesson 1.1/1.2
+  prose and examples to match the gentler assessment entry point, retaining the
+  page structure, controls and styles.
 
 Verification includes curriculum/sampling/mix tests, a regression guard against
 advanced constructs in the initial assessments, and a Python check of all 20

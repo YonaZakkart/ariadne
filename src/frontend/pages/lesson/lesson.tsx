@@ -21,12 +21,12 @@ import { LearningQuiz } from "./quiz";
 
 const theory = {
   es: [
-    'Una variable es un nombre que apunta a un objeto. En x = 3, x referencia un entero. Reasignar x = "hola" hace que el nombre apunte a un string; el entero no se transforma. Los tipos básicos incluyen int, float, str, bool y NoneType. type(x) consulta el tipo y id(x) identifica el objeto durante su vida. Dos objetos con el mismo valor no necesitan ser el mismo objeto: == compara valores; is compara identidad. Usa nombres descriptivos. Python distingue mayúsculas y minúsculas. No uses un nombre antes de asignarlo.',
-    "Las expresiones combinan valores y operadores para obtener un resultado. + suma, - resta, * multiplica y ** eleva a una potencia. / hace división flotante: 7 / 2 produce 3.5. // hace división entera redondeando hacia abajo: 7 // 2 produce 3. % calcula el resto: 7 % 2 produce 1. La multiplicación y la división se resuelven antes que la suma y la resta. Los paréntesis permiten cambiar el orden. == compara y devuelve un bool; = asigna. No confundas estos dos operadores.",
+    'Un programa es una lista de instrucciones. print() muestra algo en pantalla: print("Hola") muestra Hola, sin las comillas. Los números, como 5, se escriben sin comillas. El texto, como "Hola", se escribe entre comillas.\n\nUna variable permite guardar un valor usando un nombre. En puntos = 5, el nombre puntos guarda el número 5. El símbolo = asigna el valor. Después puedes usar print(puntos) para mostrarlo.\n\nPuedes cambiar el valor: puntos = 8 hace que puntos guarde 8. Elige nombres claros y escríbelos siempre igual: puntos y Puntos son nombres distintos. Primero guarda un valor en la variable y después úsala.',
+    "Python puede hacer operaciones con números. Usa + para sumar, - para restar, * para multiplicar y / para dividir. Por ejemplo, 6 + 2 da 8, 4 - 1 da 3 y 2 * 3 da 6.\n\nprint() también puede mostrar el resultado de una operación. print(3 + 2) muestra 5. Puedes guardar ese resultado: total = 3 + 2 y después print(total).\n\nAl dividir con /, Python muestra un número con decimales: print(8 / 2) muestra 4.0, que tiene el mismo valor que 4. Por ahora practica una operación a la vez; más adelante combinarás varias.",
   ],
   en: [
-    'A variable is a name pointing to an object. In x = 3, x references an integer. Reassigning x = "hello" makes the name point to a string; the integer does not transform. Basic types include int, float, str, bool and NoneType. type(x) returns the type and id(x) identifies the object during its lifetime. Objects with equal values need not be the same object: == compares values; is compares identity. Use descriptive names. Python is case sensitive. Assign a name before using it.',
-    "Expressions combine values and operators to produce a result. + adds, - subtracts, * multiplies and ** raises to a power. / performs floating-point division: 7 / 2 produces 3.5. // performs floor division: 7 // 2 produces 3. % computes the remainder: 7 % 2 produces 1. Multiplication and division are evaluated before addition and subtraction. Parentheses change the order. == compares values and returns a bool; = assigns. Do not confuse the two operators.",
+    'A program is a list of instructions. print() displays something on the screen: print("Hola") displays Hola, without the quotes. Numbers, such as 5, are written without quotes. Text, such as "Hola", is written inside quotes.\n\nA variable lets you store a value using a name. In puntos = 5, the name puntos stores the number 5. The = symbol assigns the value. You can then use print(puntos) to display it.\n\nYou can change the value: puntos = 8 makes puntos store 8. Choose clear names and spell them consistently: puntos and Puntos are different names. Store a value in a variable before using it.',
+    "Python can do arithmetic with numbers. Use + to add, - to subtract, * to multiply and / to divide. For example, 6 + 2 equals 8, 4 - 1 equals 3 and 2 * 3 equals 6.\n\nprint() can also display the result of an operation. print(3 + 2) displays 5. You can store that result: total = 3 + 2, then print(total).\n\nWhen dividing with /, Python displays a number with a decimal point: print(8 / 2) displays 4.0, which has the same value as 4. For now, practise one operation at a time; you will combine them later.",
   ],
 };
 export function LearningLesson({
@@ -98,7 +98,11 @@ export function LearningLesson({
       ) : (
         <article className={`${panel} space-y-6`}>
           <h2 className="text-2xl">{t("theory")}</h2>
-          <p className="max-w-prose text-lg leading-8">{text}</p>
+          {text.split("\n\n").map((paragraph) => (
+            <p key={paragraph} className="max-w-prose text-lg leading-8">
+              {paragraph}
+            </p>
+          ))}
           {voice && (
             <Button
               onClick={() => {
@@ -115,8 +119,8 @@ export function LearningLesson({
             filename="example.py"
             source={
               id === "1.1"
-                ? "x = 3\nprint(type(x)) # <class 'int'>\nx = \"hola\"\nprint(type(x)) # <class 'str'>"
-                : "print(2 + 3 * 4) # 14\nprint((2 + 3) * 4) # 20\nprint(7 / 2) # 3.5\nprint(7 // 2) # 3\nprint(7 % 2) # 1"
+                ? 'puntos = 5\nprint(puntos) # 5\npuntos = 8\nprint(puntos) # 8\nprint("Hola") # Hola'
+                : "print(6 + 2) # 8\nprint(4 - 1) # 3\nprint(2 * 3) # 6\nprint(8 / 2) # 4.0"
             }
           />
           <Button
