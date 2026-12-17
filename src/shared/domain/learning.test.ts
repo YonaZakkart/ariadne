@@ -65,7 +65,7 @@ describe("lesson progression", () => {
     ).toBe(baseline);
     expect(finishEvaluation(data, baseline).completed).toEqual([]);
   });
-  it("requires reading after failing unseen and prevents repeating passed tests", () => {
+  it("requires reading after failing unseen and allows repeating passed tests", () => {
     const lesson = lessons[0] as Lesson;
     const data = {
       ...EMPTY_LEARNING,
@@ -81,6 +81,31 @@ describe("lesson progression", () => {
         viewed: ["1.1"],
         completed: ["1.1"],
       }),
-    ).toBe(false);
+    ).toBe(true);
   });
+});
+
+it("keeps later lessons locked while allowing a diagnosed earlier lesson to be reviewed", () => {
+  const first = lessons[0];
+  const later = lessons[1];
+  if (!first || !later) throw new Error("Expected curriculum");
+  expect(
+    canTakeLesson(later, lessons, { ...EMPTY_LEARNING, started: true }),
+  ).toBe(false);
+  const data = {
+    ...EMPTY_LEARNING,
+    started: true,
+    baseline: {
+      ...baseline,
+      answers: [
+        {
+          questionId: "q1",
+          lessonId: "1.1",
+          correct: true,
+          confidence: "sure" as const,
+        },
+      ],
+    },
+  };
+  expect(canTakeLesson(first, lessons, data)).toBe(true);
 });

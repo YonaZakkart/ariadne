@@ -262,5 +262,29 @@
     "resetError": "Local data was cleared, but server deletion could not be confirmed or queued. Retry when connected.",
     "limitSession": "You reached this session's limit. You can keep going with saved content.",
     "limitDaily": "The tutor reached its daily limit. Saved content is still available."
+  },
+  "lessonReader": {
+    "steps": "Lesson steps",
+    "definition": "Definition",
+    "example": "Example",
+    "walkthrough": "Step by step",
+    "stepCount": "Step {current} of {total}",
+    "previous": "Back",
+    "next": "Next",
+    "takeTest": "Take the test",
+    "output": "Output",
+    "exampleOutput": "Example output",
+    "explanation": "Example walkthrough",
+    "yourGoal": "Your goal",
+    "atYourPace": "At your own pace",
+    "atYourPaceHint": "You can revisit earlier steps before taking the test.",
+    "backToMap": "Back to map",
+    "lessonNumber": "Lesson {number}",
+    "comingSoon": "Content in preparation",
+    "lockedTitle": "One step at a time",
+    "testHeading": "Put it into practice",
+    "reviewLesson": "Review lesson",
+    "repeatTest": "Repeat test",
+    "storageError": "We could not save your reading progress. Check browser storage and try again."
   }
 }

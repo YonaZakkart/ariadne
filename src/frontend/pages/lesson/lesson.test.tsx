@@ -1,0 +1,105 @@
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { NextIntlClientProvider } from "next-intl";
+import type { ReactNode } from "react";
+import { beforeEach, expect, it, vi } from "vitest";
+import {
+  LEARNING_KEY,
+  startFromZero,
+  submitEvaluation,
+  updateProfile,
+} from "@/frontend/shared/stores/learning-store";
+import es from "@/i18n/es.json";
+import { lessonQuestions } from "@/shared/content/learning-bank";
+import { LearningLesson } from "./lesson";
+
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
+vi.mock("@/frontend/components/learning/frame", () => ({
+  LearningFrame: ({ children }: { children: ReactNode }) => (
+    <main>{children}</main>
+  ),
+  panel: "",
+  field: "",
+}));
+vi.mock("@/frontend/shared/stores/preferences", () => ({
+  usePreferences: () => ({ locale: "es", voice: false }),
+  clearUserData: vi.fn(),
+  setPreferences: vi.fn(),
+}));
+beforeEach(() => {
+  localStorage.clear();
+  updateProfile("Preview");
+  startFromZero();
+});
+function view(id: string, quiz = false) {
+  return (
+    <NextIntlClientProvider locale="es" messages={es} timeZone="UTC">
+      <LearningLesson id={id} quiz={quiz} />
+    </NextIntlClientProvider>
+  );
+}
+function passFirst() {
+  const qs = lessonQuestions("1.1");
+  return submitEvaluation(
+    qs,
+    qs.map((q) => ({ value: q.answer, confidence: "sure" as const })),
+    1,
+    "lesson",
+    "1.1",
+  );
+}
+
+it("blocks a later lesson and sends the reader back to the map", () => {
+  render(view("1.2"));
+  expect(
+    screen.getByRole("heading", { name: es.lessonReader.lockedTitle }),
+  ).toBeInTheDocument();
+  for (const link of screen.getAllByRole("link", {
+    name: es.lessonReader.backToMap,
+  }))
+    expect(link).toHaveAttribute("href", "/mapa");
+});
+
+it("starts a new reading sequence when navigating between lesson slugs", () => {
+  expect(passFirst()?.score).toBe(100);
+  const { rerender } = render(view("1.1"));
+  fireEvent.click(screen.getByRole("button", { name: "Siguiente" }));
+  fireEvent.click(screen.getByRole("button", { name: "Siguiente" }));
+  rerender(view("1.2"));
+  expect(
+    screen.getByRole("heading", { name: "De los números a las operaciones" }),
+  ).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: /02.*Ejemplo/ })).toBeDisabled();
+});
+
+it("repeats a passed lesson test without removing its completion", () => {
+  expect(passFirst()?.score).toBe(100);
+  render(view("1.1", true));
+  for (const [index, q] of lessonQuestions("1.1").entries()) {
+    if (q.options)
+      fireEvent.click(screen.getByRole("radio", { name: q.answer }));
+    else
+      fireEvent.change(
+        screen.getByRole("textbox", { name: es.learning.answer }),
+        { target: { value: q.answer } },
+      );
+    fireEvent.click(screen.getByRole("button", { name: es.learning.sure }));
+    fireEvent.click(
+      screen.getByRole("button", {
+        name:
+          index === lessonQuestions("1.1").length - 1
+            ? es.learning.finish
+            : es.learning.next,
+      }),
+    );
+  }
+  expect(screen.getByRole("heading", { name: /100%/ })).toBeInTheDocument();
+  act(() =>
+    fireEvent.click(
+      screen.getByRole("button", { name: es.lessonReader.repeatTest }),
+    ),
+  );
+  expect(screen.getAllByRole("radio").length).toBeGreaterThan(0);
+  const saved = JSON.parse(localStorage.getItem(LEARNING_KEY) ?? "{}");
+  expect(saved.completed).toContain("1.1");
+  expect(saved.history).toHaveLength(2);
+});

@@ -1,0 +1,41 @@
+.shell > div > div > main {
+  padding: 2rem 1rem;
+}
+
+.code [class~="text-code-string"] {
+  color: var(--color-green-300);
+}
+.code [class~="text-code-number"] {
+  color: var(--color-gold-300);
+}
+.code [class~="text-code-builtin"] {
+  color: var(--color-blue-300);
+}
+.code [class~="text-code-keyword"] {
+  color: var(--color-rose-300);
+}
+
+@media (max-width: 1023px) {
+  /* Lesson-only mobile layout while the shared navigation is being redesigned. */
+  .shell > div > aside {
+    display: none;
+  }
+}
+
+@media (min-width: 640px) {
+  .shell > div > div > main {
+    padding: 2.5rem 2rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .shell > div > div > main {
+    padding: 3rem;
+  }
+}
+
+.shell dialog {
+  background-color: var(--color-bg-secondary);
+  color: var(--color-txt-primary);
+  border-color: var(--color-ink-800);
+}

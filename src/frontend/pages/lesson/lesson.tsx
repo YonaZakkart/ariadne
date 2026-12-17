@@ -1,34 +1,27 @@
 "use client";
+
+import { ArrowLeft, BookOpen, CheckCircle2, RotateCcw } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { LearningFrame, panel } from "@/frontend/components/learning/frame";
-import { Button, buttonVariants } from "@/frontend/components/ui/button";
-import { CodeBlock } from "@/frontend/components/ui/code-block";
-import {
-  markViewed,
-  useLearning,
-} from "@/frontend/shared/stores/learning-store";
+import { LearningFrame } from "@/frontend/components/learning/frame";
+import { Button } from "@/frontend/components/ui/button";
+import { AccessibilityMenu } from "@/frontend/layout/accessibility-menu";
+import { useLearning } from "@/frontend/shared/stores/learning-store";
 import { usePreferences } from "@/frontend/shared/stores/preferences";
 import { lessonQuestions } from "@/shared/content/learning-bank";
-import { progression } from "@/shared/content/progression";
+import { lessonPages } from "@/shared/content/lesson-pages";
+import { progression, unitTitles } from "@/shared/content/progression";
 import {
   canTakeLesson,
   type Evaluation,
+  learningMap,
   learningRoute,
 } from "@/shared/domain/learning";
+import { LessonReader } from "./lesson-reader";
+import styles from "./lesson-reader.module.css";
 import { LearningQuiz } from "./quiz";
 
-const theory = {
-  es: [
-    'Un programa es una lista de instrucciones. print() muestra algo en pantalla: print("Hola") muestra Hola, sin las comillas. Los números, como 5, se escriben sin comillas. El texto, como "Hola", se escribe entre comillas.\n\nUna variable permite guardar un valor usando un nombre. En puntos = 5, el nombre puntos guarda el número 5. El símbolo = asigna el valor. Después puedes usar print(puntos) para mostrarlo.\n\nPuedes cambiar el valor: puntos = 8 hace que puntos guarde 8. Elige nombres claros y escríbelos siempre igual: puntos y Puntos son nombres distintos. Primero guarda un valor en la variable y después úsala.',
-    "Python puede hacer operaciones con números. Usa + para sumar, - para restar, * para multiplicar y / para dividir. Por ejemplo, 6 + 2 da 8, 4 - 1 da 3 y 2 * 3 da 6.\n\nprint() también puede mostrar el resultado de una operación. print(3 + 2) muestra 5. Puedes guardar ese resultado: total = 3 + 2 y después print(total).\n\nAl dividir con /, Python muestra un número con decimales: print(8 / 2) muestra 4.0, que tiene el mismo valor que 4. Por ahora practica una operación a la vez; más adelante combinarás varias.",
-  ],
-  en: [
-    'A program is a list of instructions. print() displays something on the screen: print("Hola") displays Hola, without the quotes. Numbers, such as 5, are written without quotes. Text, such as "Hola", is written inside quotes.\n\nA variable lets you store a value using a name. In puntos = 5, the name puntos stores the number 5. The = symbol assigns the value. You can then use print(puntos) to display it.\n\nYou can change the value: puntos = 8 makes puntos store 8. Choose clear names and spell them consistently: puntos and Puntos are different names. Store a value in a variable before using it.',
-    "Python can do arithmetic with numbers. Use + to add, - to subtract, * to multiply and / to divide. For example, 6 + 2 equals 8, 4 - 1 equals 3 and 2 * 3 equals 6.\n\nprint() can also display the result of an operation. print(3 + 2) displays 5. You can store that result: total = 3 + 2, then print(total).\n\nWhen dividing with /, Python displays a number with a decimal point: print(8 / 2) displays 4.0, which has the same value as 4. For now, practise one operation at a time; you will combine them later.",
-  ],
-};
 export function LearningLesson({
   id,
   quiz = false,
@@ -36,104 +29,145 @@ export function LearningLesson({
   id: string;
   quiz?: boolean;
 }) {
-  const t = useTranslations("learning"),
-    { locale, voice } = usePreferences(),
-    data = useLearning(),
-    [result, setResult] = useState<Evaluation>(),
-    [error, setError] = useState(false);
-  const lesson = progression.find((l) => l.id === id);
+  const t = useTranslations("learning");
+  const reader = useTranslations("lessonReader");
+  const { locale } = usePreferences();
+  const data = useLearning();
+  const [result, setResult] = useState<Evaluation>();
+  const lesson = progression.find((item) => item.id === id);
   if (!lesson) return null;
-  const text = theory[locale][id === "1.1" ? 0 : 1] ?? "";
   const accessible =
     data.started &&
-    (data.completed.includes(id) ||
+    (learningMap(progression, data)[id] === "handled" ||
       learningRoute(progression, data)[0]?.id === id);
+  const section =
+    "rounded-2xl border border-ink-800 bg-bg-secondary p-6 sm:p-9";
   return (
-    <LearningFrame>
-      <h1 className="text-3xl">
-        {id} · {lesson.title[locale]}
-      </h1>
-      {!lesson.ready ? (
-        <p>{t("soon")}</p>
-      ) : !accessible ? (
-        <p>{t("gate")}</p>
-      ) : quiz ? (
-        result ? (
-          <section className={`${panel} space-y-5`}>
-            <h2 className="text-3xl">
-              {result.score}% · {t(result.score >= 70 ? "passed" : "failed")}
-            </h2>
-            {result.answers.map((a) => (
-              <p key={a.questionId}>
-                {a.questionId} · {t(a.correct ? "handled" : "necessary")} ·{" "}
-                {t(a.confidence)}
-              </p>
-            ))}
-            <Link className={buttonVariants()} href="/progreso">
-              {t("continue")}
-            </Link>
+    <div className={styles.shell}>
+      <LearningFrame>
+        <div className="space-y-7 text-txt-primary">
+          <div className="flex items-center justify-between gap-3">
             <Link
-              className={buttonVariants({ variant: "secondary" })}
-              href={`/lecciones/${id}`}
+              href="/mapa"
+              className="inline-flex min-h-11 items-center gap-2 text-sm text-txt-tertiary transition-colors hover:text-txt-primary"
             >
-              {t("read")}
+              <ArrowLeft aria-hidden="true" className="size-4" />
+              {reader("backToMap")}
             </Link>
-          </section>
-        ) : canTakeLesson(lesson, progression, data) ? (
-          <LearningQuiz
-            questions={lessonQuestions(id)}
-            unit={lesson.unit}
-            mode="lesson"
-            lessonId={id}
-            onDone={setResult}
-          />
-        ) : (
-          <section className={`${panel} space-y-5`}>
-            <p>{t("gate")}</p>
-            <Link className={buttonVariants()} href={`/lecciones/${id}`}>
-              {t("read")}
-            </Link>
-          </section>
-        )
-      ) : (
-        <article className={`${panel} space-y-6`}>
-          <h2 className="text-2xl">{t("theory")}</h2>
-          {text.split("\n\n").map((paragraph) => (
-            <p key={paragraph} className="max-w-prose text-lg leading-8">
-              {paragraph}
+            <div className="lg:hidden">
+              <AccessibilityMenu variant="compact" />
+            </div>
+          </div>
+          <header className="space-y-4">
+            <div className="flex flex-wrap items-center gap-3 text-xs">
+              <span className="font-mono uppercase tracking-widest text-accent">
+                {unitTitles[locale][lesson.unit - 1]}
+              </span>
+              <span aria-hidden="true" className="text-ink-600">
+                /
+              </span>
+              <span className="text-txt-tertiary">
+                {reader("lessonNumber", { number: id.split(".")[1] ?? id })}
+              </span>
+            </div>
+            <h1 className="max-w-4xl text-balance font-display text-4xl font-semibold leading-tight text-txt-primary sm:text-5xl">
+              {quiz ? reader("testHeading") : lesson.title[locale]}
+            </h1>
+            <p className="max-w-2xl text-base leading-7 text-txt-secondary">
+              {quiz
+                ? lesson.title[locale]
+                : (lessonPages[id]?.intro[locale] ?? reader("comingSoon"))}
             </p>
-          ))}
-          {voice && (
-            <Button
-              onClick={() => {
-                speechSynthesis.cancel();
-                const u = new SpeechSynthesisUtterance(text);
-                u.lang = locale;
-                speechSynthesis.speak(u);
-              }}
-            >
-              {t("listen")}
-            </Button>
+          </header>
+          {!lesson.ready ? (
+            <section className={`${section} space-y-4`}>
+              <BookOpen aria-hidden="true" className="size-6 text-accent" />
+              <h2 className="font-display text-3xl">{reader("comingSoon")}</h2>
+              <p className="text-txt-secondary">{t("soon")}</p>
+            </section>
+          ) : !accessible ? (
+            <section className={`${section} space-y-4`}>
+              <h2 className="font-display text-3xl">{reader("lockedTitle")}</h2>
+              <p className="text-txt-secondary">{t("gate")}</p>
+              <Link
+                href="/mapa"
+                className="inline-flex min-h-11 items-center gap-2 text-blue-300"
+              >
+                {reader("backToMap")}
+                <ArrowLeft aria-hidden="true" className="size-4" />
+              </Link>
+            </section>
+          ) : quiz ? (
+            result ? (
+              <section className={`${section} space-y-6`}>
+                <CheckCircle2
+                  aria-hidden="true"
+                  className={`size-8 ${result.score >= 70 ? "text-green-400" : "text-accent"}`}
+                />
+                <h2 className="font-display text-3xl">
+                  {result.score}% ·{" "}
+                  {t(result.score >= 70 ? "passed" : "failed")}
+                </h2>
+                <ul className="space-y-2 text-sm text-txt-secondary">
+                  {result.answers.map((answer) => (
+                    <li key={answer.questionId}>
+                      {answer.questionId} ·{" "}
+                      {t(answer.correct ? "handled" : "necessary")} ·{" "}
+                      {t(answer.confidence)}
+                    </li>
+                  ))}
+                </ul>
+                <div className="flex flex-wrap gap-3">
+                  <Link
+                    href="/mapa"
+                    className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-accent px-5 font-semibold text-ink-950"
+                  >
+                    {reader("backToMap")}
+                  </Link>
+                  <Link
+                    href={`/lecciones/${id}`}
+                    className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-ink-700 px-5 text-txt-primary"
+                  >
+                    <BookOpen aria-hidden="true" className="size-4" />
+                    {reader("reviewLesson")}
+                  </Link>
+                  {canTakeLesson(lesson, progression, data) && (
+                    <Button
+                      variant="ghost"
+                      onClick={() => setResult(undefined)}
+                      className="min-h-12 text-txt-secondary"
+                    >
+                      <RotateCcw aria-hidden="true" className="size-4" />
+                      {reader("repeatTest")}
+                    </Button>
+                  )}
+                </div>
+              </section>
+            ) : canTakeLesson(lesson, progression, data) ? (
+              <LearningQuiz
+                key={id}
+                questions={lessonQuestions(id)}
+                unit={lesson.unit}
+                mode="lesson"
+                lessonId={id}
+                onDone={setResult}
+              />
+            ) : (
+              <section className={`${section} space-y-4`}>
+                <p>{t("gate")}</p>
+                <Link
+                  className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-accent px-5 text-ink-950"
+                  href={`/lecciones/${id}`}
+                >
+                  {reader("reviewLesson")}
+                </Link>
+              </section>
+            )
+          ) : (
+            <LessonReader key={id} lesson={lesson} />
           )}
-          <CodeBlock
-            filename="example.py"
-            source={
-              id === "1.1"
-                ? 'puntos = 5\nprint(puntos) # 5\npuntos = 8\nprint(puntos) # 8\nprint("Hola") # Hola'
-                : "print(6 + 2) # 8\nprint(4 - 1) # 3\nprint(2 * 3) # 6\nprint(8 / 2) # 4.0"
-            }
-          />
-          <Button
-            onClick={() => {
-              if (!markViewed(id)) setError(true);
-              else window.location.assign(`/lecciones/${id}/quiz`);
-            }}
-          >
-            {t("viewed")} · {t("test")}
-          </Button>
-          {error && <p role="alert">{t("storageError")}</p>}
-        </article>
-      )}
-    </LearningFrame>
+        </div>
+      </LearningFrame>
+    </div>
   );
 }
