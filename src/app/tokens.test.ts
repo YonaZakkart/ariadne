@@ -22,7 +22,11 @@ function themeBlock(): string {
 
 function readToken(block: string, name: string): string {
   const match = block.match(new RegExp(`--${name}:\\s*([^;]+);`));
-  const value = match?.[1]?.trim();
+  const value = match?.[1]
+    ?.replace(/\s+/g, " ")
+    .replace(/\(\s+/g, "(")
+    .replace(/\s+\)/g, ")")
+    .trim();
   if (!value) throw new Error(`Missing token --${name}`);
   return value;
 }
