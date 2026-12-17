@@ -41,3 +41,21 @@ it("matches the exact assessment mix for lessons 1.1 and 1.2", () => {
       );
   }
 });
+
+it("keeps the first assessments within assignment, literals and basic arithmetic", () => {
+  for (const id of ["1.1", "1.2"]) {
+    for (const question of lessonQuestions(id)) {
+      expect(question.code ?? "").not.toMatch(
+        /\.__\w+__|\b(?:type|id|int|bool)\s*\(|\bNone\b|\/\/|\*\*|%/,
+      );
+      expect(question.prompt.es.length).toBeGreaterThan(0);
+      expect(question.prompt.en.length).toBeGreaterThan(0);
+    }
+  }
+});
+
+it("does not require exception handling or object introspection in Fundamentals", () => {
+  for (const question of learningBank.filter((item) => item.unit === 1)) {
+    expect(question.code ?? "").not.toMatch(/\.__\w+__|\b(?:try|except)\b/);
+  }
+});
