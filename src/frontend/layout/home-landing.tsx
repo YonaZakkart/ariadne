@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import type { FormEvent } from "react";
 import { useEffect, useState } from "react";
 import { buttonVariants } from "@/frontend/components/ui/button";
-import { MobileBottomNav } from "@/frontend/layout/sidebar";
 import { SiteFooter, SiteHeader } from "@/frontend/layout/site-chrome";
 import { ThreadMotif } from "@/frontend/layout/thread-motif";
 import { createSession, setGoal } from "@/frontend/services/api/client";
@@ -53,7 +52,7 @@ export function HomeLanding({ initialLocale }: { initialLocale: Locale }) {
 
       <main
         id="main"
-        className="mx-auto w-full max-w-6xl px-page-x pb-28 pt-10 sm:px-8 lg:px-10 lg:pb-24 lg:pt-20"
+        className="mx-auto w-full max-w-6xl px-page-x pt-10 sm:px-8 lg:px-10 lg:pb-24 lg:pt-20"
       >
         <section className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
           <div className="flex flex-col items-start">
@@ -161,8 +160,6 @@ export function HomeLanding({ initialLocale }: { initialLocale: Locale }) {
       </main>
 
       <SiteFooter />
-
-      <MobileBottomNav />
     </div>
   );
 }
