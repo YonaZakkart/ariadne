@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import {
@@ -108,7 +108,7 @@ it("renders the lesson sequence in English", () => {
 it("opens a contextual chat preview and restores focus when closing it", () => {
   reader();
   expect(
-    screen.queryByRole("region", { name: "Yoro" }),
+    screen.queryByRole("region", { name: "Chat con Yoro" }),
   ).not.toBeInTheDocument();
   expect(screen.queryByText("Tu objetivo")).not.toBeInTheDocument();
   const toggle = screen.getByRole("button", {
@@ -117,48 +117,60 @@ it("opens a contextual chat preview and restores focus when closing it", () => {
   expect(toggle).toHaveAttribute("aria-expanded", "false");
   fireEvent.click(toggle);
   expect(toggle).toHaveAttribute("aria-expanded", "true");
-  const panel = screen.getByRole("region", { name: "Yoro" });
+  const panel = screen.getByRole("region", { name: "Chat con Yoro" });
   expect(panel).toHaveAttribute("id", toggle.getAttribute("aria-controls"));
-  expect(screen.getByRole("heading", { name: "Yoro" })).toHaveFocus();
+  expect(
+    within(panel).getByRole("heading", {
+      name: "Un nombre para guardar un valor",
+    }),
+  ).toHaveFocus();
   expect(screen.getByRole("button", { name: "Enviar" })).toBeDisabled();
-  fireEvent.change(
-    screen.getByRole("textbox", { name: "¿Qué te gustaría preguntar?" }),
-    { target: { value: "¿Qué es un valor?" } },
-  );
+  fireEvent.change(screen.getByRole("textbox", { name: "Pregúntale a Yoro" }), {
+    target: { value: "¿Qué es un valor?" },
+  });
   fireEvent.click(screen.getByRole("button", { name: "Siguiente" }));
   expect(panel).toHaveTextContent("Tu primera variable");
   expect(screen.getByRole("textbox")).toHaveValue("¿Qué es un valor?");
   fireEvent.click(screen.getByRole("button", { name: "Cerrar Yoro" }));
   expect(
-    screen.queryByRole("region", { name: "Yoro" }),
+    screen.queryByRole("region", { name: "Chat con Yoro" }),
   ).not.toBeInTheDocument();
   expect(toggle).toHaveAttribute("aria-expanded", "false");
   expect(toggle).toHaveFocus();
 });
 
-it("switches the two Yoro sample layouts without presenting a live AI", () => {
+it("fills the contextual suggestion without sending and hides it while typing", () => {
   reader();
   fireEvent.click(screen.getByRole("button", { name: "Abrir o cerrar Yoro" }));
+  const suggestion = "¿Qué diferencia hay entre el nombre y el valor?";
+  const input = screen.getByRole("textbox", { name: "Pregúntale a Yoro" });
+  expect(screen.queryByRole("button", { name: "B" })).not.toBeInTheDocument();
   expect(
-    screen.getByText(
-      "Puedes preguntar sobre la lección, pedir otro ejemplo o repasar un paso.",
-    ),
-  ).toBeInTheDocument();
-  fireEvent.click(
-    screen.getByRole("button", { name: "Ver conversación de ejemplo" }),
-  );
+    screen.queryByText("Ver conversación de ejemplo"),
+  ).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: suggestion }));
+  expect(input).toHaveValue(suggestion);
+  expect(input).toHaveFocus();
+  expect(
+    screen.queryByRole("button", { name: suggestion }),
+  ).not.toBeInTheDocument();
+  expect(screen.getByRole("log")).not.toHaveTextContent(suggestion);
+  expect(screen.getByRole("button", { name: "Enviar" })).toBeEnabled();
+  fireEvent.click(screen.getByRole("button", { name: "Enviar" }));
+  expect(screen.getByRole("log")).toHaveTextContent(suggestion);
   expect(
     screen.queryByText(
       "Puedes preguntar sobre la lección, pedir otro ejemplo o repasar un paso.",
     ),
   ).not.toBeInTheDocument();
-  expect(
-    screen.getByText("¿Puedes mostrarme otro ejemplo?"),
-  ).toBeInTheDocument();
-  fireEvent.click(screen.getByRole("button", { name: "B" }));
-  expect(screen.getByRole("button", { name: "B" })).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
+  expect(input).toHaveValue("");
   expect(screen.getByRole("button", { name: "Enviar" })).toBeDisabled();
+  fireEvent.click(screen.getByRole("button", { name: "Siguiente" }));
+  expect(
+    screen.getByRole("button", { name: "¿Por qué print(puntos) muestra 5?" }),
+  ).toBeInTheDocument();
+  fireEvent.change(input, { target: { value: "Mi duda" } });
+  expect(
+    screen.queryByRole("button", { name: "¿Por qué print(puntos) muestra 5?" }),
+  ).not.toBeInTheDocument();
 });

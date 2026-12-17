@@ -9,12 +9,14 @@ conservando tokens, tipografías y el trabajo de Inicio, Diagnóstico y Mapa.
 - Progreso conserva tamaño, unidad, título y descripción. Número a la derecha;
   objetivo y logros en dos columnas dentro de su caja. Acciones redondeadas,
   agrupadas hacia la derecha: Ver lección (primario, libro) y prueba (lápiz).
-- Yoro usa las capas originales de cabeza del HTML proporcionado. Dos variantes
-  de chat seleccionables: avatar izquierdo por respuesta o avatar derecho solo
-  en la última respuesta. Conversación explícitamente de muestra; sin API/IA.
+- Yoro usa su cabeza original y la opción B elegida, con avatar a la derecha.
+  El encabezado muestra solo el contexto; se retiraron los selectores temporales.
+  Sugerencia por página que rellena el borrador, se desvanece al escribir y no
+  envía sola. Envío azul local de diseño, sin API/IA ni respuesta inventada.
 - Tests exclusivos de lección: progreso segmentado, opciones con letras, lectura
   de código y terminal, editor restablecible y confianza con rango accesible.
-  Verificar congela la respuesta y habilita Siguiente tras el feedback de Yoro.
+  Solo se ofrece Verificar; al confirmar lo reemplaza la caja de Yoro con
+  Continuar dentro. En móvil, las explicaciones largas quedan bajo avatar/acción.
   El diagnóstico conserva su cuestionario original y su política de evaluación.
 - Python real en worker de navegador con Pyodide fijado a 314.0.8, carga desde
   CDN al pulsar Run Code. Plazos de carga/ejecución, cancelación al desmontar,
@@ -22,12 +24,14 @@ conservando tokens, tipografías y el trabajo de Inicio, Diagnóstico y Mapa.
   Se compara la salida con la solución de referencia y se conserva el historial
   y el cálculo de confianza existente. Error de carga no cuenta como respuesta.
 - Feedback preparado para respuestas cerradas y lectura de salida; completar
-  código muestra salida real/error, salida esperada si falla y explicación.
+  código muestra salida esperada desde el inicio, sin comillas añadidas.
+  Run Code puede repetirse antes de elegir confianza y verificar; editar o
+  restablecer invalida la ejecución anterior para la verificación.
 
 ## Pasos
 
 - [x] Tarjeta de Progreso y textos ES/EN; comprobar que Mapa no cambia.
-- [x] Cabeza de Yoro y variantes del chat; probar alternancia y contexto.
+- [x] Yoro, contexto y borrador sugerido; opción B y envío local de diseño.
 - [x] Runtime Python con límites y cancelación; pruebas de errores/tiempo/salida.
 - [x] Nueva vista de test, integrada solo en lecciones; verificar secuencia,
   bloqueo de edición tras verificar, confianza, almacenamiento y repetición.
@@ -37,7 +41,7 @@ conservando tokens, tipografías y el trabajo de Inicio, Diagnóstico y Mapa.
 
 Revisar carga CDN fallida, bucle infinito, código editado después de ejecutar,
 respuesta final con almacenamiento bloqueado, y navegación durante la carga.
-El chat no ofrece respuestas reales; los ejemplos están rotulados como tales.
+El chat muestra solo mensajes locales y avisa de que Yoro aún no responde con IA.
 La primera ejecución requiere conexión para descargar Python. Fuentes:
 [workers](https://pyodide.org/en/stable/usage/webworker.html) y
 [streams](https://pyodide.org/en/stable/usage/streams.html).
@@ -45,7 +49,7 @@ La primera ejecución requiere conexión para descargar Python. Fuentes:
 
 ## Evidencia
 
-295 pruebas, lint, tipos y build de producción correctos. Chromium real: recorrido de lección 1.1,
+296 pruebas, lint, tipos y build de producción correctos. Chromium real: recorrido de lección 1.1,
 respuesta incorrecta de opción múltiple, salida escrita, solución Python equivalente
 (`puntos = 5 + 5`), evaluación guardada sin perder historial, SyntaxError real,
 bucle infinito cortado a los 5 s, editor disponible para restablecer/reintentar
@@ -61,3 +65,18 @@ La página `/progreso` habilita carga explícita de ejemplo solo con
 `VERCEL_ENV=preview` o `NODE_ENV=development`, sin historial, baseline,
 lecciones completadas ni vistas previas. No sobrescribe progreso existente.
 Así una URL nueva puede revisarse sin depender del onboarding de otras vistas.
+
+
+## Refinamiento de interacción
+
+Señal lenta y suave para Terminal/editor al comenzar y confianza tras responder
+(o ejecutar el código actual); sin animación con movimiento reducido. El texto
+de ayuda inferior desaparece al elegir confianza. La salida inicial de código
+está curada para 1.1 y 1.2; la verificación sigue contrastando la ejecución real
+con la referencia. Una ejecución previa nunca valida código editado.
+
+Chromium: sugerencia sin autoenvío, color azul al habilitar Enviar, contexto por
+página, verificación separada de tres ejecuciones reales (error, salida 4,
+salida 5), feedback corto/largo en móvil y preferencia de movimiento reducido.
+Capturas de esta iteración: `/tmp/ariadne-refinement/`. Progreso, Inicio, Mapa,
+Diagnóstico y backend no se cambian en este refinamiento.

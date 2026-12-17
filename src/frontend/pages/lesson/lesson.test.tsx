@@ -108,19 +108,21 @@ it("repeats a passed lesson test without removing its completion", async () => {
           },
         },
       );
+    if (q.kind === "C") {
+      fireEvent.click(screen.getByRole("button", { name: "Run Code" }));
+      await waitFor(() =>
+        expect(screen.getByRole("log")).toHaveTextContent("10"),
+      );
+    }
     fireEvent.change(screen.getByRole("slider"), { target: { value: "2" } });
-    fireEvent.click(
-      screen.getByRole("button", {
-        name: q.kind === "C" ? "Run Code" : es.lessonQuiz.verify,
-      }),
-    );
+    fireEvent.click(screen.getByRole("button", { name: es.lessonQuiz.verify }));
     await waitFor(() => expect(screen.getByRole("status")).toBeInTheDocument());
     fireEvent.click(
       screen.getByRole("button", {
         name:
           index === lessonQuestions("1.1").length - 1
             ? es.learning.finish
-            : es.learning.next,
+            : es.lessonQuiz.continue,
       }),
     );
   }

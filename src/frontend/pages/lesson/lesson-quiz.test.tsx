@@ -1,4 +1,10 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
 import { beforeEach, expect, it, vi } from "vitest";
 import { runPython } from "@/frontend/services/python-runner";
@@ -36,79 +42,133 @@ function view(questions: Question[], done = vi.fn(), locale = "es") {
     </NextIntlClientProvider>,
   );
 }
+function codeQuestion() {
+  const q = lessonQuestions("1.1").find((q) => q.kind === "C");
+  if (!q) throw new Error("Missing code");
+  return q;
+}
 function confidence() {
   fireEvent.change(screen.getByRole("slider"), { target: { value: "2" } });
 }
-it("requires verification, freezes the wrong choice and displays option-specific feedback", () => {
+it("only offers verification first, then replaces it with feedback and the final action", () => {
   const q = lessonQuestions("1.1")[0];
   if (!q) throw new Error("Missing question");
   const done = vi.fn();
   view([q], done);
+  expect(
+    screen.queryByRole("button", { name: "Finalizar" }),
+  ).not.toBeInTheDocument();
+  expect(screen.getByRole("slider")).toBeDisabled();
   fireEvent.click(
     screen.getByRole("radio", { name: "Muestra 5 en pantalla." }),
   );
   expect(screen.getByRole("button", { name: "Verificar" })).toBeDisabled();
   confidence();
-  expect(screen.getByRole("button", { name: "Finalizar" })).toBeDisabled();
+  expect(
+    screen.queryByText(es.lessonQuiz.chooseConfidence),
+  ).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Verificar" }));
+  expect(
+    screen.queryByRole("button", { name: "Verificar" }),
+  ).not.toBeInTheDocument();
+  const feedback = screen.getByRole("region", { name: "Feedback de Yoro" });
+  expect(feedback).toHaveFocus();
   expect(screen.getByRole("status")).toHaveTextContent(
     "para mostrarlo necesitas print(puntos)",
   );
   expect(
     screen.getByRole("radio", { name: "Muestra 5 en pantalla." }),
   ).toBeDisabled();
-  fireEvent.click(screen.getByRole("button", { name: "Finalizar" }));
+  fireEvent.click(within(feedback).getByRole("button", { name: "Finalizar" }));
   expect(done).toHaveBeenCalledOnce();
   expect(
     JSON.parse(localStorage.getItem(LEARNING_KEY) ?? "{}").history[0].answers[0]
       .correct,
   ).toBe(false);
 });
-it("verifies typed terminal output and advances with clean state", () => {
-  const qs = lessonQuestions("1.1").filter((q) => q.kind === "R");
-  view(qs);
+it("verifies terminal output and resets the guided steps on the next question", () => {
+  view(lessonQuestions("1.1").filter((q) => q.kind === "R"));
   fireEvent.change(screen.getByRole("textbox"), { target: { value: "5\n" } });
   confidence();
   fireEvent.click(screen.getByRole("button", { name: "Verificar" }));
   expect(screen.getByRole("status")).toHaveTextContent("Correcto");
-  fireEvent.click(screen.getByRole("button", { name: "Siguiente" }));
+  fireEvent.click(screen.getByRole("button", { name: "Continuar" }));
   expect(screen.getByRole("textbox")).toHaveValue("");
+  expect(screen.getByRole("slider")).toBeDisabled();
   expect(screen.getByRole("button", { name: "Verificar" })).toBeDisabled();
   expect(screen.getByRole("heading")).toHaveFocus();
 });
-it("runs full edited code, shows real errors and the expected output", async () => {
-  const q = lessonQuestions("1.1").find((q) => q.kind === "C");
-  if (!q) throw new Error("Missing code");
-  vi.mocked(runPython).mockResolvedValue({
+it("allows repeated code runs before confidence and verification, rejecting stale output", async () => {
+  const q = codeQuestion();
+  view([q]);
+  expect(screen.getByText("10", { selector: "code" })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Run Code" })).toBeDisabled();
+  expect(screen.getByRole("slider")).toBeDisabled();
+  vi.mocked(runPython).mockResolvedValueOnce({
     stdout: "",
     stderr: "SyntaxError: invalid syntax",
     expected: "10\n",
     failed: true,
   });
-  view([q]);
-  confidence();
-  fireEvent.change(screen.getByRole("textbox"), {
-    target: { value: "print(" },
-  });
-  fireEvent.click(screen.getByRole("button", { name: "Restablecer código" }));
-  expect(screen.getByRole("textbox")).toHaveValue(q.code);
   fireEvent.change(screen.getByRole("textbox"), {
     target: { value: "print(" },
   });
   fireEvent.click(screen.getByRole("button", { name: "Run Code" }));
-  await waitFor(() => expect(screen.getByRole("status")).toBeInTheDocument());
-  expect(runPython).toHaveBeenCalledWith(
-    "print(",
-    "puntos = 10\nprint(puntos)",
-    expect.any(AbortSignal),
+  await waitFor(() =>
+    expect(screen.getByRole("log")).toHaveTextContent("SyntaxError"),
   );
-  expect(screen.getByRole("log")).toHaveTextContent("SyntaxError");
-  expect(screen.getByText("Salida esperada:")).toBeInTheDocument();
-  expect(screen.getByRole("button", { name: "Finalizar" })).toBeEnabled();
+  expect(screen.queryByRole("status")).not.toBeInTheDocument();
+  expect(screen.getByRole("textbox")).toBeEnabled();
+  confidence();
+  expect(screen.getByRole("button", { name: "Verificar" })).toBeEnabled();
+  fireEvent.change(screen.getByRole("textbox"), {
+    target: { value: "puntos = 5 + 5\nprint(puntos)" },
+  });
+  expect(screen.getByRole("button", { name: "Verificar" })).toBeDisabled();
+  expect(screen.getByRole("slider")).toBeDisabled();
+  vi.mocked(runPython).mockResolvedValueOnce({
+    stdout: "10\n",
+    stderr: "",
+    expected: "10\n",
+    failed: false,
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Run Code" }));
+  await waitFor(() => expect(screen.getByRole("log")).toHaveTextContent("10"));
+  expect(screen.queryByRole("status")).not.toBeInTheDocument();
+  expect(runPython).toHaveBeenCalledTimes(2);
+  confidence();
+  fireEvent.click(screen.getByRole("button", { name: "Verificar" }));
+  expect(screen.getByRole("status")).toHaveTextContent("Correcto");
+  expect(screen.getByRole("textbox")).toBeDisabled();
 });
-it("accepts equivalent code by its actual output and retains a retry after storage fails", async () => {
-  const q = lessonQuestions("1.1").find((q) => q.kind === "C");
-  if (!q) throw new Error("Missing code");
+it("resets code and invalidates its run, and only reveals incorrect feedback after verifying", async () => {
+  const q = codeQuestion();
+  view([q]);
+  vi.mocked(runPython).mockResolvedValue({
+    stdout: "4\n",
+    stderr: "",
+    expected: "10\n",
+    failed: false,
+  });
+  fireEvent.change(screen.getByRole("textbox"), {
+    target: { value: "print(4)" },
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Run Code" }));
+  await waitFor(() => expect(screen.getByRole("log")).toHaveTextContent("4"));
+  fireEvent.click(screen.getByRole("button", { name: "Restablecer código" }));
+  expect(screen.getByRole("textbox")).toHaveValue(q.code);
+  expect(screen.getByRole("button", { name: "Run Code" })).toBeDisabled();
+  fireEvent.change(screen.getByRole("textbox"), {
+    target: { value: "print(4)" },
+  });
+  expect(screen.getByRole("button", { name: "Verificar" })).toBeDisabled();
+  fireEvent.click(screen.getByRole("button", { name: "Run Code" }));
+  await waitFor(() => expect(screen.getByRole("slider")).toBeEnabled());
+  confidence();
+  fireEvent.click(screen.getByRole("button", { name: "Verificar" }));
+  expect(screen.getByRole("status")).toHaveTextContent("Vamos a repasarlo");
+});
+it("retains verified code and the final action when storage fails", async () => {
   vi.mocked(runPython).mockResolvedValue({
     stdout: "10\n",
     stderr: "",
@@ -116,15 +176,14 @@ it("accepts equivalent code by its actual output and retains a retry after stora
     failed: false,
   });
   const done = vi.fn();
-  view([q], done);
-  confidence();
+  view([codeQuestion()], done);
   fireEvent.change(screen.getByRole("textbox"), {
-    target: { value: "puntos = 5 + 5\nprint(puntos)" },
+    target: { value: "print(10)" },
   });
   fireEvent.click(screen.getByRole("button", { name: "Run Code" }));
-  await waitFor(() =>
-    expect(screen.getByRole("status")).toHaveTextContent("Correcto"),
-  );
+  await waitFor(() => expect(screen.getByRole("slider")).toBeEnabled());
+  confidence();
+  fireEvent.click(screen.getByRole("button", { name: "Verificar" }));
   const fail = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
     throw new Error("blocked");
   });
@@ -138,12 +197,12 @@ it("accepts equivalent code by its actual output and retains a retry after stora
     JSON.parse(localStorage.getItem(LEARNING_KEY) ?? "{}").history[0].score,
   ).toBe(100);
 });
-it("keeps infrastructure failure editable and unevaluated", async () => {
-  const q = lessonQuestions("1.1").find((q) => q.kind === "C");
-  if (!q) throw new Error("Missing code");
+it("keeps infrastructure failures editable and unevaluated", async () => {
   vi.mocked(runPython).mockRejectedValue(new Error("loadTimeout"));
-  view([q]);
-  confidence();
+  view([codeQuestion()]);
+  fireEvent.change(screen.getByRole("textbox"), {
+    target: { value: "print(10)" },
+  });
   fireEvent.click(screen.getByRole("button", { name: "Run Code" }));
   await waitFor(() =>
     expect(screen.getByRole("alert")).toHaveTextContent(
@@ -151,9 +210,12 @@ it("keeps infrastructure failure editable and unevaluated", async () => {
     ),
   );
   expect(screen.getByRole("textbox")).toBeEnabled();
-  expect(screen.getByRole("button", { name: "Finalizar" })).toBeDisabled();
+  expect(screen.getByRole("button", { name: "Verificar" })).toBeDisabled();
+  expect(
+    screen.queryByRole("button", { name: "Finalizar" }),
+  ).not.toBeInTheDocument();
 });
-it("renders an English question and feedback", () => {
+it("uses deliberate keyboard confidence selection and English feedback", () => {
   const q = lessonQuestions("1.1")[0];
   if (!q) throw new Error("Missing question");
   preferences.locale = "en";
@@ -161,7 +223,14 @@ it("renders an English question and feedback", () => {
   fireEvent.click(
     screen.getByRole("radio", { name: "Stores 5 under the name puntos." }),
   );
-  confidence();
+  const slider = screen.getByRole("slider");
+  fireEvent.keyUp(slider, { key: "Tab" });
+  expect(screen.getByRole("button", { name: "Verify" })).toBeDisabled();
+  fireEvent.keyUp(slider, { key: "End" });
+  expect(screen.getByRole("button", { name: "Verify" })).toBeEnabled();
+  expect(
+    screen.queryByText(en.lessonQuiz.chooseConfidence),
+  ).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Verify" }));
   expect(screen.getByRole("status")).toHaveTextContent("Correct");
 });

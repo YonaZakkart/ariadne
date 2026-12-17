@@ -64,3 +64,9 @@ export const optionFeedback: Record<string, Record<string, Localized>> = {
     },
   },
 };
+
+// shortcut: outputs cover the two ready lessons; add an entry before enabling another coding lesson.
+export const lessonCodeOutput: Record<string, string> = {
+  "1.1-C": "10",
+  "1.2-C": "5",
+};

@@ -1,6 +1,7 @@
 import type { Localized } from "@/shared/domain/learning";
 
 export interface ReadingPage {
+  suggestion: Localized;
   title: Localized;
   paragraphs: Localized[];
   code?: string;
@@ -32,6 +33,10 @@ export const lessonPages: Record<string, LessonReading> = {
     ],
     pages: [
       {
+        suggestion: {
+          es: "¿Qué diferencia hay entre el nombre y el valor?",
+          en: "How do a name and a value differ?",
+        },
         title: {
           es: "Un nombre para guardar un valor",
           en: "A name for storing a value",
@@ -52,6 +57,10 @@ export const lessonPages: Record<string, LessonReading> = {
         },
       },
       {
+        suggestion: {
+          es: "¿Por qué print(puntos) muestra 5?",
+          en: "Why does print(puntos) display 5?",
+        },
         title: { es: "Tu primera variable", en: "Your first variable" },
         paragraphs: [
           {
@@ -67,6 +76,10 @@ export const lessonPages: Record<string, LessonReading> = {
         },
       },
       {
+        suggestion: {
+          es: "¿Qué pasó con el valor anterior?",
+          en: "What happened to the previous value?",
+        },
         title: {
           es: "Sigue el valor, paso a paso",
           en: "Follow the value, step by step",
@@ -125,6 +138,10 @@ export const lessonPages: Record<string, LessonReading> = {
     ],
     pages: [
       {
+        suggestion: {
+          es: "¿Cuándo uso + y cuándo uso *?",
+          en: "When do I use + and when do I use *?",
+        },
         title: {
           es: "De los números a las operaciones",
           en: "From numbers to calculations",
@@ -145,6 +162,10 @@ export const lessonPages: Record<string, LessonReading> = {
         },
       },
       {
+        suggestion: {
+          es: "¿Por qué cada resultado aparece en otra línea?",
+          en: "Why does each result appear on a new line?",
+        },
         title: {
           es: "Una cuenta, un resultado",
           en: "One calculation, one result",
@@ -163,6 +184,10 @@ export const lessonPages: Record<string, LessonReading> = {
         },
       },
       {
+        suggestion: {
+          es: "¿Qué guarda la variable total?",
+          en: "What does the variable total store?",
+        },
         title: { es: "Guarda lo que calculas", en: "Store what you calculate" },
         paragraphs: [
           {

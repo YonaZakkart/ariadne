@@ -10,7 +10,10 @@ import {
 } from "@/frontend/services/python-runner";
 import { submitEvaluation } from "@/frontend/shared/stores/learning-store";
 import { usePreferences } from "@/frontend/shared/stores/preferences";
-import { optionFeedback } from "@/shared/content/lesson-feedback";
+import {
+  lessonCodeOutput,
+  optionFeedback,
+} from "@/shared/content/lesson-feedback";
 import type {
   Confidence,
   Evaluation,
@@ -64,17 +67,37 @@ export function LessonQuiz({
   );
 }
 
-function Feedback({ correct, text }: { correct: boolean; text: string }) {
+function Feedback({
+  correct,
+  text,
+  label,
+  onNext,
+}: {
+  correct: boolean;
+  text: string;
+  label: string;
+  onNext: () => void;
+}) {
   const t = useTranslations("lessonQuiz");
+  const card = useRef<HTMLElement>(null);
+  useEffect(() => {
+    card.current?.focus();
+  }, []);
+  const long = !correct && text.length > 32;
   return (
-    <output className="flex items-start gap-4 rounded-2xl border border-ink-800 bg-ink-950 p-5">
-      <Yoro className="size-12" />
-      <span className="block min-w-0 space-y-2">
-        <span className="block text-xs font-semibold text-txt-tertiary">
-          Yoro
-        </span>
+    <section
+      ref={card}
+      tabIndex={-1}
+      aria-label={t("feedbackLabel")}
+      className="grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-2 rounded-2xl border border-ink-800 bg-ink-950 p-4 sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:gap-4 sm:p-5"
+    >
+      <Yoro className="col-start-1 row-start-1 size-10 sm:size-12" />
+      <output
+        className={`min-w-0 space-y-2 ${long ? "col-span-3 row-start-2 sm:col-span-1 sm:col-start-2 sm:row-start-1" : "col-start-2 row-start-1"}`}
+      >
+        <span className="sr-only">Yoro</span>
         <span
-          className={`block font-semibold ${correct ? "text-green-300" : "text-gold-300"}`}
+          className={`block text-sm font-semibold ${correct ? "text-green-300" : "text-gold-300"}`}
         >
           {t(correct ? "correct" : "review")}
         </span>
@@ -83,8 +106,16 @@ function Feedback({ correct, text }: { correct: boolean; text: string }) {
             {text}
           </span>
         )}
-      </span>
-    </output>
+      </output>
+      <button
+        type="button"
+        onClick={onNext}
+        className="col-start-3 row-start-1 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-accent px-3 text-sm font-semibold text-ink-950 transition-colors hover:bg-gold-400 sm:px-4"
+      >
+        {label}
+        <ArrowRight aria-hidden="true" className="size-4" />
+      </button>
+    </section>
   );
 }
 
@@ -108,12 +139,25 @@ function QuestionCard({
   const [value, setValue] = useState(q.kind === "C" ? (q.code ?? "") : "");
   const [confidence, setConfidence] = useState<Confidence>();
   const [correct, setCorrect] = useState<boolean>();
-  const [execution, setExecution] = useState<PythonResult>();
+  const [execution, setExecution] = useState<
+    PythonResult & { source: string }
+  >();
   const [runtimeError, setRuntimeError] = useState("");
   const [running, setRunning] = useState(false);
   const controller = useRef<AbortController | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const verified = correct !== undefined;
+  const hasAnswer =
+    q.kind === "C" ? execution?.source === value : !!value.trim();
+  const needsConfidence = hasAnswer && !confidence && !verified && !running;
+  const expectedOutput =
+    lessonCodeOutput[q.id] ?? execution?.expected.trimEnd();
+  function changeValue(next: string) {
+    setValue(next);
+    setConfidence(undefined);
+    setRuntimeError("");
+  }
+
   useEffect(() => {
     heading.current?.focus();
     return () => controller.current?.abort();
@@ -123,13 +167,22 @@ function QuestionCard({
       ? (optionFeedback[q.id]?.[value]?.[locale] ?? q.explanation[locale])
       : "";
   function verify() {
-    setCorrect(normalize(value) === normalize(q.answer));
+    if (!hasAnswer || !confidence || running) return;
+    setCorrect(
+      q.kind === "C"
+        ? !!execution &&
+            !execution.failed &&
+            !execution.stderr &&
+            normalize(execution.stdout) === normalize(execution.expected)
+        : normalize(value) === normalize(q.answer),
+    );
   }
   async function execute() {
     const pending = new AbortController();
     controller.current = pending;
     setRunning(true);
     setRuntimeError("");
+    setExecution(undefined);
     try {
       const result = await runPython(
         value,
@@ -137,12 +190,8 @@ function QuestionCard({
         pending.signal,
       );
       if (pending.signal.aborted) return;
-      setExecution(result);
-      setCorrect(
-        !result.failed &&
-          !result.stderr &&
-          normalize(result.stdout) === normalize(result.expected),
-      );
+      setExecution({ ...result, source: value });
+      setConfidence(undefined);
     } catch (error) {
       if (!pending.signal.aborted) {
         const message = error instanceof Error ? error.message : "unavailable";
@@ -209,7 +258,9 @@ function QuestionCard({
           </p>
         )}
         {q.code && (
-          <div className="overflow-hidden rounded-xl border border-ink-800 bg-ink-950">
+          <div
+            className={`overflow-hidden rounded-xl border border-ink-800 bg-ink-950 ${q.kind === "C" && value === q.code && !verified ? styles.attention : ""}`}
+          >
             <div className="flex items-center justify-between gap-3 border-b border-ink-800 px-4 py-2">
               <span className="font-mono text-xs text-txt-tertiary">
                 main.py
@@ -219,8 +270,8 @@ function QuestionCard({
                   type="button"
                   disabled={running || verified}
                   onClick={() => {
-                    setValue(q.code ?? "");
-                    setRuntimeError("");
+                    changeValue(q.code ?? "");
+                    setExecution(undefined);
                   }}
                   className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-xs text-txt-secondary hover:bg-ink-800 disabled:opacity-40"
                 >
@@ -249,7 +300,7 @@ function QuestionCard({
                   wrap="off"
                   disabled={running || verified}
                   value={value}
-                  onChange={(event) => setValue(event.target.value)}
+                  onChange={(event) => changeValue(event.target.value)}
                   rows={Math.min(16, Math.max(4, value.split("\n").length))}
                   maxLength={10000}
                   className="min-w-0 flex-1 resize-y bg-transparent font-mono text-sm leading-7 text-txt-primary"
@@ -277,7 +328,7 @@ function QuestionCard({
                   name={id}
                   value={option}
                   checked={value === option}
-                  onChange={() => setValue(option)}
+                  onChange={() => changeValue(option)}
                   className="sr-only"
                 />
                 <span
@@ -297,7 +348,9 @@ function QuestionCard({
             ))}
           </fieldset>
         ) : q.kind !== "C" ? (
-          <div className="overflow-hidden rounded-xl border border-ink-800 bg-ink-950">
+          <div
+            className={`overflow-hidden rounded-xl border border-ink-800 bg-ink-950 ${!value.trim() && !verified ? styles.attention : ""}`}
+          >
             <div className="border-b border-ink-800 px-4 py-3 text-xs text-txt-tertiary">
               {t("terminal")}
             </div>
@@ -313,7 +366,7 @@ function QuestionCard({
                 rows={3}
                 maxLength={10000}
                 value={value}
-                onChange={(event) => setValue(event.target.value)}
+                onChange={(event) => changeValue(event.target.value)}
                 className="w-full resize-y bg-transparent font-mono text-sm leading-7 text-txt-primary placeholder:text-txt-tertiary"
               />
             </div>
@@ -337,7 +390,7 @@ function QuestionCard({
                 ) : (
                   <button
                     type="button"
-                    disabled={verified || !value.trim() || !confidence}
+                    disabled={verified || !value.trim() || value === q.code}
                     onClick={execute}
                     className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm text-accent hover:bg-accent/10 disabled:opacity-40"
                   >
@@ -372,24 +425,31 @@ function QuestionCard({
                 {runtimeError}
               </p>
             )}
-            {correct === false && execution && (
-              <p className="text-sm text-txt-secondary">
-                {t("expectedOutput")}{" "}
-                <code className="whitespace-pre-wrap rounded-lg bg-ink-950 px-2 py-1 font-mono">
-                  {JSON.stringify(execution.expected.trimEnd())}
-                </code>
-              </p>
+            {expectedOutput !== undefined && (
+              <div className="space-y-2 text-sm text-txt-secondary">
+                <p>{t("expectedOutput")}</p>
+                <pre className="whitespace-pre-wrap rounded-xl border border-ink-800 bg-ink-950 px-4 py-3 font-mono text-txt-primary">
+                  <code>{expectedOutput}</code>
+                </pre>
+              </div>
             )}
-            {verified && <Feedback correct={correct} text={feedback} />}
+            {execution && execution.source !== value && (
+              <p className="text-xs text-txt-tertiary">{t("runAgain")}</p>
+            )}
           </>
         )}
-        <div className="space-y-3">
+        <div
+          className={`space-y-3 rounded-xl p-3 ${needsConfidence ? styles.attention : ""}`}
+        >
           <label
             htmlFor={`${id}-confidence`}
             className="text-sm text-txt-secondary"
           >
             {learning("confidence")}
           </label>
+          <p className="text-sm leading-6 text-txt-tertiary">
+            {t("confidenceHint")}
+          </p>
           <input
             id={`${id}-confidence`}
             type="range"
@@ -397,7 +457,7 @@ function QuestionCard({
             max={2}
             step={1}
             value={Math.max(0, levels.indexOf(confidence ?? "somewhat"))}
-            disabled={running || verified}
+            disabled={running || verified || !hasAnswer}
             aria-valuetext={
               confidence ? learning(confidence) : t("chooseConfidence")
             }
@@ -432,38 +492,31 @@ function QuestionCard({
               <span key={level}>{learning(level)}</span>
             ))}
           </div>
-          <p className="text-xs text-txt-tertiary" aria-live="polite">
-            {confidence ? learning(confidence) : t("chooseConfidence")}
-          </p>
+          {!confidence && (
+            <p className="text-xs text-txt-tertiary" aria-live="polite">
+              {t("chooseConfidence")}
+            </p>
+          )}
         </div>
       </div>
-      <footer className="space-y-5 border-t border-ink-800 px-6 py-5 sm:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          {q.kind !== "C" ? (
-            <button
-              type="button"
-              disabled={!value.trim() || !confidence || verified}
-              onClick={verify}
-              className={`${action} border border-ink-700 text-txt-primary hover:border-accent/60`}
-            >
-              <Check aria-hidden="true" className="size-4" />
-              {t("verify")}
-            </button>
-          ) : (
-            <span />
-          )}
+      <footer className="space-y-4 border-t border-ink-800 px-4 py-5 sm:px-8">
+        {verified ? (
+          <Feedback
+            correct={correct}
+            text={feedback}
+            onNext={next}
+            label={position + 1 === total ? learning("finish") : t("continue")}
+          />
+        ) : (
           <button
             type="button"
-            disabled={!verified || !confidence}
-            onClick={next}
-            className={`${action} bg-accent text-ink-950 hover:bg-gold-400`}
+            disabled={!hasAnswer || !confidence || running}
+            onClick={verify}
+            className={`${action} border border-ink-700 text-txt-primary hover:border-accent/60`}
           >
-            {learning(position + 1 === total ? "finish" : "next")}
-            <ArrowRight aria-hidden="true" className="size-4" />
+            <Check aria-hidden="true" className="size-4" />
+            {t("verify")}
           </button>
-        </div>
-        {verified && q.kind !== "C" && (
-          <Feedback correct={correct} text={feedback} />
         )}
         {error && (
           <p role="alert" className="text-sm text-rose-300">

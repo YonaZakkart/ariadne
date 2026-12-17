@@ -95,7 +95,7 @@ export function LessonReader({ lesson }: { lesson: Lesson }) {
           aria-expanded={chatOpen}
           aria-controls={chatOpen ? chatId : undefined}
           onClick={() => setChatOpen((open) => !open)}
-          className={`flex min-h-12 items-center justify-center rounded-xl border text-accent transition-colors hover:bg-accent/10 ${chatOpen ? "border-accent/60 bg-accent/10" : "border-ink-800 bg-bg-secondary"}`}
+          className={`flex min-h-12 items-center justify-center rounded-xl border transition-colors hover:bg-blue-300/10 ${chatOpen ? "border-blue-300/60 bg-blue-300/10 text-blue-300" : "border-ink-800 bg-bg-secondary text-accent"}`}
         >
           <Yoro className="size-9" />
         </button>
@@ -224,6 +224,7 @@ export function LessonReader({ lesson }: { lesson: Lesson }) {
           <LessonChatPreview
             id={chatId}
             context={page.title[locale]}
+            suggestion={page.suggestion[locale]}
             onClose={() => {
               setChatOpen(false);
               chatToggle.current?.focus();
