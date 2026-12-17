@@ -78,7 +78,7 @@ export function Sidebar({ children }: { children: ReactNode }) {
         <div className="flex flex-col gap-3 border-t border-ink-800 pt-4">
           <AccessibilityMenu />
 
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center justify-between gap-2 text-txt-secondary">
             <LocaleSwitch />
             <ThemeToggle />
           </div>
@@ -92,14 +92,14 @@ export function Sidebar({ children }: { children: ReactNode }) {
             className="flex items-center gap-4 border-t border-ink-800 pt-5"
             aria-label={`Perfil de ${profileName}`}
           >
-            <span className="flex size-14 shrink-0 items-center justify-center rounded-full border-2 border-gold-500 text-gold-500">
-              <UserRound className="size-8" aria-hidden="true" />
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-full border-2 border-gold-500 text-gold-500">
+              <UserRound className="size-6" aria-hidden="true" />
             </span>
             <span className="min-w-0">
-              <span className="block truncate font-label text-title-md text-gold-300">
+              <span className="block truncate font-label text-label-lg text-gold-300">
                 {profileName}
               </span>
-              <span className="block truncate font-body text-body-md text-txt-secondary">
+              <span className="block truncate font-body text-body-sm text-xs text-txt-secondary">
                 Python Professional
               </span>
             </span>

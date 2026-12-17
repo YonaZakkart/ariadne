@@ -29,7 +29,7 @@ export function LocaleSwitch({ compact = false }: { compact?: boolean }) {
             className={cn(
               "min-h-10 min-w-10 rounded-sm px-2.5 font-mono text-mono-sm uppercase transition-colors",
               active
-                ? "bg-primary-container text-on-primary-container"
+                ? "bg-ink-800 text-txt-primary"
                 : "text-on-surface-variant hover:text-on-surface",
             )}
           >
