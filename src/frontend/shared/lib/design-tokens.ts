@@ -1,10 +1,10 @@
 /**
  * Literal values that cannot live in CSS (metadata, manifest, generated SVG).
- * Component styles must use the Tailwind tokens from `globals.css`.
+ * Keep in sync with semantic tokens in src/app/globals.css.
  */
 export const DESIGN_TOKENS = {
-  surface: "#0e1020",
-  surfaceLight: "#f7f5ef",
-  primary: "#e0b45c",
-  primaryLight: "#a16207",
+  bg: "#0e1020", // ink-950
+  bgSecondary: "#171a2e", // ink-900
+  accent: "#c9962f", // gold-500
+  textPrimary: "#eceef5", // ink-100
 } as const;
