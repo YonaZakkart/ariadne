@@ -68,7 +68,7 @@ it("rejects cross-origin requests and oversized chunked bodies", async () => {
 it("validates lesson, page, history, and keys before spending quota", async () => {
   for (const body of [
     { ...chatInput, page: 3 },
-    { ...chatInput, lessonId: "1.3" },
+    { ...chatInput, lessonId: "2.1" },
     { ...chatInput, history: Array(7).fill({ role: "user", content: "x" }) },
     { ...chatInput, secret: "x" },
   ]) {

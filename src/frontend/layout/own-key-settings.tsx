@@ -1,23 +1,28 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/frontend/components/ui/button";
 import { Input } from "@/frontend/components/ui/input";
-import { saveOwnKey } from "@/frontend/services/own-key";
+import { hasOwnKey, saveOwnKey } from "@/frontend/services/own-key";
 
 export function OwnKeySettings() {
   const t = useTranslations("degradation");
   const [key, setKey] = useState("");
+  const [saved, setSaved] = useState(false);
   const [message, setMessage] = useState<
     "keySaved" | "keyRemoved" | "keyError" | null
   >(null);
+  useEffect(() => {
+    setSaved(hasOwnKey());
+  }, []);
   function save(value: string) {
     if (!saveOwnKey(value)) {
       setMessage("keyError");
       return;
     }
     setKey("");
+    setSaved(Boolean(value.trim()));
     setMessage(value ? "keySaved" : "keyRemoved");
   }
   return (
@@ -25,9 +30,11 @@ export function OwnKeySettings() {
       <h3 className="font-label text-label-lg text-on-surface">
         {t("keyTitle")}
       </h3>
-      <p className="font-body text-body-sm text-on-surface-variant">
-        {t("keyHint")}
-      </p>
+      {saved && !message && (
+        <p className="font-body text-body-sm text-green-300">
+          {t("keySavedTab")}
+        </p>
+      )}
       <Input
         label={t("keyLabel")}
         type="password"
@@ -55,6 +62,33 @@ export function OwnKeySettings() {
           {t(message)}
         </output>
       )}
+      <details className="group">
+        <summary className="min-h-11 cursor-pointer list-none font-label text-label-lg text-blue-300 hover:text-blue-200">
+          {t("keyHowTitle")}
+        </summary>
+        <div className="flex flex-col gap-2 pt-1">
+          <p className="font-body text-body-sm text-on-surface-variant">
+            {t("keyHint")}
+          </p>
+          <ol className="list-decimal space-y-1 pl-5 font-body text-body-sm text-on-surface-variant">
+            <li>
+              {t("keyStepAccount")}{" "}
+              <a
+                href="https://console.groq.com/keys"
+                target="_blank"
+                rel="noreferrer"
+                className="text-blue-300 underline hover:text-blue-200"
+              >
+                {t("keyGroqLink")}
+              </a>
+              .
+            </li>
+            <li>{t("keyStepCreate")}</li>
+            <li>{t("keyStepName")}</li>
+            <li>{t("keyStepCopy")}</li>
+          </ol>
+        </div>
+      </details>
     </section>
   );
 }

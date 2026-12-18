@@ -54,7 +54,7 @@
       "C": 2
     },
     "prerequisites": ["1.2"],
-    "ready": false
+    "ready": true
   },
   {
     "id": "1.4",
@@ -73,7 +73,7 @@
       "C": 2
     },
     "prerequisites": ["1.3"],
-    "ready": false
+    "ready": true
   },
   {
     "id": "1.5",
@@ -92,7 +92,7 @@
       "C": 2
     },
     "prerequisites": ["1.4"],
-    "ready": false
+    "ready": true
   },
   {
     "id": "1.6",
@@ -111,7 +111,7 @@
       "C": 2
     },
     "prerequisites": ["1.5"],
-    "ready": false
+    "ready": true
   },
   {
     "id": "1.7",
@@ -130,7 +130,7 @@
       "C": 2
     },
     "prerequisites": ["1.6"],
-    "ready": false
+    "ready": true
   },
   {
     "id": "1.8",
@@ -149,7 +149,7 @@
       "C": 3
     },
     "prerequisites": ["1.7"],
-    "ready": false
+    "ready": true
   },
   {
     "id": "1.9",
@@ -168,7 +168,7 @@
       "C": 2
     },
     "prerequisites": ["1.8"],
-    "ready": false
+    "ready": true
   },
   {
     "id": "1.10",
@@ -187,7 +187,7 @@
       "C": 3
     },
     "prerequisites": ["1.9"],
-    "ready": false
+    "ready": true
   },
   {
     "id": "2.1",

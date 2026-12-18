@@ -181,7 +181,7 @@ it("returns a failed lesson to its reading instead of unlocking the next one", a
     JSON.parse(localStorage.getItem(LEARNING_KEY) ?? "{}").completed,
   ).toEqual([]);
 });
-it("sends the learner to the map when the next lesson is not ready", async () => {
+it("links to the next ready lesson when the current one is completed", async () => {
   passFirst();
   vi.mocked(runPython).mockResolvedValue({
     stdout: "5\n",
@@ -197,5 +197,5 @@ it("sends the learner to the map when the next lesson is not ready", async () =>
       "link",
       { name: "Siguiente" },
     ),
-  ).toHaveAttribute("href", "/mapa");
+  ).toHaveAttribute("href", "/lecciones/1.3");
 });

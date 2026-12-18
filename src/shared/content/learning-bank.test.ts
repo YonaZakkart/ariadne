@@ -1,21 +1,36 @@
 import { expect, it } from "vitest";
 import { sampleQuestions } from "@/shared/domain/learning";
 import { learningBank, lessonQuestions } from "./learning-bank";
+import { lessonPages } from "./lesson-pages";
 import { progression } from "./progression";
 
-it("has the specified curriculum and only two available lessons", () => {
+it("has the specified curriculum and Unit 1 available", () => {
   expect(
     [1, 2, 3, 4].map((u) => progression.filter((l) => l.unit === u).length),
   ).toEqual([10, 10, 11, 10]);
   expect(progression.filter((l) => l.ready).map((l) => l.id)).toEqual([
     "1.1",
     "1.2",
+    "1.3",
+    "1.4",
+    "1.5",
+    "1.6",
+    "1.7",
+    "1.8",
+    "1.9",
+    "1.10",
   ]);
   expect(new Set(progression.map((l) => l.id)).size).toBe(41);
   for (const lesson of progression)
     for (const id of lesson.prerequisites)
       expect(progression.some((l) => l.id === id)).toBe(true);
 });
+it("gives every ready lesson three reading pages", () => {
+  for (const lesson of progression.filter((l) => l.ready)) {
+    expect(lessonPages[lesson.id]?.pages).toHaveLength(3);
+  }
+});
+
 it("provides 40–50 unique questions per unit and no repeated diagnostic items", () => {
   expect(new Set(learningBank.map((q) => q.id)).size).toBe(learningBank.length);
   for (const unit of [1, 2, 3, 4]) {

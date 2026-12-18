@@ -245,7 +245,8 @@ const ES: UiCopy = {
     light: "Claro",
     system: "Sistema",
     reading: "Modo lectura",
-    readingHint: "Fuente Atkinson, fondo crema y líneas más cortas.",
+    readingHint:
+      "Fuente Atkinson, títulos más pequeños y líneas más separadas.",
     plain: "Lenguaje sencillo",
     plainHint: "Frases cortas y menos términos técnicos.",
     voice: "Lectura en voz alta",
@@ -505,7 +506,7 @@ const ES_PLAIN: UiCopy = {
   settings: {
     ...ES.settings,
     description: "Elige cómo quieres leer y escuchar la app.",
-    readingHint: "Letra más fácil de leer y fondo color crema.",
+    readingHint: "Letra fácil de leer y renglones más separados.",
     plainHint: "Frases cortas y palabras fáciles.",
     voiceHint: "Añade un botón para escuchar la lección.",
     languageHint: "Cambia el idioma de la app.",
@@ -564,7 +565,7 @@ const EN: UiCopy = {
     light: "Light",
     system: "System",
     reading: "Reading mode",
-    readingHint: "Atkinson font, cream background and shorter lines.",
+    readingHint: "Atkinson font, smaller headings and wider line spacing.",
     plain: "Plain language",
     plainHint: "Shorter sentences and fewer technical terms.",
     voice: "Read aloud",
@@ -822,7 +823,7 @@ const EN_PLAIN: UiCopy = {
   settings: {
     ...EN.settings,
     description: "Choose how you want to read and listen to the app.",
-    readingHint: "Easier letters and a cream background.",
+    readingHint: "Easy-to-read letters and wider line spacing.",
     plainHint: "Short sentences and easy words.",
     voiceHint: "Adds a button to listen to the lesson.",
     languageHint: "Change the app language.",
