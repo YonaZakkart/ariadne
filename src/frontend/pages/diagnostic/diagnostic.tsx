@@ -18,9 +18,11 @@ import { usePreferences } from "@/frontend/shared/stores/preferences";
 import { diagnosticPool } from "@/shared/content/diagnostic-exercises";
 import { progression, unitTitles } from "@/shared/content/progression";
 import {
+  canTakeFinal,
+  currentLearningUnit,
   type Evaluation,
-  learningRoute,
   type Question,
+  routeComplete,
   sampleQuestions,
 } from "@/shared/domain/learning";
 
@@ -40,13 +42,12 @@ const descriptionColors = [
 export function LearningDiagnostic() {
   const t = useTranslations("learning");
   const copy = useTranslations("diagnosticView");
-  const reader = useTranslations("lessonReader");
   const data = useLearning();
   const router = useRouter();
   const { locale } = usePreferences();
   const [unit, setUnit] = useState(1);
   const [difficulty, setDifficulty] = useState(1);
-  const [mode, setMode] = useState<"diagnostic" | "practice">(
+  const [mode, setMode] = useState<Evaluation["mode"]>(
     data.baseline ? "practice" : "diagnostic",
   );
   const [questions, setQuestions] = useState<Question[]>();
@@ -61,18 +62,28 @@ export function LearningDiagnostic() {
   const searchParams = useSearchParams();
   const autoStarted = useRef(false);
   // Once the map exists the diagnostic is only a unit test — never a new map.
-  const currentUnit =
-    learningRoute(progression, data)[0]?.unit ?? data.baseline?.unit ?? 4;
+  const currentUnit = Math.min(4, currentLearningUnit(progression, data));
   const startTest = useCallback(
-    (testUnit: number, count: number, testMode: "diagnostic" | "practice") => {
+    (testUnit: number, count: number, testMode: Evaluation["mode"]) => {
+      setUnit(testUnit);
       setMode(testMode);
-      setQuestions(sampleQuestions(diagnosticPool, testUnit, count));
+      setQuestions(
+        sampleQuestions(
+          testMode === "final"
+            ? diagnosticPool.filter((q) => q.unit === testUnit)
+            : diagnosticPool,
+          testUnit,
+          count,
+        ),
+      );
       setResult(undefined);
     },
     [],
   );
   function start() {
-    const newMap = !data.started;
+    const newMap =
+      !data.started ||
+      (searchParams.get("nuevo") === "1" && routeComplete(progression, data));
     startTest(
       unit,
       questionCounts[difficulty] ?? 15,
@@ -81,15 +92,28 @@ export function LearningDiagnostic() {
   }
   useEffect(() => {
     if (
-      searchParams.get("iniciar") === "1" &&
+      (searchParams.get("iniciar") === "1" || searchParams.has("prueba")) &&
       data.started &&
       !autoStarted.current
     ) {
+      const finalUnit = Number(searchParams.get("prueba"));
+      if (
+        searchParams.has("prueba") &&
+        !canTakeFinal(progression, data, finalUnit)
+      )
+        return;
       autoStarted.current = true;
-      startTest(currentUnit, 20, "practice");
+      startTest(
+        searchParams.has("prueba") ? finalUnit : currentUnit,
+        20,
+        searchParams.has("prueba") ? "final" : "practice",
+      );
     }
-  }, [searchParams, data.started, currentUnit, startTest]);
+  }, [searchParams, data, currentUnit, startTest]);
   const inTest = !!questions || !!result;
+  const finalBlocked =
+    searchParams.has("prueba") &&
+    !canTakeFinal(progression, data, Number(searchParams.get("prueba")));
   return (
     <div
       className={`${layout.screen} ${layout.diagnostic} ${inTest ? layout.test : ""}`}
@@ -117,6 +141,13 @@ export function LearningDiagnostic() {
               <h1 className="font-mono text-xs uppercase tracking-widest text-accent">
                 {unitTitles[locale][(result?.unit ?? unit) - 1]}
               </h1>
+              {(result?.mode ?? mode) === "final" && (
+                <p className="text-lg font-semibold text-accent">
+                  {locale === "es"
+                    ? "Prueba Final · 20 preguntas · Mínimo 70%"
+                    : "Final Test · 20 questions · Pass with 70%"}
+                </p>
+              )}
             </header>
             {questions ? (
               <LearningQuiz
@@ -135,16 +166,26 @@ export function LearningDiagnostic() {
           </>
         ) : (
           <>
-            <div className="flex items-center justify-between gap-3 lg:hidden">
+            <div className="flex items-center justify-between gap-3">
               <Link
-                href="/mapa"
+                href="/home"
                 className="inline-flex min-h-11 items-center gap-2 text-sm text-txt-tertiary"
               >
                 <ArrowLeft aria-hidden="true" className="size-4" />
-                {reader("backToMap")}
+                {locale === "es" ? "Volver a inicio" : "Back home"}
               </Link>
               <AccessibilityMenu variant="compact" />
             </div>
+            {finalBlocked && (
+              <p
+                role="alert"
+                className="rounded-xl border border-orange-400/50 p-4 text-sm text-orange-400"
+              >
+                {locale === "es"
+                  ? "Completa las Lecciones sugeridas antes de avanzar y aprueba las pruebas finales anteriores."
+                  : "Complete suggested lessons and pass previous final tests before advancing."}
+              </p>
+            )}
             <h1 className="font-display text-5xl text-txt-primary">
               {t("diagnostic")}
             </h1>

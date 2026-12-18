@@ -56,3 +56,26 @@ export async function reserveAiCall(
         ...remaining,
       };
 }
+
+/** Read-only snapshot; checking settings never reserves an AI call. */
+export async function readAiBudget(sessionId: string) {
+  const result = await getDb().execute(sql`
+    select ai_calls as "sessionCalls", coalesce((select calls from ai_daily_usage
+      where day = to_char(now() at time zone 'UTC', 'YYYY-MM-DD')), 0) as "dailyCalls"
+    from sessions where id = ${sessionId}::uuid
+  `);
+  const row = result.rows[0];
+  if (!row) return null;
+  return {
+    remainingSession: Math.max(
+      0,
+      DEFAULT_BUDGET.sessionLimit - Number(row.sessionCalls),
+    ),
+    remainingDaily: Math.max(
+      0,
+      DEFAULT_BUDGET.dailyLimit - Number(row.dailyCalls),
+    ),
+    sessionLimit: DEFAULT_BUDGET.sessionLimit,
+    dailyLimit: DEFAULT_BUDGET.dailyLimit,
+  };
+}

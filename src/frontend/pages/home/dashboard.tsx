@@ -20,8 +20,13 @@ import {
   DEFAULT_PREFERENCES,
   usePreferences,
 } from "@/frontend/shared/stores/preferences";
-import { progression, unitTitles } from "@/shared/content/progression";
-import { learningMap, learningRoute } from "@/shared/domain/learning";
+import { progression } from "@/shared/content/progression";
+import {
+  currentLearningUnit,
+  learningMap,
+  learningRoute,
+  routeComplete,
+} from "@/shared/domain/learning";
 
 const accentButton = "bg-accent text-ink-950 font-semibold hover:bg-gold-400";
 // Once any setting is changed this stays set, even if it is changed back.
@@ -46,14 +51,16 @@ export function HomeDashboard() {
   const router = useRouter();
   const { locale } = preferences;
   const states = learningMap(progression, data);
-  const next = learningRoute(progression, data)[0];
+  const next = learningRoute(progression, data).find(
+    (l) => l.unit === currentLearningUnit(progression, data),
+  );
   const unitLessons = next
     ? progression.filter((l) => l.unit === next.unit)
     : [];
   const indexInUnit = next
     ? unitLessons.findIndex((l) => l.id === next.id) + 1
     : 1;
-  const currentUnit = next?.unit ?? data.baseline?.unit ?? 4;
+
   const hasRealName = Boolean(data.name && data.name !== "Invitado");
   const [exploredSticky, setExploredSticky] = useState(() => {
     try {
@@ -93,9 +100,9 @@ export function HomeDashboard() {
 
   return (
     <Sidebar>
-      <main className="grid min-h-dvh grid-cols-[minmax(0,1fr)_360px] gap-10 px-12 pb-8 pt-16">
+      <main className="grid min-h-dvh grid-cols-1 gap-8 px-4 pb-8 pt-20 sm:px-8 xl:grid-cols-[minmax(0,1fr)_280px] xl:px-12">
         <section className="max-w-3xl">
-          <h1 className="font-display text-5xl font-semibold tracking-tight text-txt-primary">
+          <h1 className="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-txt-primary">
             {hasRealName
               ? t("welcomeNamed", { name: data.name })
               : t("welcome")}
@@ -195,14 +202,14 @@ export function HomeDashboard() {
                 </section>
               )}
 
-              <section className="mt-8">
-                <h2 className="font-label text-title-lg font-semibold text-txt-primary">
-                  {t("nextTitle")}
-                </h2>
-                <p className="mt-1 mb-4 font-body text-body-md text-txt-secondary">
-                  {t("nextText")}
-                </p>
-                {next ? (
+              {next && (
+                <section className="mt-8">
+                  <h2 className="font-label text-title-lg font-semibold text-txt-primary">
+                    {t("nextTitle")}
+                  </h2>
+                  <p className="mt-1 mb-4 font-body text-body-md text-txt-secondary">
+                    {t("nextText")}
+                  </p>
                   <LessonCard
                     lessonId={next.id}
                     title={next.title[locale]}
@@ -212,37 +219,55 @@ export function HomeDashboard() {
                     ready={next.ready}
                     startHref={`/lecciones/${next.id}`}
                   />
-                ) : (
-                  <div className="rounded-2xl bg-ink-900 p-5 text-sm text-txt-secondary">
-                    {t("allDone")}
-                  </div>
-                )}
-              </section>
+                </section>
+              )}
 
-              {setupDone && (
+              {!next && !routeComplete(progression, data) && (
+                <section className={`${cardClass} mt-8 space-y-3`}>
+                  <h2 className="text-xl font-semibold">
+                    {locale === "es"
+                      ? "Lecciones completas"
+                      : "Lessons complete"}
+                  </h2>
+                  <p className="text-sm text-txt-secondary">
+                    {locale === "es"
+                      ? "Continúa en tu mapa para completar la unidad y avanzar."
+                      : "Continue on your map to complete the unit and advance."}
+                  </p>
+                  <Link
+                    href="/mapa"
+                    className={cn(buttonVariants(), accentButton)}
+                  >
+                    {locale === "es" ? "Ver mi ruta" : "View my route"}
+                  </Link>
+                </section>
+              )}
+              {routeComplete(progression, data) && (
                 <section className={`${cardClass} mt-8 flex flex-col gap-4`}>
                   <div className="flex items-center gap-3">
                     <ModuleIcon>
                       <Trophy className="size-5" />
                     </ModuleIcon>
                     <h2 className="font-label text-title-lg font-semibold text-txt-primary">
-                      {t("testTitle")}
+                      {locale === "es"
+                        ? "¿Listo para otro diagnóstico?"
+                        : "Ready for another diagnostic?"}
                     </h2>
                   </div>
                   <p className="font-body text-body-md text-txt-secondary">
-                    {t("testText", {
-                      unit: unitTitles[locale][currentUnit - 1] ?? "",
-                    })}
+                    {locale === "es"
+                      ? "Completaste tu ruta. Puedes crear una nueva con otro diagnóstico."
+                      : "You completed your route. Create a new one with another diagnostic."}
                   </p>
                   <Link
-                    href="/diagnostico?iniciar=1"
+                    href="/diagnostico?nuevo=1"
                     className={cn(
                       buttonVariants({ size: "lg" }),
                       accentButton,
                       "w-full sm:w-auto",
                     )}
                   >
-                    {t("testButton")}
+                    {locale === "es" ? "Nuevo diagnóstico" : "New diagnostic"}
                   </Link>
                 </section>
               )}
@@ -250,7 +275,7 @@ export function HomeDashboard() {
           )}
         </section>
 
-        <div className="flex flex-col items-center justify-center gap-5">
+        <div className="hidden flex-col items-center justify-center gap-5 xl:flex">
           <div className="flex items-end gap-3" aria-hidden="true">
             <span className="mascot-sway inline-flex">
               <Ariadne className="size-20" />

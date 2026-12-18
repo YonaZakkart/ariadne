@@ -3,6 +3,7 @@ import {
   ownGroqKeySchema,
 } from "@/shared/contracts/own-key";
 
+export const OWN_KEY_CHANGED = "ariadne-own-key-changed";
 const KEY = "ariadne.groq-key";
 
 export function saveOwnKey(value: string): boolean {
@@ -11,6 +12,7 @@ export function saveOwnKey(value: string): boolean {
   try {
     if (key) sessionStorage.setItem(KEY, key);
     else sessionStorage.removeItem(KEY);
+    window.dispatchEvent(new Event(OWN_KEY_CHANGED));
     return true;
   } catch {
     return false;

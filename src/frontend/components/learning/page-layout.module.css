@@ -1,9 +1,9 @@
 .screen > div > div > main {
-  padding-top: 4rem;
+  padding-top: 5rem;
   padding-bottom: 3rem;
 }
 .mapScreen > div > div > main {
-  padding-top: 4rem;
+  padding-top: 5rem;
   padding-bottom: 3rem;
 }
 .diagnostic > div > div > main {
@@ -15,9 +15,6 @@
   max-width: 800px;
 }
 @media (max-width: 1023px) {
-  .screen > div > aside {
-    display: none;
-  }
   .screen > div > div > main {
     padding-left: 1rem;
     padding-right: 1rem;

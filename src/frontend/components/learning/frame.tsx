@@ -16,7 +16,7 @@ export function LearningFrame({
     <Sidebar>
       <main
         id="main"
-        className="mx-auto w-full min-w-0 max-w-6xl space-y-8 px-page-x-lg py-page-y-lg"
+        className="mx-auto w-full min-w-0 max-w-6xl space-y-8 px-4 pb-10 pt-20 sm:px-8 lg:px-12"
       >
         {children}
       </main>

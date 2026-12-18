@@ -1,4 +1,10 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
 import type { ReactNode } from "react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
@@ -9,6 +15,7 @@ import {
 } from "@/frontend/shared/stores/learning-store";
 import es from "@/i18n/es.json";
 import { diagnosticPool } from "@/shared/content/diagnostic-exercises";
+import { progression } from "@/shared/content/progression";
 import {
   EMPTY_LEARNING,
   type Evaluation,
@@ -16,6 +23,14 @@ import {
 } from "@/shared/domain/learning";
 import { LearningDiagnostic } from "./diagnostic";
 
+vi.mock("@/frontend/services/yoro", () => ({
+  reviewCode: vi.fn().mockResolvedValue({
+    correct: null,
+    feedback: "Static fallback",
+    source: "static",
+    status: "unavailable",
+  }),
+}));
 vi.mock("@/frontend/components/learning/frame", () => ({
   panel: "",
   LearningFrame: ({ children }: { children: ReactNode }) => (
@@ -29,13 +44,15 @@ vi.mock("@/frontend/shared/stores/preferences", () => ({
   usePreferences: () => ({ locale: "es" }),
 }));
 const pushMock = vi.hoisted(() => vi.fn());
+const location = vi.hoisted(() => ({ search: "" }));
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: pushMock, replace: vi.fn() }),
-  useSearchParams: () => new URLSearchParams(),
+  useSearchParams: () => new URLSearchParams(location.search),
 }));
 beforeEach(() => {
   localStorage.clear();
   pushMock.mockClear();
+  location.search = "";
   saveLearning(EMPTY_LEARNING);
   updateProfile("Ana");
   vi.spyOn(Math, "random").mockReturnValue(0);
@@ -72,8 +89,13 @@ function evaluation(id: string, score: number, date: string): Evaluation {
     })),
   };
 }
-function completeTest(count = 10, unit = 1) {
-  const questions = sampleQuestions(diagnosticPool, unit, count, () => 0);
+async function completeTest(count = 10, unit = 1, finalOnly = false) {
+  const questions = sampleQuestions(
+    finalOnly ? diagnosticPool.filter((q) => q.unit === unit) : diagnosticPool,
+    unit,
+    count,
+    () => 0,
+  );
   for (const [index, q] of questions.entries()) {
     if (q.options)
       fireEvent.click(screen.getByRole("radio", { name: q.answer }));
@@ -83,9 +105,11 @@ function completeTest(count = 10, unit = 1) {
       });
     fireEvent.change(screen.getByRole("slider"), { target: { value: "2" } });
     fireEvent.click(screen.getByRole("button", { name: "Verificar" }));
-    expect(
-      screen.getByRole("region", { name: "Feedback de Ariadne" }),
-    ).toBeInTheDocument();
+    await waitFor(() =>
+      expect(
+        screen.getByRole("region", { name: "Feedback de Ariadne" }),
+      ).toBeInTheDocument(),
+    );
     fireEvent.click(
       screen.getByRole("button", {
         name: index === questions.length - 1 ? "Finalizar" : "Continuar",
@@ -156,11 +180,11 @@ it("opens the exact selected history entry and expands older tests", () => {
     screen.getByRole("heading", { name: "Historial de tests" }),
   ).toBeInTheDocument();
 });
-it("keeps the original symbolic grading and creates a baseline on completion", () => {
+it("keeps the original symbolic grading and creates a baseline on completion", async () => {
   view();
   fireEvent.change(screen.getByRole("slider"), { target: { value: "0" } });
   fireEvent.click(screen.getByRole("button", { name: "Empezar el test" }));
-  completeTest();
+  await completeTest();
   expect(screen.getByText("100%")).toBeInTheDocument();
   const saved = JSON.parse(localStorage.getItem(LEARNING_KEY) ?? "{}");
   expect(saved.baseline.mode).toBe("diagnostic");
@@ -174,7 +198,7 @@ it("keeps the original symbolic grading and creates a baseline on completion", (
     ).getByRole("button", { name: /Ver resultados de/ }),
   ).toBeInTheDocument();
 });
-it("records practice without replacing an existing baseline or lesson completion", () => {
+it("records practice without replacing an existing baseline or lesson completion", async () => {
   const baseline = evaluation("baseline", 60, "2026-12-16T14:00:00Z");
   saveLearning({
     ...EMPTY_LEARNING,
@@ -187,10 +211,92 @@ it("records practice without replacing an existing baseline or lesson completion
   view();
   fireEvent.change(screen.getByRole("slider"), { target: { value: "0" } });
   fireEvent.click(screen.getByRole("button", { name: "Empezar el test" }));
-  completeTest(10, 1);
+  await completeTest(10, 1);
   const saved = JSON.parse(localStorage.getItem(LEARNING_KEY) ?? "{}");
   expect(saved.baseline.id).toBe("baseline");
   expect(saved.completed).toEqual(["1.1"]);
   expect(saved.history).toHaveLength(2);
   expect(saved.history[1].mode).toBe("practice");
+});
+
+it("opens the final directly for the requested unit and records the evaluated result", async () => {
+  location.search = "prueba=3";
+  const history: Evaluation[] = [1, 2].map((unit) => ({
+    id: `final-${unit}`,
+    date: "2026-12-17T12:00:00Z",
+    unit,
+    mode: "final",
+    answers: [],
+    score: 100,
+  }));
+  saveLearning({
+    ...EMPTY_LEARNING,
+    name: "Ana",
+    started: true,
+    completed: progression.filter((l) => l.unit <= 3).map((l) => l.id),
+    history,
+  });
+  view();
+  expect(screen.getByText("Pregunta 1 de 20")).toBeInTheDocument();
+  expect(
+    screen.getByRole("heading", { name: "Python Intermedio" }),
+  ).toBeInTheDocument();
+  expect(
+    screen.queryByRole("button", { name: "Empezar el test" }),
+  ).not.toBeInTheDocument();
+  await completeTest(20, 3, true);
+  const saved = JSON.parse(localStorage.getItem(LEARNING_KEY) ?? "{}");
+  expect(saved.history.at(-1)).toMatchObject({
+    mode: "final",
+    unit: 3,
+    score: 100,
+  });
+  expect(
+    saved.history
+      .at(-1)
+      .answers.every((answer: { lessonId: string }) =>
+        answer.lessonId.startsWith("3."),
+      ),
+  ).toBe(true);
+  expect(
+    screen.getByText("Siguiente unidad desbloqueada."),
+  ).toBeInTheDocument();
+});
+it("shows actionable feedback for a locked final URL", () => {
+  location.search = "prueba=2";
+  saveLearning({ ...EMPTY_LEARNING, name: "Ana", started: true });
+  view();
+  expect(screen.getByRole("alert")).toHaveTextContent(
+    "Completa las Lecciones sugeridas antes de avanzar",
+  );
+  expect(screen.queryByText("Pregunta 1 de 20")).not.toBeInTheDocument();
+});
+it("creates a fresh map only through the explicit new-diagnostic flow after completion", async () => {
+  location.search = "nuevo=1";
+  const history: Evaluation[] = [1, 2, 3, 4].map((unit) => ({
+    id: `final-${unit}`,
+    date: "2026-12-17T12:00:00Z",
+    unit,
+    mode: "final",
+    answers: [],
+    score: 100,
+  }));
+  const activity = [{ date: "2026-12-17", lessonId: "1.1" }];
+  saveLearning({
+    ...EMPTY_LEARNING,
+    name: "Ana",
+    started: true,
+    completed: progression.map((l) => l.id),
+    history,
+    activity,
+  });
+  view();
+  fireEvent.change(screen.getByRole("slider"), { target: { value: "0" } });
+  fireEvent.click(screen.getByRole("button", { name: "Empezar el test" }));
+  await completeTest();
+  const saved = JSON.parse(localStorage.getItem(LEARNING_KEY) ?? "{}");
+  expect(saved.baseline.mode).toBe("diagnostic");
+  expect(saved.completed).toEqual([]);
+  expect(saved.activity).toEqual(activity);
+  expect(saved.history).toHaveLength(1);
 });

@@ -17,7 +17,7 @@ export interface LegalPage {
   sections: LegalSection[];
 }
 
-export const LEGAL_UPDATED = "2026-12-14";
+export const LEGAL_UPDATED = "2026-12-18";
 
 const ISSUES_URL = "https://github.com/YonaZakkart/ariadne/issues";
 
@@ -27,8 +27,8 @@ const privacy: LegalPage = {
   title: { es: "Política de privacidad", en: "Privacy policy" },
   updated: LEGAL_UPDATED,
   intro: {
-    es: "Ariadne es un proyecto educativo creado para Ryze Hacks 2026. No tiene registro ni cuentas: no te pedimos nombre, correo ni ningún otro dato que te identifique.",
-    en: "Ariadne is an educational project built for Ryze Hacks 2026. There is no sign-up and there are no accounts: we never ask for your name, email or any other data that identifies you.",
+    es: "Ariadne es un proyecto educativo creado para Ryze Hacks 2026. No requiere una cuenta ni correo. Puedes elegir un nombre y fotos para tu perfil; son opcionales y se guardan solo en este navegador.",
+    en: "Ariadne is an educational project built for Ryze Hacks 2026. No account or email is required. You may choose a name and photos for your profile; they are optional and stored only in this browser.",
   },
   sections: [
     {
@@ -48,12 +48,12 @@ const privacy: LegalPage = {
           en: "**Preferences** (`localStorage`): language, theme, reading mode, plain language and read aloud.",
         },
         {
-          es: "**Progreso** (`localStorage`): las lecciones que completaste.",
-          en: "**Progress** (`localStorage`): the lessons you completed.",
+          es: "**Perfil y progreso** (`localStorage`): nombre, foto de perfil, portada, título elegido, títulos obtenidos, diagnósticos, intentos de pruebas, repasos pendientes y lecciones completadas. El registro de lecciones hechas y sus fechas permite mostrar la actividad semanal y la racha.",
+          en: "**Profile and progress** (`localStorage`): name, profile photo, cover, selected and earned titles, diagnostics, test attempts, pending reviews and completed lessons. Lesson activity dates support the weekly chart and streak.",
         },
         {
-          es: "**Respuestas del diagnóstico** (`sessionStorage`): se borran al cerrar la pestaña.",
-          en: "**Diagnostic answers** (`sessionStorage`): removed when you close the tab.",
+          es: "**Datos de la pestaña** (`sessionStorage`): clave personal de Groq, si la agregas, y datos temporales de sesión. Se borran al cerrar la pestaña. Reiniciar progreso conserva el perfil, las preferencias, el registro de lecciones hechas y la racha; borra el progreso y los títulos.",
+          en: "**Tab data** (`sessionStorage`): your personal Groq key, if added, and temporary session data. Removed when you close the tab. Resetting progress keeps your profile, preferences, activity and streak; it clears progress and titles.",
         },
         {
           es: "**Cookies**: la de idioma y, si usas el tutor, una de sesión anónima. El detalle está en la política de cookies.",

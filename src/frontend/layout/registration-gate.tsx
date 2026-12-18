@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useLearning } from "@/frontend/shared/stores/learning-store";
 
 /**
@@ -12,10 +12,12 @@ import { useLearning } from "@/frontend/shared/stores/learning-store";
 export function RegistrationGate({ children }: { children: ReactNode }) {
   const router = useRouter();
   const data = useLearning();
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => setHydrated(true), []);
   useEffect(() => {
-    if (!data.name) router.replace("/");
-  }, [data.name, router]);
-  return <>{children}</>;
+    if (hydrated && !data.name) router.replace("/");
+  }, [hydrated, data.name, router]);
+  return hydrated ? children : null;
 }
 
 /**
@@ -25,11 +27,13 @@ export function RegistrationGate({ children }: { children: ReactNode }) {
 export function MapDefinedGate({ children }: { children: ReactNode }) {
   const router = useRouter();
   const data = useLearning();
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => setHydrated(true), []);
   const designPreview =
     process.env.NODE_ENV === "development" ||
     process.env.VERCEL_ENV === "preview";
   useEffect(() => {
-    if (!data.started && !designPreview) router.replace("/home");
-  }, [data.started, designPreview, router]);
-  return <>{children}</>;
+    if (hydrated && !data.started && !designPreview) router.replace("/home");
+  }, [hydrated, data.started, designPreview, router]);
+  return hydrated ? children : null;
 }

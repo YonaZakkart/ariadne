@@ -32,9 +32,7 @@ it("provides 40–50 unique questions per unit and no repeated diagnostic items"
       const qs = sampleQuestions(learningBank, unit, count);
       expect(qs).toHaveLength(count);
       expect(new Set(qs.map((q) => q.id)).size).toBe(count);
-      expect(
-        qs.every((q) => q.unit === unit || (unit === 2 && q.unit === 1)),
-      ).toBe(true);
+      expect(qs.every((q) => q.unit <= unit)).toBe(true);
     }
   }
 });

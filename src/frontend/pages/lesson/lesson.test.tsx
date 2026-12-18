@@ -28,7 +28,10 @@ vi.mock("@/frontend/services/yoro", () => ({
   }),
 }));
 vi.mock("@/frontend/services/python-runner", () => ({ runPython: vi.fn() }));
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push: vi.fn() }),
+  usePathname: () => "/lecciones/1.1",
+}));
 vi.mock("@/frontend/components/learning/frame", () => ({
   LearningFrame: ({ children }: { children: ReactNode }) => (
     <main>{children}</main>
