@@ -185,9 +185,9 @@ it("records practice without replacing an existing baseline or lesson completion
     completed: ["1.1"],
   });
   view();
-  // Map already defined: the diagnostic is a 20-question unit test.
+  fireEvent.change(screen.getByRole("slider"), { target: { value: "0" } });
   fireEvent.click(screen.getByRole("button", { name: "Empezar el test" }));
-  completeTest(20, 1);
+  completeTest(10, 1);
   const saved = JSON.parse(localStorage.getItem(LEARNING_KEY) ?? "{}");
   expect(saved.baseline.id).toBe("baseline");
   expect(saved.completed).toEqual(["1.1"]);

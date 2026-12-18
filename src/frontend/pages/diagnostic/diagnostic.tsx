@@ -148,129 +148,108 @@ export function LearningDiagnostic() {
             <h1 className="font-display text-5xl text-txt-primary">
               {t("diagnostic")}
             </h1>
-            {data.started ? (
-              <section className="space-y-5 rounded-2xl bg-ink-900 p-6">
-                <p className="font-label text-label-lg font-semibold text-txt-primary">
-                  {unitTitles[locale][currentUnit - 1]}
-                </p>
-                <p className="text-sm text-txt-secondary">
-                  {copy("questionCount", { count: 20 })}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => startTest(currentUnit, 20, "practice")}
-                  className="inline-flex min-h-11 items-center justify-center gap-3 rounded-2xl bg-green-500 px-5 text-sm font-semibold text-ink-950 transition-colors hover:bg-green-400"
+            <section className="space-y-5 rounded-2xl bg-ink-900 p-6">
+              <div className="space-y-2">
+                <label
+                  htmlFor="diagnostic-unit"
+                  className="block text-sm font-semibold text-txt-primary"
                 >
-                  {copy("start")}
-                  <ArrowRight aria-hidden="true" className="size-5" />
-                </button>
-              </section>
-            ) : (
-              <section className="space-y-5 rounded-2xl bg-ink-900 p-6">
-                <div className="space-y-2">
-                  <label
-                    htmlFor="diagnostic-unit"
-                    className="block text-sm font-semibold text-txt-primary"
-                  >
-                    {copy("unit")}
-                  </label>
-                  <select
-                    id="diagnostic-unit"
-                    value={unit}
-                    onChange={(event) => setUnit(Number(event.target.value))}
-                    className="min-h-12 w-full rounded-xl border border-ink-950 bg-ink-950 px-3 text-sm text-txt-secondary"
-                  >
-                    {unitTitles[locale].map((title, index) => (
-                      <option key={title} value={index + 1}>
-                        {title}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div className="space-y-2">
-                  <label
-                    htmlFor="diagnostic-difficulty"
-                    className="block text-sm font-semibold text-txt-primary"
-                  >
-                    {copy("difficulty")}
-                  </label>
-                  <div className="px-4 sm:px-6">
-                    <div className="mx-auto max-w-md">
-                      <input
-                        id="diagnostic-difficulty"
-                        type="range"
-                        min={0}
-                        max={2}
-                        step={1}
-                        value={difficulty}
-                        aria-valuetext={copy(
-                          difficulties[difficulty] ?? "medium",
-                        )}
-                        onChange={(event) =>
-                          setDifficulty(Number(event.target.value))
-                        }
-                        className={`min-h-11 w-full cursor-pointer ${difficultyColors[difficulty]}`}
-                      />
-                      <div
-                        className="flex justify-between gap-3 text-xs text-txt-tertiary"
-                        aria-hidden="true"
-                      >
-                        {difficulties.map((level, index) => (
-                          <span
-                            key={level}
-                            className={
-                              index === difficulty
-                                ? `${descriptionColors[index]} font-semibold`
-                                : undefined
-                            }
-                          >
-                            {copy(level)}
-                          </span>
-                        ))}
-                      </div>
+                  {copy("unit")}
+                </label>
+                <select
+                  id="diagnostic-unit"
+                  value={unit}
+                  onChange={(event) => setUnit(Number(event.target.value))}
+                  className="min-h-12 w-full rounded-xl border border-ink-950 bg-ink-950 px-3 text-sm text-txt-secondary"
+                >
+                  {unitTitles[locale].map((title, index) => (
+                    <option key={title} value={index + 1}>
+                      {title}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="space-y-2">
+                <label
+                  htmlFor="diagnostic-difficulty"
+                  className="block text-sm font-semibold text-txt-primary"
+                >
+                  {copy("difficulty")}
+                </label>
+                <div className="px-4 sm:px-6">
+                  <div className="mx-auto max-w-md">
+                    <input
+                      id="diagnostic-difficulty"
+                      type="range"
+                      min={0}
+                      max={2}
+                      step={1}
+                      value={difficulty}
+                      aria-valuetext={copy(
+                        difficulties[difficulty] ?? "medium",
+                      )}
+                      onChange={(event) =>
+                        setDifficulty(Number(event.target.value))
+                      }
+                      className={`min-h-11 w-full cursor-pointer ${difficultyColors[difficulty]}`}
+                    />
+                    <div
+                      className="flex justify-between gap-3 text-xs text-txt-tertiary"
+                      aria-hidden="true"
+                    >
+                      {difficulties.map((level, index) => (
+                        <span
+                          key={level}
+                          className={
+                            index === difficulty
+                              ? `${descriptionColors[index]} font-semibold`
+                              : undefined
+                          }
+                        >
+                          {copy(level)}
+                        </span>
+                      ))}
                     </div>
                   </div>
                 </div>
-                <div className="space-y-4">
-                  <ul
-                    className={`list-inside list-disc text-xs leading-5 ${descriptionColors[difficulty]}`}
-                    aria-live="polite"
+              </div>
+              <div className="space-y-4">
+                <ul
+                  className={`list-inside list-disc text-xs leading-5 ${descriptionColors[difficulty]}`}
+                  aria-live="polite"
+                >
+                  <li>
+                    {copy(`${difficulties[difficulty] ?? "medium"}Description`)}
+                  </li>
+                  <li>
+                    {copy("questionCount", {
+                      count: questionCounts[difficulty] ?? 15,
+                    })}
+                  </li>
+                </ul>
+                <div className="flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={start}
+                    className="inline-flex min-h-11 items-center justify-center gap-3 rounded-2xl bg-green-500 px-5 text-sm font-semibold text-ink-950 transition-colors hover:bg-green-400"
                   >
-                    <li>
-                      {copy(
-                        `${difficulties[difficulty] ?? "medium"}Description`,
-                      )}
-                    </li>
-                    <li>
-                      {copy("questionCount", {
-                        count: questionCounts[difficulty] ?? 15,
-                      })}
-                    </li>
-                  </ul>
-                  <div className="flex flex-wrap items-center gap-3">
+                    {copy("start")}
+                    <ArrowRight aria-hidden="true" className="size-5" />
+                  </button>
+                  {!data.started && (
                     <button
                       type="button"
-                      onClick={start}
-                      className="inline-flex min-h-11 items-center justify-center gap-3 rounded-2xl bg-green-500 px-5 text-sm font-semibold text-ink-950 transition-colors hover:bg-green-400"
+                      onClick={() => {
+                        if (startFromZero()) router.push("/mapa");
+                      }}
+                      className="inline-flex min-h-11 items-center justify-center rounded-2xl border border-txt-tertiary/40 px-5 text-sm font-semibold text-txt-primary transition-colors hover:bg-ink-800"
                     >
-                      {copy("start")}
-                      <ArrowRight aria-hidden="true" className="size-5" />
+                      {copy("startZero")}
                     </button>
-                    {!data.started && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          if (startFromZero()) router.push("/mapa");
-                        }}
-                        className="inline-flex min-h-11 items-center justify-center rounded-2xl border border-txt-tertiary/40 px-5 text-sm font-semibold text-txt-primary transition-colors hover:bg-ink-800"
-                      >
-                        {copy("startZero")}
-                      </button>
-                    )}
-                  </div>
+                  )}
                 </div>
-              </section>
-            )}
+              </div>
+            </section>
             <section className="space-y-4">
               <h2 className="mb-8 font-display text-4xl text-txt-primary">
                 {copy("history")}
