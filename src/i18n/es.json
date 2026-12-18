@@ -65,6 +65,7 @@
       "map": "Mapa",
       "progress": "Progreso",
       "settings": "Configuración",
+      "mapLockedHint": "Primero realiza el diagnóstico o empieza desde 0 en Inicio",
       "footerNavigation": "Enlaces del pie",
       "homeLink": "Ariadne · inicio"
     },

@@ -65,6 +65,7 @@
       "map": "Map",
       "progress": "Progress",
       "settings": "Settings",
+      "mapLockedHint": "First take the diagnostic or start from scratch on Home",
       "footerNavigation": "Footer links",
       "homeLink": "Ariadne · home"
     },

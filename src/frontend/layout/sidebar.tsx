@@ -58,17 +58,33 @@ export function Sidebar({ children }: { children: ReactNode }) {
           >
             {navigation.map(({ href, label, icon: Icon }) => {
               const active = isActive(pathname, href);
+              const mapLocked = href === "/mapa" && !data.started;
+              const classes = cn(
+                "flex min-h-10 items-center gap-3 rounded-md px-3 font-label text-label-lg transition-colors",
+                active
+                  ? "bg-ink-800 text-txt-primary"
+                  : "text-txt-secondary hover:bg-ink-800 hover:text-txt-primary",
+                mapLocked &&
+                  "cursor-not-allowed opacity-50 hover:bg-transparent",
+              );
+              if (mapLocked)
+                return (
+                  <span
+                    key={href}
+                    aria-disabled="true"
+                    title={t("mapLockedHint")}
+                    className={classes}
+                  >
+                    <Icon className="size-[18px]" aria-hidden="true" />
+                    <span>{label}</span>
+                  </span>
+                );
               return (
                 <Link
                   key={href}
                   href={href}
                   aria-current={active ? "page" : undefined}
-                  className={cn(
-                    "flex min-h-10 items-center gap-3 rounded-md px-3 font-label text-label-lg transition-colors",
-                    active
-                      ? "bg-ink-800 text-txt-primary"
-                      : "text-txt-secondary hover:bg-ink-800 hover:text-txt-primary",
-                  )}
+                  className={classes}
                 >
                   <Icon className="size-[18px]" aria-hidden="true" />
                   <span>{label}</span>
