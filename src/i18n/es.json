@@ -352,6 +352,7 @@
     "mediumDescription": "Preguntas normales para comprobar tu nivel actual.",
     "hardDescription": "Preguntas más complejas sobre temas avanzados.",
     "questionCount": "Serán {count} preguntas.",
+    "startZero": "Iniciar de 0",
     "start": "Empezar el test",
     "history": "Historial de tests",
     "latest": "Último Test",

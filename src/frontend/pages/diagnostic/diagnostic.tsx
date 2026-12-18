@@ -2,6 +2,7 @@
 
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { LearningFrame } from "@/frontend/components/learning/frame";
@@ -9,7 +10,10 @@ import layout from "@/frontend/components/learning/page-layout.module.css";
 import { AccessibilityMenu } from "@/frontend/layout/accessibility-menu";
 import { LearningQuiz } from "@/frontend/pages/lesson/quiz";
 import { LearningResults } from "@/frontend/pages/lesson/results";
-import { useLearning } from "@/frontend/shared/stores/learning-store";
+import {
+  startFromZero,
+  useLearning,
+} from "@/frontend/shared/stores/learning-store";
 import { usePreferences } from "@/frontend/shared/stores/preferences";
 import { diagnosticPool } from "@/shared/content/diagnostic-exercises";
 import { unitTitles } from "@/shared/content/progression";
@@ -37,6 +41,7 @@ export function LearningDiagnostic() {
   const copy = useTranslations("diagnosticView");
   const reader = useTranslations("lessonReader");
   const data = useLearning();
+  const router = useRouter();
   const { locale } = usePreferences();
   const [unit, setUnit] = useState(1);
   const [difficulty, setDifficulty] = useState(1);
@@ -119,90 +124,86 @@ export function LearningDiagnostic() {
             <h1 className="font-display text-5xl text-txt-primary">
               {t("diagnostic")}
             </h1>
-            {!data.name ? (
-              <Link href="/">{t("name")}</Link>
-            ) : (
-              <section className="space-y-5 rounded-2xl bg-ink-900 p-6">
-                <div className="space-y-2">
-                  <label
-                    htmlFor="diagnostic-unit"
-                    className="block text-sm font-semibold text-txt-primary"
-                  >
-                    {copy("unit")}
-                  </label>
-                  <select
-                    id="diagnostic-unit"
-                    value={unit}
-                    onChange={(event) => setUnit(Number(event.target.value))}
-                    className="min-h-12 w-full rounded-xl border border-ink-950 bg-ink-950 px-3 text-sm text-txt-secondary"
-                  >
-                    {unitTitles[locale].map((title, index) => (
-                      <option key={title} value={index + 1}>
-                        {title}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div className="space-y-2">
-                  <label
-                    htmlFor="diagnostic-difficulty"
-                    className="block text-sm font-semibold text-txt-primary"
-                  >
-                    {copy("difficulty")}
-                  </label>
-                  <div className="px-4 sm:px-6">
-                    <div className="mx-auto max-w-md">
-                      <input
-                        id="diagnostic-difficulty"
-                        type="range"
-                        min={0}
-                        max={2}
-                        step={1}
-                        value={difficulty}
-                        aria-valuetext={copy(
-                          difficulties[difficulty] ?? "medium",
-                        )}
-                        onChange={(event) =>
-                          setDifficulty(Number(event.target.value))
-                        }
-                        className={`min-h-11 w-full cursor-pointer ${difficultyColors[difficulty]}`}
-                      />
-                      <div
-                        className="flex justify-between gap-3 text-xs text-txt-tertiary"
-                        aria-hidden="true"
-                      >
-                        {difficulties.map((level, index) => (
-                          <span
-                            key={level}
-                            className={
-                              index === difficulty
-                                ? `${descriptionColors[index]} font-semibold`
-                                : undefined
-                            }
-                          >
-                            {copy(level)}
-                          </span>
-                        ))}
-                      </div>
+            <section className="space-y-5 rounded-2xl bg-ink-900 p-6">
+              <div className="space-y-2">
+                <label
+                  htmlFor="diagnostic-unit"
+                  className="block text-sm font-semibold text-txt-primary"
+                >
+                  {copy("unit")}
+                </label>
+                <select
+                  id="diagnostic-unit"
+                  value={unit}
+                  onChange={(event) => setUnit(Number(event.target.value))}
+                  className="min-h-12 w-full rounded-xl border border-ink-950 bg-ink-950 px-3 text-sm text-txt-secondary"
+                >
+                  {unitTitles[locale].map((title, index) => (
+                    <option key={title} value={index + 1}>
+                      {title}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="space-y-2">
+                <label
+                  htmlFor="diagnostic-difficulty"
+                  className="block text-sm font-semibold text-txt-primary"
+                >
+                  {copy("difficulty")}
+                </label>
+                <div className="px-4 sm:px-6">
+                  <div className="mx-auto max-w-md">
+                    <input
+                      id="diagnostic-difficulty"
+                      type="range"
+                      min={0}
+                      max={2}
+                      step={1}
+                      value={difficulty}
+                      aria-valuetext={copy(
+                        difficulties[difficulty] ?? "medium",
+                      )}
+                      onChange={(event) =>
+                        setDifficulty(Number(event.target.value))
+                      }
+                      className={`min-h-11 w-full cursor-pointer ${difficultyColors[difficulty]}`}
+                    />
+                    <div
+                      className="flex justify-between gap-3 text-xs text-txt-tertiary"
+                      aria-hidden="true"
+                    >
+                      {difficulties.map((level, index) => (
+                        <span
+                          key={level}
+                          className={
+                            index === difficulty
+                              ? `${descriptionColors[index]} font-semibold`
+                              : undefined
+                          }
+                        >
+                          {copy(level)}
+                        </span>
+                      ))}
                     </div>
                   </div>
                 </div>
-                <div className="space-y-4">
-                  <ul
-                    className={`list-inside list-disc text-xs leading-5 ${descriptionColors[difficulty]}`}
-                    aria-live="polite"
-                  >
-                    <li>
-                      {copy(
-                        `${difficulties[difficulty] ?? "medium"}Description`,
-                      )}
-                    </li>
-                    <li>
-                      {copy("questionCount", {
-                        count: questionCounts[difficulty] ?? 15,
-                      })}
-                    </li>
-                  </ul>
+              </div>
+              <div className="space-y-4">
+                <ul
+                  className={`list-inside list-disc text-xs leading-5 ${descriptionColors[difficulty]}`}
+                  aria-live="polite"
+                >
+                  <li>
+                    {copy(`${difficulties[difficulty] ?? "medium"}Description`)}
+                  </li>
+                  <li>
+                    {copy("questionCount", {
+                      count: questionCounts[difficulty] ?? 15,
+                    })}
+                  </li>
+                </ul>
+                <div className="flex flex-wrap items-center gap-3">
                   <button
                     type="button"
                     onClick={start}
@@ -211,9 +212,20 @@ export function LearningDiagnostic() {
                     {copy("start")}
                     <ArrowRight aria-hidden="true" className="size-5" />
                   </button>
+                  {!data.started && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (startFromZero()) router.push("/mapa");
+                      }}
+                      className="inline-flex min-h-11 items-center justify-center rounded-2xl border border-txt-tertiary/40 px-5 text-sm font-semibold text-txt-primary transition-colors hover:bg-ink-800"
+                    >
+                      {copy("startZero")}
+                    </button>
+                  )}
                 </div>
-              </section>
-            )}
+              </div>
+            </section>
             <section className="space-y-4">
               <h2 className="mb-8 font-display text-4xl text-txt-primary">
                 {copy("history")}

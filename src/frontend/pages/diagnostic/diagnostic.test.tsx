@@ -28,11 +28,25 @@ vi.mock("@/frontend/layout/accessibility-menu", () => ({
 vi.mock("@/frontend/shared/stores/preferences", () => ({
   usePreferences: () => ({ locale: "es" }),
 }));
+const pushMock = vi.hoisted(() => vi.fn());
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push: pushMock, replace: vi.fn() }),
+}));
 beforeEach(() => {
   localStorage.clear();
+  pushMock.mockClear();
   saveLearning(EMPTY_LEARNING);
   updateProfile("Ana");
   vi.spyOn(Math, "random").mockReturnValue(0);
+});
+
+it("starts from zero straight to the map without a diagnostic", () => {
+  view();
+  fireEvent.click(screen.getByRole("button", { name: "Iniciar de 0" }));
+  const saved = JSON.parse(localStorage.getItem(LEARNING_KEY) ?? "{}");
+  expect(saved.started).toBe(true);
+  expect(saved.baseline).toBeUndefined();
+  expect(pushMock).toHaveBeenCalledWith("/mapa");
 });
 afterEach(() => vi.restoreAllMocks());
 function view() {
