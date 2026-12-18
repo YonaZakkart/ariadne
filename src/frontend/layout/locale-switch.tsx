@@ -1,42 +1,28 @@
 "use client";
 
+import { Languages } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { cn } from "@/frontend/shared/lib/utils";
 import {
   setPreferences,
   usePreferences,
 } from "@/frontend/shared/stores/preferences";
 
+/** One tap toggles to the other language; no bordered segmented control. */
 export function LocaleSwitch({ compact = false }: { compact?: boolean }) {
   const preferences = usePreferences();
   const t = useTranslations("ui.language");
+  const next = preferences.locale === "es" ? "en" : "es";
 
   return (
-    <fieldset
+    <button
+      type="button"
       data-compact={compact || undefined}
-      className="inline-flex items-center rounded-md border border-outline bg-surface-elevated p-0.5"
+      aria-label={t("switchTo", { language: t(next) })}
+      onClick={() => setPreferences({ locale: next })}
+      className="flex min-h-11 items-center gap-1.5 rounded-md px-2.5 font-mono text-mono-sm uppercase text-txt-secondary transition-colors hover:bg-ink-800 hover:text-txt-primary"
     >
-      <legend className="sr-only">{t("selector")}</legend>
-      {(["es", "en"] as const).map((locale) => {
-        const active = preferences.locale === locale;
-        return (
-          <button
-            key={locale}
-            type="button"
-            aria-pressed={active}
-            aria-label={t("switchTo", { language: t(locale) })}
-            onClick={() => setPreferences({ locale })}
-            className={cn(
-              "min-h-10 min-w-10 rounded-sm px-2.5 font-mono text-mono-sm uppercase transition-colors",
-              active
-                ? "bg-ink-800 text-txt-primary"
-                : "text-on-surface-variant hover:text-on-surface",
-            )}
-          >
-            {locale}
-          </button>
-        );
-      })}
-    </fieldset>
+      <Languages className="size-[18px]" aria-hidden="true" />
+      <span aria-hidden="true">{preferences.locale}</span>
+    </button>
   );
 }

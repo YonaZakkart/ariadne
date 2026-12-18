@@ -160,3 +160,37 @@
 .reading-mode :where(h3) {
   font-size: clamp(1.125rem, 2.4vw, 1.375rem);
 }
+
+/* Mascot idle motion (Home logo column): gentle bob and sway only. */
+@keyframes mascot-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes mascot-sway {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+.mascot-bob {
+  animation: mascot-bob 3s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+.mascot-sway {
+  animation: mascot-sway 3.6s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mascot-bob,
+  .mascot-sway {
+    animation: none;
+  }
+}
