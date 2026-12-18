@@ -32,7 +32,7 @@ export function HomeDashboard() {
       <main className="grid min-h-dvh grid-cols-[minmax(0,1fr)_360px] gap-10 px-12 py-8">
         <section className="max-w-3xl">
           <h1 className="font-display text-5xl font-semibold tracking-tight text-txt-primary">
-            Bienvenido, Zakkart
+            {data.name ? `Bienvenido, ${data.name}` : "Bienvenido"}
           </h1>
           <p className="mt-3 font-body text-body-md text-txt-secondary">
             Nos alegra tenerte de regreso!
