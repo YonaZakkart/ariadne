@@ -17,6 +17,11 @@ export interface HomeCopy {
   progressTitle: string;
   progressDescription: string;
   lessonCount: string;
+  nameTitle: string;
+  nameSkip: string;
+  namePlaceholder: string;
+  nameHint: string;
+  nameError: string;
   nextTitle: string;
   nextDescription: string;
 }
@@ -288,6 +293,12 @@ const ES: UiCopy = {
     progressDescription:
       "De los fundamentos a las herramientas avanzadas, cada unidad conecta con la anterior.",
     lessonCount: "Lecciones",
+    nameTitle: "Ingresa tu nombre",
+    nameSkip: "Omitir",
+    namePlaceholder: "Tu nombre",
+    nameHint: "Este es el nombre que se guardará en tu perfil local",
+    nameError:
+      "No se pudo guardar tu nombre. Revisa el almacenamiento del navegador e inténtalo de nuevo.",
     nextTitle: "Tu próximo descubrimiento empieza aquí",
     nextDescription:
       "Elige cómo empezar. Ariadne te ayudará a encontrar el camino.",
@@ -607,6 +618,12 @@ const EN: UiCopy = {
     progressDescription:
       "From fundamentals to advanced tools, each unit builds on the last.",
     lessonCount: "Lessons",
+    nameTitle: "Enter your name",
+    nameSkip: "Skip",
+    namePlaceholder: "Your name",
+    nameHint: "This is the name that will be saved in your local profile",
+    nameError:
+      "Your name could not be saved. Check your browser storage and try again.",
     nextTitle: "Your next discovery starts here",
     nextDescription:
       "Choose how to begin. Ariadne will help you find your way.",

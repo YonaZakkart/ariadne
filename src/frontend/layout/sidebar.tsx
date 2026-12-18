@@ -45,7 +45,7 @@ export function Sidebar({ children }: { children: ReactNode }) {
   const copy = useUiCopy();
   const t = useTranslations("ui.nav");
   const data = useLearning();
-  const profileName = data.name || "Zakkart";
+  const profileName = data.name || "Invitado";
 
   return (
     <div className="flex min-h-dvh flex-row bg-ink-950">

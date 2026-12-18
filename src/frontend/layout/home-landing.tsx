@@ -2,16 +2,18 @@
 
 import { BookOpen, Compass, Sparkles } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { FormEvent } from "react";
 import { useEffect, useRef, useState } from "react";
 import { buttonVariants } from "@/frontend/components/ui/button";
 import { SiteFooter, SiteHeader } from "@/frontend/layout/site-chrome";
-import { createSession, setGoal } from "@/frontend/services/api/client";
 import type { Locale } from "@/frontend/shared/lib/locale";
 import { getUiCopy } from "@/frontend/shared/lib/ui-copy";
 import { cn } from "@/frontend/shared/lib/utils";
+import {
+  updateProfile,
+  useLearning,
+} from "@/frontend/shared/stores/learning-store";
 import { usePreferences } from "@/frontend/shared/stores/preferences";
 import { progression, unitTitles } from "@/shared/content/progression";
 
@@ -20,42 +22,47 @@ const stepIcons = [Compass, BookOpen, Sparkles];
 export function HomeLanding({ initialLocale }: { initialLocale: Locale }) {
   const router = useRouter();
   const preferences = usePreferences();
-  const goalRef = useRef<HTMLTextAreaElement>(null);
+  const learning = useLearning();
+  const nameRef = useRef<HTMLInputElement>(null);
   const [hydrated, setHydrated] = useState(false);
-  const [goalText, setGoalText] = useState("");
-  const [showGoal, setShowGoal] = useState(false);
-  const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
+  const [nameText, setNameText] = useState("");
+  const [showName, setShowName] = useState(false);
+  const [status, setStatus] = useState<"idle" | "error">("idle");
 
   useEffect(() => {
     setHydrated(true);
   }, []);
 
+  // Registered users skip the landing and go straight home.
   useEffect(() => {
-    if (!showGoal) return;
-    goalRef.current?.focus();
-    goalRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
-  }, [showGoal]);
+    if (hydrated && learning.name) router.replace("/home");
+  }, [hydrated, learning.name, router]);
+
+  useEffect(() => {
+    if (!showName) return;
+    nameRef.current?.focus();
+    nameRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [showName]);
 
   const locale = hydrated ? preferences.locale : initialLocale;
   const copy = getUiCopy(locale, preferences.plainLanguage);
   const home = copy.home;
 
-  function openGoal() {
-    setShowGoal(true);
+  function openName() {
+    setShowName(true);
   }
 
-  async function startDiagnostic(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (!goalText.trim()) return;
-
-    setStatus("loading");
-    try {
-      await createSession();
-      await setGoal(goalText.trim(), locale);
-      router.push("/diagnostico");
-    } catch {
+  function enter(name: string) {
+    if (!updateProfile(name)) {
       setStatus("error");
+      return;
     }
+    router.push("/diagnostico");
+  }
+
+  function startDiagnostic(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    enter(nameText.trim() || "Invitado");
   }
 
   return (
@@ -80,7 +87,7 @@ export function HomeLanding({ initialLocale }: { initialLocale: Locale }) {
             </p>
             <button
               type="button"
-              onClick={openGoal}
+              onClick={openName}
               className={cn(
                 buttonVariants({ size: "lg" }),
                 "mt-7 bg-accent text-bg hover:bg-gold-400",
@@ -108,63 +115,61 @@ export function HomeLanding({ initialLocale }: { initialLocale: Locale }) {
             />
           </div>
 
-          {showGoal ? (
+          {showName ? (
             <form
               onSubmit={startDiagnostic}
               className="scroll-mt-8 rounded-xl border border-bg-secondary bg-bg-secondary p-5 sm:p-6 lg:col-span-2"
             >
-              <label
-                htmlFor="goal"
-                className="font-label text-label-lg font-semibold text-txt-primary"
-              >
-                {copy.flow.goalLabel}
-              </label>
-              <textarea
-                ref={goalRef}
-                id="goal"
-                value={goalText}
-                onChange={(event) => setGoalText(event.target.value)}
-                placeholder={copy.flow.goalPlaceholder}
-                maxLength={500}
-                rows={3}
-                disabled={status === "loading"}
-                className="mt-3 w-full resize-y rounded-md border border-bg-secondary bg-bg px-4 py-3 font-body text-body-md text-txt-primary placeholder:text-txt-tertiary focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
+              <div className="flex items-center justify-between gap-3">
+                <label
+                  htmlFor="name"
+                  className="font-label text-label-lg font-semibold text-txt-primary"
+                >
+                  {home.nameTitle}
+                </label>
+                <button
+                  type="button"
+                  onClick={() => enter("Invitado")}
+                  className="min-h-11 rounded-md px-3 font-label text-label-lg text-txt-secondary transition-colors hover:bg-bg hover:text-txt-primary"
+                >
+                  {home.nameSkip}
+                </button>
+              </div>
+              <input
+                ref={nameRef}
+                id="name"
+                type="text"
+                value={nameText}
+                onChange={(event) => setNameText(event.target.value)}
+                placeholder={home.namePlaceholder}
+                maxLength={20}
+                autoComplete="name"
+                className="mt-3 w-full rounded-md border border-bg-secondary bg-bg px-4 py-3 font-body text-body-md text-txt-primary placeholder:text-txt-tertiary focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
               />
               <p className="mt-2 font-body text-body-sm text-txt-tertiary">
-                {copy.flow.goalHint}
+                {home.nameHint}
               </p>
               <div className="mt-4 flex flex-col gap-3 sm:flex-row">
                 <button
                   type="submit"
-                  disabled={!goalText.trim() || status === "loading"}
+                  disabled={!nameText.trim()}
                   className={cn(
                     buttonVariants({ size: "lg" }),
                     "bg-accent text-bg hover:bg-gold-400",
                   )}
                 >
-                  {status === "loading"
-                    ? copy.flow.goalLoading
-                    : copy.flow.goalSubmit}
+                  {copy.flow.goalSubmit}
                   <span aria-hidden="true" className="ml-2 text-lg">
                     →
                   </span>
                 </button>
-                <Link
-                  href="/mapa"
-                  className={cn(
-                    buttonVariants({ variant: "secondary", size: "lg" }),
-                    "border-txt-tertiary/30 bg-bg-secondary text-txt-primary hover:bg-bg",
-                  )}
-                >
-                  {home.secondaryCta}
-                </Link>
               </div>
               {status === "error" ? (
                 <p
                   role="alert"
                   className="mt-3 font-body text-body-sm text-red-400"
                 >
-                  {copy.flow.goalError} {copy.flow.retry}
+                  {home.nameError}
                 </p>
               ) : null}
             </form>
@@ -252,7 +257,7 @@ export function HomeLanding({ initialLocale }: { initialLocale: Locale }) {
           </p>
           <button
             type="button"
-            onClick={openGoal}
+            onClick={openName}
             className={cn(
               buttonVariants({ size: "lg" }),
               "mt-6 bg-accent text-bg hover:bg-gold-400",

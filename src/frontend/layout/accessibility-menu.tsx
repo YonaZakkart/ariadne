@@ -1,8 +1,7 @@
 "use client";
 
 import { Check, Monitor, Moon, Settings, Sun, Trash2, X } from "lucide-react";
-import { useTranslations } from "next-intl";
-import { useId, useRef, useState } from "react";
+import { useId, useRef } from "react";
 import { Button } from "@/frontend/components/ui/button";
 import { deleteSession } from "@/frontend/services/api/client";
 import { useUiCopy } from "@/frontend/shared/lib/ui-copy";
@@ -83,8 +82,6 @@ export function AccessibilityMenu({
   const descriptionId = useId();
   const preferences = usePreferences();
   const copy = useUiCopy();
-  const t = useTranslations("degradation");
-  const [resetError, setResetError] = useState(false);
 
   function open() {
     dialog.current?.showModal();
@@ -96,14 +93,14 @@ export function AccessibilityMenu({
 
   async function reset() {
     if (!window.confirm(copy.settings.resetConfirm)) return;
-    setResetError(false);
     const deletion = deleteSession();
     clearUserData();
+    // Local data is already gone; a failed server deletion stays queued and
+    // the boot retry finishes it. Always land back at the start.
     try {
       await deletion;
     } catch {
-      setResetError(true);
-      return;
+      // Queued for retry on next load (see degradation service).
     }
     close();
     window.location.assign("/");
@@ -264,11 +261,6 @@ export function AccessibilityMenu({
             <p className="font-body text-body-sm text-on-surface-variant">
               {copy.settings.resetHint}
             </p>
-            {resetError && (
-              <p role="alert" className="text-sm text-error">
-                {t("resetError")}
-              </p>
-            )}
           </section>
         </div>
       </dialog>
