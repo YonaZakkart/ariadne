@@ -2,9 +2,9 @@
 
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { LearningFrame } from "@/frontend/components/learning/frame";
 import layout from "@/frontend/components/learning/page-layout.module.css";
 import { AccessibilityMenu } from "@/frontend/layout/accessibility-menu";
@@ -16,9 +16,10 @@ import {
 } from "@/frontend/shared/stores/learning-store";
 import { usePreferences } from "@/frontend/shared/stores/preferences";
 import { diagnosticPool } from "@/shared/content/diagnostic-exercises";
-import { unitTitles } from "@/shared/content/progression";
+import { progression, unitTitles } from "@/shared/content/progression";
 import {
   type Evaluation,
+  learningRoute,
   type Question,
   sampleQuestions,
 } from "@/shared/domain/learning";
@@ -57,14 +58,37 @@ export function LearningDiagnostic() {
   const visibleHistory = showAllHistory
     ? diagnosticHistory
     : diagnosticHistory.slice(0, 3);
+  const searchParams = useSearchParams();
+  const autoStarted = useRef(false);
+  // Once the map exists the diagnostic is only a unit test — never a new map.
+  const currentUnit =
+    learningRoute(progression, data)[0]?.unit ?? data.baseline?.unit ?? 4;
+  const startTest = useCallback(
+    (testUnit: number, count: number, testMode: "diagnostic" | "practice") => {
+      setMode(testMode);
+      setQuestions(sampleQuestions(diagnosticPool, testUnit, count));
+      setResult(undefined);
+    },
+    [],
+  );
   function start() {
     const newMap = !data.started;
-    setMode(newMap ? "diagnostic" : "practice");
-    setQuestions(
-      sampleQuestions(diagnosticPool, unit, questionCounts[difficulty] ?? 15),
+    startTest(
+      unit,
+      questionCounts[difficulty] ?? 15,
+      newMap ? "diagnostic" : "practice",
     );
-    setResult(undefined);
   }
+  useEffect(() => {
+    if (
+      searchParams.get("iniciar") === "1" &&
+      data.started &&
+      !autoStarted.current
+    ) {
+      autoStarted.current = true;
+      startTest(currentUnit, 20, "practice");
+    }
+  }, [searchParams, data.started, currentUnit, startTest]);
   const inTest = !!questions || !!result;
   return (
     <div

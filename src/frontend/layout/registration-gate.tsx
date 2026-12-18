@@ -17,3 +17,19 @@ export function RegistrationGate({ children }: { children: ReactNode }) {
   }, [data.name, router]);
   return <>{children}</>;
 }
+
+/**
+ * The map exists only after a diagnostic or "start from zero". Until then,
+ * map/lesson routes go home, where both choices are offered.
+ */
+export function MapDefinedGate({ children }: { children: ReactNode }) {
+  const router = useRouter();
+  const data = useLearning();
+  const designPreview =
+    process.env.NODE_ENV === "development" ||
+    process.env.VERCEL_ENV === "preview";
+  useEffect(() => {
+    if (!data.started && !designPreview) router.replace("/home");
+  }, [data.started, designPreview, router]);
+  return <>{children}</>;
+}

@@ -5,7 +5,7 @@ import {
   updateProfile,
 } from "@/frontend/shared/stores/learning-store";
 import { EMPTY_LEARNING } from "@/shared/domain/learning";
-import { RegistrationGate } from "./registration-gate";
+import { MapDefinedGate, RegistrationGate } from "./registration-gate";
 
 const replaceMock = vi.hoisted(() => vi.fn());
 vi.mock("next/navigation", () => ({
@@ -26,6 +26,28 @@ it("redirects visitors without a saved name to the landing", () => {
     </RegistrationGate>,
   );
   expect(replaceMock).toHaveBeenCalledWith("/");
+});
+
+it("sends users without a defined map home from map routes", () => {
+  saveLearning(EMPTY_LEARNING);
+  updateProfile("Ana");
+  render(
+    <MapDefinedGate>
+      <p>map</p>
+    </MapDefinedGate>,
+  );
+  expect(replaceMock).toHaveBeenCalledWith("/home");
+});
+
+it("lets users with a defined map through", () => {
+  saveLearning({ ...EMPTY_LEARNING, name: "Ana", started: true });
+  render(
+    <MapDefinedGate>
+      <p>map</p>
+    </MapDefinedGate>,
+  );
+  expect(screen.getByText("map")).toBeInTheDocument();
+  expect(replaceMock).not.toHaveBeenCalled();
 });
 
 it("lets registered users through", () => {

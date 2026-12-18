@@ -12,7 +12,7 @@ import { LearningQuiz } from "./quiz";
 it("requires confidence, then saves and displays a completed evaluation", () => {
   localStorage.clear();
   updateProfile("Ana");
-  startFromZero();
+  // No map yet: this diagnostic defines it and creates the baseline.
   const done = vi.fn();
   render(
     <NextIntlClientProvider locale="es" messages={es} timeZone="UTC">
@@ -102,4 +102,42 @@ it("keeps advanced diagnostic blanks symbolic instead of executing code", () => 
   expect(done).toHaveBeenCalledWith(
     expect.objectContaining({ mode: "practice", score: 100 }),
   );
+});
+
+it("treats a diagnostic run as practice once the map is defined", () => {
+  localStorage.clear();
+  updateProfile("Ana");
+  startFromZero();
+  const done = vi.fn();
+  render(
+    <NextIntlClientProvider locale="es" messages={es} timeZone="UTC">
+      <LearningQuiz
+        questions={[
+          {
+            id: "q",
+            lessonId: "1.1",
+            unit: 1,
+            kind: "T",
+            prompt: { es: "Elige", en: "Choose" },
+            options: ["int", "str"],
+            answer: "int",
+            explanation: { es: "Entero", en: "Integer" },
+          },
+        ]}
+        unit={1}
+        mode="diagnostic"
+        onDone={done}
+      />
+    </NextIntlClientProvider>,
+  );
+  fireEvent.click(screen.getByRole("radio", { name: "int" }));
+  fireEvent.change(screen.getByRole("slider"), { target: { value: "2" } });
+  fireEvent.click(screen.getByRole("button", { name: "Verificar" }));
+  fireEvent.click(screen.getByRole("button", { name: "Finalizar" }));
+  expect(done).toHaveBeenCalledWith(
+    expect.objectContaining({ mode: "practice", score: 100 }),
+  );
+  const saved = JSON.parse(localStorage.getItem(LEARNING_KEY) ?? "{}");
+  expect(saved.baseline).toBeUndefined();
+  expect(saved.started).toBe(true);
 });

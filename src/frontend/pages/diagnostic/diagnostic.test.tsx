@@ -31,6 +31,7 @@ vi.mock("@/frontend/shared/stores/preferences", () => ({
 const pushMock = vi.hoisted(() => vi.fn());
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: pushMock, replace: vi.fn() }),
+  useSearchParams: () => new URLSearchParams(),
 }));
 beforeEach(() => {
   localStorage.clear();
@@ -71,8 +72,8 @@ function evaluation(id: string, score: number, date: string): Evaluation {
     })),
   };
 }
-function completeTest() {
-  const questions = sampleQuestions(diagnosticPool, 1, 10, () => 0);
+function completeTest(count = 10, unit = 1) {
+  const questions = sampleQuestions(diagnosticPool, unit, count, () => 0);
   for (const [index, q] of questions.entries()) {
     if (q.options)
       fireEvent.click(screen.getByRole("radio", { name: q.answer }));
@@ -186,7 +187,7 @@ it("records practice without replacing an existing baseline or lesson completion
   view();
   fireEvent.change(screen.getByRole("slider"), { target: { value: "0" } });
   fireEvent.click(screen.getByRole("button", { name: "Empezar el test" }));
-  completeTest();
+  completeTest(10, 1);
   const saved = JSON.parse(localStorage.getItem(LEARNING_KEY) ?? "{}");
   expect(saved.baseline.id).toBe("baseline");
   expect(saved.completed).toEqual(["1.1"]);

@@ -10,6 +10,7 @@ import {
   Redo2,
 } from "lucide-react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import type { LearningStatus } from "@/shared/domain/learning";
 
@@ -20,34 +21,15 @@ interface LessonCardProps {
   totalInUnit: number;
   status: LearningStatus;
   ready?: boolean;
+  startHref?: string;
 }
 
 const statusConfig = {
-  available: {
-    label: "EMPEZAR",
-    color: "text-blue-400",
-    Icon: ArrowRight,
-  },
-  suggested: {
-    label: "REPASAR",
-    color: "text-green-500",
-    Icon: Redo2,
-  },
-  handled: {
-    label: "REPASAR",
-    color: "text-green-500",
-    Icon: Redo2,
-  },
-  necessary: {
-    label: "REPASO NECESARIO",
-    color: "text-red-500",
-    Icon: CircleAlert,
-  },
-  locked: {
-    label: "BLOQUEADA",
-    color: "text-txt-tertiary",
-    Icon: LockKeyhole,
-  },
+  available: { color: "text-blue-400", Icon: ArrowRight },
+  suggested: { color: "text-green-500", Icon: Redo2 },
+  handled: { color: "text-green-500", Icon: Redo2 },
+  necessary: { color: "text-red-500", Icon: CircleAlert },
+  locked: { color: "text-txt-tertiary", Icon: LockKeyhole },
 } as const;
 
 export function LessonCard({
@@ -57,13 +39,20 @@ export function LessonCard({
   totalInUnit,
   status,
   ready = true,
+  startHref,
 }: LessonCardProps) {
+  const t = useTranslations("learning");
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const isLocked = status === "locked" || !ready;
-  const { label, color, Icon } = isLocked
-    ? statusConfig.locked
-    : statusConfig[status];
+  const { color, Icon } = isLocked ? statusConfig.locked : statusConfig[status];
+  const label = isLocked
+    ? t("cardLocked")
+    : status === "available"
+      ? t("cardStart")
+      : status === "necessary"
+        ? t("cardNecessary")
+        : t("cardReview");
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -88,7 +77,7 @@ export function LessonCard({
             {title}
           </h3>
           <p className="mt-1.5 font-body text-body-sm text-txt-secondary">
-            Lección {indexInUnit} de {totalInUnit}
+            {t("lessonOf", { current: indexInUnit, total: totalInUnit })}
           </p>
         </div>
 
@@ -96,7 +85,7 @@ export function LessonCard({
           <div ref={menuRef} className="relative">
             <button
               type="button"
-              aria-label={`Opciones para ${title}`}
+              aria-label={t("cardOptions", { title })}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((prev) => !prev)}
               className="flex size-8 items-center justify-center rounded-lg text-txt-tertiary transition-colors hover:bg-ink-800 hover:text-txt-primary"
@@ -119,7 +108,7 @@ export function LessonCard({
                     className="size-4 text-txt-secondary"
                     aria-hidden="true"
                   />
-                  Empezar lección
+                  {t("cardStartLesson")}
                 </Link>
                 <Link
                   role="menuitem"
@@ -131,7 +120,7 @@ export function LessonCard({
                     className="size-4 text-txt-secondary"
                     aria-hidden="true"
                   />
-                  Tomar Examen
+                  {t("cardTakeExam")}
                 </Link>
               </div>
             )}
@@ -149,7 +138,7 @@ export function LessonCard({
           </span>
         ) : (
           <Link
-            href={`/mapa/${lessonId}`}
+            href={startHref ?? `/mapa/${lessonId}`}
             className={`inline-flex items-center gap-2 font-label text-label-md font-semibold tracking-wide transition-opacity hover:opacity-80 ${color}`}
           >
             <Icon className="size-4" aria-hidden="true" />

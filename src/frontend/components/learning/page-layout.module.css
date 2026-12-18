@@ -2,6 +2,10 @@
   padding-top: 4rem;
   padding-bottom: 3rem;
 }
+.mapScreen > div > div > main {
+  padding-top: 4rem;
+  padding-bottom: 3rem;
+}
 .diagnostic > div > div > main {
   max-width: 632px;
   padding-left: 1rem;

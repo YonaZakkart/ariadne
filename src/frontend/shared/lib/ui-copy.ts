@@ -20,6 +20,7 @@ export interface HomeCopy {
   nameTitle: string;
   nameSkip: string;
   namePlaceholder: string;
+  nameSubmit: string;
   nameHint: string;
   nameError: string;
   nextTitle: string;
@@ -296,6 +297,7 @@ const ES: UiCopy = {
     nameTitle: "Ingresa tu nombre",
     nameSkip: "Omitir",
     namePlaceholder: "Tu nombre",
+    nameSubmit: "Empezar",
     nameHint: "Este es el nombre que se guardará en tu perfil local",
     nameError:
       "No se pudo guardar tu nombre. Revisa el almacenamiento del navegador e inténtalo de nuevo.",
@@ -621,6 +623,7 @@ const EN: UiCopy = {
     nameTitle: "Enter your name",
     nameSkip: "Skip",
     namePlaceholder: "Your name",
+    nameSubmit: "Start",
     nameHint: "This is the name that will be saved in your local profile",
     nameError:
       "Your name could not be saved. Check your browser storage and try again.",

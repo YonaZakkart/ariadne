@@ -57,7 +57,8 @@ export function HomeLanding({ initialLocale }: { initialLocale: Locale }) {
       setStatus("error");
       return;
     }
-    router.push("/diagnostico");
+    // Home is the hub: from there the visitor picks Desde 0 or the diagnostic.
+    router.push("/home");
   }
 
   function startDiagnostic(event: FormEvent<HTMLFormElement>) {
@@ -158,7 +159,7 @@ export function HomeLanding({ initialLocale }: { initialLocale: Locale }) {
                     "bg-accent text-bg hover:bg-gold-400",
                   )}
                 >
-                  {copy.flow.goalSubmit}
+                  {home.nameSubmit}
                   <span aria-hidden="true" className="ml-2 text-lg">
                     →
                   </span>

@@ -111,18 +111,7 @@ export function LearningPath({
           <AccessibilityMenu variant="compact" />
         </div>
       )}
-      <header
-        className={
-          progress
-            ? "flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3"
-            : "space-y-3"
-        }
-      >
-        {!progress && (
-          <p className="font-mono text-xs uppercase tracking-widest text-primary">
-            {t("currentUnit")}
-          </p>
-        )}
+      <header className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
         <h1 className="font-display text-4xl sm:text-5xl">
           {t(progress ? "progress" : "map")}
         </h1>
@@ -290,5 +279,7 @@ export function LearningPath({
       )}
     </LearningFrame>
   );
-  return progress ? <div className={styles.screen}>{content}</div> : content;
+  return (
+    <div className={progress ? styles.screen : styles.mapScreen}>{content}</div>
+  );
 }

@@ -16,11 +16,11 @@ export function ThemeToggle() {
 
   return (
     <Button
-      variant="subtle"
+      variant="ghost"
       size="sm"
       aria-label={`${copy.settings.theme}: ${copy.settings[next]}`}
       onClick={() => setPreferences({ theme: next })}
-      className="px-2.5"
+      className="px-2.5 hover:bg-ink-800 hover:text-txt-primary"
     >
       {resolved === "dark" ? (
         <Sun className="size-4" aria-hidden="true" />
