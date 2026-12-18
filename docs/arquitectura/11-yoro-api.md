@@ -53,6 +53,8 @@ Code: 1–10000 characters. The question must be a coding exercise belonging to 
 
 Multiple choice, output prediction and diagnostic fill-in-the-blank questions keep their existing deterministic behavior and consume no Yoro review quota. Legacy `/api/attempt` is unchanged, as are scoring, confidence weights and local progress persistence.
 
+From Unit 2 onward, `C` items are fill-the-blank fragments (their references use imports, classes, files, `try` or `with` — outside the sandbox AST policy). The quiz grades those symbolically in the client (normalized fragment equals the answer) and never executes them or sends them to `/api/yoro/reviews`. Executable correction with AI review stays Unit 1 only.
+
 ## Python runtime
 
 `python-runner.ts` fetches only the static worker asset, then boots a hidden `sandbox="allow-scripts"` iframe (no `allow-same-origin`). A private MessageChannel carries source/result data. The frame owns a classic blob worker dynamically importing pinned Pyodide 314.0.8 (module workers cannot load the opaque blob URL in Chromium). Its CSP denies app-origin requests, images, forms and other resources; the CDN is allowed for the runtime. User text is never interpolated into HTML or JavaScript. The iframe/ports/worker are destroyed on completion, cancellation and timeout.

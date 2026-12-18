@@ -148,7 +148,10 @@ function QuestionCard({
   const learning = useTranslations("learning");
   const { locale, plainLanguage } = usePreferences();
   const id = useId();
-  const codeExercise = q.kind === "C" && mode === "lesson";
+  // Unit 1 corrections run in the sandbox; from Unit 2 the bank's C items are
+  // fill-the-blank fragments (imports, classes, files…) graded symbolically,
+  // so no code outside the closed AST policy is ever executed or sent for review.
+  const codeExercise = q.kind === "C" && mode === "lesson" && q.unit === 1;
   const [value, setValue] = useState(codeExercise ? (q.code ?? "") : "");
   const [confidence, setConfidence] = useState<Confidence>();
   const [correct, setCorrect] = useState<boolean>();

@@ -19,6 +19,16 @@ it("has the specified curriculum and Unit 1 available", () => {
     "1.8",
     "1.9",
     "1.10",
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.4",
+    "2.5",
+    "2.6",
+    "2.7",
+    "2.8",
+    "2.9",
+    "2.10",
   ]);
   expect(new Set(progression.map((l) => l.id)).size).toBe(41);
   for (const lesson of progression)
