@@ -89,6 +89,22 @@ export async function authorizeYoro(request: Request, reserve = true) {
     return { allowed: false, unavailable: true };
   }
 }
+/** Instant connection check for a candidate personal key: one models list call. */
+export async function validateOwnGroqKey(
+  key: string,
+  fetchFn: typeof fetch = fetch,
+): Promise<boolean> {
+  try {
+    const response = await fetchFn("https://api.groq.com/openai/v1/models", {
+      headers: { Authorization: `Bearer ${key}` },
+      signal: AbortSignal.timeout(8000),
+    });
+    return response.ok;
+  } catch {
+    return false;
+  }
+}
+
 export function yoroJson(value: unknown) {
   return NextResponse.json(value, {
     headers: {

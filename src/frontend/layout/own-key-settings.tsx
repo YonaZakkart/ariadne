@@ -4,26 +4,42 @@ import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { Button } from "@/frontend/components/ui/button";
 import { Input } from "@/frontend/components/ui/input";
-import { hasOwnKey, saveOwnKey } from "@/frontend/services/own-key";
+import {
+  hasOwnKey,
+  saveOwnKey,
+  validateOwnKey,
+} from "@/frontend/services/own-key";
 
 export function OwnKeySettings() {
   const t = useTranslations("degradation");
   const [key, setKey] = useState("");
   const [saved, setSaved] = useState(false);
+  const [checking, setChecking] = useState(false);
   const [message, setMessage] = useState<
-    "keySaved" | "keyRemoved" | "keyError" | null
+    "keyChecking" | "keySaved" | "keyRemoved" | "keyError" | "keyInvalid" | null
   >(null);
   useEffect(() => {
     setSaved(hasOwnKey());
   }, []);
-  function save(value: string) {
-    if (!saveOwnKey(value)) {
+  async function save(value: string) {
+    const candidate = value.trim();
+    if (candidate) {
+      setChecking(true);
+      setMessage("keyChecking");
+      const connected = await validateOwnKey(candidate);
+      setChecking(false);
+      if (!connected) {
+        setMessage("keyInvalid");
+        return;
+      }
+    }
+    if (!saveOwnKey(candidate)) {
       setMessage("keyError");
       return;
     }
     setKey("");
-    setSaved(Boolean(value.trim()));
-    setMessage(value ? "keySaved" : "keyRemoved");
+    setSaved(Boolean(candidate));
+    setMessage(candidate ? "keySaved" : "keyRemoved");
   }
   return (
     <section className="flex flex-col gap-2">
@@ -48,12 +64,17 @@ export function OwnKeySettings() {
         <Button
           variant="secondary"
           size="sm"
-          disabled={!key.trim()}
-          onClick={() => save(key)}
+          disabled={!key.trim() || checking}
+          onClick={() => void save(key)}
         >
           {t("save")}
         </Button>
-        <Button variant="ghost" size="sm" onClick={() => save("")}>
+        <Button
+          variant="ghost"
+          size="sm"
+          disabled={checking}
+          onClick={() => void save("")}
+        >
           {t("remove")}
         </Button>
       </div>
