@@ -17,6 +17,26 @@ export function saveOwnKey(value: string): boolean {
   }
 }
 
+/** Asks the server to check a candidate key against Groq (no session needed). */
+export async function validateOwnKey(key: string): Promise<boolean> {
+  try {
+    const response = await fetch("/api/yoro/validate-key", {
+      method: "POST",
+      headers: { [OWN_GROQ_KEY_HEADER]: key },
+    });
+    if (!response.ok) return false;
+    const body: unknown = await response.json();
+    return (
+      typeof body === "object" &&
+      body !== null &&
+      "ok" in body &&
+      body.ok === true
+    );
+  } catch {
+    return false;
+  }
+}
+
 export function hasOwnKey(): boolean {
   return Object.keys(getOwnKeyHeaders()).length > 0;
 }

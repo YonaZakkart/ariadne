@@ -4,22 +4,13 @@ import { learningBank, lessonQuestions } from "./learning-bank";
 import { lessonPages } from "./lesson-pages";
 import { progression } from "./progression";
 
-it("has the specified curriculum and Unit 1 available", () => {
+it("has the specified curriculum and all units available", () => {
   expect(
     [1, 2, 3, 4].map((u) => progression.filter((l) => l.unit === u).length),
   ).toEqual([10, 10, 11, 10]);
-  expect(progression.filter((l) => l.ready).map((l) => l.id)).toEqual([
-    "1.1",
-    "1.2",
-    "1.3",
-    "1.4",
-    "1.5",
-    "1.6",
-    "1.7",
-    "1.8",
-    "1.9",
-    "1.10",
-  ]);
+  expect(progression.filter((l) => l.ready).map((l) => l.id)).toEqual(
+    progression.map((l) => l.id),
+  );
   expect(new Set(progression.map((l) => l.id)).size).toBe(41);
   for (const lesson of progression)
     for (const id of lesson.prerequisites)

@@ -13,22 +13,48 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-it("saves a masked key, clears the input and allows removing the key", () => {
-  render(
+function renderSettings() {
+  return render(
     <NextIntlClientProvider locale="es" messages={es} timeZone="UTC">
       <OwnKeySettings />
     </NextIntlClientProvider>,
   );
+}
+
+it("saves a masked key after a successful connection check and allows removing it", async () => {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async () => new Response(JSON.stringify({ ok: true }))),
+  );
+  renderSettings();
   const input = screen.getByLabelText(es.degradation.keyLabel);
   expect(input).toHaveAttribute("type", "password");
   fireEvent.change(input, { target: { value: "personal-key-for-test" } });
   fireEvent.click(screen.getByRole("button", { name: es.degradation.save }));
+  expect(await screen.findByRole("status")).toHaveTextContent(
+    es.degradation.keySaved,
+  );
   expect(input).toHaveValue("");
-  expect(screen.getByRole("status")).toHaveTextContent(es.degradation.keySaved);
   expect(getOwnKeyHeaders()).toEqual({
     "X-Groq-API-Key": "personal-key-for-test",
   });
   fireEvent.click(screen.getByRole("button", { name: es.degradation.remove }));
+  expect(getOwnKeyHeaders()).toEqual({});
+});
+
+it("does not save a key when the connection check fails", async () => {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async () => new Response(JSON.stringify({ ok: false }))),
+  );
+  renderSettings();
+  const input = screen.getByLabelText(es.degradation.keyLabel);
+  fireEvent.change(input, { target: { value: "personal-key-for-test" } });
+  fireEvent.click(screen.getByRole("button", { name: es.degradation.save }));
+  expect(await screen.findByRole("status")).toHaveTextContent(
+    es.degradation.keyInvalid,
+  );
+  expect(input).toHaveValue("personal-key-for-test");
   expect(getOwnKeyHeaders()).toEqual({});
 });
 

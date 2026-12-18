@@ -8,7 +8,7 @@ import {
   updateProfile,
 } from "@/frontend/shared/stores/learning-store";
 import es from "@/i18n/es.json";
-import { learningBank } from "@/shared/content/learning-bank";
+import { diagnosticPool } from "@/shared/content/diagnostic-exercises";
 import {
   EMPTY_LEARNING,
   type Evaluation,
@@ -58,7 +58,7 @@ function evaluation(id: string, score: number, date: string): Evaluation {
   };
 }
 function completeTest() {
-  const questions = sampleQuestions(learningBank, 1, 10, () => 0);
+  const questions = sampleQuestions(diagnosticPool, 1, 10, () => 0);
   for (const [index, q] of questions.entries()) {
     if (q.options)
       fireEvent.click(screen.getByRole("radio", { name: q.answer }));
