@@ -29,25 +29,30 @@ function wrap(children: ReactNode) {
     </NextIntlClientProvider>,
   );
 }
-it("shows only the current unit until upcoming units are requested", () => {
+it("lets every unit expand independently without unlocking its content", () => {
   wrap(<LearningPath />);
-  expect(
-    screen.getByRole("heading", { name: "Fundamentos de Python" }),
-  ).toBeInTheDocument();
-  expect(
-    screen.queryByRole("heading", { name: "Python Esencial" }),
-  ).not.toBeInTheDocument();
-  fireEvent.click(
-    screen.getByRole("button", { name: "Mostrar siguientes unidades" }),
+  const first = screen.getByRole("button", {
+    name: /Fundamentos de Python.*00.*10/,
+  });
+  const second = screen.getByRole("button", {
+    name: /Python Esencial.*00.*10/,
+  });
+  expect(first).toHaveAttribute("aria-expanded", "true");
+  expect(second).toHaveAttribute("aria-expanded", "false");
+  expect(screen.getAllByRole("button", { name: /00.*(?:10|11)/ })).toHaveLength(
+    4,
   );
+  fireEvent.click(second);
+  expect(second).toHaveAttribute("aria-expanded", "true");
+  expect(first).toHaveAttribute("aria-expanded", "true");
   expect(
-    screen.getByRole("heading", { name: "Python Esencial" }),
-  ).toBeInTheDocument();
-  fireEvent.click(
-    screen.getByRole("button", { name: "Ocultar siguientes unidades" }),
-  );
+    screen.getAllByText(/aprueba la prueba final de la unidad anterior/)[0],
+  ).toBeVisible();
+  fireEvent.click(first);
+  expect(first).toHaveAttribute("aria-expanded", "false");
+  expect(second).toHaveAttribute("aria-expanded", "true");
   expect(
-    screen.queryByRole("heading", { name: "Python Esencial" }),
+    screen.queryByRole("button", { name: "Mostrar siguientes unidades" }),
   ).not.toBeInTheDocument();
 });
 it("keeps progress focused on the current lesson", () => {

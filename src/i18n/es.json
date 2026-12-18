@@ -348,7 +348,8 @@
     "runAgain": "Has modificado el código. Ejecútalo de nuevo antes de verificar.",
     "fillBlank": "Completa «___»",
     "blankPrompt": "Reemplaza el hueco del código anterior:",
-    "blankPlaceholder": "Escribe solo el reemplazo de ___"
+    "blankPlaceholder": "Escribe solo el reemplazo de ___",
+    "reviewingBy": "{name} está revisando…"
   },
   "diagnosticView": {
     "back": "Volver",

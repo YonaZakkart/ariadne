@@ -1,5 +1,5 @@
 .shell > div > div > main {
-  padding: 2rem 1rem;
+  padding: 5rem 1rem 2rem;
 }
 
 .code [class~="text-code-string"] {
@@ -15,22 +15,15 @@
   color: var(--color-rose-300);
 }
 
-@media (max-width: 1023px) {
-  /* Lesson-only mobile layout while the shared navigation is being redesigned. */
-  .shell > div > aside {
-    display: none;
-  }
-}
-
 @media (min-width: 640px) {
   .shell > div > div > main {
-    padding: 2.5rem 2rem;
+    padding: 5rem 2rem 2.5rem;
   }
 }
 
 @media (min-width: 1280px) {
   .shell > div > div > main {
-    padding: 3rem;
+    padding: 5rem 3rem 3rem;
   }
 }
 
@@ -38,11 +31,6 @@
   background-color: var(--color-bg-secondary);
   color: var(--color-txt-primary);
   border-color: var(--color-ink-800);
-}
-
-/* Keep this preview aligned with the three-item navigation in the references. */
-.shell nav a[href="/progreso"] {
-  display: none;
 }
 
 /* A single quiet cue points to the next unanswered step. */

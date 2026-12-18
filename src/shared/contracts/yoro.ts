@@ -34,6 +34,7 @@ export const yoroReviewRequestSchema = z
     ...context,
     questionId: z.string().min(1).max(32),
     code: z.string().min(1).max(10000),
+    guide: z.enum(["Yoro", "Ariadne"]).optional(),
   })
   .strict();
 export const yoroReviewResponseSchema = z

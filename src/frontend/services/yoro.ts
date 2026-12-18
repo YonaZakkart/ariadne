@@ -1,4 +1,5 @@
 import type { ZodType } from "zod";
+import { diagnosticPool } from "@/shared/content/diagnostic-exercises";
 import { learningBank } from "@/shared/content/learning-bank";
 import { yoroCopy } from "@/shared/content/yoro-copy";
 import {
@@ -54,9 +55,9 @@ export function reviewCode(input: YoroReviewRequest, signal: AbortSignal) {
       yoroReviewResponseSchema.parse({
         correct: null,
         feedback:
-          learningBank.find((q) => q.id === input.questionId)?.explanation[
-            input.locale
-          ] ?? yoroCopy[input.locale].unavailable,
+          [...learningBank, ...diagnosticPool].find(
+            (q) => q.id === input.questionId,
+          )?.explanation[input.locale] ?? yoroCopy[input.locale].unavailable,
         source: "static",
         status: "unavailable",
       }),

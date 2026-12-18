@@ -215,3 +215,65 @@ it("refuses explicit credential theft and role overrides without spending model 
   expect(mocks.generate).not.toHaveBeenCalled();
   expect(mocks.reserve).not.toHaveBeenCalled();
 });
+
+it("reviews output predictions with trusted references and the requested tutor", async () => {
+  mocks.generate.mockResolvedValue({
+    ok: true,
+    provider: "groq",
+    value: {
+      correct: true,
+      feedback:
+        "El valor es correcto. La salida exacta es 5, sin espacios adicionales.",
+    },
+  });
+  const response = await review(
+    req({
+      lessonId: "1.1",
+      questionId: "1.1-R0",
+      locale: "es",
+      guide: "Ariadne",
+      code: " 5 ",
+    }),
+  );
+  expect(await response.json()).toMatchObject({
+    correct: true,
+    status: "reviewed",
+    source: "groq",
+  });
+  const args = mocks.generate.mock.calls[0]?.[0];
+  expect(args.system).toContain("You are Ariadne");
+  expect(args.system).toContain("printed OUTPUT, not source code");
+  expect(JSON.parse(args.prompt)).toMatchObject({
+    expectedOutput: "5",
+    studentOutput: " 5 ",
+    snippet: "x = 3\nx = 5\nprint(x)",
+  });
+});
+it("accepts output exercises from the diagnostic bank and refuses multiple choice before spending quota", async () => {
+  const { diagnosticPool } = await import(
+    "@/shared/content/diagnostic-exercises"
+  );
+  const question = diagnosticPool.find(
+    (q) => q.kind === "R" && q.id.startsWith("d-"),
+  );
+  if (!question) throw new Error("Expected diagnostic output item");
+  const response = await review(
+    req({
+      lessonId: question.lessonId,
+      questionId: question.id,
+      locale: "es",
+      code: question.answer,
+    }),
+  );
+  expect(await response.json()).toMatchObject({
+    correct: null,
+    status: "unavailable",
+    feedback: question.explanation.es,
+  });
+  mocks.reserve.mockClear();
+  const choice = await review(
+    req({ lessonId: "1.1", questionId: "1.1-T", locale: "es", code: "wrong" }),
+  );
+  expect(choice.status).toBe(400);
+  expect(mocks.reserve).not.toHaveBeenCalled();
+});

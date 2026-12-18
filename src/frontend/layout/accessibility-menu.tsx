@@ -399,7 +399,11 @@ export function AccessibilityMenu({
                     )}
               </p>
               <div className="flex flex-wrap gap-3">
-                <Button disabled={busy} onClick={() => void reset()}>
+                <Button
+                  disabled={busy}
+                  onClick={() => void reset()}
+                  className="bg-red-600 text-white hover:bg-red-500"
+                >
                   {confirmation === "delete"
                     ? text("Sí, borrar mis datos", "Yes, delete my data")
                     : text("Sí, reiniciar", "Yes, reset")}

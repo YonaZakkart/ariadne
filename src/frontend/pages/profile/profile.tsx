@@ -1,5 +1,12 @@
 "use client";
-import { BookOpen, Camera, Check, CircleCheck, Pencil } from "lucide-react";
+import {
+  BookOpen,
+  Camera,
+  Check,
+  CircleCheck,
+  LockKeyhole,
+  Pencil,
+} from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
@@ -9,6 +16,11 @@ import {
   LearningFrame,
   panel,
 } from "@/frontend/components/learning/frame";
+import {
+  TitleBadge,
+  titleRank,
+} from "@/frontend/components/learning/title-badge";
+import rankStyles from "@/frontend/components/learning/title-badge.module.css";
 import { Button } from "@/frontend/components/ui/button";
 import {
   updateProfile,
@@ -51,6 +63,8 @@ export function LearningProfile() {
   const file = useRef<HTMLInputElement>(null);
   const draftName = name ?? data.name;
   const draftPhoto = photo ?? data.photo;
+  const selectedTitle = title ?? data.title;
+  const rank = titleRank(selectedTitle);
 
   function discardChanges() {
     imageReader.current?.abort();
@@ -76,7 +90,7 @@ export function LearningProfile() {
       </header>
       <div className="mx-auto max-w-3xl space-y-4">
         <form
-          className={`${panel} relative space-y-5 sm:p-7`}
+          className={`${panel} relative space-y-5 sm:p-7 ${rank ? `${rank.theme} ${rankStyles.panel}` : ""}`}
           onSubmit={(e) => {
             e.preventDefault();
             if (status === "reading") return;
@@ -120,16 +134,14 @@ export function LearningProfile() {
           <div className="flex items-center gap-4 pr-8">
             <Avatar large photo={draftPhoto} name={draftName} />
             <div className="min-w-0">
-              <h2 className="truncate font-display text-2xl text-gold-300 sm:text-3xl">
+              <h2
+                className={`${rankStyles.name} truncate font-display text-2xl sm:text-3xl`}
+              >
                 {data.name || "Invitado"}
               </h2>
-              <p className="text-sm text-txt-primary">
-                {
-                  learningTitles.find(
-                    (item) => item.id === (title ?? data.title),
-                  )?.[locale]
-                }
-              </p>
+              <div className="mt-2">
+                <TitleBadge id={selectedTitle} locale={locale} />
+              </div>
             </div>
           </div>
           {editing ? (
@@ -184,47 +196,64 @@ export function LearningProfile() {
                   {draftName.length}/20
                 </p>
               </div>
-              <div className="space-y-2">
-                <label htmlFor="profile-title" className="text-sm font-medium">
+              <fieldset className="space-y-3">
+                <legend className="text-sm font-medium">
                   {text("Seleccionar título", "Select title")}
-                </label>
-                <select
-                  id="profile-title"
-                  className={field}
-                  value={title ?? data.title ?? ""}
-                  onChange={(event) => setTitle(event.target.value)}
-                >
-                  <option value="">{text("Sin título", "No title")}</option>
-                  {learningTitles.map((item) => (
-                    <option
-                      key={item.id}
-                      value={item.id}
-                      disabled={!earned.has(item.id)}
-                    >
-                      {item[locale]}
-                      {!earned.has(item.id)
-                        ? ` · ${text("Bloqueado", "Locked")}`
-                        : ""}
-                    </option>
-                  ))}
-                </select>
-                <ul className="space-y-1 text-xs text-txt-tertiary">
-                  {learningTitles.map((item) => (
-                    <li key={item.id}>
-                      {earned.has(item.id) ? "✓" : "○"} {item[locale]}:{" "}
-                      {item.requirement <= 4
+                </legend>
+                <p className="text-xs text-txt-tertiary">
+                  {text(
+                    "Selecciona uno. Pulsa el título activo para quitarlo.",
+                    "Choose one. Press the selected title again to remove it.",
+                  )}
+                </p>
+                <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+                  {learningTitles.map((item) => {
+                    const itemRank = titleRank(item.id);
+                    if (!itemRank) return null;
+                    const { Icon } = itemRank;
+                    const unlocked = earned.has(item.id);
+                    const active = selectedTitle === item.id;
+                    const requirement =
+                      item.requirement <= 4
                         ? text(
-                            `completar unidad ${item.requirement} y su prueba final`,
-                            `complete unit ${item.requirement} and its final test`,
+                            `Completar unidad ${item.requirement} y su prueba final`,
+                            `Complete unit ${item.requirement} and its final test`,
                           )
                         : text(
-                            `completar la ruta y promediar al menos ${item.requirement}% en pruebas aprobadas`,
-                            `complete the route and average at least ${item.requirement}% on passed tests`,
-                          )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                            `Completar la ruta y promediar al menos ${item.requirement}% en pruebas aprobadas`,
+                            `Complete the route and average at least ${item.requirement}% on passed tests`,
+                          );
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        disabled={!unlocked}
+                        aria-pressed={active}
+                        onClick={() => setTitle(active ? "" : item.id)}
+                        className={`${itemRank.theme} ${rankStyles.option}`}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="flex w-full items-center justify-between gap-2"
+                        >
+                          <Icon className="size-5" />
+                          <span className="flex items-center gap-1 font-mono text-[10px] tracking-widest">
+                            {itemRank.numeral}
+                            {active ? (
+                              <Check className="size-3.5" />
+                            ) : !unlocked ? (
+                              <LockKeyhole className="size-3" />
+                            ) : null}
+                          </span>
+                        </span>
+                        <span className="text-sm font-semibold leading-5">
+                          {unlocked ? item[locale] : requirement}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </fieldset>
               <div className="flex flex-wrap gap-3">
                 <Button
                   type="submit"

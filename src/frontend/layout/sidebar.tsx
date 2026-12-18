@@ -12,6 +12,11 @@ import {
   useState,
 } from "react";
 import { Avatar } from "@/frontend/components/learning/avatar";
+import {
+  TitleBadge,
+  titleRank,
+} from "@/frontend/components/learning/title-badge";
+import rankStyles from "@/frontend/components/learning/title-badge.module.css";
 import { AccessibilityMenu } from "@/frontend/layout/accessibility-menu";
 import { AriadneMark, BrandLockup } from "@/frontend/layout/brand";
 import { LocaleSwitch } from "@/frontend/layout/locale-switch";
@@ -20,7 +25,6 @@ import { useUiCopy } from "@/frontend/shared/lib/ui-copy";
 import { cn } from "@/frontend/shared/lib/utils";
 import { useLearning } from "@/frontend/shared/stores/learning-store";
 import { usePreferences } from "@/frontend/shared/stores/preferences";
-import { learningTitles } from "@/shared/domain/learning";
 
 function useNavigation() {
   const t = useTranslations("ui.nav");
@@ -63,17 +67,24 @@ export function Sidebar({ children }: { children: ReactNode }) {
     const media = window.matchMedia("(max-width: 1023px)");
     function sync() {
       const focusRoute =
+        pathname.startsWith("/mapa") ||
         pathname.startsWith("/lecciones") ||
         pathname.startsWith("/diagnostico") ||
         pathname.startsWith("/unidad");
       let preferred = true;
       try {
         preferred = sessionStorage.getItem("ariadne.sidebar") !== "false";
+        if (pathname === "/home" && !media.matches) {
+          preferred = true;
+          sessionStorage.setItem("ariadne.sidebar", "true");
+        }
       } catch {
         /* Preference storage is optional. */
       }
       setMobile(media.matches);
-      setOpen(!media.matches && !focusRoute && preferred);
+      setOpen(
+        !media.matches && (pathname === "/home" || (!focusRoute && preferred)),
+      );
     }
     sync();
     media.addEventListener("change", sync);
@@ -117,6 +128,7 @@ export function Sidebar({ children }: { children: ReactNode }) {
   const t = useTranslations("ui.nav");
   const data = useLearning();
   const profileName = data.name || "Invitado";
+  const rank = titleRank(data.title);
   const profileActive =
     pathname === "/perfil" || pathname.startsWith("/perfil/");
 
@@ -230,20 +242,19 @@ export function Sidebar({ children }: { children: ReactNode }) {
             className={cn(
               "flex min-h-16 items-center gap-3 rounded-md border-t border-ink-800 px-3 py-3 transition-colors hover:bg-ink-800 hover:text-txt-primary",
               profileActive && "bg-ink-800 text-txt-primary",
+              rank && `${rank.theme} ${rankStyles.panel}`,
             )}
             aria-label={`Perfil de ${profileName}`}
           >
             <Avatar photo={data.photo} name={profileName} />
             <span className="min-w-0">
-              <span className="block truncate font-label text-label-lg text-gold-300">
+              <span
+                className={`${rankStyles.name} block truncate font-label text-label-lg`}
+              >
                 {profileName}
               </span>
-              <span className="block truncate font-body text-body-sm text-xs text-txt-secondary">
-                {
-                  learningTitles.find((title) => title.id === data.title)?.[
-                    locale
-                  ]
-                }
+              <span className="mt-1 block">
+                <TitleBadge id={data.title} locale={locale} />
               </span>
             </span>
           </Link>

@@ -4,7 +4,6 @@ import {
   BookOpen,
   Check,
   ChevronDown,
-  ChevronUp,
   CircleCheck,
   PencilLine,
 } from "lucide-react";
@@ -43,8 +42,8 @@ export function LearningPath({
   const reader = useTranslations("lessonReader");
   const t = useTranslations("learning"),
     data = useLearning(),
-    { locale } = usePreferences(),
-    [showNext, setShowNext] = useState(false);
+    { locale } = usePreferences();
+  const [expanded, setExpanded] = useState<Record<number, boolean>>({});
   const [previewError, setPreviewError] = useState(false);
   const states = learningMap(progression, data),
     next =
@@ -87,67 +86,88 @@ export function LearningPath({
         ready={l.ready}
       />
     );
+    const open = expanded[unit] ?? unit === currentUnit;
     const pad = (n: number) => String(n).padStart(2, "0");
 
     return (
       <section key={unit} className="space-y-4">
-        <header className="flex items-baseline justify-between gap-4 border-b border-ink-800 pb-3">
-          <h2 className="font-label text-xl font-semibold text-txt-primary">
-            {unitTitles[locale][unit - 1]}
-          </h2>
-          <span className="font-mono text-sm tracking-wider text-amber-400">
-            {pad(completedCount)} / {pad(unitLessons.length)}
-          </span>
-        </header>
-        {unit > currentLearningUnit(progression, data) && (
-          <p className="text-sm text-orange-400">
-            {locale === "es"
-              ? "Completa las Lecciones sugeridas antes de avanzar y aprueba la prueba final de la unidad anterior."
-              : "Complete suggested lessons and pass the previous unit’s final test before advancing."}
-          </p>
-        )}
-        <div className="grid gap-3">
-          {sorted.filter((l) => states[l.id] !== "handled").map(card)}
-          {sorted.some((l) => states[l.id] === "handled") && (
-            <details className="rounded-xl border border-ink-800 p-4">
-              <summary className="cursor-pointer py-2">
-                {locale === "es"
-                  ? "Ver el resto de temas"
-                  : "Show completed topics"}
-              </summary>
-              <div className="mt-3 grid gap-3">
-                {sorted.filter((l) => states[l.id] === "handled").map(card)}
-              </div>
-            </details>
-          )}
-          <div
-            className={`${panel} space-y-3 ${unitPassed(data, unit) && completedCount === unitLessons.length ? "border-green-500/50" : ""}`}
+        <h2>
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls={`unit-${unit}-content`}
+            onClick={() =>
+              setExpanded((current) => ({ ...current, [unit]: !open }))
+            }
+            className="flex min-h-14 w-full items-center justify-between gap-3 border-b border-ink-800 py-3 text-left"
           >
-            <h3
-              className={`text-lg font-semibold ${unitPassed(data, unit) && completedCount === unitLessons.length ? "text-green-400" : ""}`}
-            >
-              {locale === "es" ? "Prueba Final — Unidad" : "Final Test — Unit"}{" "}
-              {unit} {unitPassed(data, unit) ? "✓" : ""}
-            </h3>
-            <p className="text-sm text-txt-secondary">
+            <span className="font-label text-lg font-semibold text-txt-primary sm:text-xl">
+              {unitTitles[locale][unit - 1]}
+            </span>
+            <span className="flex shrink-0 items-center gap-3">
+              <span className="font-mono text-sm tracking-wider text-amber-400">
+                {pad(completedCount)} / {pad(unitLessons.length)}
+              </span>
+              <ChevronDown
+                aria-hidden="true"
+                className={`size-4 text-txt-tertiary transition-transform ${open ? "rotate-180" : ""}`}
+              />
+            </span>
+          </button>
+        </h2>
+        <div id={`unit-${unit}-content`} hidden={!open} className="space-y-4">
+          {unit > currentLearningUnit(progression, data) && (
+            <p className="text-sm text-orange-400">
               {locale === "es"
-                ? "20 preguntas · Aprueba con 70%. Completa las lecciones sugeridas antes de avanzar."
-                : "20 questions · Pass with 70%. Complete suggested lessons before advancing."}
+                ? "Completa las Lecciones sugeridas antes de avanzar y aprueba la prueba final de la unidad anterior."
+                : "Complete suggested lessons and pass the previous unit’s final test before advancing."}
             </p>
-            {canTakeFinal(progression, data, unit) ? (
-              <Link
-                className={buttonVariants()}
-                href={`/diagnostico?prueba=${unit}`}
-              >
-                {locale === "es" ? "Hacer prueba final" : "Take final test"}
-              </Link>
-            ) : (
-              <p className="text-sm text-orange-400">
-                {locale === "es"
-                  ? "Completa las Lecciones sugeridas antes de avanzar"
-                  : "Complete suggested lessons before advancing"}
-              </p>
+          )}
+          <div className="grid gap-3">
+            {sorted.filter((l) => states[l.id] !== "handled").map(card)}
+            {sorted.some((l) => states[l.id] === "handled") && (
+              <details className="rounded-xl border border-ink-800 p-4">
+                <summary className="cursor-pointer py-2">
+                  {locale === "es"
+                    ? "Ver el resto de temas"
+                    : "Show completed topics"}
+                </summary>
+                <div className="mt-3 grid gap-3">
+                  {sorted.filter((l) => states[l.id] === "handled").map(card)}
+                </div>
+              </details>
             )}
+            <div
+              className={`${panel} space-y-3 ${unitPassed(data, unit) && completedCount === unitLessons.length ? "border-green-500/50" : ""}`}
+            >
+              <h3
+                className={`text-lg font-semibold ${unitPassed(data, unit) && completedCount === unitLessons.length ? "text-green-400" : ""}`}
+              >
+                {locale === "es"
+                  ? "Prueba Final — Unidad"
+                  : "Final Test — Unit"}{" "}
+                {unit} {unitPassed(data, unit) ? "✓" : ""}
+              </h3>
+              <p className="text-sm text-txt-secondary">
+                {locale === "es"
+                  ? "20 preguntas · Aprueba con 70%. Completa las lecciones sugeridas antes de avanzar."
+                  : "20 questions · Pass with 70%. Complete suggested lessons before advancing."}
+              </p>
+              {canTakeFinal(progression, data, unit) ? (
+                <Link
+                  className={buttonVariants()}
+                  href={`/diagnostico?prueba=${unit}`}
+                >
+                  {locale === "es" ? "Hacer prueba final" : "Take final test"}
+                </Link>
+              ) : (
+                <p className="text-sm text-orange-400">
+                  {locale === "es"
+                    ? "Completa las Lecciones sugeridas antes de avanzar"
+                    : "Complete suggested lessons before advancing"}
+                </p>
+              )}
+            </div>
           </div>
         </div>
       </section>
@@ -307,31 +327,7 @@ export function LearningPath({
           </section>
         )
       ) : (
-        <div className="space-y-8">
-          {[1, 2, 3, 4].filter((u) => u <= currentUnit).map(unitMap)}
-          {currentUnit < 4 && (
-            <>
-              <Button
-                variant="secondary"
-                aria-expanded={showNext}
-                aria-controls="upcoming-units"
-                onClick={() => setShowNext(!showNext)}
-              >
-                {t(showNext ? "hideNext" : "showNext")}
-                {showNext ? (
-                  <ChevronUp className="size-4" aria-hidden="true" />
-                ) : (
-                  <ChevronDown className="size-4" aria-hidden="true" />
-                )}
-              </Button>
-              {showNext && (
-                <div id="upcoming-units" className="space-y-6">
-                  {[1, 2, 3, 4].filter((u) => u > currentUnit).map(unitMap)}
-                </div>
-              )}
-            </>
-          )}
-        </div>
+        <div className="space-y-8">{[1, 2, 3, 4].map(unitMap)}</div>
       )}
     </LearningFrame>
   );

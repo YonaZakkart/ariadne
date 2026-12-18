@@ -112,7 +112,7 @@ function Feedback({
           {t(correct ? "correct" : "review")}
         </span>
         {text && (
-          <span className="block text-sm leading-7 text-txt-secondary">
+          <span className="block whitespace-pre-wrap text-sm leading-7 text-txt-secondary">
             {text}
           </span>
         )}
@@ -151,7 +151,9 @@ function QuestionCard({
   // Unit 1 corrections run in the sandbox; from Unit 2 the bank's C items are
   // fill-the-blank fragments (imports, classes, files…) graded symbolically,
   // so no code outside the closed AST policy is ever executed or sent for review.
-  const codeExercise = q.kind === "C" && mode === "lesson" && q.unit === 1;
+  const codeExercise =
+    q.kind === "C" && !q.options && mode === "lesson" && q.unit === 1;
+  const outputExercise = q.kind === "R" && !q.options;
   const [value, setValue] = useState(codeExercise ? (q.code ?? "") : "");
   const [confidence, setConfidence] = useState<Confidence>();
   const [correct, setCorrect] = useState<boolean>();
@@ -164,6 +166,7 @@ function QuestionCard({
   const [running, setRunning] = useState(false);
   const controller = useRef<AbortController | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
+  const mounted = useRef(true);
   const verified = correct !== undefined;
   const hasAnswer = codeExercise ? execution?.source === value : !!value.trim();
   const needsConfidence = hasAnswer && !confidence && !verified && !running;
@@ -195,8 +198,12 @@ function QuestionCard({
   }
 
   useEffect(() => {
+    mounted.current = true;
     heading.current?.focus();
-    return () => controller.current?.abort();
+    return () => {
+      mounted.current = false;
+      controller.current?.abort();
+    };
   }, []);
   const feedback =
     aiFeedback ??
@@ -205,7 +212,7 @@ function QuestionCard({
       : "");
   async function verify() {
     if (!hasAnswer || !confidence || running || reviewing) return;
-    if (!codeExercise) {
+    if (!codeExercise && !outputExercise) {
       setCorrect(normalize(value) === normalize(q.answer));
       return;
     }
@@ -216,7 +223,9 @@ function QuestionCard({
       normalize(execution.stdout) === normalize(execution.expected);
     // AI judges intent; actual execution must still succeed. On outages use the
     // conservative AST task check, never output equivalence alone.
-    const fallback = outputMatches && execution?.meetsTask === true;
+    const fallback = outputExercise
+      ? normalize(value) === normalize(q.answer)
+      : outputMatches && execution?.meetsTask === true;
     const pending = new AbortController();
     controller.current = pending;
     setReviewing(true);
@@ -227,32 +236,36 @@ function QuestionCard({
           lessonId: q.lessonId,
           questionId: q.id,
           code: value,
+          guide: mode === "lesson" ? "Yoro" : "Ariadne",
           locale,
           plainLanguage: !!plainLanguage,
         },
         pending.signal,
       );
-      if (!pending.signal.aborted) {
+      if (mounted.current) {
         setCorrect(
           verdict.correct === null
             ? fallback
-            : outputMatches && verdict.correct,
+            : (outputExercise || outputMatches) && verdict.correct,
         );
         setAiFeedback(
-          (verdict.correct === null || (!outputMatches && verdict.correct)
+          (verdict.correct === null ||
+          (!outputExercise && !outputMatches && verdict.correct)
             ? q.explanation[locale]
             : verdict.feedback) +
             (verdict.status === "limit" ? ` ${yoroCopy[locale].limit}` : ""),
         );
       }
     } catch {
-      setCorrect(fallback);
-      setAiFeedback(q.explanation[locale]);
+      if (mounted.current) {
+        setCorrect(fallback);
+        setAiFeedback(q.explanation[locale]);
+      }
     } finally {
       clearTimeout(timer);
       if (controller.current === pending) {
         controller.current = null;
-        setReviewing(false);
+        if (mounted.current) setReviewing(false);
       }
     }
   }
@@ -297,9 +310,10 @@ function QuestionCard({
   }
   function next() {
     if (!confidence || correct === undefined) return;
-    // The existing store grades symbolic answers; execution verifies full source here.
+    // Persist the reviewed verdict using the canonical answer so grading agrees
+    // with the feedback, including output accepted with formatting differences.
     onNext({
-      value: codeExercise ? (correct ? q.answer : "") : value,
+      value: codeExercise || outputExercise ? (correct ? q.answer : "") : value,
       confidence,
     });
   }
@@ -400,7 +414,7 @@ function QuestionCard({
           </div>
         )}
         {q.options ? (
-          <fieldset disabled={verified} className="space-y-3">
+          <fieldset disabled={verified || reviewing} className="space-y-3">
             <legend className="sr-only">{learning("answer")}</legend>
             {options.map(({ option, en }, index) => (
               <label
@@ -451,7 +465,7 @@ function QuestionCard({
                   q.kind === "C" ? "blankPlaceholder" : "outputPlaceholder",
                 )}
                 spellCheck={false}
-                disabled={verified}
+                disabled={verified || reviewing}
                 rows={3}
                 maxLength={10000}
                 value={value}
@@ -607,8 +621,20 @@ function QuestionCard({
             className={`${action} border border-ink-700 text-txt-primary hover:border-accent/60`}
           >
             <Check aria-hidden="true" className="size-4" />
-            {t(reviewing ? "reviewing" : "verify")}
+            {reviewing
+              ? t("reviewingBy", {
+                  name: mode === "lesson" ? "Yoro" : "Ariadne",
+                })
+              : t("verify")}
           </button>
+        )}
+        {verified && outputExercise && (
+          <div className="space-y-2 text-sm text-txt-secondary">
+            <p>{t("expectedOutput")}</p>
+            <pre className="overflow-x-auto whitespace-pre rounded-xl border border-ink-800 bg-ink-950 p-4 font-mono text-sm">
+              <code>{q.answer}</code>
+            </pre>
+          </div>
         )}
         {error && (
           <p role="alert" className="text-sm text-rose-300">

@@ -94,12 +94,14 @@ it("only offers verification first, then replaces it with feedback and the final
       .correct,
   ).toBe(false);
 });
-it("verifies terminal output and resets the guided steps on the next question", () => {
+it("verifies terminal output and resets the guided steps on the next question", async () => {
   view(lessonQuestions("1.1").filter((q) => q.kind === "R"));
   fireEvent.change(screen.getByRole("textbox"), { target: { value: "5\n" } });
   confidence();
   fireEvent.click(screen.getByRole("button", { name: "Verificar" }));
-  expect(screen.getByRole("status")).toHaveTextContent("Correcto");
+  await waitFor(() =>
+    expect(screen.getByRole("status")).toHaveTextContent("Correcto"),
+  );
   fireEvent.click(screen.getByRole("button", { name: "Continuar" }));
   expect(screen.getByRole("textbox")).toHaveValue("");
   expect(screen.getByRole("slider")).toBeDisabled();
@@ -302,4 +304,80 @@ it("does not accept matching output alone when AI is unavailable", async () => {
   await waitFor(() =>
     expect(screen.getByRole("status")).toHaveTextContent("Vamos a repasarlo"),
   );
+});
+
+it("uses an AI-approved formatting variation for both feedback and persisted grading", async () => {
+  const done = vi.fn();
+  const question: Question = {
+    id: "1.1-R0",
+    lessonId: "1.1",
+    unit: 1,
+    kind: "R",
+    prompt: { es: "¿Qué imprime?", en: "What does this print?" },
+    code: "print(1)\nprint(2)",
+    answer: "1\n2",
+    explanation: {
+      es: "Cada print usa una línea.",
+      en: "Each print uses a line.",
+    },
+  };
+  vi.mocked(reviewCode).mockResolvedValue({
+    correct: true,
+    feedback: "Los valores son correctos. Separa 1 y 2 con un salto de línea.",
+    source: "groq",
+    status: "reviewed",
+  });
+  view([question], done);
+  fireEvent.change(screen.getByRole("textbox"), { target: { value: "1 2" } });
+  confidence();
+  fireEvent.click(screen.getByRole("button", { name: "Verificar" }));
+  expect(screen.getByRole("textbox")).toBeDisabled();
+  expect(screen.getByRole("slider")).toBeDisabled();
+  await screen.findByText(/Separa 1 y 2 con un salto de línea/);
+  expect(
+    screen.getByText("1\n2", {
+      selector: "code",
+      exact: true,
+      normalizer: (text) => text,
+    }),
+  ).toBeInTheDocument();
+  expect(reviewCode).toHaveBeenCalledWith(
+    expect.objectContaining({
+      guide: "Yoro",
+      code: "1 2",
+      questionId: "1.1-R0",
+    }),
+    expect.any(AbortSignal),
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Finalizar" }));
+  expect(done).toHaveBeenCalledWith(
+    expect.objectContaining({
+      score: 100,
+      answers: [expect.objectContaining({ correct: true })],
+    }),
+  );
+  expect(
+    JSON.parse(localStorage.getItem(LEARNING_KEY) ?? "{}").history[0].score,
+  ).toBe(100);
+});
+it("keeps the canonical local output check available when AI fails", async () => {
+  vi.mocked(reviewCode).mockRejectedValue(new Error("offline"));
+  view([lessonQuestions("1.1").find((q) => q.kind === "R") as Question]);
+  fireEvent.change(screen.getByRole("textbox"), { target: { value: "99" } });
+  confidence();
+  fireEvent.click(screen.getByRole("button", { name: "Verificar" }));
+  await waitFor(() =>
+    expect(screen.getByRole("status")).toHaveTextContent("Vamos a repasarlo"),
+  );
+  expect(screen.getByText(es.lessonQuiz.expectedOutput)).toBeInTheDocument();
+});
+it("does not spend an AI call on multiple choice", () => {
+  view([lessonQuestions("1.1")[0] as Question]);
+  fireEvent.click(
+    screen.getByRole("radio", { name: "Guarda 5 con el nombre puntos." }),
+  );
+  confidence();
+  fireEvent.click(screen.getByRole("button", { name: "Verificar" }));
+  expect(screen.getByRole("status")).toHaveTextContent("Correcto");
+  expect(reviewCode).not.toHaveBeenCalled();
 });

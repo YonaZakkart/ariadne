@@ -5,6 +5,7 @@ import {
 import { generateStructured } from "@/backend/ai/provider";
 import { invalidBody } from "@/backend/server/api-response";
 import { authorizeYoro, readYoroBody, yoroJson } from "@/backend/server/yoro";
+import { diagnosticPool } from "@/shared/content/diagnostic-exercises";
 import { learningBank } from "@/shared/content/learning-bank";
 import { progression } from "@/shared/content/progression";
 import {
@@ -16,17 +17,18 @@ export async function POST(request: Request) {
   const parsed = await readYoroBody(request, yoroReviewRequestSchema);
   if (parsed.response) return parsed.response;
   const input = parsed.data;
-  const question = learningBank.find(
+  const question = [...learningBank, ...diagnosticPool].find(
     (q) =>
       q.id === input.questionId &&
       q.lessonId === input.lessonId &&
-      q.kind === "C",
+      !q.options &&
+      (q.kind === "C" || q.kind === "R"),
   );
   if (
     !question ||
     !progression.some((lesson) => lesson.id === input.lessonId && lesson.ready)
   )
-    return invalidBody("Coding exercise is not available.");
+    return invalidBody("Written exercise is not available.");
   const access = await authorizeYoro(request);
   if (access.response) return access.response;
   const fallback = (status: "unavailable" | "limit") =>

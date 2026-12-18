@@ -348,7 +348,8 @@
     "runAgain": "You changed the code. Run it again before verifying.",
     "fillBlank": "Complete “___”",
     "blankPrompt": "Fill the blank in the code above:",
-    "blankPlaceholder": "Type only the replacement for ___"
+    "blankPlaceholder": "Type only the replacement for ___",
+    "reviewingBy": "{name} is reviewing…"
   },
   "diagnosticView": {
     "back": "Back",
