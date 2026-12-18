@@ -109,7 +109,11 @@ export function submitEvaluation(
 ): Evaluation | null {
   const data = snapshot();
   if (questions.length !== answers.length || !questions.length) return null;
-  if (mode === "lesson") {
+  // Once the map is defined, a diagnostic run is just a unit test: it must
+  // never regenerate the map or wipe progress.
+  const effectiveMode =
+    mode === "diagnostic" && data.started ? "practice" : mode;
+  if (effectiveMode === "lesson") {
     const lesson = progression.find((l) => l.id === lessonId);
     if (!lesson || !canTakeLesson(lesson, progression, data)) return null;
   }
@@ -124,7 +128,7 @@ export function submitEvaluation(
     id: crypto.randomUUID(),
     date: new Date().toISOString(),
     unit,
-    mode,
+    mode: effectiveMode,
     lessonId,
     answers: evidence,
     score: evaluationScore(evidence),
