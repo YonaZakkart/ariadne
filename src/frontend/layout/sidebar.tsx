@@ -1,16 +1,11 @@
 "use client";
 
-import {
-  Home,
-  ListChecks,
-  Map as MapIcon,
-  TrendingUp,
-  UserRound,
-} from "lucide-react";
+import { Home, ListChecks, Map as MapIcon, TrendingUp } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
+import { Avatar } from "@/frontend/components/learning/avatar";
 import { AccessibilityMenu } from "@/frontend/layout/accessibility-menu";
 import { Brand } from "@/frontend/layout/brand";
 import { LocaleSwitch } from "@/frontend/layout/locale-switch";
@@ -46,6 +41,8 @@ export function Sidebar({ children }: { children: ReactNode }) {
   const t = useTranslations("ui.nav");
   const data = useLearning();
   const profileName = data.name || "Invitado";
+  const profileActive =
+    pathname === "/perfil" || pathname.startsWith("/perfil/");
 
   return (
     <div className="flex min-h-dvh flex-row bg-ink-950">
@@ -108,12 +105,14 @@ export function Sidebar({ children }: { children: ReactNode }) {
 
           <Link
             href="/perfil"
-            className="flex items-center gap-4 border-t border-ink-800 pt-5"
+            aria-current={profileActive ? "page" : undefined}
+            className={cn(
+              "flex min-h-16 items-center gap-3 rounded-md border-t border-ink-800 px-3 py-3 transition-colors hover:bg-ink-800 hover:text-txt-primary",
+              profileActive && "bg-ink-800 text-txt-primary",
+            )}
             aria-label={`Perfil de ${profileName}`}
           >
-            <span className="flex size-12 shrink-0 items-center justify-center rounded-full border-2 border-gold-500 text-gold-500">
-              <UserRound className="size-6" aria-hidden="true" />
-            </span>
+            <Avatar photo={data.photo} name={profileName} />
             <span className="min-w-0">
               <span className="block truncate font-label text-label-lg text-gold-300">
                 {profileName}

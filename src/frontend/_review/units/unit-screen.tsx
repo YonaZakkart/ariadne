@@ -12,7 +12,6 @@ import { Card } from "@/frontend/components/ui/card";
 import { ErrorState } from "@/frontend/components/ui/error-state";
 import { RichText } from "@/frontend/components/ui/rich-text";
 import { Skeleton } from "@/frontend/components/ui/skeleton";
-import { ConnectionNotice } from "@/frontend/layout/degradation-status";
 import { FocusBar } from "@/frontend/layout/focus-bar";
 import {
   ApiError,
@@ -222,7 +221,6 @@ export function UnitScreen({ conceptId }: { conceptId: number }) {
         className="flex flex-1 flex-col items-center px-5 py-8 sm:px-8 sm:py-10"
       >
         <div className="flex w-full max-w-[880px] flex-col gap-7">
-          <ConnectionNotice />
           {notice && (
             <output className="text-sm text-on-surface-variant">
               {degradation(notice)}

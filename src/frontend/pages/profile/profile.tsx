@@ -1,12 +1,5 @@
 "use client";
-import {
-  Award,
-  BookOpen,
-  Camera,
-  ChartNoAxesCombined,
-  Check,
-  RotateCcw,
-} from "lucide-react";
+import { BookOpen, Camera, Check, CircleCheck, Pencil } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 import { Avatar } from "@/frontend/components/learning/avatar";
@@ -28,20 +21,28 @@ export function LearningProfile() {
   const [name, setName] = useState<string>(),
     [photo, setPhoto] = useState<string>(),
     [error, setError] = useState(""),
+    [editing, setEditing] = useState(false),
     [status, setStatus] = useState<"idle" | "reading" | "saved">("idle");
   const file = useRef<HTMLInputElement>(null);
+  const draftName = name ?? data.name;
+  const draftPhoto = photo ?? data.photo;
+
+  function discardChanges() {
+    setName(undefined);
+    setPhoto(undefined);
+    setError("");
+    setStatus("idle");
+    setEditing(false);
+  }
   return (
     <LearningFrame>
       <header className="space-y-3">
-        <p className="font-mono text-xs uppercase tracking-widest text-primary">
-          {t("identity")}
-        </p>
         <h1 className="font-display text-4xl sm:text-5xl">{t("profile")}</h1>
         <p className="text-on-surface-variant">{t("profileIntro")}</p>
       </header>
-      <div className="grid items-start gap-6 xl:grid-cols-[1fr_1.2fr]">
+      <div className="mx-auto max-w-3xl space-y-4">
         <form
-          className={`${panel} space-y-6`}
+          className={`${panel} relative space-y-5 sm:p-7`}
           onSubmit={(e) => {
             e.preventDefault();
             if (!updateProfile(name ?? data.name, photo)) {
@@ -50,30 +51,88 @@ export function LearningProfile() {
             } else {
               setError("");
               setStatus("saved");
+              setEditing(false);
             }
           }}
         >
-          <h2 className="text-xl font-medium">{t("editProfile")}</h2>
-          <div className="flex flex-wrap items-center gap-5 border-y border-outline py-6">
-            <Avatar
-              large
-              photo={photo ?? data.photo}
-              name={name ?? data.name}
-            />
-            <div className="min-w-[160px] flex-1 space-y-3">
+          <button
+            type="button"
+            aria-label={t("editProfile")}
+            aria-pressed={editing}
+            onClick={() => {
+              setEditing((value) => !value);
+              setError("");
+              setStatus("idle");
+            }}
+            className="absolute right-5 top-5 rounded-lg p-2 text-gold-300 transition-colors hover:bg-ink-800 hover:text-gold-200 focus:outline-none focus:ring-2 focus:ring-gold-500 sm:right-7 sm:top-7"
+          >
+            <Pencil className="size-5" aria-hidden="true" />
+          </button>
+          <div className="flex items-center gap-5 pr-12">
+            <Avatar large photo={draftPhoto} name={draftName} />
+            <div className="min-w-0">
+              <h2 className="truncate font-display text-2xl text-gold-300 sm:text-3xl">
+                {data.name || "Invitado"}
+              </h2>
+              <p className="text-lg text-txt-primary">Python Professional</p>
+            </div>
+          </div>
+          {editing ? (
+            <div className="space-y-5 border-t border-ink-800 pt-5">
+              <div className="space-y-2">
+                <label htmlFor="name" className="text-sm font-medium">
+                  {t("name")}
+                </label>
+                <input
+                  id="name"
+                  className={field}
+                  required
+                  maxLength={20}
+                  value={draftName}
+                  onChange={(e) => {
+                    setName(e.target.value);
+                    setStatus("idle");
+                  }}
+                />
+                <p className="text-right font-mono text-xs text-on-surface-muted">
+                  {draftName.length}/20
+                </p>
+              </div>
               <Button
+                type="button"
                 variant="secondary"
                 onClick={() => file.current?.click()}
                 disabled={status === "reading"}
               >
-                <Camera aria-hidden="true" className="size-4" />
+                <Camera aria-hidden="true" className="size-4 text-gold-300" />
                 {t("changePhoto")}
               </Button>
-              <p className="max-w-xs text-sm leading-6 text-on-surface-variant">
+              <p className="text-sm text-on-surface-variant">
                 {t("photoHelp")}
               </p>
+              <div className="flex flex-wrap gap-3">
+                <Button
+                  type="submit"
+                  disabled={status === "reading" || !draftName.trim()}
+                  className="border-green-500 bg-green-600 text-white hover:bg-green-500"
+                >
+                  {status === "saved" ? (
+                    <Check className="size-4" aria-hidden="true" />
+                  ) : null}
+                  {t(
+                    status === "reading"
+                      ? "saving"
+                      : status === "saved"
+                        ? "saved"
+                        : "save",
+                  )}
+                </Button>
+                <Button type="button" variant="subtle" onClick={discardChanges}>
+                  {t("cancel")}
+                </Button>
+              </div>
             </div>
-          </div>
+          ) : null}
           <label htmlFor="photo" className="sr-only">
             {t("photo")}
           </label>
@@ -89,7 +148,7 @@ export function LearningProfile() {
               if (!f) return;
               setError("");
               if (
-                f.size > 500000 ||
+                f.size > 2_500_000 ||
                 !["image/png", "image/jpeg", "image/webp"].includes(f.type)
               ) {
                 setError("photoError");
@@ -110,45 +169,6 @@ export function LearningProfile() {
               reader.readAsDataURL(f);
             }}
           />
-          <div className="space-y-2">
-            <label htmlFor="name" className="text-sm font-medium">
-              {t("name")}
-            </label>
-            <input
-              id="name"
-              className={field}
-              required
-              maxLength={20}
-              value={name ?? data.name}
-              onChange={(e) => {
-                setName(e.target.value);
-                setStatus("idle");
-              }}
-            />
-            <p className="text-right font-mono text-xs text-on-surface-muted">
-              {(name ?? data.name).length}/20
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-4">
-            <Button
-              type="submit"
-              disabled={status === "reading" || !(name ?? data.name).trim()}
-            >
-              {status === "saved" ? (
-                <Check className="size-4" aria-hidden="true" />
-              ) : null}
-              {t(
-                status === "reading"
-                  ? "saving"
-                  : status === "saved"
-                    ? "saved"
-                    : "save",
-              )}
-            </Button>
-            <output className="text-sm text-on-surface-variant">
-              {status === "saved" ? t("local") : ""}
-            </output>
-          </div>
           {error && (
             <p
               role="alert"
@@ -158,19 +178,24 @@ export function LearningProfile() {
             </p>
           )}
         </form>
-        <section className="space-y-5">
-          <h2 className="text-xl font-medium">{t("statistics")}</h2>
+        <section className="border-t border-ink-800 pt-4">
           <div className="grid gap-4 sm:grid-cols-2">
             {(
               [
                 { key: "completed", icon: BookOpen },
-                { key: "passedAverage", icon: Award },
-                { key: "average", icon: ChartNoAxesCombined },
+                { key: "passedAverage", icon: CircleCheck },
+                { key: "average", icon: CircleCheck },
               ] as const
             ).map(({ key, icon: Icon }) => (
-              <article className={panel} key={key}>
-                <Icon className="mb-5 size-5 text-primary" aria-hidden="true" />
-                <p className="font-display text-4xl">
+              <article
+                className={`${panel} min-h-48 sm:p-7 ${key === "average" ? "sm:col-span-2" : ""}`}
+                key={key}
+              >
+                <Icon
+                  className="mb-5 size-8 text-gold-300"
+                  aria-hidden="true"
+                />
+                <p className="font-display text-4xl text-gold-300">
                   {stats[key]}
                   {key === "completed" ? (
                     <span className="text-xl text-on-surface-muted"> / 41</span>
@@ -180,35 +205,6 @@ export function LearningProfile() {
                 </p>
                 <p className="mt-2 text-sm text-on-surface-variant">{t(key)}</p>
               </article>
-            ))}
-          </div>
-          <div className={`${panel} space-y-6`}>
-            {[
-              {
-                key: "mostAttempts",
-                icon: RotateCcw,
-                value: stats.mostAttempts
-                  ? stats.mostAttempts.join(" · ")
-                  : t("empty"),
-              },
-              {
-                key: "best",
-                icon: Award,
-                value: stats.best
-                  ? `${stats.best.lessonId} · ${stats.best.score}%`
-                  : t("empty"),
-              },
-            ].map(({ key, icon: Icon, value }) => (
-              <div key={key} className="flex gap-4">
-                <Icon
-                  className="mt-1 size-5 shrink-0 text-primary"
-                  aria-hidden="true"
-                />
-                <div>
-                  <h3 className="text-sm text-on-surface-variant">{t(key)}</h3>
-                  <p className="mt-1 font-medium">{value}</p>
-                </div>
-              </div>
             ))}
           </div>
         </section>
