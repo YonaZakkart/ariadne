@@ -148,6 +148,20 @@ export function learningMap(
       slots -= 1;
     }
   }
+  // The next unit opens only once every lesson of the current unit is handled.
+  for (const lesson of lessons) {
+    if (lesson.unit > unit && states[lesson.id] === "locked") {
+      const firstOfUnit = lessons.find((l) => l.unit === lesson.unit);
+      const previousUnitLessons = lessons.filter(
+        (l) => l.unit === lesson.unit - 1,
+      );
+      if (
+        firstOfUnit?.id === lesson.id &&
+        previousUnitLessons.every((l) => states[l.id] === "handled")
+      )
+        states[lesson.id] = "available";
+    }
+  }
   return states;
 }
 export function learningRoute(

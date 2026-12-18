@@ -58,6 +58,13 @@ describe("lesson progression", () => {
       "3.1",
     ]);
   });
+  it("opens the next unit only when the current unit is fully handled", () => {
+    const started = { ...EMPTY_LEARNING, started: true };
+    expect(learningMap(lessons, started)["2.1"]).toBe("locked");
+    const done = { ...started, completed: ["1.1"] };
+    expect(learningMap(lessons, done)["2.1"]).toBe("available");
+    expect(learningMap(lessons, done)["3.1"]).toBe("locked");
+  });
   it("practice preserves the map and a new diagnostic resets progress", () => {
     const data = { ...EMPTY_LEARNING, baseline, completed: ["1.1"] };
     expect(

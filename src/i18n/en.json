@@ -352,6 +352,7 @@
     "mediumDescription": "Regular questions to check your current level.",
     "hardDescription": "More complex questions on advanced topics.",
     "questionCount": "There will be {count} questions.",
+    "startZero": "Start from scratch",
     "start": "Start test",
     "history": "Test history",
     "latest": "Latest test",
