@@ -4,12 +4,15 @@ import { ArrowRight, ArrowUpRight, Check, ChevronDown, X } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
+import { useLearning } from "@/frontend/shared/stores/learning-store";
 import { usePreferences } from "@/frontend/shared/stores/preferences";
 import { progression, unitTitles } from "@/shared/content/progression";
 import {
+  currentLearningUnit,
   type Evaluation,
   evaluationScore,
   evidenceScore,
+  learningMap,
 } from "@/shared/domain/learning";
 
 const tones = {
@@ -33,6 +36,11 @@ export function LearningResults({
   const t = useTranslations("learning");
   const copy = useTranslations("resultsView");
   const { locale } = usePreferences();
+  const data = useLearning();
+  const states = learningMap(progression, data);
+  const reviewPending = progression.some(
+    (l) => l.unit === result.unit && states[l.id] !== "handled",
+  );
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     heading.current?.focus();
@@ -117,6 +125,39 @@ export function LearningResults({
           {copy("outOf", { count: total })}
         </p>
       </div>
+      {result.mode === "final" && (
+        <div
+          aria-live="polite"
+          className="mt-5 space-y-2 rounded-xl border border-ink-700 p-4 text-sm leading-7"
+        >
+          <p className={result.score >= 70 ? "text-green-300" : "text-red-400"}>
+            {locale === "es"
+              ? result.score >= 70
+                ? "Prueba final aprobada."
+                : "Prueba final no aprobada. Necesitas al menos 70%."
+              : result.score >= 70
+                ? "Final test passed."
+                : "Final test not passed. You need at least 70%."}
+          </p>
+          <p>
+            {locale === "es"
+              ? reviewPending
+                ? "Completa las Lecciones sugeridas antes de avanzar. Aprobar otro intento no elimina los repasos pendientes."
+                : currentLearningUnit(progression, data) > result.unit
+                  ? result.unit === 4
+                    ? "¡Completaste tu ruta!"
+                    : "Siguiente unidad desbloqueada."
+                  : "Vuelve al mapa para continuar."
+              : reviewPending
+                ? "Complete suggested lessons before advancing. Passing another attempt does not clear pending reviews."
+                : currentLearningUnit(progression, data) > result.unit
+                  ? result.unit === 4
+                    ? "You completed your route!"
+                    : "Next unit unlocked."
+                  : "Return to the map to continue."}
+          </p>
+        </div>
+      )}
       <h3 className="mb-3 mt-6 font-medium">{t("details")}</h3>
       <div className="space-y-3">
         {groups.map((group) => {

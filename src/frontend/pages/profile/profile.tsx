@@ -1,7 +1,8 @@
 "use client";
 import { BookOpen, Camera, Check, CircleCheck, Pencil } from "lucide-react";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Avatar } from "@/frontend/components/learning/avatar";
 import {
   field,
@@ -13,7 +14,15 @@ import {
   updateProfile,
   useLearning,
 } from "@/frontend/shared/stores/learning-store";
-import { learningStats } from "@/shared/domain/learning";
+import { usePreferences } from "@/frontend/shared/stores/preferences";
+import { progression } from "@/shared/content/progression";
+import {
+  activityStats,
+  learningMap,
+  learningStats,
+  learningTitles,
+  unlockedTitles,
+} from "@/shared/domain/learning";
 export function LearningProfile() {
   const t = useTranslations("learning"),
     data = useLearning(),
@@ -23,11 +32,30 @@ export function LearningProfile() {
     [error, setError] = useState(""),
     [editing, setEditing] = useState(false),
     [status, setStatus] = useState<"idle" | "reading" | "saved">("idle");
+  const { locale } = usePreferences();
+  const text = (es: string, en: string) => (locale === "es" ? es : en);
+  const [cover, setCover] = useState<string>();
+  const [title, setTitle] = useState<string>();
+  const [imageTarget, setImageTarget] = useState<"photo" | "cover">("photo");
+  const earned = new Set([
+    ...(data.earnedTitles ?? []),
+    ...unlockedTitles(progression, data),
+  ]);
+  const activity = activityStats(data);
+  const states = learningMap(progression, data);
+  const completeCount = progression.filter(
+    (l) => states[l.id] === "handled",
+  ).length;
+  const imageReader = useRef<FileReader | null>(null);
+  useEffect(() => () => imageReader.current?.abort(), []);
   const file = useRef<HTMLInputElement>(null);
   const draftName = name ?? data.name;
   const draftPhoto = photo ?? data.photo;
 
   function discardChanges() {
+    imageReader.current?.abort();
+    setCover(undefined);
+    setTitle(undefined);
     setName(undefined);
     setPhoto(undefined);
     setError("");
@@ -36,16 +64,23 @@ export function LearningProfile() {
   }
   return (
     <LearningFrame>
-      <header className="space-y-3">
-        <h1 className="font-display text-4xl sm:text-5xl">{t("profile")}</h1>
-        <p className="text-on-surface-variant">{t("profileIntro")}</p>
+      <h1 className="sr-only">{t("profile")}</h1>
+      <header className="flex flex-wrap items-center justify-between gap-3">
+        <Link
+          href="/home"
+          className="inline-flex min-h-11 items-center text-sm text-txt-secondary"
+        >
+          ← {text("Volver a inicio", "Back home")}
+        </Link>
+        <p className="text-sm text-on-surface-variant">{t("profileIntro")}</p>
       </header>
       <div className="mx-auto max-w-3xl space-y-4">
         <form
           className={`${panel} relative space-y-5 sm:p-7`}
           onSubmit={(e) => {
             e.preventDefault();
-            if (!updateProfile(name ?? data.name, photo)) {
+            if (status === "reading") return;
+            if (!updateProfile(name ?? data.name, photo, cover, title)) {
               setError("storageError");
               setStatus("idle");
             } else {
@@ -60,25 +95,76 @@ export function LearningProfile() {
             aria-label={t("editProfile")}
             aria-pressed={editing}
             onClick={() => {
-              setEditing((value) => !value);
+              if (editing) {
+                discardChanges();
+                return;
+              }
+              setEditing(true);
               setError("");
               setStatus("idle");
             }}
-            className="absolute right-5 top-5 rounded-lg p-2 text-gold-300 transition-colors hover:bg-ink-800 hover:text-gold-200 focus:outline-none focus:ring-2 focus:ring-gold-500 sm:right-7 sm:top-7"
+            className="absolute right-5 top-5 z-10 bg-ink-900/90 rounded-lg p-2 text-gold-300 transition-colors hover:bg-ink-800 hover:text-gold-200 focus:outline-none focus:ring-2 focus:ring-gold-500 sm:right-7 sm:top-7"
           >
             <Pencil className="size-5" aria-hidden="true" />
           </button>
-          <div className="flex items-center gap-5 pr-12">
+          {(cover ?? data.cover) && (
+            <div className="-mx-5 -mt-5 h-32 overflow-hidden rounded-t-2xl sm:-mx-7 sm:-mt-7 sm:h-44">
+              {/* biome-ignore lint/performance/noImgElement: local user cover */}
+              <img
+                src={cover ?? data.cover}
+                alt={text("Portada del perfil", "Profile cover")}
+                className="h-full w-full object-cover"
+              />
+            </div>
+          )}
+          <div className="flex items-center gap-4 pr-8">
             <Avatar large photo={draftPhoto} name={draftName} />
             <div className="min-w-0">
               <h2 className="truncate font-display text-2xl text-gold-300 sm:text-3xl">
                 {data.name || "Invitado"}
               </h2>
-              <p className="text-lg text-txt-primary">Python Professional</p>
+              <p className="text-sm text-txt-primary">
+                {
+                  learningTitles.find(
+                    (item) => item.id === (title ?? data.title),
+                  )?.[locale]
+                }
+              </p>
             </div>
           </div>
           {editing ? (
             <div className="space-y-5 border-t border-ink-800 pt-5">
+              <div className="grid grid-cols-2 gap-2">
+                <Button
+                  type="button"
+                  variant="secondary"
+                  className="min-w-0 whitespace-normal px-2 text-xs"
+                  disabled={status === "reading"}
+                  onClick={() => {
+                    setImageTarget("photo");
+                    file.current?.click();
+                  }}
+                >
+                  <Camera aria-hidden="true" className="size-4" />
+                  {text("Cambiar foto de perfil", "Change profile photo")}
+                </Button>
+                <Button
+                  type="button"
+                  variant="secondary"
+                  className="min-w-0 whitespace-normal px-2 text-xs"
+                  disabled={status === "reading"}
+                  onClick={() => {
+                    setImageTarget("cover");
+                    file.current?.click();
+                  }}
+                >
+                  <Camera aria-hidden="true" className="size-4" />
+                  {text("Cambiar portada", "Change cover")}
+                </Button>
+              </div>
+              <p className="text-xs text-on-surface-variant">
+                {t("photoHelp")}
+              </p>
               <div className="space-y-2">
                 <label htmlFor="name" className="text-sm font-medium">
                   {t("name")}
@@ -98,18 +184,47 @@ export function LearningProfile() {
                   {draftName.length}/20
                 </p>
               </div>
-              <Button
-                type="button"
-                variant="secondary"
-                onClick={() => file.current?.click()}
-                disabled={status === "reading"}
-              >
-                <Camera aria-hidden="true" className="size-4 text-gold-300" />
-                {t("changePhoto")}
-              </Button>
-              <p className="text-sm text-on-surface-variant">
-                {t("photoHelp")}
-              </p>
+              <div className="space-y-2">
+                <label htmlFor="profile-title" className="text-sm font-medium">
+                  {text("Seleccionar título", "Select title")}
+                </label>
+                <select
+                  id="profile-title"
+                  className={field}
+                  value={title ?? data.title ?? ""}
+                  onChange={(event) => setTitle(event.target.value)}
+                >
+                  <option value="">{text("Sin título", "No title")}</option>
+                  {learningTitles.map((item) => (
+                    <option
+                      key={item.id}
+                      value={item.id}
+                      disabled={!earned.has(item.id)}
+                    >
+                      {item[locale]}
+                      {!earned.has(item.id)
+                        ? ` · ${text("Bloqueado", "Locked")}`
+                        : ""}
+                    </option>
+                  ))}
+                </select>
+                <ul className="space-y-1 text-xs text-txt-tertiary">
+                  {learningTitles.map((item) => (
+                    <li key={item.id}>
+                      {earned.has(item.id) ? "✓" : "○"} {item[locale]}:{" "}
+                      {item.requirement <= 4
+                        ? text(
+                            `completar unidad ${item.requirement} y su prueba final`,
+                            `complete unit ${item.requirement} and its final test`,
+                          )
+                        : text(
+                            `completar la ruta y promediar al menos ${item.requirement}% en pruebas aprobadas`,
+                            `complete the route and average at least ${item.requirement}% on passed tests`,
+                          )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
               <div className="flex flex-wrap gap-3">
                 <Button
                   type="submit"
@@ -145,10 +260,11 @@ export function LearningProfile() {
             accept="image/png,image/jpeg,image/webp"
             onChange={(e) => {
               const f = e.target.files?.[0];
+              e.target.value = "";
               if (!f) return;
               setError("");
               if (
-                f.size > 2_500_000 ||
+                f.size > 1_000_000 ||
                 !["image/png", "image/jpeg", "image/webp"].includes(f.type)
               ) {
                 setError("photoError");
@@ -156,13 +272,15 @@ export function LearningProfile() {
               }
               setStatus("reading");
               const reader = new FileReader();
+              imageReader.current = reader;
               reader.onerror = () => {
                 setError("photoError");
                 setStatus("idle");
               };
               reader.onload = () => {
                 if (typeof reader.result === "string") {
-                  setPhoto(reader.result);
+                  if (imageTarget === "cover") setCover(reader.result);
+                  else setPhoto(reader.result);
                   setStatus("idle");
                 }
               };
@@ -196,9 +314,12 @@ export function LearningProfile() {
                   aria-hidden="true"
                 />
                 <p className="font-display text-4xl text-gold-300">
-                  {stats[key]}
+                  {key === "completed" ? completeCount : stats[key]}
                   {key === "completed" ? (
-                    <span className="text-xl text-on-surface-muted"> / 41</span>
+                    <span className="text-xl text-on-surface-muted">
+                      {" "}
+                      / {progression.length}
+                    </span>
                   ) : (
                     "%"
                   )}
@@ -207,6 +328,79 @@ export function LearningProfile() {
               </article>
             ))}
           </div>
+        </section>
+        <section
+          className={`${panel} space-y-5`}
+          aria-labelledby="activity-heading"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 id="activity-heading" className="text-xl font-semibold">
+              {text("Registro", "Activity")}
+            </h2>
+            <p className="text-sm text-accent">
+              {text("Racha", "Streak")}: {activity.streak}{" "}
+              {text("días", "days")}
+            </p>
+          </div>
+          <p className="text-sm text-txt-secondary">
+            {text(
+              "Lecciones hechas por ti esta semana. Los temas aprobados por diagnóstico no cuentan aquí.",
+              "Lessons you completed this week. Topics passed by diagnostic do not count here.",
+            )}
+          </p>
+          <table className="w-full table-fixed text-center text-xs">
+            <caption className="sr-only">
+              {text(
+                "Lecciones hechas esta semana",
+                "Lessons completed this week",
+              )}
+            </caption>
+            <thead className="sr-only">
+              <tr>
+                {activity.week.map((day, i) => (
+                  <th key={day.date} scope="col" className="pb-3 font-normal">
+                    {
+                      (locale === "es"
+                        ? ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"]
+                        : ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"])[i]
+                    }
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                {activity.week.map((day) => (
+                  <td key={day.date} className="align-bottom">
+                    <div className="flex h-32 flex-col justify-end gap-2 px-1">
+                      <span>{day.count}</span>
+                      <div
+                        className="mx-auto w-full max-w-10 rounded-t bg-accent"
+                        style={{
+                          height: `${Math.max(2, (day.count / Math.max(1, ...activity.week.map((item) => item.count))) * 100)}%`,
+                        }}
+                      />
+                    </div>
+                  </td>
+                ))}
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                {activity.week.map((day) => (
+                  <td key={day.date} className="pt-2 text-txt-tertiary">
+                    {
+                      (locale === "es"
+                        ? ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"]
+                        : ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"])[
+                        activity.week.indexOf(day)
+                      ]
+                    }
+                  </td>
+                ))}
+              </tr>
+            </tfoot>
+          </table>
         </section>
       </div>
     </LearningFrame>

@@ -13,6 +13,7 @@ import { lessonPages } from "@/shared/content/lesson-pages";
 import { progression, unitTitles } from "@/shared/content/progression";
 import {
   canTakeLesson,
+  currentLearningUnit,
   type Evaluation,
   learningMap,
   learningRoute,
@@ -39,9 +40,13 @@ export function LearningLesson({
   const accessible =
     data.started &&
     (learningMap(progression, data)[id] === "handled" ||
-      learningRoute(progression, data)[0]?.id === id);
+      (lesson.unit === currentLearningUnit(progression, data) &&
+        learningRoute(progression, data)[0]?.id === id));
   const pending = learningRoute(progression, data)[0];
-  const nextHref = pending?.ready ? `/lecciones/${pending.id}` : "/mapa";
+  const nextHref =
+    pending?.ready && pending.unit === currentLearningUnit(progression, data)
+      ? `/lecciones/${pending.id}`
+      : "/mapa";
   const section =
     "rounded-2xl border border-ink-800 bg-bg-secondary p-6 sm:p-9";
   return (

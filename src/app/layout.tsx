@@ -127,6 +127,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
 
   return (
     <html
+      data-scroll-behavior="smooth"
       lang={locale}
       data-locale={locale}
       data-theme="dark"

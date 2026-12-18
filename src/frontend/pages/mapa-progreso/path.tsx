@@ -1,16 +1,12 @@
 "use client";
 import {
   ArrowLeft,
-  ArrowUpRight,
   BookOpen,
   Check,
   ChevronDown,
   ChevronUp,
-  CircleAlert,
   CircleCheck,
-  LockKeyhole,
   PencilLine,
-  RotateCcw,
 } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
@@ -27,22 +23,14 @@ import {
 import { usePreferences } from "@/frontend/shared/stores/preferences";
 import { lessonPages } from "@/shared/content/lesson-pages";
 import { progression, unitTitles } from "@/shared/content/progression";
-import { learningMap, learningRoute } from "@/shared/domain/learning";
+import {
+  canTakeFinal,
+  currentLearningUnit,
+  learningMap,
+  learningRoute,
+  unitPassed,
+} from "@/shared/domain/learning";
 
-const treatments = {
-  handled: "border-success/40 bg-success-container text-on-success-container",
-  necessary: "border-error/40 bg-error-container text-on-error-container",
-  suggested: "border-primary/40 bg-primary-container text-on-primary-container",
-  available: "border-outline bg-surface-elevated text-on-surface",
-  locked: "border-outline bg-surface text-on-surface-muted",
-};
-const icons = {
-  handled: Check,
-  necessary: CircleAlert,
-  suggested: RotateCcw,
-  available: BookOpen,
-  locked: LockKeyhole,
-};
 export function LearningPath({
   progress = false,
   designPreview = false,
@@ -61,14 +49,44 @@ export function LearningPath({
   const states = learningMap(progression, data),
     next =
       (lessonId ? progression.find((l) => l.id === lessonId) : undefined) ??
-      learningRoute(progression, data)[0],
-    currentUnit = next?.unit ?? data.baseline?.unit ?? 1;
+      learningRoute(progression, data).find(
+        (l) => l.unit === currentLearningUnit(progression, data),
+      ),
+    currentUnit = Math.min(4, currentLearningUnit(progression, data));
   const reading = next ? lessonPages[next.id] : undefined;
   function unitMap(unit: number) {
     const unitLessons = progression.filter((l) => l.unit === unit);
     const completedCount = unitLessons.filter(
-      (l) => states[l.id] === "handled" || states[l.id] === "suggested",
+      (l) => states[l.id] === "handled",
     ).length;
+    const priority = {
+      necessary: 0,
+      suggested: 1,
+      available: 2,
+      locked: 3,
+      handled: 4,
+    };
+    const sorted = [...unitLessons].sort(
+      (a, b) =>
+        priority[states[a.id] ?? "locked"] -
+          priority[states[b.id] ?? "locked"] ||
+        a.id.localeCompare(b.id, undefined, { numeric: true }),
+    );
+    const card = (l: (typeof unitLessons)[number]) => (
+      <LessonCard
+        key={l.id}
+        lessonId={l.id}
+        title={l.title[locale]}
+        indexInUnit={unitLessons.findIndex((item) => item.id === l.id) + 1}
+        totalInUnit={unitLessons.length}
+        status={
+          unit > currentLearningUnit(progression, data)
+            ? "locked"
+            : (states[l.id] ?? "locked")
+        }
+        ready={l.ready}
+      />
+    );
     const pad = (n: number) => String(n).padStart(2, "0");
 
     return (
@@ -81,36 +99,74 @@ export function LearningPath({
             {pad(completedCount)} / {pad(unitLessons.length)}
           </span>
         </header>
+        {unit > currentLearningUnit(progression, data) && (
+          <p className="text-sm text-orange-400">
+            {locale === "es"
+              ? "Completa las Lecciones sugeridas antes de avanzar y aprueba la prueba final de la unidad anterior."
+              : "Complete suggested lessons and pass the previous unit’s final test before advancing."}
+          </p>
+        )}
         <div className="grid gap-3">
-          {unitLessons.map((l, idx) => (
-            <LessonCard
-              key={l.id}
-              lessonId={l.id}
-              title={l.title[locale]}
-              indexInUnit={idx + 1}
-              totalInUnit={unitLessons.length}
-              status={states[l.id] ?? "locked"}
-              ready={l.ready}
-            />
-          ))}
+          {sorted.filter((l) => states[l.id] !== "handled").map(card)}
+          {sorted.some((l) => states[l.id] === "handled") && (
+            <details className="rounded-xl border border-ink-800 p-4">
+              <summary className="cursor-pointer py-2">
+                {locale === "es"
+                  ? "Ver el resto de temas"
+                  : "Show completed topics"}
+              </summary>
+              <div className="mt-3 grid gap-3">
+                {sorted.filter((l) => states[l.id] === "handled").map(card)}
+              </div>
+            </details>
+          )}
+          <div
+            className={`${panel} space-y-3 ${unitPassed(data, unit) && completedCount === unitLessons.length ? "border-green-500/50" : ""}`}
+          >
+            <h3
+              className={`text-lg font-semibold ${unitPassed(data, unit) && completedCount === unitLessons.length ? "text-green-400" : ""}`}
+            >
+              {locale === "es" ? "Prueba Final — Unidad" : "Final Test — Unit"}{" "}
+              {unit} {unitPassed(data, unit) ? "✓" : ""}
+            </h3>
+            <p className="text-sm text-txt-secondary">
+              {locale === "es"
+                ? "20 preguntas · Aprueba con 70%. Completa las lecciones sugeridas antes de avanzar."
+                : "20 questions · Pass with 70%. Complete suggested lessons before advancing."}
+            </p>
+            {canTakeFinal(progression, data, unit) ? (
+              <Link
+                className={buttonVariants()}
+                href={`/diagnostico?prueba=${unit}`}
+              >
+                {locale === "es" ? "Hacer prueba final" : "Take final test"}
+              </Link>
+            ) : (
+              <p className="text-sm text-orange-400">
+                {locale === "es"
+                  ? "Completa las Lecciones sugeridas antes de avanzar"
+                  : "Complete suggested lessons before advancing"}
+              </p>
+            )}
+          </div>
         </div>
       </section>
     );
   }
   const content = (
     <LearningFrame>
-      {progress && (
-        <div className="flex items-center justify-between gap-3 lg:hidden">
+      {
+        <div className="flex items-center justify-between gap-3">
           <Link
-            href="/mapa"
+            href="/home"
             className="inline-flex min-h-11 items-center gap-2 text-sm text-txt-tertiary"
           >
             <ArrowLeft aria-hidden="true" className="size-4" />
-            {reader("backToMap")}
+            {locale === "es" ? "Volver a inicio" : "Back home"}
           </Link>
           <AccessibilityMenu variant="compact" />
         </div>
-      )}
+      }
       <header className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
         <h1 className="font-display text-4xl sm:text-5xl">
           {t(progress ? "progress" : "map")}
@@ -252,7 +308,7 @@ export function LearningPath({
         )
       ) : (
         <div className="space-y-8">
-          {unitMap(currentUnit)}
+          {[1, 2, 3, 4].filter((u) => u <= currentUnit).map(unitMap)}
           {currentUnit < 4 && (
             <>
               <Button

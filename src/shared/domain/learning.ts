@@ -37,7 +37,7 @@ export interface Evaluation {
   id: string;
   date: string;
   unit: number;
-  mode: "diagnostic" | "practice" | "lesson";
+  mode: "diagnostic" | "practice" | "lesson" | "final";
   lessonId?: string;
   answers: Evidence[];
   score: number;
@@ -45,6 +45,11 @@ export interface Evaluation {
 export interface LearningData {
   name: string;
   photo?: string;
+  cover?: string;
+  title?: string;
+  earnedTitles?: string[];
+  activity?: { date: string; lessonId: string }[];
+  review?: Record<string, "necessary" | "suggested">;
   started: boolean;
   baseline?: Evaluation;
   history: Evaluation[];
@@ -78,10 +83,8 @@ export function sampleQuestions(
   count: number,
   random = Math.random,
 ): Question[] {
-  const pool = bank.filter(
-    (q) => q.unit === unit || (unit === 2 && q.unit === 1),
-  );
-  // Reserve most questions for the selected unit; beginners also revisit fundamentals.
+  const pool = bank.filter((q) => q.unit <= unit);
+  // Reserve most questions for the selected unit and revisit prerequisite units.
   const primary = pool.filter((q) => q.unit === unit);
   const secondary = pool.filter((q) => q.unit !== unit);
   function shuffle(items: Question[]) {
@@ -93,10 +96,21 @@ export function sampleQuestions(
     return copy;
   }
   const extra = secondary.length ? Math.floor(count / 5) : 0;
-  return shuffle([
-    ...shuffle(primary).slice(0, count - extra),
-    ...shuffle(secondary).slice(0, extra),
-  ]);
+  const selected: Question[] = [];
+  // Cover each topic before drawing a second item from a topic.
+  for (const id of shuffle(primary)
+    .map((q) => q.lessonId)
+    .filter((id, index, ids) => ids.indexOf(id) === index)) {
+    const question = shuffle(primary.filter((q) => q.lessonId === id))[0];
+    if (question && selected.length < count - extra) selected.push(question);
+  }
+  selected.push(
+    ...shuffle(primary.filter((q) => !selected.includes(q))).slice(
+      0,
+      count - extra - selected.length,
+    ),
+  );
+  return shuffle([...selected, ...shuffle(secondary).slice(0, extra)]);
 }
 export function learningMap(
   lessons: readonly Lesson[],
@@ -105,7 +119,8 @@ export function learningMap(
   const states: Record<string, LearningStatus> = {};
   const unit = data.baseline?.unit ?? 1;
   for (const lesson of lessons)
-    states[lesson.id] = lesson.unit < unit ? "handled" : "locked";
+    states[lesson.id] =
+      data.baseline && lesson.unit < unit ? "handled" : "locked";
   const rank = { handled: 0, suggested: 1, necessary: 2 };
   function mark(id: string, status: "handled" | "suggested" | "necessary") {
     const current = states[id];
@@ -137,30 +152,28 @@ export function learningMap(
     }
   }
   for (const id of data.completed) states[id] = "handled";
-  const necessaryCount = lessons.filter(
-    (l) => states[l.id] === "necessary",
-  ).length;
-  let slots = Math.max(0, 1 - necessaryCount);
-  for (const lesson of lessons) {
-    if (slots === 0) break;
-    if (lesson.unit <= unit && states[lesson.id] === "locked") {
-      states[lesson.id] = "available";
-      slots -= 1;
-    }
+  for (const [id, status] of Object.entries(data.review ?? {}))
+    states[id] = status;
+  const activeUnit =
+    [1, 2, 3, 4].find(
+      (number) =>
+        lessons.some((l) => l.unit === number && states[l.id] !== "handled") ||
+        !unitPassed(data, number),
+    ) ?? 5;
+  const pending = lessons.filter(
+    (l) => l.unit === activeUnit && states[l.id] !== "handled",
+  );
+  if (
+    !pending.some(
+      (l) => states[l.id] === "necessary" || states[l.id] === "suggested",
+    )
+  ) {
+    const first = pending[0];
+    if (first) states[first.id] = "available";
   }
-  // The next unit opens only once every lesson of the current unit is handled.
   for (const lesson of lessons) {
-    if (lesson.unit > unit && states[lesson.id] === "locked") {
-      const firstOfUnit = lessons.find((l) => l.unit === lesson.unit);
-      const previousUnitLessons = lessons.filter(
-        (l) => l.unit === lesson.unit - 1,
-      );
-      if (
-        firstOfUnit?.id === lesson.id &&
-        previousUnitLessons.every((l) => states[l.id] === "handled")
-      )
-        states[lesson.id] = "available";
-    }
+    if (lesson.unit > activeUnit && states[lesson.id] !== "handled")
+      states[lesson.id] = "locked";
   }
   return states;
 }
@@ -192,9 +205,12 @@ export function canTakeLesson(
   data: LearningData,
 ): boolean {
   const handled = learningMap(lessons, data)[lesson.id] === "handled";
+  const accessibleUnit = currentLearningUnit(lessons, data);
   return (
     lesson.ready &&
-    (handled || learningRoute(lessons, data)[0]?.id === lesson.id) &&
+    (handled ||
+      (lesson.unit === accessibleUnit &&
+        learningRoute(lessons, data)[0]?.id === lesson.id)) &&
     (handled ||
       !data.history.some((e) => e.lessonId === lesson.id && e.score < 70) ||
       data.viewed.includes(lesson.id))
@@ -210,11 +226,38 @@ export function finishEvaluation(
       started: true,
       baseline: result,
       history: [result],
+      review: {},
+      activity: lessonActivity(data),
       completed: [],
       viewed: [],
     };
+  const review = { ...data.review };
+  if (result.mode === "final") {
+    for (const answer of result.answers) {
+      if (!answer.correct || answer.confidence !== "sure") {
+        const status =
+          !answer.correct && answer.confidence === "sure"
+            ? "necessary"
+            : "suggested";
+        if (review[answer.lessonId] !== "necessary")
+          review[answer.lessonId] = status;
+      }
+    }
+  }
+  if (result.mode === "lesson" && result.lessonId && result.score >= 70)
+    delete review[result.lessonId];
+  const activity = [...lessonActivity(data)];
+  if (result.mode === "lesson" && result.lessonId && result.score >= 70) {
+    const date = localDay(new Date(result.date));
+    if (
+      !activity.some((a) => a.date === date && a.lessonId === result.lessonId)
+    )
+      activity.push({ date, lessonId: result.lessonId });
+  }
   return {
     ...data,
+    review,
+    activity,
     history: [...data.history, result],
     completed:
       result.mode === "lesson" && result.lessonId && result.score >= 70
@@ -223,7 +266,9 @@ export function finishEvaluation(
   };
 }
 export function learningStats(data: LearningData) {
-  const attempts = data.history.filter((e) => e.mode === "lesson");
+  const attempts = data.history.filter(
+    (e) => e.mode === "lesson" || e.mode === "final",
+  );
   const passed = attempts.filter((e) => e.score >= 70);
   const average = (items: Evaluation[]) =>
     items.length
@@ -243,4 +288,154 @@ export function learningStats(data: LearningData) {
       (a, b) => b.score - a.score || b.date.localeCompare(a.date),
     )[0],
   };
+}
+
+export function unitPassed(data: LearningData, unit: number): boolean {
+  return data.history.some(
+    (e) => e.mode === "final" && e.unit === unit && e.score >= 70,
+  );
+}
+export function currentLearningUnit(
+  lessons: readonly Lesson[],
+  data: LearningData,
+): number {
+  const states = learningMap(lessons, data);
+  return (
+    [1, 2, 3, 4].find(
+      (unit) =>
+        lessons.some((l) => l.unit === unit && states[l.id] !== "handled") ||
+        !unitPassed(data, unit),
+    ) ?? 5
+  );
+}
+export function canTakeFinal(
+  lessons: readonly Lesson[],
+  data: LearningData,
+  unit: number,
+): boolean {
+  const states = learningMap(lessons, data);
+  return (
+    data.started &&
+    Number.isInteger(unit) &&
+    lessons.some((l) => l.unit === unit) &&
+    unit >= 1 &&
+    unit <= 4 &&
+    unit <= currentLearningUnit(lessons, data) &&
+    lessons
+      .filter((l) => l.unit === unit)
+      .every((l) => states[l.id] === "handled")
+  );
+}
+export function routeComplete(
+  lessons: readonly Lesson[],
+  data: LearningData,
+): boolean {
+  return data.started && currentLearningUnit(lessons, data) === 5;
+}
+export const learningTitles = [
+  {
+    id: "unit-1",
+    es: "Principiante en Python",
+    en: "Python Beginner",
+    requirement: 1,
+  },
+  {
+    id: "unit-2",
+    es: "Explorador de Python",
+    en: "Python Explorer",
+    requirement: 2,
+  },
+  {
+    id: "unit-3",
+    es: "Especialista en Python",
+    en: "Python Specialist",
+    requirement: 3,
+  },
+  {
+    id: "unit-4",
+    es: "Experto en Python",
+    en: "Python Expert",
+    requirement: 4,
+  },
+  {
+    id: "graduate",
+    es: "Python Professional",
+    en: "Python Professional",
+    requirement: 70,
+  },
+  {
+    id: "master",
+    es: "Maestro de Python",
+    en: "Python Master",
+    requirement: 90,
+  },
+];
+export function unlockedTitles(
+  lessons: readonly Lesson[],
+  data: LearningData,
+): string[] {
+  const states = learningMap(lessons, data);
+  const finals = data.history.filter(
+    (e) => (e.mode === "final" || e.mode === "lesson") && e.score >= 70,
+  );
+  const average = finals.length
+    ? finals.reduce((sum, e) => sum + e.score, 0) / finals.length
+    : 0;
+  return learningTitles
+    .filter((title) =>
+      title.requirement <= 4
+        ? unitPassed(data, title.requirement) &&
+          lessons
+            .filter((l) => l.unit === title.requirement)
+            .every((l) => states[l.id] === "handled")
+        : routeComplete(lessons, data) && average >= title.requirement,
+    )
+    .map((t) => t.id);
+}
+export function localDay(date: Date): string {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+}
+export function activityStats(data: LearningData, now = new Date()) {
+  const activity = lessonActivity(data);
+  const days = new Set(activity.map((a) => a.date));
+  const cursor = new Date(now);
+  if (!days.has(localDay(cursor))) cursor.setDate(cursor.getDate() - 1);
+  let streak = 0;
+  while (days.has(localDay(cursor))) {
+    streak++;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  const monday = new Date(now);
+  monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
+  const week = Array.from({ length: 7 }, (_, i) => {
+    const date = new Date(monday);
+    date.setDate(date.getDate() + i);
+    const key = localDay(date);
+    return { date: key, count: activity.filter((a) => a.date === key).length };
+  });
+  return { streak, week };
+}
+
+/** Recover manual completions recorded before the activity chart existed. */
+export function lessonActivity(
+  data: LearningData,
+): { date: string; lessonId: string }[] {
+  if (data.activity) return data.activity;
+  const entries = new Map<string, { date: string; lessonId: string }>();
+  for (const evaluation of data.history) {
+    if (
+      evaluation.mode !== "lesson" ||
+      !evaluation.lessonId ||
+      evaluation.score < 70
+    )
+      continue;
+    const date = new Date(evaluation.date);
+    if (Number.isNaN(date.getTime())) continue;
+    const day = localDay(date);
+    entries.set(`${day}/${evaluation.lessonId}`, {
+      date: day,
+      lessonId: evaluation.lessonId,
+    });
+  }
+  return [...entries.values()];
 }

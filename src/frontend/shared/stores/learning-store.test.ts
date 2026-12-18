@@ -65,3 +65,92 @@ it("blocks failed unread tests, unlocks after reading and permits passed-test re
     )?.score,
   ).toBe(100);
 });
+
+it("keeps profile, preferences and manual activity while resetting progression and titles", async () => {
+  const { saveLearning, resetLearningProgress } = await import(
+    "./learning-store"
+  );
+  const { EMPTY_LEARNING } = await import("@/shared/domain/learning");
+  localStorage.setItem("ariadne.theme", "light");
+  const activity = [{ date: "2026-12-18", lessonId: "1.1" }];
+  saveLearning({
+    ...EMPTY_LEARNING,
+    name: "Ana",
+    photo: "photo",
+    cover: "cover",
+    title: "unit-1",
+    earnedTitles: ["unit-1"],
+    activity,
+    started: true,
+    completed: ["1.1"],
+  });
+  expect(resetLearningProgress()).toBe(true);
+  const saved = JSON.parse(localStorage.getItem(LEARNING_KEY) ?? "{}");
+  expect(saved).toMatchObject({
+    name: "Ana",
+    photo: "photo",
+    cover: "cover",
+    activity,
+    started: false,
+    completed: [],
+    history: [],
+  });
+  expect(saved.title).toBeUndefined();
+  expect(saved.earnedTitles).toBeUndefined();
+  expect(localStorage.getItem("ariadne.theme")).toBe("light");
+});
+it("rejects a locked title and stores an earned title with both photos", async () => {
+  const { saveLearning } = await import("./learning-store");
+  const { EMPTY_LEARNING } = await import("@/shared/domain/learning");
+  saveLearning({ ...EMPTY_LEARNING, name: "Ana", earnedTitles: ["unit-1"] });
+  expect(updateProfile("Ana", "photo", "cover", "master")).toBe(true);
+  expect(
+    JSON.parse(localStorage.getItem(LEARNING_KEY) ?? "{}").title,
+  ).toBeUndefined();
+  expect(updateProfile("Ana", "photo", "cover", "unit-1")).toBe(true);
+  expect(JSON.parse(localStorage.getItem(LEARNING_KEY) ?? "{}")).toMatchObject({
+    title: "unit-1",
+    photo: "photo",
+    cover: "cover",
+  });
+  expect(updateProfile(" ")).toBe(false);
+});
+it("guards direct final submissions and keeps free practice from changing the map", async () => {
+  const { saveLearning } = await import("./learning-store");
+  const { EMPTY_LEARNING, sampleQuestions } = await import(
+    "@/shared/domain/learning"
+  );
+  const { diagnosticPool } = await import(
+    "@/shared/content/diagnostic-exercises"
+  );
+  const { progression } = await import("@/shared/content/progression");
+  startFromZero();
+  const qs = sampleQuestions(
+    diagnosticPool.filter((q) => q.unit === 1),
+    1,
+    20,
+  );
+  const answers = qs.map((q) => ({
+    value: q.answer,
+    confidence: "sure" as const,
+  }));
+  expect(submitEvaluation(qs, answers, 1, "final")).toBeNull();
+  saveLearning({
+    ...EMPTY_LEARNING,
+    name: "Ana",
+    started: true,
+    completed: progression.filter((l) => l.unit === 1).map((l) => l.id),
+  });
+  expect(submitEvaluation(qs, answers, 1, "final")?.score).toBe(100);
+  const before = JSON.parse(localStorage.getItem(LEARNING_KEY) ?? "{}");
+  expect(before.earnedTitles).toContain("unit-1");
+  submitEvaluation(
+    qs,
+    qs.map(() => ({ value: "wrong", confidence: "sure" })),
+    1,
+    "practice",
+  );
+  const after = JSON.parse(localStorage.getItem(LEARNING_KEY) ?? "{}");
+  expect(after.review).toEqual(before.review);
+  expect(after.completed).toEqual(before.completed);
+});

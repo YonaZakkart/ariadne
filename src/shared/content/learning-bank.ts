@@ -4,6 +4,7 @@ export const learningBank: (Question & { optionsEn?: string[] })[] =
   raw as (Question & { optionsEn?: string[] })[];
 export function lessonQuestions(id: string): Question[] {
   const questions = learningBank.filter((q) => q.lessonId === id);
+  if (id !== "1.1" && id !== "1.2") return questions;
   const extra: Question[] =
     id === "1.1"
       ? [
