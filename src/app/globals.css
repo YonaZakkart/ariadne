@@ -145,6 +145,7 @@
   --font-headline: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
   --font-title: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
+  --font-label: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
 }
 .reading-mode body {
   line-height: 1.75;

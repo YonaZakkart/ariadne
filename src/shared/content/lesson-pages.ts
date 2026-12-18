@@ -1350,8 +1350,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "Una comprensión crea una lista nueva recorriendo valores, como un for, pero en una línea. Tiene tres partes: qué guardar, de dónde sale cada x y, opcionalmente, una condición.",
-            en: "A comprehension creates a new list by going through values, like a for, but in one line. It has three parts: what to store, where each x comes from and, optionally, a condition.",
+            es: "Una comprensión crea una lista nueva. Recorre valores, como un for. Pero cabe en una línea.",
+            en: "A comprehension creates a new list. It goes through values, like a for. But it fits on one line.",
           },
         ],
         takeaway: {
@@ -1510,8 +1510,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "Los valores por defecto se evalúan una sola vez, cuando se define la función, no en cada llamada. Por eso un defecto como [] sería compartido: evita defectos mutables.",
-            en: "Default values are evaluated once, when the function is defined, not on each call. That is why a default like [] would be shared: avoid mutable defaults.",
+            es: "Los valores por defecto se calculan una sola vez. Es al definir la función. No en cada llamada.",
+            en: "Default values are computed only once. When the function is defined. Not on each call.",
           },
         ],
         code: "def f(x=2):\n    return x\n\nprint(f())\nprint(f())",
@@ -1558,8 +1558,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "Python busca un nombre primero en el ámbito local (dentro de la función), luego en los ámbitos que la envuelven, después en el global del archivo y al final en los nombres ya incorporados. Por eso se llama LEGB.",
-            en: "Python looks for a name first in the local scope (inside the function), then in enclosing scopes, then in the file's global scope and finally in built-in names. That is why it is called LEGB.",
+            es: "Python busca un nombre en orden. Primero adentro de la función (local). Si no está, sigue hacia afuera: funciones que envuelven, el archivo (global) y los nombres ya incorporados.",
+            en: "Python looks up a name in order. First inside the function (local). If it is not there, it moves outward: enclosing functions, the file (global), then built-in names.",
           },
         ],
         takeaway: {
@@ -1929,8 +1929,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: 'Cuando ejecutas un archivo directamente, su nombre especial __name__ vale "__main__". Si otro archivo lo importa, vale el nombre del módulo. Así separas ejemplo de uso real.',
-            en: 'When you run a file directly, its special name __name__ is "__main__". If another file imports it, it is the module\'s name. That separates demo runs from real use.',
+            es: 'Si ejecutas el archivo, __name__ vale "__main__". Si otro archivo lo importa, vale el nombre del módulo.',
+            en: 'If you run the file, __name__ is "__main__". If another file imports it, it is the module\'s name.',
           },
         ],
         code: 'if __name__ == "__main__":\n    print("entry")',
@@ -2082,8 +2082,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "La comprensión de la Unidad 2 con corchetes crea la lista completa de inmediato. Con paréntesis, (x for x in ...), no crea nada todavía: es una fábrica que produce cada valor cuando alguien lo pide. Eso es evaluación perezosa.",
-            en: "Unit 2's comprehension with brackets builds the whole list immediately. With parentheses, (x for x in ...), nothing is created yet: it is a factory that produces each value when asked. That is lazy evaluation.",
+            es: "Con corchetes [x for x in ...] nace la lista completa, ya. Con paréntesis (x for x in ...) no nace nada todavía. Es una fábrica: produce cada valor cuando alguien lo pide.",
+            en: "With brackets [x for x in ...] the full list is born at once. With parentheses (x for x in ...) nothing exists yet. It is a factory: it produces each value on request.",
           },
         ],
         code: "g = (x * x for x in range(3))\nprint(next(g))",
@@ -2104,8 +2104,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "list(g) recorre el generador hasta el final y lo deja vacío. La segunda vez no queda nada por recorrer: un generador es de un solo uso, como una fila de tickets ya entregados.",
-            en: "list(g) goes through the generator to the end and leaves it empty. The second time nothing is left to go through: a generator is single-use, like a row of tickets already handed out.",
+            es: "list(g) consume el generador hasta el final. Lo deja vacío. Por eso la segunda vez sale []. Un generador sirve una sola vez.",
+            en: "list(g) consumes the generator to the end. It leaves it empty. That is why the second time gives []. A generator works only once.",
           },
         ],
         code: "g = (x for x in range(3))\nprint(list(g))\nprint(list(g))",
@@ -2142,8 +2142,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "Una función con yield es un generador: cada yield entrega un valor y pausa la función; la siguiente llamada con next() reanuda justo ahí. La función recuerda dónde quedó.",
-            en: "A function with yield is a generator: each yield hands out a value and pauses the function; the next next() call resumes right there. The function remembers where it stopped.",
+            es: "Una función con yield es un generador. Cada yield entrega un valor y pausa. El siguiente next() reanuda justo ahí.",
+            en: "A function with yield is a generator. Each yield hands out a value and pauses. The next next() resumes right there.",
           },
         ],
         code: "def g():\n    yield 1\n    yield 2\n\nprint(list(g()))",
@@ -2190,8 +2190,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "Cuando una función interna usa una variable de la externa, esa variable queda «atrapada» en la interna. Aunque outer ya terminó, inner sigue pudiendo usar x: eso es un closure (cierre).",
-            en: 'When an inner function uses a variable from the outer one, that variable stays "trapped" in the inner one. Even after outer finished, inner can still use x: that is a closure.',
+            es: "Si la función interna usa una variable de la externa, la atrapa. Aunque la externa ya terminó, la interna sigue usándola. Eso atrapado es el closure.",
+            en: "If the inner function uses a variable from the outer one, it captures it. Even after the outer one ends, the inner one still uses it. That captured thing is the closure.",
           },
         ],
         code: "def outer(x):\n    def inner(y):\n        return x + y\n    return inner\n\nprint(outer(2)(3))",
@@ -2292,8 +2292,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "Un decorador es una función que recibe otra función y devuelve una nueva (la envuelta). Escribir @deco antes de def f equivale a escribir f = deco(f) después. Sin sintaxis especial por debajo.",
-            en: "A decorator is a function that receives another function and returns a new one (the wrapped one). Writing @deco before def f is equivalent to writing f = deco(f) afterwards. No special syntax underneath.",
+            es: "Un decorador recibe una función y devuelve otra. Tecla @deco sobre def f es lo mismo que f = deco(f). No hay magia debajo.",
+            en: "A decorator receives a function and returns another. Typing @deco over def f is the same as f = deco(f). There is no magic underneath.",
           },
         ],
         code: "def deco(f):\n    return lambda: f() + 1\n\n@deco\ndef f():\n    return 2\n\nprint(f())",
@@ -2330,8 +2330,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "Al envolver, el nombre público pasa a ser el de la función interna (w), no el de la original. Las herramientas que leen __name__ verían «w» y se confundirían con el nombre real de tu función.",
-            en: "When wrapping, the public name becomes the inner function's (w), not the original's. Tools reading __name__ would see \"w\" and be confused about your function's real name.",
+            es: "Al envolver, el nombre visible pasa a ser el de la función interna (w). Tu función original pierde su nombre público.",
+            en: "When wrapping, the visible name becomes the inner function's (w). Your original function loses its public name.",
           },
         ],
         code: "def d(f):\n    def w():\n        return f()\n    return w\n\n@d\ndef hello():\n    return 1\n\nprint(hello.__name__)",
@@ -2400,8 +2400,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "Al entrar al bloque with, Python llama a __enter__ del objeto y guarda lo que devuelve (lo que va tras as). Al salir —bien o con error— llama a __exit__. Esa garantía es la que cierra archivos siempre.",
-            en: "On entering a with block, Python calls the object's __enter__ and stores what it returns (what goes after as). On exit —success or error—it calls __exit__. That guarantee is what always closes files.",
+            es: "Al entrar al with, Python llama a __enter__. Lo que devuelve va tras el as. Al salir llama a __exit__. Siempre. Por eso with cierra archivos sin fallar.",
+            en: "On entering the with, Python calls __enter__. What it returns goes after as. On exit it calls __exit__. Always. That is why with closes files without fail.",
           },
         ],
         code: 'class C:\n    def __enter__(self):\n        print("enter")\n        return self\n    def __exit__(self, *args):\n        print("exit")\n\nwith C():\n    print("inside")',
@@ -2438,8 +2438,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "__exit__ recibe el error ocurrido (o None si no hubo). Si devuelve True, Python dice «ya lo manejé» y el programa sigue. Si devuelve False o None, el error continúa hacia afuera.",
-            en: '__exit__ receives the error that occurred (or None if there was none). If it returns True, Python says "already handled" and the program continues. If it returns False or None, the error propagates outward.',
+            es: "__exit__ recibe el error, o None si no hubo. Si devuelve True, Python sigue como si nada. Si devuelve False, el error continúa hacia afuera.",
+            en: "__exit__ receives the error, or None if there was none. If it returns True, Python continues as if nothing happened. If it returns False, the error travels on.",
           },
         ],
         code: 'class C:\n    def __enter__(self):\n        return self\n    def __exit__(self, exc_type, exc, tb):\n        return True\n\nwith C():\n    raise ValueError("boom")\nprint("ok")',
@@ -2460,8 +2460,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "contextlib ya trae gestores útiles: nullcontext(x) entrega x en un with sin hacer nada más, y suppress(E) suprime errores del tipo E dentro del bloque. Son el atajo para casos simples.",
-            en: "contextlib already brings useful managers: nullcontext(x) hands over x in a with and does nothing else, and suppress(E) suppresses E-type errors inside the block. They are the shortcut for simple cases.",
+            es: "contextlib ya trae ayudas listas. nullcontext(x) entrega x dentro de un with. suppress(E) traga los errores de tipo E dentro del bloque.",
+            en: "contextlib already brings ready helpers. nullcontext(x) hands over x inside a with. suppress(E) swallows E-type errors inside the block.",
           },
         ],
         code: 'from contextlib import suppress\nwith suppress(ValueError):\n    int("x")\nprint("ok")',
@@ -2562,8 +2562,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "self en un método es la instancia que recibe la llamada. Un atributo definido en la clase (n = 2) es compartido por todos; asignarlo en una instancia (a.n = 5) crea el suyo propio y no toca el de la clase.",
-            en: "self in a method is the instance receiving the call. An attribute defined on the class (n = 2) is shared by all; assigning it on an instance (a.n = 5) creates its own and does not touch the class's.",
+            es: "self es el objeto que recibe la llamada. Lo definido en la clase (n = 2) lo comparten todos. Si asignas a.n = 5, ese objeto crea el suyo y no toca el de la clase.",
+            en: "self is the object receiving the call. What the class defines (n = 2) is shared by all. If you assign a.n = 5, that object creates its own and does not touch the class's.",
           },
         ],
         code: "class C:\n    n = 2\na = C()\na.n = 5\nprint(C.n)\nprint(a.n)",
@@ -2654,8 +2654,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "Si B redefine un método con el mismo nombre, su versión reemplaza a la de A. Con super() puedes llamar primero a la del padre y luego ajustar el resultado a tu manera.",
-            en: "If B redefines a method with the same name, its version replaces A's. With super() you can call the parent's first and then adjust the result your way.",
+            es: "Si B redefine un método, su versión reemplaza a la de A. Con super() llamas primero a la del padre. Luego ajustas el resultado a tu manera.",
+            en: "If B redefines a method, its version replaces A's. With super() you call the parent's first. Then you adjust the result your way.",
           },
         ],
         code: "class A:\n    def f(self):\n        return 1\nclass B(A):\n    def f(self):\n        return super().f() + 1\n\nprint(B().f())",
@@ -2692,8 +2692,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "Componer es guardar otro objeto adentro y usarlo: la clase no es ese objeto, lo tiene. Conviene cuando solo necesitas parte de su comportamiento, sin ser de ese tipo; heredar, cuando «es un» de verdad.",
-            en: 'Composing is storing another object inside and using it: the class is not that object, it has it. It suits when you only need part of its behavior, without being that type; inheriting, when it truly "is a".',
+            es: "Componer es guardar otro objeto adentro y usarlo. Tu clase no es ese objeto: lo tiene. Úsalo cuando necesitas solo parte de su trabajo. Hereda cuando «es un» de verdad.",
+            en: 'Composing is storing another object inside and using it. Your class is not that object: it has it. Use it when you need only part of its work. Inherit when it truly "is a".',
           },
         ],
         code: 'class Motor:\n    def encender(self):\n        return "motor on"\nclass Auto:\n    def __init__(self):\n        self.motor = Motor()\n    def arrancar(self):\n        return self.motor.encender()\n\nprint(Auto().arrancar())',
@@ -2762,8 +2762,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "print() y str() usan __str__ para obtener el texto visible de un objeto. Si no lo defines, Python muestra una dirección fea como <object at 0x...>; con __str__ muestras algo con sentido.",
-            en: "print() and str() use __str__ to get an object's visible text. Without it, Python shows an ugly address like <object at 0x...>; with __str__ you show something meaningful.",
+            es: "print() usa __str__ para mostrar el objeto. Sin __str__, Python muestra una dirección fea. Con __str__ muestras un texto con sentido.",
+            en: "print() uses __str__ to show the object. Without __str__, Python shows an ugly address. With __str__ you show meaningful text.",
           },
         ],
         code: 'class C:\n    def __str__(self):\n        return "hi"\n\nprint(C())',
@@ -2784,8 +2784,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "__repr__ busca dar una representación útil para quien depura: precisa, idealmente reconstruible. La consola interactiva y las listas usan __repr__ de sus elementos; __str__ es para la persona usuaria final. Si falta __str__, Python usa __repr__ como respaldo.",
-            en: "__repr__ aims to give a representation useful for those debugging: precise, ideally reconstructible. The interactive console and lists use their elements' __repr__; __str__ is for the end user. If __str__ is missing, Python falls back to __repr__.",
+            es: "__repr__ es para depurar. Debe ser preciso. Idealmente, podrías reconstruir el objeto desde ese texto. La consola y las listas usan __repr__. __str__ es para la persona usuaria. Si falta __str__, se usa __repr__.",
+            en: "__repr__ is for debugging. It must be precise. Ideally, you could rebuild the object from that text. The console and lists use __repr__. __str__ is for the end user. Without __str__, __repr__ is used.",
           },
         ],
         code: 'class C:\n    def __repr__(self):\n        return "C()"\n\nprint([C()])\nprint(C())',
@@ -2832,8 +2832,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "Un iterable (como una lista) puede entregar un iterador nuevo cada vez que se lo pides con iter(). El iterador es el que recuerda en qué posición va y entrega el siguiente valor con next().",
-            en: "An iterable (like a list) can hand over a fresh iterator each time you ask with iter(). The iterator is the one remembering the current position and handing out the next value with next().",
+            es: "Un iterable (como una lista) entrega un iterador nuevo cada vez que pides iter(). El iterador recuerda en qué posición va. next() pide el siguiente valor.",
+            en: "An iterable (like a list) hands over a fresh iterator each time you ask iter(). The iterator remembers its position. next() asks for the next value.",
           },
         ],
         code: "it = iter([4, 5])\nprint(next(it))\nprint(next(it))",
@@ -2854,8 +2854,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: 'Cuando el iterador no tiene más valores, next() lanza StopIteration. El bucle for atrapa esa señal y termina en silencio. Con next(it, "end") puedes pedir un valor por defecto en su lugar.',
-            en: 'When the iterator has no values left, next() raises StopIteration. The for loop catches that signal and ends quietly. With next(it, "end") you can ask for a default value instead.',
+            es: 'Sin valores, next() lanza StopIteration. El for atrapa esa señal y termina en silencio. Con next(it, "end") pides un valor por defecto en su lugar.',
+            en: 'Out of values, next() raises StopIteration. The for catches that signal and ends quietly. With next(it, "end") you ask for a default instead.',
           },
         ],
         code: 'it = iter([])\nprint(next(it, "end"))',
@@ -2876,8 +2876,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "Un iterador define __iter__ devolviéndose a sí mismo y __next__ entregando el siguiente valor o lanzando StopIteration al agotarse. Con esas dos piezas, for ya puede recorrer tu clase.",
-            en: "An iterator defines __iter__ returning itself and __next__ handing out the next value or raising StopIteration when exhausted. With those two pieces, for can already loop over your class.",
+            es: "Un iterador define __iter__ devolviéndose a sí mismo. Y __next__ entregando el siguiente valor. Al acabarse, __next__ lanza StopIteration.",
+            en: "An iterator defines __iter__ returning itself. And __next__ handing out the next value. When exhausted, __next__ raises StopIteration.",
           },
         ],
         code: "class I:\n    def __init__(self):\n        self.n = 0\n    def __iter__(self):\n        return self\n    def __next__(self):\n        if self.n >= 2:\n            raise StopIteration\n        self.n += 1\n        return self.n\n\nprint(list(I()))",
@@ -2924,8 +2924,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "La anotación x: int dice «se espera un entero»; la flecha -> int al final anuncia el tipo del retorno. Son documentación viva: editores y chequeos de tipos leen estas promesas.",
-            en: 'The annotation x: int says "an integer is expected"; the arrow -> int at the end announces the return type. They are living documentation: editors and type checkers read these promises.',
+            es: "x: int dice «se espera un entero». La flecha -> int anuncia el tipo del retorno. Son promesas para leer y para herramientas de chequeo.",
+            en: 'x: int says "an integer is expected". The arrow -> int announces the return type. They are promises for reading and for checking tools.',
           },
         ],
         code: "def f(x: int) -> int:\n    return x\n\nprint(f(3))",
@@ -2946,8 +2946,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: 'Python no comprueba las anotaciones al correr: si llamas f("hi") pese a anunciar int, la función devuelve "hi" sin quejarse. Quien vigila es una herramienta externa de chequeo de tipos, antes de ejecutar.',
-            en: 'Python does not check annotations at runtime: if you call f("hi") despite announcing int, the function returns "hi" without complaining. The guard is an external type-checking tool, before running.',
+            es: 'Python no revisa las anotaciones al correr. Si llamas f("hi") pese a anunciar int, devuelve "hi" sin quejarse. Quien vigila es una herramienta externa, antes de correr.',
+            en: 'Python does not check annotations at runtime. If you call f("hi") despite announcing int, it returns "hi" without complaining. The guard is an external tool, before running.',
           },
         ],
         code: 'def f(x: int) -> int:\n    return x\n\nprint(f("hi"))',
@@ -2965,8 +2965,8 @@ export const lessonPages: Record<string, LessonReading> = {
         title: { es: "list[str] y get_args", en: "list[str] and get_args" },
         paragraphs: [
           {
-            es: "list[str] significa «lista de textos». Con typing.get_args(list[str]) obtienes sus argumentos (str,), útiles para herramientas que inspeccionan tipos en tiempo de ejecución.",
-            en: 'list[str] means "list of texts". With typing.get_args(list[str]) you get its arguments (str,), useful for tools inspecting types at runtime.',
+            es: "list[str] significa «lista de textos». get_args(list[str]) muestra sus partes: (str,). Sirve para herramientas que inspeccionan tipos.",
+            en: 'list[str] means "list of texts". get_args(list[str]) shows its parts: (str,). It serves tools that inspect types.',
           },
         ],
         code: "from typing import get_args\nprint(get_args(list[str])[0].__name__)",
@@ -3010,8 +3010,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "assert comprueba una condición: si es falsa, el programa se detiene con AssertionError señalando justo esa línea. En pruebas, cada assert es una expectativa concreta y localizable.",
-            en: "assert checks a condition: if false, the program stops with AssertionError pointing at that very line. In tests, each assert is a concrete, locatable expectation.",
+            es: "assert comprueba una condición. Si es falsa, se detiene con AssertionError. El error señala la línea exacta.",
+            en: "assert checks a condition. If it is false, it stops with AssertionError. The error points to the exact line.",
           },
         ],
         code: 'assert 2 + 2 == 4\nprint("ok")',
@@ -3032,8 +3032,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "Cuando un assert falla no es un desastre: es el reporte de la prueba. Este ejemplo lo atrapa con try/except para mostrarlo como resultado «failed» en vez de romper el programa.",
-            en: 'When an assert fails it is not a disaster: it is the test report. This example catches it with try/except to show it as a "failed" result instead of breaking the program.',
+            es: "Un assert que falla no es un desastre. Es el reporte de la prueba. Este ejemplo lo atrapa con try/except y muestra «failed».",
+            en: 'A failing assert is not a disaster. It is the test report. This example catches it with try/except and shows "failed".',
           },
         ],
         code: 'try:\n    assert 1 == 2\nexcept AssertionError:\n    print("failed")',
@@ -3054,8 +3054,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "En pytest, @pytest.fixture marca una función que prepara datos (una lista de ejemplo, una conexión) y se la entrega a cada test que la pida como parámetro. Así ningún test repite la preparación.",
-            en: "In pytest, @pytest.fixture marks a function that prepares data (a sample list, a connection) and hands it to each test that asks for it as a parameter. So no test repeats the setup.",
+            es: "En pytest, @pytest.fixture marca quién prepara los datos. Cada test que lo pide lo recibe listo. Así ningún test repite la preparación.",
+            en: "In pytest, @pytest.fixture marks who prepares the data. Each test that asks receives it ready. So no test repeats the setup.",
           },
         ],
         code: "import pytest\n@pytest.fixture\ndef sample():\n    return [1, 2]",
@@ -3102,8 +3102,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "Un entorno virtual (python -m venv .venv) crea una carpeta aislada con su propio Python y paquetes. Así, las librerías de un proyecto no chocan con las de otro ni con las del sistema.",
-            en: "A virtual environment (python -m venv .venv) creates an isolated folder with its own Python and packages. So one project's libraries do not clash with another's or the system's.",
+            es: "Un entorno virtual crea una carpeta aislada. Tiene su propio Python y sus paquetes. Las librerías de un proyecto no chocan con las de otro.",
+            en: "A virtual environment creates an isolated folder. It has its own Python and packages. One project's libraries do not clash with another's.",
           },
         ],
         code: 'from pathlib import PurePath\nprint(PurePath("pkg/mod.py").suffix)',
@@ -3124,8 +3124,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: 'Las rutas se manipulan con herramientas, no concatenando textos: separadores y detalles varían entre sistemas. PurePath("pkg/mod.py").suffix da la extensión; os.path.basename da el nombre final.',
-            en: 'Paths are handled with tools, not by joining strings: separators and details vary across systems. PurePath("pkg/mod.py").suffix gives the extension; os.path.basename gives the final name.',
+            es: "Las rutas se trabajan con herramientas. No concatenes textos a mano. PurePath(...).suffix da la extensión. os.path.basename da el nombre final.",
+            en: "Paths are handled with tools. Do not join strings by hand. PurePath(...).suffix gives the extension. os.path.basename gives the final name.",
           },
         ],
         code: 'import os.path\nprint(os.path.basename("pkg/mod.py"))',
@@ -3146,8 +3146,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: 'El bloque if __name__ == "__main__": corre solo cuando ejecutas el archivo directamente. Es el punto de entrada convencional: importar el módulo no ejecuta tu programa.',
-            en: 'The if __name__ == "__main__": block runs only when you execute the file directly. It is the conventional entry point: importing the module does not run your program.',
+            es: "Ese bloque corre solo si ejecutas el archivo. Si lo importan, no corre. Es la puerta de entrada del programa.",
+            en: "That block runs only if you execute the file. If it is imported, it does not run. It is the program's entry door.",
           },
         ],
         code: 'if __name__ == "__main__":\n    print("entry")',
@@ -3194,8 +3194,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "En la Unidad 2 viste copy() superficial: copia el primer nivel y comparte lo anidado. Aquí el mapa completo: asignar (b = a) comparte todo; copy() comparte lo interno; copy.deepcopy copia también lo interno, recursivamente.",
-            en: "In Unit 2 you saw shallow copy(): it copies the first level and shares the nested parts. Here is the full map: assigning (b = a) shares everything; copy() shares the inside; copy.deepcopy also copies the inside, recursively.",
+            es: "En la Unidad 2 viste copy() superficial. Copia el primer nivel y comparte lo de adentro. Aquí el mapa completo: asignar comparte todo. copy() comparte adentro. deepcopy no comparte nada.",
+            en: "In Unit 2 you saw shallow copy(). It copies the first level and shares the inside. Here is the full map: assigning shares everything. copy() shares the inside. deepcopy shares nothing.",
           },
         ],
         code: "a = [[1]]\nb = a.copy()\nb[0].append(2)\nprint(a)",
@@ -3216,8 +3216,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "copy.deepcopy(a) crea objetos nuevos también para cada nivel interno. Después puedes modificar la copia por dentro sin tocar el original: cada lista anidada es distinta.",
-            en: "copy.deepcopy(a) creates new objects for every inner level too. Afterwards you can modify the copy inside without touching the original: each nested list is different.",
+            es: "deepcopy(a) crea objetos nuevos en cada nivel. Después cambias la copia por dentro. El original no se entera.",
+            en: "deepcopy(a) creates new objects at every level. Afterwards you change the copy inside. The original never notices.",
           },
         ],
         code: "import copy\na = [[1]]\nb = copy.deepcopy(a)\nb[0].append(2)\nprint(a)\nprint(b)",
@@ -3254,8 +3254,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "Si solo cambiarás el primer nivel, copy() basta y es más barata. Si los datos anidados se deben poder modificar sin afectar al original, deepcopy. Y b = a úsalo solo cuando quieras compartir a propósito, documentándolo.",
-            en: "If you will only change the first level, copy() is enough and cheaper. If nested data must be modifiable without affecting the original, deepcopy. And b = a only when you intentionally want to share, and say so.",
+            es: "¿Solo cambia el primer nivel? copy() basta. ¿Lo de adentro debe cambiar sin tocar el original? deepcopy. ¿b = a? Solo si quieres compartir a propósito.",
+            en: "Only the first level changes? copy() is enough. Must the inside change without touching the original? deepcopy. b = a? Only if you mean to share.",
           },
         ],
         code: "import copy\na = [[1]]\nb = copy.copy(a)\nb.append([2])\nprint(a)\nprint(b)",
@@ -3302,8 +3302,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "Un descriptor es un objeto de clase que define cómo se lee o escribe un atributo: __get__ para leer, __set__ para escribir, __delete__ para borrar. Cuando una clase lo tiene como atributo, cada acceso a ese nombre pasa por su código.",
-            en: "A descriptor is a class object defining how an attribute is read or written: __get__ to read, __set__ to write, __delete__ to delete. When a class holds one as an attribute, every access to that name goes through its code.",
+            es: "Un descriptor define cómo se lee o escribe un atributo. __get__ para leer. __set__ para escribir. __delete__ para borrar. Si la clase lo tiene como atributo, cada acceso pasa por su código.",
+            en: "A descriptor defines how an attribute is read or written. __get__ to read. __set__ to write. __delete__ to delete. If the class holds one as an attribute, every access goes through its code.",
           },
         ],
         code: "class D:\n    def __get__(self, obj, owner=None):\n        return 3\nclass C:\n    x = D()\n\nprint(C().x)",
@@ -3340,8 +3340,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "property es el descriptor que ya viene listo: decoras un método con @property y su resultado se lee como atributo, sin paréntesis. Es lo que hay detrás de cada «atributo calculado».",
-            en: 'property is the ready-made descriptor: you decorate a method with @property and its result is read like an attribute, without parentheses. It is what sits behind every "computed attribute".',
+            es: "property ya viene listo. Decoras un método con @property. Su resultado se lee como atributo, sin paréntesis.",
+            en: "property is ready-made. You decorate a method with @property. Its result is read like an attribute, without parentheses.",
           },
         ],
         code: "class C:\n    @property\n    def x(self):\n        return 5\n\nprint(C().x)",
@@ -3362,8 +3362,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: 'Sin __slots__, cada instancia puede recibir atributos inventados en cualquier momento. Con __slots__ = ("x",) solo existe x: cualquier otro nombre falla, y además cada objeto ocupa menos memoria.',
-            en: 'Without __slots__, every instance can receive invented attributes at any time. With __slots__ = ("x",) only x exists: any other name fails, and each object also uses less memory.',
+            es: "Sin __slots__, cada objeto puede recibir atributos inventados. Con __slots__ solo existen los nombres declarados. Cada objeto además ocupa menos memoria.",
+            en: "Without __slots__, each object can receive invented attributes. With __slots__ only the declared names exist. Each object also uses less memory.",
           },
         ],
         code: 'class C:\n    __slots__ = ("x",)\nc = C()\nc.x = 2\nprint(c.x)',
@@ -3426,8 +3426,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "Toda clase es un objeto creado por type() con tres datos: nombre, clases padre y un diccionario de atributos y métodos. La palabra class es azúcar sobre esta llamada.",
-            en: "Every class is an object created by type() with three data: name, parent classes and a dictionary of attributes and methods. The class keyword is sugar over this call.",
+            es: "Toda clase nace de type(). Recibe tres datos: nombre, padres y un diccionario con atributos y métodos. class es solo una forma corta de escribir eso.",
+            en: "Every class is born from type(). It receives three data: name, parents and a dictionary of attributes and methods. class is just a short way to write that.",
           },
         ],
         code: 'C = type("C", (), {"x": 3})\nprint(C().x)',
@@ -3464,8 +3464,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: 'Las clases son instancias de su metaclase; si no pides otra, la metaclase es type. Por eso type(C).__name__ es "type": la clase de las clases, en el caso común, es type.',
-            en: 'Classes are instances of their metaclass; unless you ask otherwise, the metaclass is type. That is why type(C).__name__ is "type": the class of classes, in the common case, is type.',
+            es: 'Una clase es un objeto de su metaclase. Si no pides otra, la metaclase es type. Por eso type(C).__name__ es "type".',
+            en: 'A class is an object of its metaclass. Unless you ask otherwise, the metaclass is type. That is why type(C).__name__ is "type".',
           },
         ],
         code: "class C:\n    pass\n\nprint(type(C).__name__)",
@@ -3486,8 +3486,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "Una metaclase es una clase (hija de type) que controla cómo se construyen las clases: puede registrarlas, validarlas o modificarlas al crearlas. Se elige una vez, en la definición: class C(metaclass=Meta).",
-            en: "A metaclass is a class (subclass of type) controlling how classes are built: it can register, validate or modify them at creation. It is chosen once, at definition: class C(metaclass=Meta).",
+            es: "Una metaclase es una clase hija de type. Controla cómo se crean las clases: las registra, las valida o las modifica. Se elige una vez, al definir: class C(metaclass=Meta).",
+            en: "A metaclass is a subclass of type. It controls how classes are created: it registers, validates or modifies them. It is chosen once, at definition: class C(metaclass=Meta).",
           },
         ],
         code: "class Meta(type):\n    pass\nclass C(metaclass=Meta):\n    pass\n\nprint(type(C) is Meta)",
@@ -3534,8 +3534,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "yield from sub() hace que el generador actual reenvíe todo lo que el subgenerador produzca, como si fuera suyo. Sin bucles manuales ni listas intermedias: el protocolo completo (entregar valores, recibir envíos) pasa a través.",
-            en: "yield from sub() makes the current generator forward everything the subgenerator produces, as if it were its own. No manual loops or intermediate lists: the whole protocol (handing values out, receiving sends in) passes through.",
+            es: "yield from sub() reenvía lo que sub produce. Como si fuera tuyo. Sin bucles manuales. El protocolo completo pasa a través: valores y envíos.",
+            en: "yield from sub() forwards what sub produces. As if it were yours. No manual loops. The whole protocol passes through: values and sends.",
           },
         ],
         code: "def g():\n    yield from [1, 2]\n\nprint(list(g()))",
@@ -3556,8 +3556,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "Cuando el subgenerador termina con return X, la expresión yield from vale X. Es la única vía para recoger un valor final de un generador delegado; el return de un generador normal, en cambio, no se entrega como valor.",
-            en: "When the subgenerator ends with return X, the yield from expression is worth X. It is the only way to collect a final value from a delegated generator; a normal generator's return, by contrast, is not handed out as a value.",
+            es: "Si el subgenerador termina con return X, yield from vale X. Es la única forma de recoger ese valor final. El return de un generador normal no se entrega como valor.",
+            en: "If the subgenerator ends with return X, yield from is worth X. It is the only way to collect that final value. A normal generator's return is not handed out as a value.",
           },
         ],
         code: "def sub():\n    yield 1\n    return 7\ndef g():\n    x = yield from sub()\n    yield x\n\nprint(list(g()))",
@@ -3594,8 +3594,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "Un bucle manual con yield dentro pierde lo que el llamador envía con .send() y obliga a reimplementar el protocolo. yield from delega el protocolo entero al subgenerador: valores, pausas y envíos atraviesan sin tocar tu código.",
-            en: "A manual loop with yield inside loses what the caller sends with .send() and forces reimplementing the protocol. yield from delegates the whole protocol to the subgenerator: values, pauses and sends pass through untouched.",
+            es: "Un bucle manual pierde lo que llega con .send(). Y obliga a reimplementar el protocolo. yield from delega todo: nada se pierde.",
+            en: "A manual loop loses what arrives with .send(). And it forces reimplementing the protocol. yield from delegates everything: nothing is lost.",
           },
         ],
         code: 'def sub():\n    yield "a"\n    yield "b"\ndef g():\n    yield from sub()\n    yield "c"\n\nprint(list(g()))',
@@ -3636,8 +3636,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "Una función async def no se ejecuta al llamarla: devuelve una corrutina pendiente. Recién corre cuando un bucle de eventos la arranca, típicamente con asyncio.run(corutina), que la ejecuta hasta terminar y devuelve su resultado.",
-            en: "An async def function does not run when called: it returns a pending coroutine. It only runs when an event loop starts it, typically asyncio.run(coroutine), which runs it to completion and returns its result.",
+            es: "Una función async def no corre al llamarla. Devuelve una corrutina pendiente. Corre cuando asyncio.run la arranca. asyncio.run la ejecuta hasta el final y devuelve su resultado.",
+            en: "An async def function does not run when called. It returns a pending coroutine. It runs when asyncio.run starts it. asyncio.run runs it to the end and returns its result.",
           },
         ],
         code: "import asyncio\nasync def f():\n    return 3\n\nprint(asyncio.run(f()))",
@@ -3658,8 +3658,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "await pausa la corrutina actual sin bloquear el hilo: el bucle de eventos aprovecha para avanzar otras tareas mientras la operación esperada (una espera, una red) termina. Al completarse, la corrutina se reanuda.",
-            en: "await pauses the current coroutine without blocking the thread: the event loop uses the time to advance other tasks while the awaited operation (a wait, a network call) finishes. On completion, the coroutine resumes.",
+            es: "await pausa tu corrutina sin bloquear el hilo. El bucle de eventos adelanta otras tareas mientras tanto. Al terminar la espera, tu corrutina sigue.",
+            en: "await pauses your coroutine without blocking the thread. The event loop advances other tasks meanwhile. When the wait ends, your coroutine continues.",
           },
         ],
         code: 'import asyncio\nasync def f():\n    await asyncio.sleep(0)\n    return "ok"\n\nprint(asyncio.run(f()))',
@@ -3680,8 +3680,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "asyncio rinde cuando el programa pasa el tiempo esperando (red, disco, temporizadores): muchas tareas esperan en un solo hilo. Para cálculo pesado de CPU no acelera nada; ahí hacen falta procesos, como verás en la siguiente lección.",
-            en: "asyncio shines when the program spends its time waiting (network, disk, timers): many tasks wait on a single thread. For heavy CPU work it speeds nothing up; there you need processes, as you will see next lesson.",
+            es: "asyncio rinde cuando el programa espera: red, disco, temporizadores. Muchas tareas esperan en un solo hilo. Para cálculo pesado no sirve; ahí van procesos.",
+            en: "asyncio shines when the program waits: network, disk, timers. Many tasks wait on a single thread. For heavy computation it does not help; there go processes.",
           },
         ],
         code: 'import asyncio\nasync def tarea(nombre):\n    await asyncio.sleep(0)\n    return nombre\n\nprint(asyncio.run(tarea("listo")))',
@@ -3728,8 +3728,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "Un pool de hilos recibe funciones con submit(funcion, argumentos...) y devuelve un futuro: su .result() espera y entrega el valor cuando termina. Es perfecto para trabajo que espera (IO), porque los hilos sí se liberan mientras esperan.",
-            en: "A thread pool receives functions with submit(function, arguments...) and returns a future: its .result() waits and gives the value when done. It is perfect for waiting work (IO), because threads do free up while waiting.",
+            es: "submit(funcion, datos) entrega trabajo a un hilo. Devuelve un futuro. .result() espera y entrega el valor al terminar. Ideal para trabajo que espera (IO).",
+            en: "submit(function, data) hands work to a thread. It returns a future. .result() waits and gives the value when done. Ideal for waiting work (IO).",
           },
         ],
         code: "from concurrent.futures import ThreadPoolExecutor\nwith ThreadPoolExecutor(1) as p:\n    print(p.submit(abs, -3).result())",
@@ -3766,8 +3766,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "El Global Interpreter Lock permite ejecutar bytecode de Python en un solo hilo a la vez. Por eso dos hilos calculando no avanzan más rápido que uno: se turnan. En cambio, mientras esperan IO, sí liberan el turno.",
-            en: "The Global Interpreter Lock allows only one thread to execute Python bytecode at a time. So two computing threads are no faster than one: they take turns. While waiting on IO, though, they do release their turn.",
+            es: "El GIL deja ejecutar Python en un solo hilo a la vez. Dos hilos calculando no avanzan más que uno: se turnan. Esperando IO sí liberan su turno.",
+            en: "The GIL lets only one thread run Python at a time. Two computing threads are no faster than one: they take turns. Waiting on IO, they do release their turn.",
           },
         ],
         code: "import threading\nprint(threading.current_thread().name)",
@@ -3788,8 +3788,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "Un proceso es un programa Python completo, con su propio intérprete y su propio GIL. ProcessPoolExecutor reparte el cálculo entre procesos que sí corren en paralelo en varios núcleos: es la vía para CPU pesada en Python tradicional.",
-            en: "A process is a complete Python program, with its own interpreter and its own GIL. ProcessPoolExecutor splits computation across processes that truly run in parallel on several cores: it is the way for heavy CPU in traditional Python.",
+            es: "Un proceso es un Python completo. Tiene su propio intérprete y su propio GIL. ProcessPoolExecutor reparte el cálculo entre procesos. Corren en paralelo, en varios núcleos.",
+            en: "A process is a complete Python. It has its own interpreter and its own GIL. ProcessPoolExecutor splits computation across processes. They run in parallel, on several cores.",
           },
         ],
         code: 'from concurrent.futures import ProcessPoolExecutor\ndef cuadrado(n):\n    return n * n\n\nif __name__ == "__main__":\n    with ProcessPoolExecutor(2) as p:\n        print(list(p.map(cuadrado, [1, 2, 3])))',
@@ -3836,8 +3836,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "Un Protocol describe los métodos y atributos que algo debe tener. Cualquier clase con esa forma compatible lo satisface, sin heredar de él: importa el «qué hace», no el «de quién desciende».",
-            en: 'A Protocol describes the methods and attributes something must have. Any class with that compatible shape satisfies it, without inheriting from it: what matters is "what it does", not "what it descends from".',
+            es: "Un Protocol lista los métodos que algo debe tener. Cualquier clase con esa forma lo cumple. No necesita heredar. Importa el «qué hace».",
+            en: 'A Protocol lists the methods something must have. Any class with that shape satisfies it. No inheritance needed. What matters is "what it does".',
           },
         ],
         code: 'from typing import Protocol\nclass Saludable(Protocol):\n    def saludar(self) -> str: ...\nclass Persona:\n    def saludar(self) -> str:\n        return "hola"\n\ndef presentar(obj: Saludable) -> str:\n    return obj.saludar()\n\nprint(presentar(Persona()))',
@@ -3858,8 +3858,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "Con @runtime_checkable puedes usar isinstance contra un Protocol, pero en ejecución solo se verifica que existan los métodos, no sus firmas. Las firmas completas las chequea una herramienta de tipos, no el isinstance.",
-            en: "With @runtime_checkable you can use isinstance against a Protocol, but at runtime it only checks that the methods exist, not their signatures. Full signatures are checked by a type tool, not by isinstance.",
+            es: "Con @runtime_checkable, isinstance funciona contra un Protocol. Pero solo mira que los métodos existan. No revisa sus firmas. Eso lo hace una herramienta de tipos.",
+            en: "With @runtime_checkable, isinstance works against a Protocol. But it only looks for the methods' existence. It does not check signatures. A type tool does that.",
           },
         ],
         code: "from typing import Protocol, runtime_checkable\n@runtime_checkable\nclass P(Protocol):\n    def __len__(self): ...\n\nprint(isinstance([], P))",
@@ -3880,8 +3880,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: 'TypeVar("T") define una variable de tipo: «el tipo que sea T entra y T sale». Así, una función identidad o «el primer elemento» conserva el tipo concreto de cada llamada sin duplicar firmas.',
-            en: 'TypeVar("T") defines a type variable: "whatever type T goes in, T comes out". So an identity or "first element" function keeps each call\'s concrete type without duplicating signatures.',
+            es: 'TypeVar("T") define un tipo variable. «Lo que entre como T, sale como T». Así escribes una sola firma para varios tipos concretos.',
+            en: 'TypeVar("T") defines a type variable. "Whatever goes in as T comes out as T". So you write one signature for several concrete types.',
           },
         ],
         code: 'from typing import TypeVar\nT = TypeVar("T")\ndef identidad(valor: T) -> T:\n    return valor\n\nprint(identidad("hola"))\nprint(identidad(3))',
@@ -3941,8 +3941,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "Con varios @, el más cercano a la función se aplica primero: @plus sobre @twice sobre f equivale a plus(twice(f)). Al llamar, el de arriba envuelve el resultado del de abajo.",
-            en: "With several @, the one closest to the function applies first: @plus over @twice over f equals plus(twice(f)). When called, the top one wraps the lower one's result.",
+            es: "Con varios @, el de abajo se aplica primero. @plus sobre @twice sobre f es plus(twice(f)). Al llamar, el de arriba envuelve al de abajo.",
+            en: "With several @, the bottom one applies first. @plus over @twice over f is plus(twice(f)). When called, the top one wraps the lower one.",
           },
         ],
         code: "def plus(f):\n    return lambda: f() + 1\ndef twice(f):\n    return lambda: f() * 2\n@plus\n@twice\ndef f():\n    return 3\n\nprint(f())",
@@ -3979,8 +3979,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "Un decorador de clases recibe la clase y devuelve una clase (a menudo la misma, modificada). Sirve para registrarla, agregarle atributos o envolverla, una sola vez al definirla.",
-            en: "A class decorator receives the class and returns a class (often the same, modified). It is used to register it, add attributes or wrap it, once at definition time.",
+            es: "Un decorador de clases recibe la clase. Devuelve una clase, a menudo la misma pero modificada. Sirve para registrarla o agregarle atributos al crearla.",
+            en: "A class decorator receives the class. It returns a class, often the same but modified. It registers it or adds attributes at creation.",
           },
         ],
         code: 'def d(cls):\n    cls.tag = "ok"\n    return cls\n@d\nclass C:\n    pass\n\nprint(C.tag)',
@@ -4001,8 +4001,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "functools.lru_cache guarda el resultado de cada llamada por sus argumentos: la segunda vez con los mismos datos, devuelve la copia guardada sin ejecutar la función. En recursiones como Fibonacci, eso cambia un desastre exponencial por una tarea lineal.",
-            en: "functools.lru_cache stores each call's result by its arguments: the second time with the same data, it returns the stored copy without running the function. In recursions like Fibonacci, that turns an exponential disaster into a linear task.",
+            es: "lru_cache guarda cada resultado según sus argumentos. La segunda llamada igual devuelve la copia, sin ejecutar la función. En Fibonacci eso ahorra un trabajo enorme.",
+            en: "lru_cache stores each result by its arguments. A second equal call returns the copy, without running the function. In Fibonacci that saves enormous work.",
           },
         ],
         code: "from functools import lru_cache\n@lru_cache\ndef f(x):\n    return x * x\n\nprint(f(4))\nprint(f(4))",
@@ -4065,8 +4065,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "Con @contextmanager, el código antes del yield es la preparación (como __enter__), el valor del yield es lo que va tras as, y el código después del yield es la limpieza (como __exit__). Una sola función hace de las dos mitades.",
-            en: "With @contextmanager, the code before the yield is the setup (like __enter__), the yield's value is what goes after as, and the code after the yield is the cleanup (like __exit__). One function does both halves.",
+            es: "Con @contextmanager hay tres zonas. Antes del yield: preparar. El yield entrega el valor del as. Después del yield: limpiar.",
+            en: "With @contextmanager there are three zones. Before the yield: setup. The yield hands out the as-value. After the yield: cleanup.",
           },
         ],
         code: "from contextlib import contextmanager\n@contextmanager\ndef c():\n    yield 5\n\nwith c() as x:\n    print(x)",
@@ -4103,8 +4103,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "ExitStack es un gestor que gestiona gestores: con enter_context() agregas recursos en tiempo de ejecución (incluso dentro de un bucle) y todos se cierran en orden inverso al salir, fallen o no los pasos intermedios.",
-            en: "ExitStack is a manager that manages managers: with enter_context() you add resources at runtime (even inside a loop) and they all close in reverse order on exit, whatever intermediate steps did.",
+            es: "ExitStack gestiona gestores. Con enter_context() agregas recursos cuando quieras, incluso en un bucle. Al salir, todos se cierran en orden inverso.",
+            en: "ExitStack manages managers. With enter_context() you add resources whenever you want, even in a loop. On exit, all close in reverse order.",
           },
         ],
         code: "from contextlib import ExitStack, nullcontext\nwith ExitStack() as s:\n    x = s.enter_context(nullcontext(2))\n    print(x)",
@@ -4125,8 +4125,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "Si el bloque falla, el error se entrega en el punto del yield dentro de tu gestor (≈ __exit__): un try/finally alrededor del yield garantiza tu limpieza, y luego el error sigue su camino salvo que devuelvas supresión explícita.",
-            en: "If the block fails, the error is thrown in at the yield point inside your manager (≈ __exit__): a try/finally around the yield guarantees your cleanup, and then the error continues on its way unless you explicitly suppress it.",
+            es: "Si el bloque falla, el error entra por el yield. Un try/finally alrededor protege tu limpieza. Después el error sigue su camino.",
+            en: "If the block fails, the error enters at the yield. A try/finally around it protects your cleanup. Then the error continues on its way.",
           },
         ],
         code: 'from contextlib import contextmanager\n@contextmanager\ndef c():\n    try:\n        yield 1\n    finally:\n        print("cleanup")\n\ntry:\n    with c():\n        raise ValueError("boom")\nexcept ValueError:\n    print("caught")',
@@ -4186,8 +4186,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "Los valores por defecto se crean una vez, al definir la función (Unidad 2). Si el defecto es una lista, todas las llamadas comparten esa misma lista y acumulan cambios entre sí.",
-            en: "Default values are created once, when the function is defined (Unit 2). If the default is a list, every call shares that same list and accumulates changes across calls.",
+            es: "Los defectos se crean una vez, al definir. Si el defecto es una lista, todas las llamadas la comparten. Y acumulan cambios entre sí.",
+            en: "Defaults are created once, at definition. If the default is a list, every call shares it. And they accumulate changes.",
           },
         ],
         code: "def f(x=[]):\n    x.append(1)\n    return len(x)\n\nf()\nprint(f())",
@@ -4224,8 +4224,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "Usa x=None como marca de «no pasó nada» y crea la lista nueva dentro del cuerpo, en cada llamada sin argumento. Cada llamada obtiene su propio objeto y nada se comparte.",
-            en: 'Use x=None as a "nothing was passed" marker and create the new list inside the body, on each call without an argument. Each call gets its own object and nothing is shared.',
+            es: "Usa x=None como marca de «nada pasado». Crea la lista adentro, en cada llamada sin argumento. Cada llamada tiene la suya.",
+            en: 'Use x=None as a "nothing passed" mark. Create the list inside, on each call without an argument. Each call gets its own.',
           },
         ],
         code: "def f(x=None):\n    if x is None:\n        x = []\n    x.append(1)\n    return x\n\nprint(f())\nprint(f())",
@@ -4246,8 +4246,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "Es el mismo fenómeno de la Unidad 3, ahora como trampa conocida: sin fijar, todas las lambdas ven el último valor del bucle; con lambda x=x, el defecto se evalúa en cada vuelta y cada función guarda su valor. Reconocer el patrón es la mitad de la solución.",
-            en: "It is the same Unit 3 phenomenon, now as a known trap: unfixed, all lambdas see the loop's last value; with lambda x=x, the default is evaluated each pass and each function keeps its value. Recognizing the pattern is half the fix.",
+            es: "Es la captura tardía de la Unidad 3. Sin fijar, todas ven el último valor. Con lambda x=x, cada una guarda el suyo. Reconocerlo es media solución.",
+            en: "It is Unit 3's late binding. Unfixed, all see the last value. With lambda x=x, each keeps its own. Spotting it is half the fix.",
           },
         ],
         code: "fs = [lambda x=x: x for x in range(3)]\nprint(fs[0]())",
