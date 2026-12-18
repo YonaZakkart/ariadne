@@ -3,6 +3,7 @@
 import { ArrowRight, Check, Play, RotateCcw, Square } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState } from "react";
+import { SpeakButton } from "@/frontend/components/a11y/speak-button";
 import { highlightPython } from "@/frontend/components/ui/code-block";
 import {
   type PythonResult,
@@ -15,6 +16,7 @@ import {
   lessonCodeOutput,
   optionFeedback,
 } from "@/shared/content/lesson-feedback";
+import { yoroCopy } from "@/shared/content/yoro-copy";
 import type {
   Confidence,
   Evaluation,
@@ -215,9 +217,10 @@ function QuestionCard({
             : outputMatches && verdict.correct,
         );
         setAiFeedback(
-          verdict.correct === null || (!outputMatches && verdict.correct)
+          (verdict.correct === null || (!outputMatches && verdict.correct)
             ? q.explanation[locale]
-            : verdict.feedback,
+            : verdict.feedback) +
+            (verdict.status === "limit" ? ` ${yoroCopy[locale].limit}` : ""),
         );
       }
     } catch {
@@ -281,9 +284,13 @@ function QuestionCard({
   return (
     <section className="mx-auto max-w-3xl overflow-hidden rounded-2xl border border-ink-800 bg-bg-secondary text-txt-primary">
       <header className="space-y-4 border-b border-ink-800 px-6 py-6 sm:px-8">
-        <div className="flex flex-wrap justify-between gap-2 text-sm text-txt-tertiary">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-txt-tertiary">
           <span>{t(q.kind)}</span>
           <span>{t("questionCount", { current: position + 1, total })}</span>
+          <SpeakButton
+            text={`${q.prompt[locale]} ${q.code ?? ""}`}
+            className="text-txt-secondary"
+          />
         </div>
         <progress
           className="sr-only"

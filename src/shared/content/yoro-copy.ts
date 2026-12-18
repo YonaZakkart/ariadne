@@ -5,7 +5,7 @@ export const yoroCopy = {
     unavailable:
       "Ahora no puedo consultar la IA. Puedes seguir con la lección y volver a preguntarme en un momento.",
     limit:
-      "Se alcanzó el límite de consultas de IA. Puedes continuar con el contenido de la lección.",
+      "Se alcanzó el límite de consultas de IA de Ariadne. Para seguir preguntando, usa tu propia clave de Groq en Configuración. Puedes continuar con el contenido de la lección.",
     greeting:
       "¡Hola! Soy Yoro, tu acompañante para aprender Python en Ariadne. ¿Qué te gustaría repasar de esta lección?",
     product:
@@ -17,7 +17,7 @@ export const yoroCopy = {
     unavailable:
       "I cannot reach the AI right now. You can continue the lesson and ask again in a moment.",
     limit:
-      "The AI request limit has been reached. You can continue with the lesson content.",
+      "The Ariadne AI request limit has been reached. To keep asking, use your own Groq key in Settings. You can continue with the lesson content.",
     greeting:
       "Hello! I am Yoro, your companion for learning Python in Ariadne. What would you like to review in this lesson?",
     product:

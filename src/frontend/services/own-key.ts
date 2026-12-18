@@ -17,6 +17,10 @@ export function saveOwnKey(value: string): boolean {
   }
 }
 
+export function hasOwnKey(): boolean {
+  return Object.keys(getOwnKeyHeaders()).length > 0;
+}
+
 export function getOwnKeyHeaders(): Record<string, string> {
   try {
     const result = ownGroqKeySchema.safeParse(

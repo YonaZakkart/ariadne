@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Monitor, Moon, Settings, Sun, Trash2, X } from "lucide-react";
+import { Check, Moon, Settings, Trash2, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useId, useRef, useState } from "react";
 import { Button } from "@/frontend/components/ui/button";
@@ -15,15 +15,12 @@ import {
 } from "@/frontend/shared/stores/preferences";
 import { OwnKeySettings } from "./own-key-settings";
 
+// Dark only for now: no light palette is shipped, so offer no dead options.
 const THEMES: {
   value: ThemePreference;
-  icon: typeof Sun;
-  key: "dark" | "light" | "system";
-}[] = [
-  { value: "dark", icon: Moon, key: "dark" },
-  { value: "light", icon: Sun, key: "light" },
-  { value: "system", icon: Monitor, key: "system" },
-];
+  icon: typeof Moon;
+  key: "dark";
+}[] = [{ value: "dark", icon: Moon, key: "dark" }];
 
 function ToggleRow({
   label,
@@ -169,7 +166,7 @@ export function AccessibilityMenu({
             <h3 className="font-label text-label-lg text-on-surface">
               {copy.settings.theme}
             </h3>
-            <fieldset className="grid grid-cols-3 gap-2">
+            <fieldset className="grid grid-cols-1 gap-2">
               <legend className="sr-only">{copy.settings.theme}</legend>
               {THEMES.map(({ value, icon: Icon, key }) => {
                 const active = preferences.theme === value;

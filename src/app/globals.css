@@ -137,3 +137,25 @@
     color: var(--color-txt-primary);
   }
 }
+
+/* Reading mode: Atkinson everywhere, capped heading sizes (gotcha 994). */
+.reading-mode {
+  --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-atkinson), ui-sans-serif, system-ui, serif;
+  --font-headline: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
+  --font-title: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
+}
+.reading-mode body {
+  line-height: 1.75;
+  letter-spacing: 0.01em;
+}
+.reading-mode :where(h1) {
+  font-size: clamp(2rem, 4.5vw, 2.75rem);
+}
+.reading-mode :where(h2) {
+  font-size: clamp(1.375rem, 3vw, 1.75rem);
+}
+.reading-mode :where(h3) {
+  font-size: clamp(1.125rem, 2.4vw, 1.375rem);
+}

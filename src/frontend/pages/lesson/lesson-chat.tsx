@@ -26,17 +26,18 @@ export function LessonChat({
   const [draft, setDraft] = useState("");
   const [messages, setMessages] = useState<YoroMessage[]>([]);
   const [pending, setPending] = useState(false);
+  const [limited, setLimited] = useState(false);
   const { locale, plainLanguage } = usePreferences();
   const active = useRef<AbortController | null>(null);
   const transcript = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (messages.length && transcript.current) {
+    if ((messages.length || pending) && transcript.current) {
       transcript.current.scrollTop = transcript.current.scrollHeight;
     }
-  }, [messages]);
+  }, [messages, pending]);
   useEffect(() => () => active.current?.abort(), []);
   async function send() {
-    if (!draft.trim() || pending) return;
+    if (!draft.trim() || pending || limited) return;
     const message = draft.trim();
     const history = messages.slice(-6).map((message) => ({
       ...message,
@@ -63,11 +64,13 @@ export function LessonChat({
         },
         controller.signal,
       );
-      if (!controller.signal.aborted)
+      if (!controller.signal.aborted) {
+        if (result.status === "limit") setLimited(true);
         setMessages((current) => [
           ...current,
           { role: "assistant", content: result.reply },
         ]);
+      }
     } catch {
       if (active.current === controller)
         setMessages((current) => [
@@ -138,11 +141,34 @@ export function LessonChat({
               </p>
             ))
           )}
+          {pending && (
+            <output
+              className="flex items-end gap-2"
+              aria-label={t("chatThinking")}
+            >
+              <p
+                aria-hidden="true"
+                className="flex items-center gap-1.5 rounded-2xl rounded-bl-sm border border-blue-300/25 bg-bg-secondary px-4 py-3"
+              >
+                {[0, 150, 300].map((delay) => (
+                  <span
+                    key={delay}
+                    style={{ animationDelay: `${delay}ms` }}
+                    className="size-1.5 animate-bounce rounded-full bg-blue-300 motion-reduce:animate-none"
+                  />
+                ))}
+              </p>
+              <Yoro className="size-9" />
+            </output>
+          )}
         </div>
-        {pending && (
-          <output className="block px-4 pb-3 text-sm text-txt-tertiary">
-            {t("chatThinking")}
-          </output>
+        {limited && (
+          <p
+            role="alert"
+            className="border-t border-ink-800 px-4 py-3 text-sm leading-6 text-gold-300"
+          >
+            {t("chatLimitKey")}
+          </p>
         )}
         <form
           className="space-y-2 border-t border-ink-800 p-4"
@@ -160,6 +186,7 @@ export function LessonChat({
             id={`${id}-question`}
             rows={3}
             maxLength={2000}
+            disabled={limited}
             value={draft}
             onChange={(event) => setDraft(event.target.value)}
             placeholder={t("chatQuestion")}
@@ -169,9 +196,9 @@ export function LessonChat({
             <button
               type="button"
               title={suggestion}
-              disabled={draft.length > 0}
-              aria-hidden={draft.length > 0}
-              tabIndex={draft.length > 0 ? -1 : 0}
+              disabled={draft.length > 0 || limited}
+              aria-hidden={draft.length > 0 || limited}
+              tabIndex={draft.length > 0 || limited ? -1 : 0}
               onClick={() => {
                 setDraft(suggestion);
                 input.current?.focus();
@@ -182,7 +209,7 @@ export function LessonChat({
             </button>
             <button
               type="submit"
-              disabled={!draft.trim() || pending}
+              disabled={!draft.trim() || pending || limited}
               className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-blue-400 px-4 text-sm font-semibold text-ink-950 transition-colors hover:bg-blue-300 disabled:bg-ink-800 disabled:text-txt-tertiary"
             >
               <Send aria-hidden="true" className="size-4" />
