@@ -20,6 +20,7 @@ interface LessonCardProps {
   totalInUnit: number;
   status: LearningStatus;
   ready?: boolean;
+  startHref?: string;
 }
 
 const statusConfig = {
@@ -57,6 +58,7 @@ export function LessonCard({
   totalInUnit,
   status,
   ready = true,
+  startHref,
 }: LessonCardProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -149,7 +151,7 @@ export function LessonCard({
           </span>
         ) : (
           <Link
-            href={`/mapa/${lessonId}`}
+            href={startHref ?? `/mapa/${lessonId}`}
             className={`inline-flex items-center gap-2 font-label text-label-md font-semibold tracking-wide transition-opacity hover:opacity-80 ${color}`}
           >
             <Icon className="size-4" aria-hidden="true" />
