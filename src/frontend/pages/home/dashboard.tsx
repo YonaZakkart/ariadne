@@ -1,8 +1,13 @@
 "use client";
 
-import { CheckCircle2, Circle, MoreHorizontal } from "lucide-react";
+import { CheckCircle2, Circle } from "lucide-react";
 import Image from "next/image";
+import { LessonCard } from "@/frontend/components/learning/lesson-card";
 import { Sidebar } from "@/frontend/layout/sidebar";
+import { useLearning } from "@/frontend/shared/stores/learning-store";
+import { usePreferences } from "@/frontend/shared/stores/preferences";
+import { progression } from "@/shared/content/progression";
+import { learningMap, learningRoute } from "@/shared/domain/learning";
 
 const setupItems = [
   { label: "Sube una foto de perfil", complete: true },
@@ -11,6 +16,17 @@ const setupItems = [
 ];
 
 export function HomeDashboard() {
+  const data = useLearning();
+  const { locale } = usePreferences();
+  const states = learningMap(progression, data);
+  const next = learningRoute(progression, data)[0];
+  const unitLessons = next
+    ? progression.filter((l) => l.unit === next.unit)
+    : [];
+  const indexInUnit = next
+    ? unitLessons.findIndex((l) => l.id === next.id) + 1
+    : 1;
+
   return (
     <Sidebar>
       <main className="grid min-h-dvh grid-cols-[minmax(0,1fr)_360px] gap-10 px-12 py-8">
@@ -55,31 +71,23 @@ export function HomeDashboard() {
             <h2 className="font-label text-title-lg font-semibold text-txt-primary">
               Próxima Lección
             </h2>
-            <p className="mt-1 font-body text-body-md text-txt-secondary">
+            <p className="mt-1 mb-4 font-body text-body-md text-txt-secondary">
               Listo para seguir aprendiendo?
             </p>
-            <article className="mt-4 rounded-2xl bg-ink-900 p-5">
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <h3 className="font-label text-label-lg font-semibold text-txt-primary">
-                    Variables, tipos básicos y asignación
-                  </h3>
-                  <p className="mt-2 font-body text-body-sm text-txt-secondary">
-                    Lección 1 de 10
-                  </p>
-                </div>
-                <MoreHorizontal
-                  className="size-5 text-txt-tertiary"
-                  aria-hidden="true"
-                />
+            {next ? (
+              <LessonCard
+                lessonId={next.id}
+                title={next.title[locale]}
+                indexInUnit={indexInUnit}
+                totalInUnit={unitLessons.length}
+                status={states[next.id] ?? "available"}
+                ready={next.ready}
+              />
+            ) : (
+              <div className="rounded-2xl bg-ink-900 p-5 text-sm text-txt-secondary">
+                ¡Has completado todas las lecciones disponibles!
               </div>
-              <button
-                type="button"
-                className="mt-4 font-label text-label-lg font-semibold text-blue-400"
-              >
-                → EMPEZAR
-              </button>
-            </article>
+            )}
           </section>
         </section>
 

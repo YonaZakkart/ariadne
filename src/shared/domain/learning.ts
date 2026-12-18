@@ -105,12 +105,7 @@ export function learningMap(
   const states: Record<string, LearningStatus> = {};
   const unit = data.baseline?.unit ?? 1;
   for (const lesson of lessons)
-    states[lesson.id] =
-      lesson.unit < unit
-        ? "handled"
-        : lesson.unit === unit
-          ? "available"
-          : "locked";
+    states[lesson.id] = lesson.unit < unit ? "handled" : "locked";
   const rank = { handled: 0, suggested: 1, necessary: 2 };
   function mark(id: string, status: "handled" | "suggested" | "necessary") {
     const current = states[id];
@@ -125,11 +120,7 @@ export function learningMap(
   for (const answer of data.baseline?.answers ?? []) {
     mark(
       answer.lessonId,
-      answer.correct
-        ? answer.confidence === "sure"
-          ? "handled"
-          : "suggested"
-        : "necessary",
+      answer.correct && answer.confidence === "sure" ? "handled" : "necessary",
     );
     if (!answer.correct) {
       const seen = new Set<string>();
@@ -146,10 +137,17 @@ export function learningMap(
     }
   }
   for (const id of data.completed) states[id] = "handled";
-  const pending = lessons.filter((l) => states[l.id] !== "handled");
-  // Upcoming units open sequentially once all earlier work is resolved.
-  const first = pending[0];
-  if (first && states[first.id] === "locked") states[first.id] = "available";
+  const necessaryCount = lessons.filter(
+    (l) => states[l.id] === "necessary",
+  ).length;
+  let slots = Math.max(0, 1 - necessaryCount);
+  for (const lesson of lessons) {
+    if (slots === 0) break;
+    if (lesson.unit <= unit && states[lesson.id] === "locked") {
+      states[lesson.id] = "available";
+      slots -= 1;
+    }
+  }
   return states;
 }
 export function learningRoute(
