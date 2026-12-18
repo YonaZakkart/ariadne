@@ -3159,4 +3159,1104 @@ export const lessonPages: Record<string, LessonReading> = {
       },
     ],
   },
+  "4.1": {
+    intro: {
+      es: "El modelo de objetos completo: qué se comparte y qué se copia de verdad.",
+      en: "The full object model: what is shared and what is truly copied.",
+    },
+    goal: {
+      es: "Distinguir asignación, copia superficial y deepcopy recursiva.",
+      en: "Tell assignment, shallow copy and recursive deepcopy apart.",
+    },
+    outcomes: [
+      {
+        es: "Recordar que asignar no copia",
+        en: "Remember assigning does not copy",
+      },
+      {
+        es: "Usar copy() para el primer nivel",
+        en: "Use copy() for the first level",
+      },
+      {
+        es: "Usar deepcopy para copiar todo el árbol",
+        en: "Use deepcopy to copy the whole tree",
+      },
+    ],
+    pages: [
+      {
+        suggestion: {
+          es: "¿Qué cambia entre b = a y b = a.copy()?",
+          en: "What changes between b = a and b = a.copy()?",
+        },
+        title: {
+          es: "Tres niveles de «copiar»",
+          en: 'Three levels of "copying"',
+        },
+        paragraphs: [
+          {
+            es: "En la Unidad 2 viste copy() superficial: copia el primer nivel y comparte lo anidado. Aquí el mapa completo: asignar (b = a) comparte todo; copy() comparte lo interno; copy.deepcopy copia también lo interno, recursivamente.",
+            en: "In Unit 2 you saw shallow copy(): it copies the first level and shares the nested parts. Here is the full map: assigning (b = a) shares everything; copy() shares the inside; copy.deepcopy also copies the inside, recursively.",
+          },
+        ],
+        code: "a = [[1]]\nb = a.copy()\nb[0].append(2)\nprint(a)",
+        output: "[[1, 2]]",
+        takeaway: {
+          es: "copy() superficial: la lista interna sigue siendo la misma.",
+          en: "Shallow copy(): the inner list is still the same one.",
+        },
+      },
+      {
+        suggestion: {
+          es: "¿Cómo hago una copia totalmente independiente?",
+          en: "How do I make a fully independent copy?",
+        },
+        title: {
+          es: "deepcopy: copia recursiva",
+          en: "deepcopy: recursive copy",
+        },
+        paragraphs: [
+          {
+            es: "copy.deepcopy(a) crea objetos nuevos también para cada nivel interno. Después puedes modificar la copia por dentro sin tocar el original: cada lista anidada es distinta.",
+            en: "copy.deepcopy(a) creates new objects for every inner level too. Afterwards you can modify the copy inside without touching the original: each nested list is different.",
+          },
+        ],
+        code: "import copy\na = [[1]]\nb = copy.deepcopy(a)\nb[0].append(2)\nprint(a)\nprint(b)",
+        output: "[[1]]\n[[1, 2]]",
+        steps: [
+          {
+            code: "copy.deepcopy(a)",
+            description: {
+              es: "Crea una copia completa: la lista interna también es nueva.",
+              en: "Creates a complete copy: the inner list is new too.",
+            },
+          },
+          {
+            code: "b[0].append(2)",
+            description: {
+              es: "Modifica solo la copia; a sigue valiendo [[1]].",
+              en: "Modifies only the copy; a is still [[1]].",
+            },
+          },
+        ],
+        takeaway: {
+          es: "deepcopy = independencia total, nivel por nivel.",
+          en: "deepcopy = total independence, level by level.",
+        },
+      },
+      {
+        suggestion: {
+          es: "¿Cuándo uso cada una?",
+          en: "When do I use each one?",
+        },
+        title: {
+          es: "Regla práctica de elección",
+          en: "Practical rule of thumb",
+        },
+        paragraphs: [
+          {
+            es: "Si solo cambiarás el primer nivel, copy() basta y es más barata. Si los datos anidados se deben poder modificar sin afectar al original, deepcopy. Y b = a úsalo solo cuando quieras compartir a propósito, documentándolo.",
+            en: "If you will only change the first level, copy() is enough and cheaper. If nested data must be modifiable without affecting the original, deepcopy. And b = a only when you intentionally want to share, and say so.",
+          },
+        ],
+        code: "import copy\na = [[1]]\nb = copy.copy(a)\nb.append([2])\nprint(a)\nprint(b)",
+        output: "[[1]]\n[[1], [2]]",
+        takeaway: {
+          es: "Asignar comparte; copy() comparte adentro; deepcopy no comparte nada.",
+          en: "Assigning shares; copy() shares inside; deepcopy shares nothing.",
+        },
+      },
+    ],
+  },
+  "4.2": {
+    intro: {
+      es: "Atributos que se comportan como código: descriptores y __slots__.",
+      en: "Attributes that behave like code: descriptors and __slots__.",
+    },
+    goal: {
+      es: "Entender __get__/__set__ y limitar atributos con __slots__.",
+      en: "Understand __get__/__set__ and limit attributes with __slots__.",
+    },
+    outcomes: [
+      {
+        es: "Explicar qué es un descriptor",
+        en: "Explain what a descriptor is",
+      },
+      {
+        es: "Usar property como descriptor listo",
+        en: "Use property as a ready descriptor",
+      },
+      {
+        es: "Limitar atributos con __slots__",
+        en: "Limit attributes with __slots__",
+      },
+    ],
+    pages: [
+      {
+        suggestion: {
+          es: "¿Qué hace especial a un descriptor?",
+          en: "What is special about a descriptor?",
+        },
+        title: {
+          es: "Un descriptor intercepta el acceso",
+          en: "A descriptor intercepts access",
+        },
+        paragraphs: [
+          {
+            es: "Un descriptor es un objeto de clase que define cómo se lee o escribe un atributo: __get__ para leer, __set__ para escribir, __delete__ para borrar. Cuando una clase lo tiene como atributo, cada acceso a ese nombre pasa por su código.",
+            en: "A descriptor is a class object defining how an attribute is read or written: __get__ to read, __set__ to write, __delete__ to delete. When a class holds one as an attribute, every access to that name goes through its code.",
+          },
+        ],
+        code: "class D:\n    def __get__(self, obj, owner=None):\n        return 3\nclass C:\n    x = D()\n\nprint(C().x)",
+        output: "3",
+        steps: [
+          {
+            code: "x = D()",
+            description: {
+              es: "El atributo x de la clase es un descriptor.",
+              en: "The class attribute x is a descriptor.",
+            },
+          },
+          {
+            code: "C().x",
+            description: {
+              es: "Leer x llama a __get__ de D: devuelve 3.",
+              en: "Reading x calls D's __get__: it returns 3.",
+            },
+          },
+        ],
+        takeaway: {
+          es: "Descriptor = atributo cuyo acceso ejecuta tu código (__get__/__set__/__delete__).",
+          en: "Descriptor = attribute whose access runs your code (__get__/__set__/__delete__).",
+        },
+      },
+      {
+        suggestion: {
+          es: "¿Cómo uso un descriptor sin escribir uno?",
+          en: "How do I use a descriptor without writing one?",
+        },
+        title: {
+          es: "@property: el descriptor cotidiano",
+          en: "@property: the everyday descriptor",
+        },
+        paragraphs: [
+          {
+            es: "property es el descriptor que ya viene listo: decoras un método con @property y su resultado se lee como atributo, sin paréntesis. Es lo que hay detrás de cada «atributo calculado».",
+            en: 'property is the ready-made descriptor: you decorate a method with @property and its result is read like an attribute, without parentheses. It is what sits behind every "computed attribute".',
+          },
+        ],
+        code: "class C:\n    @property\n    def x(self):\n        return 5\n\nprint(C().x)",
+        output: "5",
+        takeaway: {
+          es: "@property convierte un método en atributo de solo lectura aparente.",
+          en: "@property turns a method into an apparently read-only attribute.",
+        },
+      },
+      {
+        suggestion: {
+          es: "¿Cómo impido que un objeto tenga atributos nuevos?",
+          en: "How do I prevent an object from gaining new attributes?",
+        },
+        title: {
+          es: "__slots__: solo estos nombres, nada más",
+          en: "__slots__: only these names, nothing else",
+        },
+        paragraphs: [
+          {
+            es: 'Sin __slots__, cada instancia puede recibir atributos inventados en cualquier momento. Con __slots__ = ("x",) solo existe x: cualquier otro nombre falla, y además cada objeto ocupa menos memoria.',
+            en: 'Without __slots__, every instance can receive invented attributes at any time. With __slots__ = ("x",) only x exists: any other name fails, and each object also uses less memory.',
+          },
+        ],
+        code: 'class C:\n    __slots__ = ("x",)\nc = C()\nc.x = 2\nprint(c.x)',
+        output: "2",
+        steps: [
+          {
+            code: '__slots__ = ("x",)',
+            description: {
+              es: "Declara los únicos atributos permitidos.",
+              en: "Declares the only allowed attributes.",
+            },
+          },
+          {
+            code: "c.x = 2",
+            description: {
+              es: "x sí existe; c.y, por ejemplo, daría AttributeError.",
+              en: "x does exist; c.y, for example, would give AttributeError.",
+            },
+          },
+        ],
+        takeaway: {
+          es: "__slots__ cierra el conjunto de atributos y ahorra memoria.",
+          en: "__slots__ closes the attribute set and saves memory.",
+        },
+      },
+    ],
+  },
+  "4.3": {
+    intro: {
+      es: "Clases que crean clases. La idea es más simple de lo que parece.",
+      en: "Classes that create classes. The idea is simpler than it looks.",
+    },
+    goal: {
+      es: "Entender type() como creador de clases y metaclass= para elegirlo.",
+      en: "Understand type() as a class creator and metaclass= to choose it.",
+    },
+    outcomes: [
+      {
+        es: "Crear una clase con type(nombre, bases, dict)",
+        en: "Create a class with type(name, bases, dict)",
+      },
+      {
+        es: "Saber que type(C) es type por defecto",
+        en: "Know type(C) is type by default",
+      },
+      {
+        es: "Elegir metaclase con metaclass=",
+        en: "Choose a metaclass with metaclass=",
+      },
+    ],
+    pages: [
+      {
+        suggestion: {
+          es: "¿Cómo se crea una clase sin la palabra class?",
+          en: "How is a class created without the class keyword?",
+        },
+        title: {
+          es: "type() fabrica clases",
+          en: "type() manufactures classes",
+        },
+        paragraphs: [
+          {
+            es: "Toda clase es un objeto creado por type() con tres datos: nombre, clases padre y un diccionario de atributos y métodos. La palabra class es azúcar sobre esta llamada.",
+            en: "Every class is an object created by type() with three data: name, parent classes and a dictionary of attributes and methods. The class keyword is sugar over this call.",
+          },
+        ],
+        code: 'C = type("C", (), {"x": 3})\nprint(C().x)',
+        output: "3",
+        steps: [
+          {
+            code: 'type("C", (), {"x": 3})',
+            description: {
+              es: "Crea la clase C con atributo x = 3, sin heredar de nadie.",
+              en: "Creates class C with attribute x = 3, inheriting from nobody.",
+            },
+          },
+          {
+            code: "C().x",
+            description: {
+              es: "Un objeto de esa clase lee x: 3.",
+              en: "An object of that class reads x: 3.",
+            },
+          },
+        ],
+        takeaway: {
+          es: 'class C es, por debajo, type("C", bases, atributos).',
+          en: 'class C is, underneath, type("C", bases, attributes).',
+        },
+      },
+      {
+        suggestion: {
+          es: "¿La metaclase de una clase normal cuál es?",
+          en: "What is a normal class's metaclass?",
+        },
+        title: {
+          es: "Por defecto, la metaclase es type",
+          en: "By default, the metaclass is type",
+        },
+        paragraphs: [
+          {
+            es: 'Las clases son instancias de su metaclase; si no pides otra, la metaclase es type. Por eso type(C).__name__ es "type": la clase de las clases, en el caso común, es type.',
+            en: 'Classes are instances of their metaclass; unless you ask otherwise, the metaclass is type. That is why type(C).__name__ is "type": the class of classes, in the common case, is type.',
+          },
+        ],
+        code: "class C:\n    pass\n\nprint(type(C).__name__)",
+        output: "type",
+        takeaway: {
+          es: "Sin metaclass= explícito, la metaclase de toda clase es type.",
+          en: "Without an explicit metaclass=, every class's metaclass is type.",
+        },
+      },
+      {
+        suggestion: {
+          es: "¿Cómo elijo otra metaclase?",
+          en: "How do I choose another metaclass?",
+        },
+        title: {
+          es: "metaclass= controla la construcción",
+          en: "metaclass= controls construction",
+        },
+        paragraphs: [
+          {
+            es: "Una metaclase es una clase (hija de type) que controla cómo se construyen las clases: puede registrarlas, validarlas o modificarlas al crearlas. Se elige una vez, en la definición: class C(metaclass=Meta).",
+            en: "A metaclass is a class (subclass of type) controlling how classes are built: it can register, validate or modify them at creation. It is chosen once, at definition: class C(metaclass=Meta).",
+          },
+        ],
+        code: "class Meta(type):\n    pass\nclass C(metaclass=Meta):\n    pass\n\nprint(type(C) is Meta)",
+        output: "True",
+        takeaway: {
+          es: "class C(metaclass=Meta): Meta construye a C; si no, construye type.",
+          en: "class C(metaclass=Meta): Meta builds C; otherwise, type builds it.",
+        },
+      },
+    ],
+  },
+  "4.4": {
+    intro: {
+      es: "Generadores que delegan en otros generadores, sin perder valores.",
+      en: "Generators that delegate to other generators, without losing values.",
+    },
+    goal: {
+      es: "Usar yield from para reenviar un subgenerador y recibir su retorno.",
+      en: "Use yield from to forward a subgenerator and receive its return value.",
+    },
+    outcomes: [
+      {
+        es: "Delegar la producción con yield from",
+        en: "Delegate production with yield from",
+      },
+      {
+        es: "Recibir el valor de retorno del subgenerador",
+        en: "Receive the subgenerator's return value",
+      },
+      {
+        es: "Entenderlo como reenvío del protocolo",
+        en: "Understand it as protocol forwarding",
+      },
+    ],
+    pages: [
+      {
+        suggestion: {
+          es: "¿Qué ahorra yield from frente a un bucle?",
+          en: "What does yield from save over a loop?",
+        },
+        title: {
+          es: "yield from: delega y reenvía",
+          en: "yield from: delegate and forward",
+        },
+        paragraphs: [
+          {
+            es: "yield from sub() hace que el generador actual reenvíe todo lo que el subgenerador produzca, como si fuera suyo. Sin bucles manuales ni listas intermedias: el protocolo completo (entregar valores, recibir envíos) pasa a través.",
+            en: "yield from sub() makes the current generator forward everything the subgenerator produces, as if it were its own. No manual loops or intermediate lists: the whole protocol (handing values out, receiving sends in) passes through.",
+          },
+        ],
+        code: "def g():\n    yield from [1, 2]\n\nprint(list(g()))",
+        output: "[1, 2]",
+        takeaway: {
+          es: "yield from iterable = «produce tú, yo solo reenvío».",
+          en: 'yield from iterable = "you produce, I just forward".',
+        },
+      },
+      {
+        suggestion: {
+          es: "¿Puedo quedarme con lo que el subgenerador devuelve al final?",
+          en: "Can I keep what the subgenerator returns at the end?",
+        },
+        title: {
+          es: "El retorno del subgenerador llega a tu variable",
+          en: "The subgenerator's return reaches your variable",
+        },
+        paragraphs: [
+          {
+            es: "Cuando el subgenerador termina con return X, la expresión yield from vale X. Es la única vía para recoger un valor final de un generador delegado; el return de un generador normal, en cambio, no se entrega como valor.",
+            en: "When the subgenerator ends with return X, the yield from expression is worth X. It is the only way to collect a final value from a delegated generator; a normal generator's return, by contrast, is not handed out as a value.",
+          },
+        ],
+        code: "def sub():\n    yield 1\n    return 7\ndef g():\n    x = yield from sub()\n    yield x\n\nprint(list(g()))",
+        output: "[1, 7]",
+        steps: [
+          {
+            code: "yield from sub()",
+            description: {
+              es: "Reenvía el 1 producido por sub().",
+              en: "Forwards the 1 produced by sub().",
+            },
+          },
+          {
+            code: "x = yield from sub()",
+            description: {
+              es: "Al terminar sub() con return 7, x vale 7.",
+              en: "When sub() ends with return 7, x is 7.",
+            },
+          },
+        ],
+        takeaway: {
+          es: "yield from vale el return del subgenerador al agotarse.",
+          en: "yield from is worth the subgenerator's return when it ends.",
+        },
+      },
+      {
+        suggestion: {
+          es: "¿Por qué delegar en vez de copiar el bucle?",
+          en: "Why delegate instead of copying the loop?",
+        },
+        title: {
+          es: "Delegar conserva pausa y envío",
+          en: "Delegating preserves pausing and sending",
+        },
+        paragraphs: [
+          {
+            es: "Un bucle manual con yield dentro pierde lo que el llamador envía con .send() y obliga a reimplementar el protocolo. yield from delega el protocolo entero al subgenerador: valores, pausas y envíos atraviesan sin tocar tu código.",
+            en: "A manual loop with yield inside loses what the caller sends with .send() and forces reimplementing the protocol. yield from delegates the whole protocol to the subgenerator: values, pauses and sends pass through untouched.",
+          },
+        ],
+        code: 'def sub():\n    yield "a"\n    yield "b"\ndef g():\n    yield from sub()\n    yield "c"\n\nprint(list(g()))',
+        output: "['a', 'b', 'c']",
+        takeaway: {
+          es: "yield from subgenerador: una sola delegación, protocolo intacto.",
+          en: "yield from subgenerator: one delegation, protocol intact.",
+        },
+      },
+    ],
+  },
+  "4.5": {
+    intro: {
+      es: "Esperar sin bloquear: varias tareas avanzan en un solo hilo.",
+      en: "Waiting without blocking: several tasks advance on one thread.",
+    },
+    goal: {
+      es: "Distinguir async def/await y correr con asyncio.run sin bloquear el hilo.",
+      en: "Tell async def/await apart and run with asyncio.run without blocking the thread.",
+    },
+    outcomes: [
+      {
+        es: "Definir una corrutina con async def",
+        en: "Define a coroutine with async def",
+      },
+      { es: "Ceder el control con await", en: "Yield control with await" },
+      { es: "Arrancarla con asyncio.run", en: "Start it with asyncio.run" },
+    ],
+    pages: [
+      {
+        suggestion: {
+          es: "¿Qué cambia al escribir async def?",
+          en: "What changes when writing async def?",
+        },
+        title: {
+          es: "async def crea una corrutina que aún no corre",
+          en: "async def creates a coroutine that has not run yet",
+        },
+        paragraphs: [
+          {
+            es: "Una función async def no se ejecuta al llamarla: devuelve una corrutina pendiente. Recién corre cuando un bucle de eventos la arranca, típicamente con asyncio.run(corutina), que la ejecuta hasta terminar y devuelve su resultado.",
+            en: "An async def function does not run when called: it returns a pending coroutine. It only runs when an event loop starts it, typically asyncio.run(coroutine), which runs it to completion and returns its result.",
+          },
+        ],
+        code: "import asyncio\nasync def f():\n    return 3\n\nprint(asyncio.run(f()))",
+        output: "3",
+        takeaway: {
+          es: "async def no corre al llamar; asyncio.run la ejecuta y devuelve el valor.",
+          en: "async def does not run on call; asyncio.run executes it and returns the value.",
+        },
+      },
+      {
+        suggestion: {
+          es: "¿Qué hace await exactamente?",
+          en: "What exactly does await do?",
+        },
+        title: {
+          es: "await cede el control mientras espera",
+          en: "await yields control while waiting",
+        },
+        paragraphs: [
+          {
+            es: "await pausa la corrutina actual sin bloquear el hilo: el bucle de eventos aprovecha para avanzar otras tareas mientras la operación esperada (una espera, una red) termina. Al completarse, la corrutina se reanuda.",
+            en: "await pauses the current coroutine without blocking the thread: the event loop uses the time to advance other tasks while the awaited operation (a wait, a network call) finishes. On completion, the coroutine resumes.",
+          },
+        ],
+        code: 'import asyncio\nasync def f():\n    await asyncio.sleep(0)\n    return "ok"\n\nprint(asyncio.run(f()))',
+        output: "ok",
+        takeaway: {
+          es: "await = «espero acá, pero deja avanzar a otras».",
+          en: 'await = "I wait here, but let others advance".',
+        },
+      },
+      {
+        suggestion: {
+          es: "¿Cuándo conviene este modelo?",
+          en: "When is this model worthwhile?",
+        },
+        title: {
+          es: "Ideal para esperar IO, no para calcular",
+          en: "Ideal for waiting on IO, not for computing",
+        },
+        paragraphs: [
+          {
+            es: "asyncio rinde cuando el programa pasa el tiempo esperando (red, disco, temporizadores): muchas tareas esperan en un solo hilo. Para cálculo pesado de CPU no acelera nada; ahí hacen falta procesos, como verás en la siguiente lección.",
+            en: "asyncio shines when the program spends its time waiting (network, disk, timers): many tasks wait on a single thread. For heavy CPU work it speeds nothing up; there you need processes, as you will see next lesson.",
+          },
+        ],
+        code: 'import asyncio\nasync def tarea(nombre):\n    await asyncio.sleep(0)\n    return nombre\n\nprint(asyncio.run(tarea("listo")))',
+        output: "listo",
+        takeaway: {
+          es: "asyncio = esperas concurrentes en un hilo; CPU pesada = procesos.",
+          en: "asyncio = concurrent waiting on one thread; heavy CPU = processes.",
+        },
+      },
+    ],
+  },
+  "4.6": {
+    intro: {
+      es: "Hilos que esperan y procesos que sí calculan en paralelo.",
+      en: "Threads that wait and processes that truly compute in parallel.",
+    },
+    goal: {
+      es: "Distinguir ThreadPoolExecutor (espera) de ProcessPoolExecutor (CPU paralela).",
+      en: "Tell ThreadPoolExecutor (waiting) from ProcessPoolExecutor (parallel CPU) apart.",
+    },
+    outcomes: [
+      {
+        es: "Entregar trabajo a un ThreadPoolExecutor",
+        en: "Hand work to a ThreadPoolExecutor",
+      },
+      {
+        es: "Reconocer el límite del GIL para CPU",
+        en: "Recognize the GIL limit for CPU",
+      },
+      {
+        es: "Elegir procesos para paralelismo real de CPU",
+        en: "Choose processes for real CPU parallelism",
+      },
+    ],
+    pages: [
+      {
+        suggestion: {
+          es: "¿Cómo delego trabajo a hilos?",
+          en: "How do I delegate work to threads?",
+        },
+        title: {
+          es: "ThreadPoolExecutor: reparte y recoge",
+          en: "ThreadPoolExecutor: hands out and collects",
+        },
+        paragraphs: [
+          {
+            es: "Un pool de hilos recibe funciones con submit(funcion, argumentos...) y devuelve un futuro: su .result() espera y entrega el valor cuando termina. Es perfecto para trabajo que espera (IO), porque los hilos sí se liberan mientras esperan.",
+            en: "A thread pool receives functions with submit(function, arguments...) and returns a future: its .result() waits and gives the value when done. It is perfect for waiting work (IO), because threads do free up while waiting.",
+          },
+        ],
+        code: "from concurrent.futures import ThreadPoolExecutor\nwith ThreadPoolExecutor(1) as p:\n    print(p.submit(abs, -3).result())",
+        output: "3",
+        steps: [
+          {
+            code: "p.submit(abs, -3)",
+            description: {
+              es: "Entrega abs(-3) a un hilo del pool y devuelve un futuro.",
+              en: "Hands abs(-3) to a pool thread and returns a future.",
+            },
+          },
+          {
+            code: ".result()",
+            description: {
+              es: "Espera el resultado del futuro: 3.",
+              en: "Waits for the future's result: 3.",
+            },
+          },
+        ],
+        takeaway: {
+          es: "submit() entrega y no bloquea; .result() recoge al final.",
+          en: "submit() hands out without blocking; .result() collects at the end.",
+        },
+      },
+      {
+        suggestion: {
+          es: "¿Por qué los hilos no aceleran el cálculo?",
+          en: "Why don't threads speed up computation?",
+        },
+        title: {
+          es: "El GIL: un solo hilo ejecuta Python a la vez",
+          en: "The GIL: only one thread runs Python at a time",
+        },
+        paragraphs: [
+          {
+            es: "El Global Interpreter Lock permite ejecutar bytecode de Python en un solo hilo a la vez. Por eso dos hilos calculando no avanzan más rápido que uno: se turnan. En cambio, mientras esperan IO, sí liberan el turno.",
+            en: "The Global Interpreter Lock allows only one thread to execute Python bytecode at a time. So two computing threads are no faster than one: they take turns. While waiting on IO, though, they do release their turn.",
+          },
+        ],
+        code: "import threading\nprint(threading.current_thread().name)",
+        output: "MainThread",
+        takeaway: {
+          es: "Hilos = bueno esperando IO; para CPU, el GIL los serializa.",
+          en: "Threads = good at waiting on IO; for CPU, the GIL serializes them.",
+        },
+      },
+      {
+        suggestion: {
+          es: "¿Cómo logro paralelismo de CPU de verdad?",
+          en: "How do I get real CPU parallelism?",
+        },
+        title: {
+          es: "ProcessPoolExecutor: procesos aparte",
+          en: "ProcessPoolExecutor: separate processes",
+        },
+        paragraphs: [
+          {
+            es: "Un proceso es un programa Python completo, con su propio intérprete y su propio GIL. ProcessPoolExecutor reparte el cálculo entre procesos que sí corren en paralelo en varios núcleos: es la vía para CPU pesada en Python tradicional.",
+            en: "A process is a complete Python program, with its own interpreter and its own GIL. ProcessPoolExecutor splits computation across processes that truly run in parallel on several cores: it is the way for heavy CPU in traditional Python.",
+          },
+        ],
+        code: 'from concurrent.futures import ProcessPoolExecutor\ndef cuadrado(n):\n    return n * n\n\nif __name__ == "__main__":\n    with ProcessPoolExecutor(2) as p:\n        print(list(p.map(cuadrado, [1, 2, 3])))',
+        output: "[1, 4, 9]",
+        takeaway: {
+          es: "CPU paralela = procesos; esperas concurrentes = hilos o asyncio.",
+          en: "Parallel CPU = processes; concurrent waiting = threads or asyncio.",
+        },
+      },
+    ],
+  },
+  "4.7": {
+    intro: {
+      es: "Contratos de forma con Protocol y piezas genéricas con TypeVar.",
+      en: "Shape contracts with Protocol and generic pieces with TypeVar.",
+    },
+    goal: {
+      es: "Describir «qué debe poder hacer» un objeto sin exigir herencia, y reutilizar un tipo.",
+      en: 'Describe "what an object must be able to do" without requiring inheritance, and reuse one type.',
+    },
+    outcomes: [
+      {
+        es: "Definir un contrato con Protocol",
+        en: "Define a contract with Protocol",
+      },
+      {
+        es: "Usar runtime_checkable sabiendo su límite",
+        en: "Use runtime_checkable knowing its limit",
+      },
+      {
+        es: "Reutilizar un tipo con TypeVar",
+        en: "Reuse a type variable with TypeVar",
+      },
+    ],
+    pages: [
+      {
+        suggestion: {
+          es: "¿Qué clase satisface un Protocol?",
+          en: "What class satisfies a Protocol?",
+        },
+        title: {
+          es: "Protocol: forma, no herencia",
+          en: "Protocol: shape, not inheritance",
+        },
+        paragraphs: [
+          {
+            es: "Un Protocol describe los métodos y atributos que algo debe tener. Cualquier clase con esa forma compatible lo satisface, sin heredar de él: importa el «qué hace», no el «de quién desciende».",
+            en: 'A Protocol describes the methods and attributes something must have. Any class with that compatible shape satisfies it, without inheriting from it: what matters is "what it does", not "what it descends from".',
+          },
+        ],
+        code: 'from typing import Protocol\nclass Saludable(Protocol):\n    def saludar(self) -> str: ...\nclass Persona:\n    def saludar(self) -> str:\n        return "hola"\n\ndef presentar(obj: Saludable) -> str:\n    return obj.saludar()\n\nprint(presentar(Persona()))',
+        output: "hola",
+        takeaway: {
+          es: "Protocol = contrato de forma; se cumple teniendo los métodos, sin heredar.",
+          en: "Protocol = shape contract; satisfied by having the methods, without inheriting.",
+        },
+      },
+      {
+        suggestion: {
+          es: "¿Qué garantiza @runtime_checkable?",
+          en: "What does @runtime_checkable guarantee?",
+        },
+        title: {
+          es: "isinstance superficial, ojo con el límite",
+          en: "Superficial isinstance, mind the limit",
+        },
+        paragraphs: [
+          {
+            es: "Con @runtime_checkable puedes usar isinstance contra un Protocol, pero en ejecución solo se verifica que existan los métodos, no sus firmas. Las firmas completas las chequea una herramienta de tipos, no el isinstance.",
+            en: "With @runtime_checkable you can use isinstance against a Protocol, but at runtime it only checks that the methods exist, not their signatures. Full signatures are checked by a type tool, not by isinstance.",
+          },
+        ],
+        code: "from typing import Protocol, runtime_checkable\n@runtime_checkable\nclass P(Protocol):\n    def __len__(self): ...\n\nprint(isinstance([], P))",
+        output: "True",
+        takeaway: {
+          es: "runtime_checkable mira presencia de métodos; el chequeo fino es estático.",
+          en: "runtime_checkable checks method presence; fine checking is static.",
+        },
+      },
+      {
+        suggestion: {
+          es: "¿Cómo escribo «devuelve lo mismo que recibe»?",
+          en: 'How do I write "returns whatever it receives"?',
+        },
+        title: {
+          es: "TypeVar: un tipo reutilizable T",
+          en: "TypeVar: a reusable type T",
+        },
+        paragraphs: [
+          {
+            es: 'TypeVar("T") define una variable de tipo: «el tipo que sea T entra y T sale». Así, una función identidad o «el primer elemento» conserva el tipo concreto de cada llamada sin duplicar firmas.',
+            en: 'TypeVar("T") defines a type variable: "whatever type T goes in, T comes out". So an identity or "first element" function keeps each call\'s concrete type without duplicating signatures.',
+          },
+        ],
+        code: 'from typing import TypeVar\nT = TypeVar("T")\ndef identidad(valor: T) -> T:\n    return valor\n\nprint(identidad("hola"))\nprint(identidad(3))',
+        output: "hola\n3",
+        steps: [
+          {
+            code: 'T = TypeVar("T")',
+            description: {
+              es: "Declara la variable de tipo T.",
+              en: "Declares the type variable T.",
+            },
+          },
+          {
+            code: "valor: T -> T",
+            description: {
+              es: "Lo que entra como T sale como ese mismo T.",
+              en: "What goes in as T comes out as that same T.",
+            },
+          },
+        ],
+        takeaway: {
+          es: "TypeVar liga entrada y salida: mismo tipo en ambos lados.",
+          en: "TypeVar links input and output: same type on both sides.",
+        },
+      },
+    ],
+  },
+  "4.8": {
+    intro: {
+      es: "Decoradores en pila, decoradores de clases y caché con lru_cache.",
+      en: "Stacked decorators, class decorators and caching with lru_cache.",
+    },
+    goal: {
+      es: "Predecir el orden de aplicación y decorar clases, además de cachear resultados.",
+      en: "Predict application order and decorate classes, plus cache results.",
+    },
+    outcomes: [
+      {
+        es: "Aplicar decoradores de abajo hacia arriba",
+        en: "Apply decorators bottom-up",
+      },
+      { es: "Decorar una clase entera", en: "Decorate a whole class" },
+      {
+        es: "Cachear con lru_cache para no recalcular",
+        en: "Cache with lru_cache to avoid recomputing",
+      },
+    ],
+    pages: [
+      {
+        suggestion: {
+          es: "¿En qué orden se aplican @plus y @twice?",
+          en: "In what order do @plus and @twice apply?",
+        },
+        title: {
+          es: "La pila se aplica de abajo hacia arriba",
+          en: "The stack applies bottom-up",
+        },
+        paragraphs: [
+          {
+            es: "Con varios @, el más cercano a la función se aplica primero: @plus sobre @twice sobre f equivale a plus(twice(f)). Al llamar, el de arriba envuelve el resultado del de abajo.",
+            en: "With several @, the one closest to the function applies first: @plus over @twice over f equals plus(twice(f)). When called, the top one wraps the lower one's result.",
+          },
+        ],
+        code: "def plus(f):\n    return lambda: f() + 1\ndef twice(f):\n    return lambda: f() * 2\n@plus\n@twice\ndef f():\n    return 3\n\nprint(f())",
+        output: "7",
+        steps: [
+          {
+            code: "@twice (abajo)",
+            description: {
+              es: "Se aplica primero: 3 * 2 = 6.",
+              en: "Applies first: 3 * 2 = 6.",
+            },
+          },
+          {
+            code: "@plus (arriba)",
+            description: {
+              es: "Envuelve lo anterior: 6 + 1 = 7.",
+              en: "Wraps the previous result: 6 + 1 = 7.",
+            },
+          },
+        ],
+        takeaway: {
+          es: "Orden de aplicación: de abajo hacia arriba, como paréntesis anidados.",
+          en: "Application order: bottom-up, like nested parentheses.",
+        },
+      },
+      {
+        suggestion: {
+          es: "¿Puedo decorar una clase completa?",
+          en: "Can I decorate a whole class?",
+        },
+        title: {
+          es: "Decorador de clases: tocar la clase al crearla",
+          en: "Class decorator: touch the class at creation",
+        },
+        paragraphs: [
+          {
+            es: "Un decorador de clases recibe la clase y devuelve una clase (a menudo la misma, modificada). Sirve para registrarla, agregarle atributos o envolverla, una sola vez al definirla.",
+            en: "A class decorator receives the class and returns a class (often the same, modified). It is used to register it, add attributes or wrap it, once at definition time.",
+          },
+        ],
+        code: 'def d(cls):\n    cls.tag = "ok"\n    return cls\n@d\nclass C:\n    pass\n\nprint(C.tag)',
+        output: "ok",
+        takeaway: {
+          es: "@decorador sobre class = decorador(clase) al momento de crearla.",
+          en: "@decorator over class = decorator(class) at creation time.",
+        },
+      },
+      {
+        suggestion: {
+          es: "¿Cómo evito recalcular lo mismo mil veces?",
+          en: "How do I avoid recomputing the same thing a thousand times?",
+        },
+        title: {
+          es: "lru_cache: memoria de resultados",
+          en: "lru_cache: result memory",
+        },
+        paragraphs: [
+          {
+            es: "functools.lru_cache guarda el resultado de cada llamada por sus argumentos: la segunda vez con los mismos datos, devuelve la copia guardada sin ejecutar la función. En recursiones como Fibonacci, eso cambia un desastre exponencial por una tarea lineal.",
+            en: "functools.lru_cache stores each call's result by its arguments: the second time with the same data, it returns the stored copy without running the function. In recursions like Fibonacci, that turns an exponential disaster into a linear task.",
+          },
+        ],
+        code: "from functools import lru_cache\n@lru_cache\ndef f(x):\n    return x * x\n\nprint(f(4))\nprint(f(4))",
+        output: "16\n16",
+        steps: [
+          {
+            code: "f(4)",
+            description: {
+              es: "Primera vez: calcula 16 y lo guarda.",
+              en: "First time: computes 16 and stores it.",
+            },
+          },
+          {
+            code: "f(4) otra vez",
+            description: {
+              es: "Devuelve el 16 guardado, sin recalcular.",
+              en: "Returns the stored 16, without recomputing.",
+            },
+          },
+        ],
+        takeaway: {
+          es: "@lru_cache memoriza por argumentos; ideal para funciones puras repetidas.",
+          en: "@lru_cache memorizes by arguments; ideal for repeated pure functions.",
+        },
+      },
+    ],
+  },
+  "4.9": {
+    intro: {
+      es: "Gestores de contexto avanzados: crear los tuyos y manejar muchos a la vez.",
+      en: "Advanced context managers: create your own and manage many at once.",
+    },
+    goal: {
+      es: "Convertir un generador en gestor con @contextmanager y agrupar con ExitStack.",
+      en: "Turn a generator into a manager with @contextmanager and group with ExitStack.",
+    },
+    outcomes: [
+      {
+        es: "Crear un gestor con @contextmanager y yield",
+        en: "Create a manager with @contextmanager and yield",
+      },
+      {
+        es: "Agrupar recursos dinámicos con ExitStack",
+        en: "Group dynamic resources with ExitStack",
+      },
+      {
+        es: "Saber qué pasa si el bloque falla",
+        en: "Know what happens when the block fails",
+      },
+    ],
+    pages: [
+      {
+        suggestion: {
+          es: "¿Cómo convierto un generador en un with?",
+          en: "How do I turn a generator into a with?",
+        },
+        title: {
+          es: "@contextmanager: yield en el medio",
+          en: "@contextmanager: yield in the middle",
+        },
+        paragraphs: [
+          {
+            es: "Con @contextmanager, el código antes del yield es la preparación (como __enter__), el valor del yield es lo que va tras as, y el código después del yield es la limpieza (como __exit__). Una sola función hace de las dos mitades.",
+            en: "With @contextmanager, the code before the yield is the setup (like __enter__), the yield's value is what goes after as, and the code after the yield is the cleanup (like __exit__). One function does both halves.",
+          },
+        ],
+        code: "from contextlib import contextmanager\n@contextmanager\ndef c():\n    yield 5\n\nwith c() as x:\n    print(x)",
+        output: "5",
+        steps: [
+          {
+            code: "@contextmanager",
+            description: {
+              es: "Marca la función generadora como fábrica de gestores.",
+              en: "Marks the generator function as a manager factory.",
+            },
+          },
+          {
+            code: "yield 5",
+            description: {
+              es: "Entrega 5 como valor del as; al salir, sigue tras el yield.",
+              en: "Hands over 5 as the as-value; on exit, it resumes after the yield.",
+            },
+          },
+        ],
+        takeaway: {
+          es: "Antes del yield se prepara; tras el yield se limpia.",
+          en: "Before the yield: setup. After the yield: cleanup.",
+        },
+      },
+      {
+        suggestion: {
+          es: "¿Y si la cantidad de archivos no se conoce de antemano?",
+          en: "What if the number of files is not known beforehand?",
+        },
+        title: {
+          es: "ExitStack: muchos with en uno dinámico",
+          en: "ExitStack: many withs in one dynamic block",
+        },
+        paragraphs: [
+          {
+            es: "ExitStack es un gestor que gestiona gestores: con enter_context() agregas recursos en tiempo de ejecución (incluso dentro de un bucle) y todos se cierran en orden inverso al salir, fallen o no los pasos intermedios.",
+            en: "ExitStack is a manager that manages managers: with enter_context() you add resources at runtime (even inside a loop) and they all close in reverse order on exit, whatever intermediate steps did.",
+          },
+        ],
+        code: "from contextlib import ExitStack, nullcontext\nwith ExitStack() as s:\n    x = s.enter_context(nullcontext(2))\n    print(x)",
+        output: "2",
+        takeaway: {
+          es: "ExitStack cierra todo lo agregado, en reversa, siempre.",
+          en: "ExitStack closes everything added, in reverse, always.",
+        },
+      },
+      {
+        suggestion: {
+          es: "¿Qué pasa si adentro lanzo un error?",
+          en: "What happens if I raise an error inside?",
+        },
+        title: {
+          es: "La limpieza corre aun con excepción",
+          en: "Cleanup runs even on exception",
+        },
+        paragraphs: [
+          {
+            es: "Si el bloque falla, el error se entrega en el punto del yield dentro de tu gestor (≈ __exit__): un try/finally alrededor del yield garantiza tu limpieza, y luego el error sigue su camino salvo que devuelvas supresión explícita.",
+            en: "If the block fails, the error is thrown in at the yield point inside your manager (≈ __exit__): a try/finally around the yield guarantees your cleanup, and then the error continues on its way unless you explicitly suppress it.",
+          },
+        ],
+        code: 'from contextlib import contextmanager\n@contextmanager\ndef c():\n    try:\n        yield 1\n    finally:\n        print("cleanup")\n\ntry:\n    with c():\n        raise ValueError("boom")\nexcept ValueError:\n    print("caught")',
+        output: "cleanup\ncaught",
+        steps: [
+          {
+            code: "raise ValueError",
+            description: {
+              es: "El with entrega el error en el yield de c().",
+              en: "The with throws the error in at c()'s yield.",
+            },
+          },
+          {
+            code: "finally",
+            description: {
+              es: "La limpieza corre igual; después el error llega al except externo.",
+              en: "Cleanup runs anyway; then the error reaches the outer except.",
+            },
+          },
+        ],
+        takeaway: {
+          es: "try/finally alrededor del yield = limpieza garantizada.",
+          en: "try/finally around the yield = guaranteed cleanup.",
+        },
+      },
+    ],
+  },
+  "4.10": {
+    intro: {
+      es: "Trampas clásicas de Python avanzado y cómo detectarlas en tu código.",
+      en: "Classic advanced Python traps and how to spot them in your code.",
+    },
+    goal: {
+      es: "Evitar la lista por defecto compartida, la captura tardía y el alias sorpresa.",
+      en: "Avoid the shared default list, late binding and surprise aliasing.",
+    },
+    outcomes: [
+      {
+        es: "Detectar un defecto mutable compartido",
+        en: "Spot a shared mutable default",
+      },
+      { es: "Fijar valores de bucle con x=x", en: "Fix loop values with x=x" },
+      {
+        es: "Usar None como centinela de «sin valor»",
+        en: 'Use None as a "no value" sentinel',
+      },
+    ],
+    pages: [
+      {
+        suggestion: {
+          es: "¿Por qué la segunda llamada recuerda la primera?",
+          en: "Why does the second call remember the first?",
+        },
+        title: {
+          es: "Trampa 1: el defecto [] se comparte",
+          en: "Trap 1: the [] default is shared",
+        },
+        paragraphs: [
+          {
+            es: "Los valores por defecto se crean una vez, al definir la función (Unidad 2). Si el defecto es una lista, todas las llamadas comparten esa misma lista y acumulan cambios entre sí.",
+            en: "Default values are created once, when the function is defined (Unit 2). If the default is a list, every call shares that same list and accumulates changes across calls.",
+          },
+        ],
+        code: "def f(x=[]):\n    x.append(1)\n    return len(x)\n\nf()\nprint(f())",
+        output: "2",
+        steps: [
+          {
+            code: "f()",
+            description: {
+              es: "Primera llamada: la lista compartida pasa a tener 1 elemento.",
+              en: "First call: the shared list now has 1 item.",
+            },
+          },
+          {
+            code: "f() otra vez",
+            description: {
+              es: "Agrega otro al mismo objeto: len vale 2. Sorpresa.",
+              en: "Adds another to the same object: len is 2. Surprise.",
+            },
+          },
+        ],
+        takeaway: {
+          es: "Defecto mutable = estado escondido entre llamadas.",
+          en: "Mutable default = hidden state across calls.",
+        },
+      },
+      {
+        suggestion: {
+          es: "¿Cuál es la forma correcta de «sin valor»?",
+          en: 'What is the correct "no value" pattern?',
+        },
+        title: {
+          es: "None centinela: crear la lista adentro",
+          en: "None sentinel: create the list inside",
+        },
+        paragraphs: [
+          {
+            es: "Usa x=None como marca de «no pasó nada» y crea la lista nueva dentro del cuerpo, en cada llamada sin argumento. Cada llamada obtiene su propio objeto y nada se comparte.",
+            en: 'Use x=None as a "nothing was passed" marker and create the new list inside the body, on each call without an argument. Each call gets its own object and nothing is shared.',
+          },
+        ],
+        code: "def f(x=None):\n    if x is None:\n        x = []\n    x.append(1)\n    return x\n\nprint(f())\nprint(f())",
+        output: "[1]\n[1]",
+        takeaway: {
+          es: "x=None + crear adentro = cada llamada, su propia lista.",
+          en: "x=None + create inside = each call, its own list.",
+        },
+      },
+      {
+        suggestion: {
+          es: "¿Por qué fs[0]() vale 0 acá pero 2 en la lección 3.2?",
+          en: "Why is fs[0]() 0 here but 2 in lesson 3.2?",
+        },
+        title: {
+          es: "Trampa 2: captura tardía vs fijada",
+          en: "Trap 2: late vs fixed capture",
+        },
+        paragraphs: [
+          {
+            es: "Es el mismo fenómeno de la Unidad 3, ahora como trampa conocida: sin fijar, todas las lambdas ven el último valor del bucle; con lambda x=x, el defecto se evalúa en cada vuelta y cada función guarda su valor. Reconocer el patrón es la mitad de la solución.",
+            en: "It is the same Unit 3 phenomenon, now as a known trap: unfixed, all lambdas see the loop's last value; with lambda x=x, the default is evaluated each pass and each function keeps its value. Recognizing the pattern is half the fix.",
+          },
+        ],
+        code: "fs = [lambda x=x: x for x in range(3)]\nprint(fs[0]())",
+        output: "0",
+        takeaway: {
+          es: "Si una lista de funciones «recuerda mal», busca captura tardía.",
+          en: 'If a list of functions "remembers wrong", look for late binding.',
+        },
+      },
+    ],
+  },
 };
