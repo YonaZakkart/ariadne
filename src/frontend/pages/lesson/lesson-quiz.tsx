@@ -2,7 +2,7 @@
 
 import { ArrowRight, Check, Play, RotateCcw, Square } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { SpeakButton } from "@/frontend/components/a11y/speak-button";
 import { highlightPython } from "@/frontend/components/ui/code-block";
 import {
@@ -169,6 +169,25 @@ function QuestionCard({
   const needsConfidence = hasAnswer && !confidence && !verified && !running;
   const expectedOutput =
     lessonCodeOutput[q.id] ?? execution?.expected.trimEnd();
+  // The bank lists the correct option first most of the time; shuffle the
+  // display order per question (stable for a given id) so position tells nothing.
+  const options = useMemo(() => {
+    const pairs = (q.options ?? []).map((option, index) => ({
+      option,
+      en: (q as Question & { optionsEn?: string[] }).optionsEn?.[index],
+    }));
+    let seed = 0;
+    for (const ch of q.id) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
+    for (let i = pairs.length - 1; i > 0; i--) {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      const j = seed % (i + 1);
+      [pairs[i], pairs[j]] = [
+        pairs[j] as (typeof pairs)[number],
+        pairs[i] as (typeof pairs)[number],
+      ];
+    }
+    return pairs;
+  }, [q.id, q.options, q]);
   function changeValue(next: string) {
     setValue(next);
     setConfidence(undefined);
@@ -383,7 +402,7 @@ function QuestionCard({
         {q.options ? (
           <fieldset disabled={verified} className="space-y-3">
             <legend className="sr-only">{learning("answer")}</legend>
-            {q.options.map((option, index) => (
+            {options.map(({ option, en }, index) => (
               <label
                 key={option}
                 className={`flex min-h-16 cursor-pointer items-center gap-4 rounded-xl border p-4 transition-colors focus-within:outline-2 focus-within:outline-accent ${value === option ? "border-accent/70 bg-accent/10" : "border-ink-800 bg-ink-950 hover:border-ink-600"}`}
@@ -403,11 +422,7 @@ function QuestionCard({
                   {String.fromCharCode(65 + index)}
                 </span>
                 <span className="text-sm leading-6">
-                  {locale === "en"
-                    ? ((q as Question & { optionsEn?: string[] }).optionsEn?.[
-                        index
-                      ] ?? option)
-                    : option}
+                  {locale === "en" ? (en ?? option) : option}
                 </span>
               </label>
             ))}

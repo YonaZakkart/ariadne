@@ -11,7 +11,7 @@ import { LearningQuiz } from "@/frontend/pages/lesson/quiz";
 import { LearningResults } from "@/frontend/pages/lesson/results";
 import { useLearning } from "@/frontend/shared/stores/learning-store";
 import { usePreferences } from "@/frontend/shared/stores/preferences";
-import { learningBank } from "@/shared/content/learning-bank";
+import { diagnosticPool } from "@/shared/content/diagnostic-exercises";
 import { unitTitles } from "@/shared/content/progression";
 import {
   type Evaluation,
@@ -56,7 +56,7 @@ export function LearningDiagnostic() {
     const newMap = !data.started;
     setMode(newMap ? "diagnostic" : "practice");
     setQuestions(
-      sampleQuestions(learningBank, unit, questionCounts[difficulty] ?? 15),
+      sampleQuestions(diagnosticPool, unit, questionCounts[difficulty] ?? 15),
     );
     setResult(undefined);
   }

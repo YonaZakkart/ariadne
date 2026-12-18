@@ -1,0 +1,574 @@
+[
+  {
+    "id": "d-1.1-R",
+    "lessonId": "1.1",
+    "unit": 1,
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué muestra este código?",
+      "en": "What does this code show?"
+    },
+    "code": "nombre = \"Luz\"\nprint(nombre)",
+    "answer": "Luz",
+    "explanation": {
+      "es": "print(nombre) muestra el texto guardado: Luz.",
+      "en": "print(nombre) shows the stored text: Luz."
+    }
+  },
+  {
+    "id": "d-1.2-R",
+    "lessonId": "1.2",
+    "unit": 1,
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué resultado muestra esta resta?",
+      "en": "What result does this subtraction show?"
+    },
+    "code": "print(9 - 4)",
+    "answer": "5",
+    "explanation": { "es": "9 - 4 da 5.", "en": "9 - 4 equals 5." }
+  },
+  {
+    "id": "d-1.3-R",
+    "lessonId": "1.3",
+    "unit": 1,
+    "kind": "R",
+    "prompt": { "es": "¿Qué número aparece?", "en": "What number appears?" },
+    "code": "print(len(\"mesa\"))",
+    "answer": "4",
+    "explanation": {
+      "es": "«mesa» tiene 4 letras.",
+      "en": "\"mesa\" has 4 letters."
+    }
+  },
+  {
+    "id": "d-1.4-C",
+    "lessonId": "1.4",
+    "unit": 1,
+    "kind": "C",
+    "prompt": {
+      "es": "Completa la función que muestra el saludo.",
+      "en": "Complete the function that shows the greeting."
+    },
+    "code": "___(\"Hola\")",
+    "answer": "print",
+    "explanation": {
+      "es": "print() muestra el texto en pantalla.",
+      "en": "print() shows the text on the screen."
+    }
+  },
+  {
+    "id": "d-1.5-R",
+    "lessonId": "1.5",
+    "unit": 1,
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué letra muestra este código?",
+      "en": "What letter does this code show?"
+    },
+    "code": "x = 10\nif x > 3:\n print(\"S\")\nelse:\n print(\"N\")",
+    "answer": "S",
+    "explanation": {
+      "es": "10 es mayor que 3, así que entra por if.",
+      "en": "10 is greater than 3, so it goes through if."
+    }
+  },
+  {
+    "id": "d-1.6-R",
+    "lessonId": "1.6",
+    "unit": 1,
+    "kind": "R",
+    "prompt": {
+      "es": "¿Con qué valor termina x?",
+      "en": "What value does x end with?"
+    },
+    "code": "x = 5\nwhile x > 3:\n x = x - 1\nprint(x)",
+    "answer": "3",
+    "explanation": {
+      "es": "x baja de 5 a 3 y el bucle para.",
+      "en": "x goes down from 5 to 3 and the loop stops."
+    }
+  },
+  {
+    "id": "d-1.7-R",
+    "lessonId": "1.7",
+    "unit": 1,
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué números muestra este bucle? Escríbelos uno por línea.",
+      "en": "What numbers does this loop show? Write them one per line."
+    },
+    "code": "for n in range(2):\n print(n)",
+    "answer": "0\n1",
+    "explanation": {
+      "es": "range(2) da 0 y 1.",
+      "en": "range(2) gives 0 and 1."
+    }
+  },
+  {
+    "id": "d-1.8-R",
+    "lessonId": "1.8",
+    "unit": 1,
+    "kind": "R",
+    "prompt": {
+      "es": "¿Cuántos elementos tiene la lista al final?",
+      "en": "How many items does the list have at the end?"
+    },
+    "code": "a = [5]\na.append(6)\nprint(len(a))",
+    "answer": "2",
+    "explanation": {
+      "es": "append agrega un elemento y len cuenta 2.",
+      "en": "append adds one item and len counts 2."
+    }
+  },
+  {
+    "id": "d-1.9-R",
+    "lessonId": "1.9",
+    "unit": 1,
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué resultado muestra esta llamada?",
+      "en": "What result does this call show?"
+    },
+    "code": "def triple(x):\n return x * 3\nprint(triple(2))",
+    "answer": "6",
+    "explanation": {
+      "es": "triple(2) devuelve 2 * 3 = 6.",
+      "en": "triple(2) returns 2 * 3 = 6."
+    }
+  },
+  {
+    "id": "d-1.10-C",
+    "lessonId": "1.10",
+    "unit": 1,
+    "kind": "C",
+    "prompt": {
+      "es": "Completa el nombre que guarda el saludo.",
+      "en": "Complete the name that stores the greeting."
+    },
+    "code": "___ = \"Hola\"\nprint(mensaje)",
+    "answer": "mensaje",
+    "explanation": {
+      "es": "mensaje es el nombre creado antes de usarlo.",
+      "en": "mensaje is the name created before use."
+    }
+  },
+  {
+    "id": "d-2.1-R",
+    "lessonId": "2.1",
+    "unit": 2,
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código?",
+      "en": "What does this code print?"
+    },
+    "code": "a = [9]\nb = a.copy()\nb.append(8)\nprint(a)",
+    "answer": "[9]",
+    "explanation": {
+      "es": "copy() hizo una lista nueva; a no cambió.",
+      "en": "copy() made a new list; a did not change."
+    }
+  },
+  {
+    "id": "d-2.2-R",
+    "lessonId": "2.2",
+    "unit": 2,
+    "kind": "R",
+    "prompt": { "es": "¿Qué número aparece?", "en": "What number appears?" },
+    "code": "print(len({7, 7, 8, 8}))",
+    "answer": "2",
+    "explanation": {
+      "es": "El set deja solo 7 y 8: hay 2 valores.",
+      "en": "The set keeps only 7 and 8: there are 2 values."
+    }
+  },
+  {
+    "id": "d-2.3-R",
+    "lessonId": "2.3",
+    "unit": 2,
+    "kind": "R",
+    "prompt": { "es": "¿Qué número aparece?", "en": "What number appears?" },
+    "code": "d = {\"n\": 1}\nprint(d.get(\"m\", 9))",
+    "answer": "9",
+    "explanation": {
+      "es": "«m» no existe; get devuelve el defecto 9.",
+      "en": "\"m\" does not exist; get returns the default 9."
+    }
+  },
+  {
+    "id": "d-2.4-R",
+    "lessonId": "2.4",
+    "unit": 2,
+    "kind": "R",
+    "prompt": { "es": "¿Qué lista aparece?", "en": "What list appears?" },
+    "code": "print([x + 1 for x in range(3)])",
+    "answer": "[1, 2, 3]",
+    "explanation": {
+      "es": "Cada x suma 1: 0, 1 y 2 se vuelven 1, 2 y 3.",
+      "en": "Each x adds 1: 0, 1 and 2 become 1, 2 and 3."
+    }
+  },
+  {
+    "id": "d-2.5-R",
+    "lessonId": "2.5",
+    "unit": 2,
+    "kind": "R",
+    "prompt": { "es": "¿Qué número aparece?", "en": "What number appears?" },
+    "code": "def f(*args):\n return len(args)\nprint(f(5, 6))",
+    "answer": "2",
+    "explanation": {
+      "es": "args guarda 5 y 6: son 2 valores.",
+      "en": "args stores 5 and 6: that is 2 values."
+    }
+  },
+  {
+    "id": "d-2.6-R",
+    "lessonId": "2.6",
+    "unit": 2,
+    "kind": "R",
+    "prompt": { "es": "¿Qué número aparece?", "en": "What number appears?" },
+    "code": "x = 5\ndef f():\n return x\nprint(f())",
+    "answer": "5",
+    "explanation": {
+      "es": "f no crea x local; lee la global: 5.",
+      "en": "f does not create a local x; it reads the global: 5."
+    }
+  },
+  {
+    "id": "d-2.7-R",
+    "lessonId": "2.7",
+    "unit": 2,
+    "kind": "R",
+    "prompt": { "es": "¿Qué palabra aparece?", "en": "What word appears?" },
+    "code": "try:\n int(\"z\")\nexcept ValueError:\n print(\"err\")",
+    "answer": "err",
+    "explanation": {
+      "es": "int(\"z\") falla y except muestra err.",
+      "en": "int(\"z\") fails and except shows err."
+    }
+  },
+  {
+    "id": "d-2.8-R",
+    "lessonId": "2.8",
+    "unit": 2,
+    "kind": "R",
+    "prompt": { "es": "¿Qué letra aparece?", "en": "What letter appears?" },
+    "code": "from io import StringIO\nf = StringIO(\"sol\")\nprint(f.read(1))",
+    "answer": "s",
+    "explanation": {
+      "es": "read(1) lee el primer carácter: s.",
+      "en": "read(1) reads the first character: s."
+    }
+  },
+  {
+    "id": "d-2.9-R",
+    "lessonId": "2.9",
+    "unit": 2,
+    "kind": "R",
+    "prompt": { "es": "¿Qué número aparece?", "en": "What number appears?" },
+    "code": "from math import floor\nprint(floor(2.9))",
+    "answer": "2",
+    "explanation": {
+      "es": "floor baja al entero: 2.",
+      "en": "floor goes down to the integer: 2."
+    }
+  },
+  {
+    "id": "d-2.10-C",
+    "lessonId": "2.10",
+    "unit": 2,
+    "kind": "C",
+    "prompt": {
+      "es": "Completa la llamada que suma la lista.",
+      "en": "Complete the call that adds up the list."
+    },
+    "code": "def total(xs):\n return ___(xs)",
+    "answer": "sum",
+    "explanation": {
+      "es": "sum(xs) suma los elementos de la lista.",
+      "en": "sum(xs) adds up the list's items."
+    }
+  },
+  {
+    "id": "d-3.1-R",
+    "lessonId": "3.1",
+    "unit": 3,
+    "kind": "R",
+    "prompt": { "es": "¿Qué lista aparece?", "en": "What list appears?" },
+    "code": "g = (x for x in range(2))\nprint(list(g))",
+    "answer": "[0, 1]",
+    "explanation": {
+      "es": "list consume el generador: 0 y 1.",
+      "en": "list consumes the generator: 0 and 1."
+    }
+  },
+  {
+    "id": "d-3.2-R",
+    "lessonId": "3.2",
+    "unit": 3,
+    "kind": "R",
+    "prompt": { "es": "¿Qué número aparece?", "en": "What number appears?" },
+    "code": "def outer(x):\n def inner(y):\n  return x + y\n return inner\nprint(outer(10)(1))",
+    "answer": "11",
+    "explanation": {
+      "es": "inner recuerda x = 10 y suma 1: 11.",
+      "en": "inner remembers x = 10 and adds 1: 11."
+    }
+  },
+  {
+    "id": "d-3.3-R",
+    "lessonId": "3.3",
+    "unit": 3,
+    "kind": "R",
+    "prompt": { "es": "¿Qué número aparece?", "en": "What number appears?" },
+    "code": "def deco(f):\n return lambda: f() + 10\n@deco\ndef f():\n return 5\nprint(f())",
+    "answer": "15",
+    "explanation": {
+      "es": "La envuelta suma 10 al 5 original: 15.",
+      "en": "The wrapped one adds 10 to the original 5: 15."
+    }
+  },
+  {
+    "id": "d-3.4-R",
+    "lessonId": "3.4",
+    "unit": 3,
+    "kind": "R",
+    "prompt": { "es": "¿Qué número aparece?", "en": "What number appears?" },
+    "code": "from contextlib import nullcontext\nwith nullcontext(7) as x:\n print(x)",
+    "answer": "7",
+    "explanation": {
+      "es": "nullcontext entrega su valor: 7.",
+      "en": "nullcontext hands over its value: 7."
+    }
+  },
+  {
+    "id": "d-3.5-R",
+    "lessonId": "3.5",
+    "unit": 3,
+    "kind": "R",
+    "prompt": { "es": "¿Qué número aparece?", "en": "What number appears?" },
+    "code": "class P:\n def __init__(self, x):\n  self.x = x\nprint(P(6).x)",
+    "answer": "6",
+    "explanation": {
+      "es": "__init__ guardó 6 en self.x.",
+      "en": "__init__ stored 6 in self.x."
+    }
+  },
+  {
+    "id": "d-3.6-R",
+    "lessonId": "3.6",
+    "unit": 3,
+    "kind": "R",
+    "prompt": { "es": "¿Qué número aparece?", "en": "What number appears?" },
+    "code": "class A:\n def f(self):\n  return 3\nclass B(A):\n def f(self):\n  return super().f() + 1\nprint(B().f())",
+    "answer": "4",
+    "explanation": {
+      "es": "super().f() vale 3; B suma 1: 4.",
+      "en": "super().f() is 3; B adds 1: 4."
+    }
+  },
+  {
+    "id": "d-3.7-R",
+    "lessonId": "3.7",
+    "unit": 3,
+    "kind": "R",
+    "prompt": { "es": "¿Qué número aparece?", "en": "What number appears?" },
+    "code": "class C:\n def __len__(self):\n  return 2\nprint(len(C()))",
+    "answer": "2",
+    "explanation": {
+      "es": "len(obj) llama a __len__: devuelve 2.",
+      "en": "len(obj) calls __len__: it returns 2."
+    }
+  },
+  {
+    "id": "d-3.8-R",
+    "lessonId": "3.8",
+    "unit": 3,
+    "kind": "R",
+    "prompt": { "es": "¿Qué número aparece?", "en": "What number appears?" },
+    "code": "it = iter([9, 8])\nprint(next(it))",
+    "answer": "9",
+    "explanation": {
+      "es": "next entrega el primer valor: 9.",
+      "en": "next hands out the first value: 9."
+    }
+  },
+  {
+    "id": "d-3.9-R",
+    "lessonId": "3.9",
+    "unit": 3,
+    "kind": "R",
+    "prompt": { "es": "¿Qué número aparece?", "en": "What number appears?" },
+    "code": "def f(x: int) -> int:\n return x + 1\nprint(f(1))",
+    "answer": "2",
+    "explanation": {
+      "es": "La anotación no convierte nada; f(1) devuelve 2.",
+      "en": "The annotation converts nothing; f(1) returns 2."
+    }
+  },
+  {
+    "id": "d-3.10-R",
+    "lessonId": "3.10",
+    "unit": 3,
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué palabra aparece si la afirmación es verdad?",
+      "en": "What word appears if the statement is true?"
+    },
+    "code": "assert 3 == 3\nprint(\"ok\")",
+    "answer": "ok",
+    "explanation": {
+      "es": "3 == 3 es verdad; el assert pasa y sigue el print.",
+      "en": "3 == 3 is true; the assert passes and print runs."
+    }
+  },
+  {
+    "id": "d-3.11-R",
+    "lessonId": "3.11",
+    "unit": 3,
+    "kind": "R",
+    "prompt": { "es": "¿Qué texto aparece?", "en": "What text appears?" },
+    "code": "from pathlib import PurePath\nprint(PurePath(\"a/b.txt\").stem)",
+    "answer": "b",
+    "explanation": {
+      "es": "stem es el nombre sin la extensión: b.",
+      "en": "stem is the name without the extension: b."
+    }
+  },
+  {
+    "id": "d-4.1-R",
+    "lessonId": "4.1",
+    "unit": 4,
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código?",
+      "en": "What does this code print?"
+    },
+    "code": "import copy\na = [[5]]\nb = copy.deepcopy(a)\nb[0].append(6)\nprint(a)",
+    "answer": "[[5]]",
+    "explanation": {
+      "es": "deepcopy copió también la lista interna; a no cambió.",
+      "en": "deepcopy also copied the inner list; a did not change."
+    }
+  },
+  {
+    "id": "d-4.2-R",
+    "lessonId": "4.2",
+    "unit": 4,
+    "kind": "R",
+    "prompt": { "es": "¿Qué número aparece?", "en": "What number appears?" },
+    "code": "class C:\n __slots__ = (\"y\",)\nc = C()\nc.y = 7\nprint(c.y)",
+    "answer": "7",
+    "explanation": {
+      "es": "y está en __slots__, así que se puede guardar y leer: 7.",
+      "en": "y is in __slots__, so it can be stored and read: 7."
+    }
+  },
+  {
+    "id": "d-4.3-R",
+    "lessonId": "4.3",
+    "unit": 4,
+    "kind": "R",
+    "prompt": { "es": "¿Qué número aparece?", "en": "What number appears?" },
+    "code": "D = type(\"D\", (), {\"z\": 9})\nprint(D().z)",
+    "answer": "9",
+    "explanation": {
+      "es": "type creó la clase D con z = 9.",
+      "en": "type created class D with z = 9."
+    }
+  },
+  {
+    "id": "d-4.4-R",
+    "lessonId": "4.4",
+    "unit": 4,
+    "kind": "R",
+    "prompt": { "es": "¿Qué lista aparece?", "en": "What list appears?" },
+    "code": "def g():\n yield from [3, 4]\nprint(list(g()))",
+    "answer": "[3, 4]",
+    "explanation": {
+      "es": "yield from reenvía el 3 y el 4.",
+      "en": "yield from forwards 3 and 4."
+    }
+  },
+  {
+    "id": "d-4.5-R",
+    "lessonId": "4.5",
+    "unit": 4,
+    "kind": "R",
+    "prompt": { "es": "¿Qué palabra aparece?", "en": "What word appears?" },
+    "code": "import asyncio\nasync def f():\n return \"fin\"\nprint(asyncio.run(f()))",
+    "answer": "fin",
+    "explanation": {
+      "es": "asyncio.run ejecuta la corrutina y devuelve fin.",
+      "en": "asyncio.run runs the coroutine and returns fin."
+    }
+  },
+  {
+    "id": "d-4.6-R",
+    "lessonId": "4.6",
+    "unit": 4,
+    "kind": "R",
+    "prompt": { "es": "¿Qué número aparece?", "en": "What number appears?" },
+    "code": "from concurrent.futures import ThreadPoolExecutor\nwith ThreadPoolExecutor(1) as p:\n print(p.submit(abs, -5).result())",
+    "answer": "5",
+    "explanation": {
+      "es": "abs(-5) en el hilo devuelve 5.",
+      "en": "abs(-5) on the thread returns 5."
+    }
+  },
+  {
+    "id": "d-4.7-R",
+    "lessonId": "4.7",
+    "unit": 4,
+    "kind": "R",
+    "prompt": { "es": "¿Qué texto aparece?", "en": "What text appears?" },
+    "code": "from typing import TypeVar\nU = TypeVar(\"U\")\nprint(U.__name__)",
+    "answer": "U",
+    "explanation": {
+      "es": "El TypeVar se llama U.",
+      "en": "The TypeVar is named U."
+    }
+  },
+  {
+    "id": "d-4.8-R",
+    "lessonId": "4.8",
+    "unit": 4,
+    "kind": "R",
+    "prompt": { "es": "¿Qué número aparece?", "en": "What number appears?" },
+    "code": "def plus(f):\n return lambda: f() + 1\ndef twice(f):\n return lambda: f() * 2\n@plus\n@twice\ndef f():\n return 2\nprint(f())",
+    "answer": "5",
+    "explanation": {
+      "es": "Primero twice: 2 * 2 = 4. Luego plus: 4 + 1 = 5.",
+      "en": "First twice: 2 * 2 = 4. Then plus: 4 + 1 = 5."
+    }
+  },
+  {
+    "id": "d-4.9-R",
+    "lessonId": "4.9",
+    "unit": 4,
+    "kind": "R",
+    "prompt": { "es": "¿Qué número aparece?", "en": "What number appears?" },
+    "code": "from contextlib import contextmanager\n@contextmanager\ndef c():\n yield 9\nwith c() as x:\n print(x)",
+    "answer": "9",
+    "explanation": {
+      "es": "El yield entrega 9 como valor del as.",
+      "en": "The yield hands over 9 as the as-value."
+    }
+  },
+  {
+    "id": "d-4.10-R",
+    "lessonId": "4.10",
+    "unit": 4,
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime este código?",
+      "en": "What does this code print?"
+    },
+    "code": "def f(x=None):\n if x is None:\n  x = []\n return x\nprint(f())",
+    "answer": "[]",
+    "explanation": {
+      "es": "Sin argumento, x es None y se crea una lista nueva: [].",
+      "en": "With no argument, x is None and a new list is created: []."
+    }
+  }
+]
