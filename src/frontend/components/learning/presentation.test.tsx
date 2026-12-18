@@ -19,7 +19,7 @@ vi.mock("@/frontend/shared/stores/learning-store", () => ({
     started: true,
     history: [],
     viewed: [],
-    completed: [],
+    completed: ["0.1", "0.2", "0.3", "0.4"],
   }),
 }));
 function wrap(children: ReactNode) {

@@ -17,6 +17,7 @@ import {
   routeComplete,
   unlockedTitles,
 } from "@/shared/domain/learning";
+import { clearAllStudy } from "./study-storage";
 
 const evidence = z.object({
   questionId: z.string(),
@@ -27,7 +28,7 @@ const evidence = z.object({
 const evaluation = z.object({
   id: z.string(),
   date: z.string(),
-  unit: z.number().int().min(1).max(4),
+  unit: z.number().int().min(0).max(4),
   mode: z.enum(["diagnostic", "practice", "lesson", "final"]),
   lessonId: z.string().optional(),
   answers: z.array(evidence),
@@ -48,6 +49,15 @@ const schema = z.object({
   history: z.array(evaluation),
   completed: z.array(z.string()),
   viewed: z.array(z.string()),
+  reading: z
+    .record(
+      z.string(),
+      z.object({
+        index: z.number().int().min(0),
+        furthest: z.number().int().min(0),
+      }),
+    )
+    .optional(),
 });
 export const LEARNING_KEY = "ariadne.learning.v2";
 let rawCache: string | null | undefined;
@@ -118,7 +128,7 @@ export function updateProfile(
 
 export function startFromZero() {
   const data = snapshot();
-  return saveLearning({
+  const saved = saveLearning({
     ...data,
     activity: lessonActivity(data),
     started: true,
@@ -129,7 +139,10 @@ export function startFromZero() {
     title: "",
     completed: [],
     viewed: [],
+    reading: {},
   });
+  if (saved) clearAllStudy();
+  return saved;
 }
 export function markViewed(id: string) {
   const data = snapshot();
@@ -189,11 +202,21 @@ export function submitEvaluation(
 
 export function resetLearningProgress() {
   const data = snapshot();
-  return saveLearning({
+  const saved = saveLearning({
     ...EMPTY_LEARNING,
     name: data.name,
     photo: data.photo,
     cover: data.cover,
     activity: lessonActivity(data),
+  });
+  if (saved) clearAllStudy();
+  return saved;
+}
+
+export function saveReading(id: string, index: number, furthest: number) {
+  const data = snapshot();
+  return saveLearning({
+    ...data,
+    reading: { ...data.reading, [id]: { index, furthest } },
   });
 }

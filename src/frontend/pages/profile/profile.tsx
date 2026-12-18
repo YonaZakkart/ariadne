@@ -30,9 +30,9 @@ import { usePreferences } from "@/frontend/shared/stores/preferences";
 import { progression } from "@/shared/content/progression";
 import {
   activityStats,
-  learningMap,
   learningStats,
   learningTitles,
+  simpleTitles,
   unlockedTitles,
 } from "@/shared/domain/learning";
 export function LearningProfile() {
@@ -54,10 +54,7 @@ export function LearningProfile() {
     ...unlockedTitles(progression, data),
   ]);
   const activity = activityStats(data);
-  const states = learningMap(progression, data);
-  const completeCount = progression.filter(
-    (l) => states[l.id] === "handled",
-  ).length;
+  const completeCount = stats.completed;
   const imageReader = useRef<FileReader | null>(null);
   useEffect(() => () => imageReader.current?.abort(), []);
   const file = useRef<HTMLInputElement>(null);
@@ -206,6 +203,33 @@ export function LearningProfile() {
                     "Choose one. Press the selected title again to remove it.",
                   )}
                 </p>
+                <div className="flex flex-wrap gap-3">
+                  {simpleTitles.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      disabled={!earned.has(item.id)}
+                      aria-pressed={selectedTitle === item.id}
+                      onClick={() =>
+                        setTitle(selectedTitle === item.id ? "" : item.id)
+                      }
+                      className="min-h-11 rounded-lg border border-ink-700 bg-ink-800 px-4 text-sm text-txt-secondary aria-pressed:border-txt-primary disabled:opacity-40"
+                      title={
+                        item.id === "new-python"
+                          ? text(
+                              "Completar Introducción y Conceptos o hacer el diagnóstico",
+                              "Complete Introduction and Concepts or take the diagnostic",
+                            )
+                          : text(
+                              "Completar 3 pruebas con 100%",
+                              "Complete 3 tests with 100%",
+                            )
+                      }
+                    >
+                      {item[locale]}
+                    </button>
+                  ))}
+                </div>
                 <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
                   {learningTitles.map((item) => {
                     const itemRank = titleRank(item.id);
@@ -344,14 +368,7 @@ export function LearningProfile() {
                 />
                 <p className="font-display text-4xl text-gold-300">
                   {key === "completed" ? completeCount : stats[key]}
-                  {key === "completed" ? (
-                    <span className="text-xl text-on-surface-muted">
-                      {" "}
-                      / {progression.length}
-                    </span>
-                  ) : (
-                    "%"
-                  )}
+                  {key !== "completed" && "%"}
                 </p>
                 <p className="mt-2 text-sm text-on-surface-variant">{t(key)}</p>
               </article>

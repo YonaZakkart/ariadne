@@ -17,7 +17,7 @@ export const yoroMessageSchema = z
 export const yoroChatRequestSchema = z
   .object({
     ...context,
-    page: z.number().int().min(0).max(2),
+    page: z.number().int().min(0).max(99),
     message: z.string().trim().min(1).max(2000),
     history: z.array(yoroMessageSchema).max(6).default([]),
   })

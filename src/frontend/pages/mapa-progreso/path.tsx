@@ -21,7 +21,7 @@ import {
 } from "@/frontend/shared/stores/learning-store";
 import { usePreferences } from "@/frontend/shared/stores/preferences";
 import { lessonPages } from "@/shared/content/lesson-pages";
-import { progression, unitTitles } from "@/shared/content/progression";
+import { progression, unitTitle } from "@/shared/content/progression";
 import {
   canTakeFinal,
   currentLearningUnit,
@@ -102,7 +102,7 @@ export function LearningPath({
             className="flex min-h-14 w-full items-center justify-between gap-3 border-b border-ink-800 py-3 text-left"
           >
             <span className="font-label text-lg font-semibold text-txt-primary sm:text-xl">
-              {unitTitles[locale][unit - 1]}
+              {unitTitle(locale, unit)}
             </span>
             <span className="flex shrink-0 items-center gap-3">
               <span className="font-mono text-sm tracking-wider text-amber-400">
@@ -124,6 +124,13 @@ export function LearningPath({
             </p>
           )}
           <div className="grid gap-3">
+            {unit === 0 && (
+              <Link href="/glosario" className={`${panel} text-blue-300`}>
+                {locale === "es"
+                  ? "Glosario · Consulta cuando lo necesites"
+                  : "Glossary · Available whenever you need it"}
+              </Link>
+            )}
             {sorted.filter((l) => states[l.id] !== "handled").map(card)}
             {sorted.some((l) => states[l.id] === "handled") && (
               <details className="rounded-xl border border-ink-800 p-4">
@@ -137,37 +144,39 @@ export function LearningPath({
                 </div>
               </details>
             )}
-            <div
-              className={`${panel} space-y-3 ${unitPassed(data, unit) && completedCount === unitLessons.length ? "border-green-500/50" : ""}`}
-            >
-              <h3
-                className={`text-lg font-semibold ${unitPassed(data, unit) && completedCount === unitLessons.length ? "text-green-400" : ""}`}
+            {unit > 0 && (
+              <div
+                className={`${panel} space-y-3 ${unitPassed(data, unit) && completedCount === unitLessons.length ? "border-green-500/50" : ""}`}
               >
-                {locale === "es"
-                  ? "Prueba Final — Unidad"
-                  : "Final Test — Unit"}{" "}
-                {unit} {unitPassed(data, unit) ? "✓" : ""}
-              </h3>
-              <p className="text-sm text-txt-secondary">
-                {locale === "es"
-                  ? "20 preguntas · Aprueba con 70%. Completa las lecciones sugeridas antes de avanzar."
-                  : "20 questions · Pass with 70%. Complete suggested lessons before advancing."}
-              </p>
-              {canTakeFinal(progression, data, unit) ? (
-                <Link
-                  className={buttonVariants()}
-                  href={`/diagnostico?prueba=${unit}`}
+                <h3
+                  className={`text-lg font-semibold ${unitPassed(data, unit) && completedCount === unitLessons.length ? "text-green-400" : ""}`}
                 >
-                  {locale === "es" ? "Hacer prueba final" : "Take final test"}
-                </Link>
-              ) : (
-                <p className="text-sm text-orange-400">
                   {locale === "es"
-                    ? "Completa las Lecciones sugeridas antes de avanzar"
-                    : "Complete suggested lessons before advancing"}
+                    ? "Prueba Final — Unidad"
+                    : "Final Test — Unit"}{" "}
+                  {unit} {unitPassed(data, unit) ? "✓" : ""}
+                </h3>
+                <p className="text-sm text-txt-secondary">
+                  {locale === "es"
+                    ? "20 preguntas · Aprueba con 70%. Completa las lecciones sugeridas antes de avanzar."
+                    : "20 questions · Pass with 70%. Complete suggested lessons before advancing."}
                 </p>
-              )}
-            </div>
+                {canTakeFinal(progression, data, unit) ? (
+                  <Link
+                    className={buttonVariants()}
+                    href={`/diagnostico?prueba=${unit}`}
+                  >
+                    {locale === "es" ? "Hacer prueba final" : "Take final test"}
+                  </Link>
+                ) : (
+                  <p className="text-sm text-orange-400">
+                    {locale === "es"
+                      ? "Completa las Lecciones sugeridas antes de avanzar"
+                      : "Complete suggested lessons before advancing"}
+                  </p>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -187,6 +196,12 @@ export function LearningPath({
           <AccessibilityMenu variant="compact" />
         </div>
       }
+      <Link
+        href="/glosario"
+        className="inline-flex min-h-11 items-center text-blue-300"
+      >
+        {locale === "es" ? "Glosario" : "Glossary"}
+      </Link>
       <header className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
         <h1 className="font-display text-4xl sm:text-5xl">
           {t(progress ? "progress" : "map")}
@@ -213,7 +228,7 @@ export function LearningPath({
                     ...data,
                     name: data.name || "Preview",
                     started: true,
-                    completed: ["1.1"],
+                    completed: ["0.1", "0.2", "0.3", "0.4", "1.1"],
                   }),
                 )
               }
@@ -240,7 +255,7 @@ export function LearningPath({
                 <div className="min-w-0 space-y-4">
                   <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary-container px-3 py-2 text-sm text-on-primary-container">
                     <BookOpen className="size-4" aria-hidden="true" />
-                    {unitTitles[locale][next.unit - 1]}
+                    {unitTitle(locale, next.unit)}
                   </span>
                   <h2 className="font-display text-3xl sm:text-5xl">
                     {next.title[locale]}
@@ -327,7 +342,7 @@ export function LearningPath({
           </section>
         )
       ) : (
-        <div className="space-y-8">{[1, 2, 3, 4].map(unitMap)}</div>
+        <div className="space-y-8">{[0, 1, 2, 3, 4].map(unitMap)}</div>
       )}
     </LearningFrame>
   );

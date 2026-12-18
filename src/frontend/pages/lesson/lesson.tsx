@@ -10,7 +10,7 @@ import { useLearning } from "@/frontend/shared/stores/learning-store";
 import { usePreferences } from "@/frontend/shared/stores/preferences";
 import { lessonQuestions } from "@/shared/content/learning-bank";
 import { lessonPages } from "@/shared/content/lesson-pages";
-import { progression, unitTitles } from "@/shared/content/progression";
+import { progression, unitTitle } from "@/shared/content/progression";
 import {
   canTakeLesson,
   currentLearningUnit,
@@ -65,10 +65,16 @@ export function LearningLesson({
               <AccessibilityMenu variant="compact" />
             </div>
           </div>
+          <Link
+            href="/glosario"
+            className="inline-flex min-h-11 items-center text-sm text-blue-300"
+          >
+            {locale === "es" ? "Consultar glosario" : "Open glossary"}
+          </Link>
           <header className="space-y-4">
             <div className="flex flex-wrap items-center gap-3 text-xs">
               <span className="font-mono uppercase tracking-widest text-accent">
-                {unitTitles[locale][lesson.unit - 1]}
+                {unitTitle(locale, lesson.unit)}
               </span>
               <span aria-hidden="true" className="text-ink-600">
                 /

@@ -1674,14 +1674,14 @@
     "id": "3.4-C",
     "kind": "C",
     "prompt": {
-      "es": "Corrige el código: reemplaza ___ con el fragmento que falta.",
-      "en": "Fix the code: replace ___ with the missing fragment."
+      "es": "Completa la ayuda que permite continuar tras ValueError.",
+      "en": "Complete the helper that allows execution to continue after ValueError."
     },
-    "code": "class C:\n def __enter__(self): return self\n def ___(self, *args): pass",
-    "answer": "__exit__",
+    "code": "from contextlib import ___\nwith suppress(ValueError):\n    int(\"x\")\nprint(\"ok\")",
+    "answer": "suppress",
     "explanation": {
-      "es": "__exit__ puede suprimir una excepción devolviendo True.",
-      "en": "__exit__ can suppress an exception by returning True."
+      "es": "suppress(ValueError) maneja ese error al salir del bloque.",
+      "en": "suppress(ValueError) handles that error on exit from the block."
     }
   },
   {

@@ -1,0 +1,200 @@
+[
+  {
+    "id": "0.1-T1",
+    "lessonId": "0.1",
+    "unit": 0,
+    "kind": "T",
+    "prompt": {
+      "es": "¿Qué es un programa?",
+      "en": "What is a program?"
+    },
+    "options": [
+      "Un conjunto de instrucciones.",
+      "Una pieza de la computadora.",
+      "Una imagen."
+    ],
+    "optionsEn": ["A set of instructions.", "A computer part.", "A picture."],
+    "answer": "Un conjunto de instrucciones.",
+    "explanation": {
+      "es": "¿Qué es un programa? Un conjunto de instrucciones.",
+      "en": "What is a program? A set of instructions."
+    }
+  },
+  {
+    "id": "0.1-T2",
+    "lessonId": "0.1",
+    "unit": 0,
+    "kind": "T",
+    "prompt": {
+      "es": "¿Qué es Python?",
+      "en": "What is Python?"
+    },
+    "options": [
+      "Un lenguaje de programación.",
+      "Una impresora.",
+      "Una contraseña."
+    ],
+    "optionsEn": ["A programming language.", "A printer.", "A password."],
+    "answer": "Un lenguaje de programación.",
+    "explanation": {
+      "es": "¿Qué es Python? Un lenguaje de programación.",
+      "en": "What is Python? A programming language."
+    }
+  },
+  {
+    "id": "0.2-T1",
+    "lessonId": "0.2",
+    "unit": 0,
+    "kind": "T",
+    "prompt": {
+      "es": "¿Qué hace el intérprete de Python?",
+      "en": "What does the Python interpreter do?"
+    },
+    "options": [
+      "Lee y ejecuta código.",
+      "Adivina lo que quieres.",
+      "Solo dibuja imágenes."
+    ],
+    "optionsEn": [
+      "Reads and executes code.",
+      "Guesses what you want.",
+      "Only draws pictures."
+    ],
+    "answer": "Lee y ejecuta código.",
+    "explanation": {
+      "es": "¿Qué hace el intérprete de Python? Lee y ejecuta código.",
+      "en": "What does the Python interpreter do? Reads and executes code."
+    }
+  },
+  {
+    "id": "0.2-T2",
+    "lessonId": "0.2",
+    "unit": 0,
+    "kind": "T",
+    "prompt": {
+      "es": "¿Qué es la salida?",
+      "en": "What is output?"
+    },
+    "options": [
+      "Lo que muestra el programa.",
+      "Todo el código escrito.",
+      "El nombre de Python."
+    ],
+    "optionsEn": [
+      "What the program displays.",
+      "All the written code.",
+      "The name of Python."
+    ],
+    "answer": "Lo que muestra el programa.",
+    "explanation": {
+      "es": "¿Qué es la salida? Lo que muestra el programa.",
+      "en": "What is output? What the program displays."
+    }
+  },
+  {
+    "id": "0.3-T1",
+    "lessonId": "0.3",
+    "unit": 0,
+    "kind": "T",
+    "prompt": {
+      "es": "¿Para qué sirve print()?",
+      "en": "What is print() used for?"
+    },
+    "options": [
+      "Mostrar información en pantalla.",
+      "Borrar el programa.",
+      "Abrir una impresora."
+    ],
+    "optionsEn": [
+      "Displaying information on the screen.",
+      "Deleting the program.",
+      "Opening a printer."
+    ],
+    "answer": "Mostrar información en pantalla.",
+    "explanation": {
+      "es": "¿Para qué sirve print()? Mostrar información en pantalla.",
+      "en": "What is print() used for? Displaying information on the screen."
+    }
+  },
+  {
+    "id": "0.3-T2",
+    "lessonId": "0.3",
+    "unit": 0,
+    "kind": "T",
+    "prompt": {
+      "es": "¿Las comillas de print(\"Hola\") aparecen en la salida?",
+      "en": "Do the quotes in print(\"Hola\") appear in the output?"
+    },
+    "options": ["No, solo aparece Hola.", "Sí, siempre.", "No aparece nada."],
+    "optionsEn": ["No, only Hola appears.", "Yes, always.", "Nothing appears."],
+    "answer": "No, solo aparece Hola.",
+    "explanation": {
+      "es": "¿Las comillas de print(\"Hola\") aparecen en la salida? No, solo aparece Hola.",
+      "en": "Do the quotes in print(\"Hola\") appear in the output? No, only Hola appears."
+    }
+  },
+  {
+    "id": "0.3-R3",
+    "lessonId": "0.3",
+    "unit": 0,
+    "kind": "R",
+    "prompt": {
+      "es": "¿Qué imprime?",
+      "en": "What does this print?"
+    },
+    "options": ["Hola", "print(\"Hola\")", "\"Hola\""],
+    "optionsEn": ["Hola", "print(\"Hola\")", "\"Hola\""],
+    "answer": "Hola",
+    "explanation": {
+      "es": "¿Qué imprime? Hola",
+      "en": "What does this print? Hola"
+    },
+    "code": "print(\"Hola\")"
+  },
+  {
+    "id": "0.4-T1",
+    "lessonId": "0.4",
+    "unit": 0,
+    "kind": "T",
+    "prompt": {
+      "es": "¿Qué hace Python con un comentario que empieza con #?",
+      "en": "What does Python do with a comment starting with #?"
+    },
+    "options": ["No lo ejecuta.", "Lo muestra siempre.", "Borra el código."],
+    "optionsEn": [
+      "It does not execute it.",
+      "Always displays it.",
+      "Deletes the code."
+    ],
+    "answer": "No lo ejecuta.",
+    "explanation": {
+      "es": "¿Qué hace Python con un comentario que empieza con #? No lo ejecuta.",
+      "en": "What does Python do with a comment starting with #? It does not execute it."
+    }
+  },
+  {
+    "id": "0.4-T2",
+    "lessonId": "0.4",
+    "unit": 0,
+    "kind": "T",
+    "prompt": {
+      "es": "¿Qué falta en print(\"Hola\"?",
+      "en": "What is missing in print(\"Hola\"?"
+    },
+    "options": [
+      "El paréntesis de cierre ).",
+      "Otra palabra print.",
+      "Un número."
+    ],
+    "optionsEn": [
+      "The closing parenthesis ).",
+      "Another word print.",
+      "A number."
+    ],
+    "answer": "El paréntesis de cierre ).",
+    "explanation": {
+      "es": "¿Qué falta en print(\"Hola\"? El paréntesis de cierre ).",
+      "en": "What is missing in print(\"Hola\"? The closing parenthesis )."
+    }
+  }
+]

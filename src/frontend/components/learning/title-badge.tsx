@@ -1,5 +1,9 @@
 import { Compass, Crown, Gem, Orbit, ShieldCheck, Sprout } from "lucide-react";
-import { type Language, learningTitles } from "@/shared/domain/learning";
+import {
+  type Language,
+  learningTitles,
+  simpleTitles,
+} from "@/shared/domain/learning";
 import styles from "./title-badge.module.css";
 
 const ranks = [
@@ -14,6 +18,9 @@ export function titleRank(id?: string) {
   return ranks[learningTitles.findIndex((title) => title.id === id)];
 }
 export function TitleBadge({ id, locale }: { id?: string; locale: Language }) {
+  const simple = simpleTitles.find((title) => title.id === id);
+  if (simple)
+    return <span className="text-sm text-txt-secondary">{simple[locale]}</span>;
   const title = learningTitles.find((title) => title.id === id);
   const rank = titleRank(id);
   if (!title || !rank) return null;

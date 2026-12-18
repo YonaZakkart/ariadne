@@ -1,0 +1,465 @@
+{
+  "1.1": [
+    {
+      "at": 1,
+      "page": {
+        "title": {
+          "es": "Leer print sin adivinar",
+          "en": "Reading print without guessing"
+        },
+        "paragraphs": [
+          {
+            "es": "print() es una función: una herramienta con nombre. Lo que va entre sus paréntesis es lo que queremos mostrar.",
+            "en": "print() is a function: a named tool. What goes inside its parentheses is what we want to display."
+          },
+          {
+            "es": "Con comillas mostramos un texto literal: print(\"puntos\") muestra puntos. Sin comillas, print(puntos) busca el valor guardado en la variable. Una asignación por sí sola no muestra nada.",
+            "en": "With quotes we display literal text: print(\"puntos\") displays puntos. Without quotes, print(puntos) looks up the value stored in the variable. Assignment alone displays nothing."
+          }
+        ],
+        "takeaway": {
+          "es": "«¿Qué imprime?» pide la salida, sin copiar print, paréntesis ni comillas del código.",
+          "en": "“What does this print?” asks for output, without copying print, parentheses or the code’s quote marks."
+        },
+        "suggestion": {
+          "es": "¿Puedes explicarme leer print sin adivinar?",
+          "en": "Can you explain reading print without guessing?"
+        },
+        "code": "puntos = 5\nprint(\"puntos\")\nprint(puntos)",
+        "output": "puntos\n5"
+      }
+    },
+    {
+      "at": null,
+      "page": {
+        "title": {
+          "es": "Antes y después del cambio",
+          "en": "Before and after a change"
+        },
+        "paragraphs": [
+          {
+            "es": "Cada print usa el valor de la variable en ese momento. Cambiarla después no modifica lo que ya se mostró.",
+            "en": "Each print uses the variable’s value at that moment. Changing it later does not change previously displayed output."
+          },
+          {
+            "es": "Los textos se escriben entre comillas y los números sin ellas. Los nombres no llevan espacios: usa puntos_totales.",
+            "en": "Text is written in quotes and numbers without them. Names cannot contain spaces: use puntos_totales."
+          }
+        ],
+        "takeaway": {
+          "es": "Sigue cada línea en orden y anota el valor actual.",
+          "en": "Follow each line in order and track the current value."
+        },
+        "suggestion": {
+          "es": "¿Puedes explicarme antes y después del cambio?",
+          "en": "Can you explain before and after a change?"
+        },
+        "code": "puntos = 3\nprint(puntos)\npuntos = 5\nprint(puntos)",
+        "output": "3\n5"
+      }
+    }
+  ],
+  "1.2": [
+    {
+      "at": null,
+      "page": {
+        "title": {
+          "es": "Orden de las operaciones",
+          "en": "Order of operations"
+        },
+        "paragraphs": [
+          {
+            "es": "Python calcula multiplicaciones y divisiones antes que sumas y restas. Los paréntesis permiten elegir qué se calcula primero.",
+            "en": "Python computes multiplication and division before addition and subtraction. Parentheses let you choose what is computed first."
+          },
+          {
+            "es": "La división / produce un número decimal. Por eso print(8 / 2) muestra 4.0.",
+            "en": "Division with / produces a decimal number. That is why print(8 / 2) displays 4.0."
+          }
+        ],
+        "takeaway": {
+          "es": "Lee los paréntesis primero; después multiplicación y división.",
+          "en": "Read parentheses first, then multiplication and division."
+        },
+        "suggestion": {
+          "es": "¿Puedes explicarme orden de las operaciones?",
+          "en": "Can you explain order of operations?"
+        },
+        "code": "print(2 + 3 * 4)\nprint((2 + 3) * 4)\nprint(8 / 2)",
+        "output": "14\n20\n4.0"
+      }
+    }
+  ],
+  "1.3": [
+    {
+      "at": null,
+      "page": {
+        "title": {
+          "es": "Espacios también son caracteres",
+          "en": "Spaces are characters too"
+        },
+        "paragraphs": [
+          {
+            "es": "len cuenta todos los caracteres: letras, números escritos como texto, signos y espacios. Las comillas que delimitan el texto no cuentan.",
+            "en": "len counts all characters: letters, digits written as text, punctuation and spaces. The quotes marking the text do not count."
+          },
+          {
+            "es": "Al unir textos, Python no inventa espacios: \"Hola\" + \"Ana\" da HolaAna. Debes incluir el espacio si lo necesitas.",
+            "en": "When joining text, Python does not invent spaces: \"Hola\" + \"Ana\" gives HolaAna. Include a space if you need one."
+          }
+        ],
+        "takeaway": {
+          "es": "Un texto vacío, \"\", tiene longitud 0.",
+          "en": "An empty string, \"\", has length 0."
+        },
+        "suggestion": {
+          "es": "¿Puedes explicarme espacios también son caracteres?",
+          "en": "Can you explain spaces are characters too?"
+        },
+        "code": "print(len(\"a b\"))\nprint(len(\"\"))",
+        "output": "3\n0"
+      }
+    }
+  ],
+  "1.4": [
+    {
+      "at": null,
+      "page": {
+        "title": {
+          "es": "De texto a número",
+          "en": "From text to number"
+        },
+        "paragraphs": [
+          {
+            "es": "Aunque escribas 3 al responder input(), Python recibe el texto \"3\". Para sumar como número necesitas int().",
+            "en": "Even when you type 3 into input(), Python receives the text \"3\". To add it as a number you need int()."
+          },
+          {
+            "es": "int(\"3\") produce el entero 3. Con +, dos textos se unen; dos números se suman. Un texto que no representa un entero, como \"hola\", no se puede convertir con int().",
+            "en": "int(\"3\") produces the integer 3. With +, two strings join and two numbers add. Text that is not an integer, such as \"hello\", cannot be converted with int()."
+          }
+        ],
+        "takeaway": {
+          "es": "Pedir un dato y convertirlo son pasos distintos.",
+          "en": "Asking for data and converting it are different steps."
+        },
+        "suggestion": {
+          "es": "¿Puedes explicarme de texto a número?",
+          "en": "Can you explain from text to number?"
+        },
+        "code": "respuesta = \"3\"\nprint(respuesta + \"2\")\nprint(int(respuesta) + 2)",
+        "output": "32\n5"
+      }
+    }
+  ],
+  "1.5": [
+    {
+      "at": 0,
+      "page": {
+        "title": {
+          "es": "Comparaciones e indentación",
+          "en": "Comparisons and indentation"
+        },
+        "paragraphs": [
+          {
+            "es": "> significa mayor que y < significa menor que. == pregunta si dos valores son iguales; != pregunta si son distintos. Cada comparación produce True (verdadero) o False (falso).",
+            "en": "> means greater than and < means less than. == asks whether values are equal; != asks whether they differ. Each comparison produces True or False."
+          },
+          {
+            "es": "Los dos puntos abren el bloque. Usa cuatro espacios para las instrucciones de dentro. Al quitar la indentación, la instrucción vuelve a estar fuera del bloque.",
+            "en": "The colon starts the block. Use four spaces for instructions inside it. Removing indentation places the instruction outside the block again."
+          }
+        ],
+        "takeaway": {
+          "es": "= guarda un valor; == compara dos valores.",
+          "en": "= stores a value; == compares two values."
+        },
+        "suggestion": {
+          "es": "¿Puedes explicarme comparaciones e indentación?",
+          "en": "Can you explain comparisons and indentation?"
+        },
+        "code": "x = 3\nif x == 3:\n    print(\"igual\")\nprint(\"fin\")",
+        "output": "igual\nfin"
+      }
+    }
+  ],
+  "1.6": [
+    {
+      "at": null,
+      "page": {
+        "title": {
+          "es": "Qué se repite y qué ocurre al final",
+          "en": "What repeats and what happens afterward"
+        },
+        "paragraphs": [
+          {
+            "es": "Solo las líneas indentadas se repiten. Un print fuera del while se ejecuta una vez al terminar el bucle.",
+            "en": "Only indented lines repeat. A print outside while runs once after the loop ends."
+          },
+          {
+            "es": "Antes de cada vuelta, Python revisa otra vez la condición. Si ya es falsa al empezar, no entra ni una vez.",
+            "en": "Before each iteration, Python checks the condition again. If it is already false at the start, the loop never runs."
+          }
+        ],
+        "takeaway": {
+          "es": "La posición de los espacios cambia cuándo se ejecuta cada línea.",
+          "en": "The indentation changes when each line runs."
+        },
+        "suggestion": {
+          "es": "¿Puedes explicarme qué se repite y qué ocurre al final?",
+          "en": "Can you explain what repeats and what happens afterward?"
+        },
+        "code": "x = 0\nwhile x < 2:\n    print(x)\n    x = x + 1\nprint(x)",
+        "output": "0\n1\n2"
+      }
+    }
+  ],
+  "1.7": [
+    {
+      "at": null,
+      "page": {
+        "title": {
+          "es": "La colección y el último valor",
+          "en": "The collection and the last value"
+        },
+        "paragraphs": [
+          {
+            "es": "[1, 2, 3] agrupa tres números en una lista; en la siguiente lección estudiarás listas con más detalle. for puede recorrerla igual que recorre range().",
+            "en": "[1, 2, 3] groups three numbers in a list; the next lesson explores lists in detail. for can loop through it just as it loops through range()."
+          },
+          {
+            "es": "En cada vuelta, la variable recibe el siguiente elemento. Tras un bucle con elementos, conserva el último valor que recibió.",
+            "en": "On each iteration, the variable receives the next item. After a nonempty loop, it keeps the last value it received."
+          }
+        ],
+        "takeaway": {
+          "es": "range(1, 4) empieza en 1 y termina antes de 4.",
+          "en": "range(1, 4) starts at 1 and stops before 4."
+        },
+        "suggestion": {
+          "es": "¿Puedes explicarme la colección y el último valor?",
+          "en": "Can you explain the collection and the last value?"
+        },
+        "code": "ultimo = 0\nfor numero in [1, 2, 3]:\n    ultimo = numero\nprint(ultimo)",
+        "output": "3"
+      }
+    }
+  ],
+  "1.9": [
+    {
+      "at": null,
+      "page": {
+        "title": {
+          "es": "Crear no es llamar",
+          "en": "Defining is not calling"
+        },
+        "paragraphs": [
+          {
+            "es": "def guarda las instrucciones para usarlas después; no ejecuta el cuerpo en ese momento. Una llamada como saludar() sí lo ejecuta.",
+            "en": "def saves instructions for later; it does not run the body at definition time. A call such as saludar() does run it."
+          },
+          {
+            "es": "Una función puede recibir cero, uno o varios parámetros. Al usar return, la función termina y entrega ese valor a quien la llamó.",
+            "en": "A function can take zero, one or several parameters. return ends the function and hands that value to its caller."
+          }
+        ],
+        "takeaway": {
+          "es": "Sin una llamada, definir la función no muestra el saludo.",
+          "en": "Without a call, defining the function does not display the greeting."
+        },
+        "suggestion": {
+          "es": "¿Puedes explicarme crear no es llamar?",
+          "en": "Can you explain defining is not calling?"
+        },
+        "code": "def saludar():\n    return \"Hola\"\n\nprint(saludar())",
+        "output": "Hola"
+      }
+    }
+  ],
+  "2.2": [
+    {
+      "at": null,
+      "page": {
+        "title": {
+          "es": "Qué valores acepta un set",
+          "en": "Which values a set accepts"
+        },
+        "paragraphs": [
+          {
+            "es": "Los elementos de un set deben ser hashables: Python necesita poder identificarlos de forma estable. Los números y textos son ejemplos habituales.",
+            "en": "Set elements must be hashable: Python needs a stable way to identify them. Numbers and strings are common examples."
+          },
+          {
+            "es": "Una lista puede cambiar y no es hashable: no puedes poner [1, 2] como elemento de un set. Un set tampoco usa índices como [0].",
+            "en": "A list can change and is not hashable: you cannot use [1, 2] as a set element. A set also does not use indexes such as [0]."
+          }
+        ],
+        "takeaway": {
+          "es": "Los sets guardan valores únicos sin prometer un orden de recorrido.",
+          "en": "Sets store unique values without promising an iteration order."
+        },
+        "suggestion": {
+          "es": "¿Puedes explicarme qué valores acepta un set?",
+          "en": "Can you explain which values a set accepts?"
+        },
+        "code": "valores = {\"sol\", \"sol\", \"luna\"}\nprint(len(valores))",
+        "output": "2"
+      }
+    }
+  ],
+  "2.4": [
+    {
+      "at": 2,
+      "page": {
+        "title": {
+          "es": "El resto de una división",
+          "en": "The remainder of a division"
+        },
+        "paragraphs": [
+          {
+            "es": "El operador % calcula el resto. Al dividir 5 entre 2 sobra 1; al dividir 4 entre 2 sobra 0.",
+            "en": "The % operator computes a remainder. Dividing 5 by 2 leaves 1; dividing 4 by 2 leaves 0."
+          },
+          {
+            "es": "Por eso x % 2 == 0 comprueba si x es par. El if al final de una comprensión conserva solo los valores que cumplen esa condición.",
+            "en": "That is why x % 2 == 0 checks whether x is even. An if at the end of a comprehension keeps only values meeting that condition."
+          }
+        ],
+        "takeaway": {
+          "es": "% no significa porcentaje en estas expresiones.",
+          "en": "% does not mean percentage in these expressions."
+        },
+        "suggestion": {
+          "es": "¿Puedes explicarme el resto de una división?",
+          "en": "Can you explain the remainder of a division?"
+        },
+        "code": "print(5 % 2)\nprint(4 % 2)",
+        "output": "1\n0"
+      }
+    }
+  ],
+  "2.5": [
+    {
+      "at": null,
+      "page": {
+        "title": {
+          "es": "Sumar los argumentos recibidos",
+          "en": "Adding received arguments"
+        },
+        "paragraphs": [
+          {
+            "es": "*args reúne los argumentos posicionales extra en una tupla. len(args) cuenta cuántos llegaron y sum(args) suma sus números.",
+            "en": "*args collects extra positional arguments in a tuple. len(args) counts them and sum(args) adds their numbers."
+          },
+          {
+            "es": "El nombre args es una costumbre: el asterisco es lo que hace que se agrupen.",
+            "en": "The name args is conventional: the star is what groups the arguments."
+          }
+        ],
+        "takeaway": {
+          "es": "Una tupla conserva el orden y puede recorrerse.",
+          "en": "A tuple preserves order and can be iterated."
+        },
+        "suggestion": {
+          "es": "¿Puedes explicarme sumar los argumentos recibidos?",
+          "en": "Can you explain adding received arguments?"
+        },
+        "code": "def total(*args):\n    return sum(args)\n\nprint(total(2, 3))",
+        "output": "5"
+      }
+    }
+  ],
+  "3.2": [
+    {
+      "at": 0,
+      "page": {
+        "title": {
+          "es": "Una función pequeña con lambda",
+          "en": "A small function with lambda"
+        },
+        "paragraphs": [
+          {
+            "es": "lambda permite crear una función de una sola expresión. A la izquierda de : van sus parámetros; a la derecha, el resultado que devuelve.",
+            "en": "lambda creates a function with a single expression. Its parameters go to the left of : and the returned result to the right."
+          },
+          {
+            "es": "lambda x: x + 1 equivale a definir una función que recibe x y devuelve x + 1. Como cualquier función, puedes guardarla y llamarla.",
+            "en": "lambda x: x + 1 is like defining a function taking x and returning x + 1. Like any function, it can be stored and called."
+          }
+        ],
+        "takeaway": {
+          "es": "Entiende primero la función; después revisa qué nombres recuerda.",
+          "en": "Understand the function first, then check which names it remembers."
+        },
+        "suggestion": {
+          "es": "¿Puedes explicarme una función pequeña con lambda?",
+          "en": "Can you explain a small function with lambda?"
+        },
+        "code": "incrementar = lambda x: x + 1\nprint(incrementar(2))",
+        "output": "3"
+      }
+    }
+  ],
+  "3.9": [
+    {
+      "at": null,
+      "page": {
+        "title": {
+          "es": "Leer __name__ en los ejemplos",
+          "en": "Reading __name__ in examples"
+        },
+        "paragraphs": [
+          {
+            "es": "Los objetos que representan tipos tienen un atributo __name__ con su nombre. str.__name__ es el texto \"str\".",
+            "en": "Objects representing types have a __name__ attribute with their name. str.__name__ is the string \"str\"."
+          },
+          {
+            "es": "get_args(list[str]) devuelve una tupla que contiene str. El índice [0] toma ese primer elemento y .__name__ permite mostrar su nombre.",
+            "en": "get_args(list[str]) returns a tuple containing str. Index [0] selects that first item and .__name__ lets us display its name."
+          }
+        ],
+        "takeaway": {
+          "es": "Aquí inspeccionamos una anotación; no validamos los valores de una lista.",
+          "en": "Here we inspect an annotation; we do not validate list values."
+        },
+        "suggestion": {
+          "es": "¿Puedes explicarme leer __name__ en los ejemplos?",
+          "en": "Can you explain reading __name__ in examples?"
+        },
+        "code": "from typing import get_args\nprint(get_args(list[str])[0].__name__)",
+        "output": "str"
+      }
+    }
+  ],
+  "4.6": [
+    {
+      "at": null,
+      "page": {
+        "title": {
+          "es": "Identificar el hilo actual",
+          "en": "Identifying the current thread"
+        },
+        "paragraphs": [
+          {
+            "es": "threading.current_thread() devuelve el objeto que representa al hilo que está ejecutando la instrucción. Su atributo name contiene un nombre.",
+            "en": "threading.current_thread() returns the object representing the thread running the instruction. Its name attribute contains a name."
+          },
+          {
+            "es": "En un programa sencillo ejecutado desde el hilo principal, ese nombre es MainThread. Esto identifica el hilo; no inicia otro.",
+            "en": "In a simple program running on the main thread, that name is MainThread. This identifies the thread; it does not start another."
+          }
+        ],
+        "takeaway": {
+          "es": "En Python tradicional con GIL, usa procesos para paralelizar cálculo de Python; existen otras compilaciones sin GIL.",
+          "en": "In traditional Python with a GIL, use processes to parallelize Python computation; other builds without a GIL exist."
+        },
+        "suggestion": {
+          "es": "¿Puedes explicarme identificar el hilo actual?",
+          "en": "Can you explain identifying the current thread?"
+        },
+        "code": "import threading\nprint(threading.current_thread().name)",
+        "output": "MainThread"
+      }
+    }
+  ]
+}

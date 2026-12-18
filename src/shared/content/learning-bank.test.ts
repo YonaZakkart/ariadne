@@ -11,14 +11,19 @@ it("has the specified curriculum and all units available", () => {
   expect(progression.filter((l) => l.ready).map((l) => l.id)).toEqual(
     progression.map((l) => l.id),
   );
-  expect(new Set(progression.map((l) => l.id)).size).toBe(41);
+  expect(new Set(progression.map((l) => l.id)).size).toBe(45);
   for (const lesson of progression)
     for (const id of lesson.prerequisites)
       expect(progression.some((l) => l.id === id)).toBe(true);
 });
-it("gives every ready lesson three reading pages", () => {
+it("gives every ready lesson enough reading pages without a fixed length", () => {
   for (const lesson of progression.filter((l) => l.ready)) {
-    expect(lessonPages[lesson.id]?.pages).toHaveLength(3);
+    expect(lessonPages[lesson.id]?.pages.length).toBeGreaterThanOrEqual(2);
+    for (const page of lessonPages[lesson.id]?.pages ?? []) {
+      expect(page.title.es).toBeTruthy();
+      expect(page.title.en).toBeTruthy();
+      expect(page.paragraphs.length).toBeGreaterThan(0);
+    }
   }
 });
 

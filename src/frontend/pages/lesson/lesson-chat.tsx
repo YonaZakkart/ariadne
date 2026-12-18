@@ -1,6 +1,7 @@
 import { Send, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
+import { ChatMarkdown } from "@/frontend/components/ui/chat-markdown";
 import { askYoro } from "@/frontend/services/yoro";
 import { usePreferences } from "@/frontend/shared/stores/preferences";
 import { yoroCopy } from "@/shared/content/yoro-copy";
@@ -133,12 +134,16 @@ export function LessonChat({
             </div>
           ) : (
             messages.map((message, index) => (
-              <p
+              <div
                 key={`${index}-${message.role}`}
                 className={`whitespace-pre-wrap break-words rounded-2xl px-4 py-3 ${message.role === "user" ? "ml-7 rounded-br-sm bg-ink-800 text-txt-primary" : "mr-7 rounded-bl-sm border border-blue-300/25 bg-bg-secondary text-txt-secondary"}`}
               >
-                {message.content}
-              </p>
+                {message.role === "assistant" ? (
+                  <ChatMarkdown>{message.content}</ChatMarkdown>
+                ) : (
+                  message.content
+                )}
+              </div>
             ))
           )}
           {pending && (

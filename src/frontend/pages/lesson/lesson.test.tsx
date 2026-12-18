@@ -11,12 +11,12 @@ import { beforeEach, expect, it, vi } from "vitest";
 import { runPython } from "@/frontend/services/python-runner";
 import {
   LEARNING_KEY,
-  startFromZero,
   submitEvaluation,
   updateProfile,
 } from "@/frontend/shared/stores/learning-store";
 import es from "@/i18n/es.json";
 import { lessonQuestions } from "@/shared/content/learning-bank";
+import { startAtFundamentals } from "../../../../tests/learning-fixtures";
 import { LearningLesson } from "./lesson";
 
 vi.mock("@/frontend/services/yoro", () => ({
@@ -47,7 +47,7 @@ vi.mock("@/frontend/shared/stores/preferences", () => ({
 beforeEach(() => {
   localStorage.clear();
   updateProfile("Preview");
-  startFromZero();
+  startAtFundamentals();
 });
 function view(id: string, quiz = false) {
   return (
@@ -133,7 +133,9 @@ it("starts a new reading sequence when navigating between lesson slugs", () => {
   expect(
     screen.getByRole("heading", { name: "De los números a las operaciones" }),
   ).toBeInTheDocument();
-  expect(screen.getByRole("button", { name: /02.*Ejemplo/ })).toBeDisabled();
+  expect(
+    screen.getByRole("button", { name: /2: Una cuenta, un resultado/ }),
+  ).toBeDisabled();
 });
 
 it("repeats a passed lesson test without removing its completion", async () => {
@@ -182,7 +184,7 @@ it("returns a failed lesson to its reading instead of unlocking the next one", a
   ).toHaveAttribute("href", "/lecciones/1.1");
   expect(
     JSON.parse(localStorage.getItem(LEARNING_KEY) ?? "{}").completed,
-  ).toEqual([]);
+  ).toEqual(["0.1", "0.2", "0.3", "0.4"]);
 });
 it("links to the next ready lesson when the current one is completed", async () => {
   passFirst();

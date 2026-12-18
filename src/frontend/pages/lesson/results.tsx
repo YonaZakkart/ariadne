@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
 import { useLearning } from "@/frontend/shared/stores/learning-store";
 import { usePreferences } from "@/frontend/shared/stores/preferences";
-import { progression, unitTitles } from "@/shared/content/progression";
+import { progression, unitTitle } from "@/shared/content/progression";
 import {
   currentLearningUnit,
   type Evaluation,
@@ -63,9 +63,7 @@ export function LearningResults({
       aria-label={t("results")}
     >
       <header className="space-y-2">
-        <p className="text-sm text-accent">
-          {unitTitles[locale][result.unit - 1]}
-        </p>
+        <p className="text-sm text-accent">{unitTitle(locale, result.unit)}</p>
         <h2
           ref={heading}
           tabIndex={-1}

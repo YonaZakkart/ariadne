@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { z } from "zod";
 import { LearningFrame } from "@/frontend/components/learning/frame";
 import layout from "@/frontend/components/learning/page-layout.module.css";
 import { AccessibilityMenu } from "@/frontend/layout/accessibility-menu";
@@ -15,6 +16,11 @@ import {
   useLearning,
 } from "@/frontend/shared/stores/learning-store";
 import { usePreferences } from "@/frontend/shared/stores/preferences";
+import {
+  clearStudy,
+  readStudy,
+  writeStudy,
+} from "@/frontend/shared/stores/study-storage";
 import { diagnosticPool } from "@/shared/content/diagnostic-exercises";
 import { progression, unitTitles } from "@/shared/content/progression";
 import {
@@ -26,6 +32,11 @@ import {
   sampleQuestions,
 } from "@/shared/domain/learning";
 
+const sessionSchema = z.object({
+  unit: z.number().int().min(1).max(4),
+  mode: z.enum(["diagnostic", "practice", "final"]),
+  ids: z.array(z.string()).min(1).max(20),
+});
 const difficulties = ["easy", "medium", "hard"] as const;
 const questionCounts = [10, 15, 20] as const;
 const difficultyColors = [
@@ -61,24 +72,55 @@ export function LearningDiagnostic() {
     : diagnosticHistory.slice(0, 3);
   const searchParams = useSearchParams();
   const autoStarted = useRef(false);
+  const [restored, setRestored] = useState(false);
+  const sessionKey = `diagnostic.${searchParams.toString()}`;
+  useEffect(() => {
+    const saved = readStudy(sessionKey, sessionSchema);
+    if (saved) {
+      const pool = saved.ids.map((id) =>
+        diagnosticPool.find((q) => q.id === id),
+      );
+      if (
+        pool.every(
+          (q): q is Question => !!q && q.unit > 0 && q.unit <= saved.unit,
+        ) &&
+        new Set(saved.ids).size === saved.ids.length &&
+        (saved.mode !== "final" || canTakeFinal(progression, data, saved.unit))
+      ) {
+        setUnit(saved.unit);
+        setMode(saved.mode);
+        setQuestions(pool);
+        autoStarted.current = true;
+      } else clearStudy(sessionKey);
+    }
+    setRestored(true);
+  }, [sessionKey, data]);
   // Once the map exists the diagnostic is only a unit test — never a new map.
-  const currentUnit = Math.min(4, currentLearningUnit(progression, data));
+  const currentUnit = Math.max(
+    1,
+    Math.min(4, currentLearningUnit(progression, data)),
+  );
   const startTest = useCallback(
     (testUnit: number, count: number, testMode: Evaluation["mode"]) => {
       setUnit(testUnit);
       setMode(testMode);
-      setQuestions(
-        sampleQuestions(
-          testMode === "final"
-            ? diagnosticPool.filter((q) => q.unit === testUnit)
-            : diagnosticPool,
-          testUnit,
-          count,
-        ),
+      const selected = sampleQuestions(
+        testMode === "final"
+          ? diagnosticPool.filter((q) => q.unit === testUnit)
+          : diagnosticPool,
+        testUnit,
+        count,
       );
+      clearStudy(`quiz.${testMode}.${testUnit}.unit`);
+      writeStudy(sessionKey, {
+        unit: testUnit,
+        mode: testMode,
+        ids: selected.map((q) => q.id),
+      });
+      setQuestions(selected);
       setResult(undefined);
     },
-    [],
+    [sessionKey],
   );
   function start() {
     const newMap =
@@ -92,6 +134,7 @@ export function LearningDiagnostic() {
   }
   useEffect(() => {
     if (
+      restored &&
       (searchParams.get("iniciar") === "1" || searchParams.has("prueba")) &&
       data.started &&
       !autoStarted.current
@@ -109,7 +152,7 @@ export function LearningDiagnostic() {
         searchParams.has("prueba") ? "final" : "practice",
       );
     }
-  }, [searchParams, data, currentUnit, startTest]);
+  }, [searchParams, data, currentUnit, startTest, restored]);
   const inTest = !!questions || !!result;
   const finalBlocked =
     searchParams.has("prueba") &&
@@ -125,7 +168,9 @@ export function LearningDiagnostic() {
               <div className="flex items-center justify-between gap-3">
                 <button
                   type="button"
+                  data-abandon-test={questions ? "true" : undefined}
                   onClick={() => {
+                    clearStudy("diagnostic");
                     setQuestions(undefined);
                     setResult(undefined);
                   }}
