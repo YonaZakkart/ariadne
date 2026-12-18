@@ -2050,4 +2050,1113 @@ export const lessonPages: Record<string, LessonReading> = {
       },
     ],
   },
+  "3.1": {
+    intro: {
+      es: "Valores que se calculan uno a uno, solo cuando los pides.",
+      en: "Values computed one at a time, only when you ask for them.",
+    },
+    goal: {
+      es: "Distinguir lista (todo ya) de generador (bajo demanda) y consumirlo una sola vez.",
+      en: "Tell a list (everything now) from a generator (on demand) and consume it once.",
+    },
+    outcomes: [
+      { es: "Explicar la evaluación perezosa", en: "Explain lazy evaluation" },
+      {
+        es: "Crear un generador con yield",
+        en: "Create a generator with yield",
+      },
+      {
+        es: "Saber que un generador se agota",
+        en: "Know a generator runs out",
+      },
+    ],
+    pages: [
+      {
+        suggestion: {
+          es: "¿Cuándo se calcula cada valor en un generador?",
+          en: "When is each value computed in a generator?",
+        },
+        title: {
+          es: "La lista calcula todo ya; el generador, al pedir",
+          en: "A list computes everything now; a generator, on request",
+        },
+        paragraphs: [
+          {
+            es: "La comprensión de la Unidad 2 con corchetes crea la lista completa de inmediato. Con paréntesis, (x for x in ...), no crea nada todavía: es una fábrica que produce cada valor cuando alguien lo pide. Eso es evaluación perezosa.",
+            en: "Unit 2's comprehension with brackets builds the whole list immediately. With parentheses, (x for x in ...), nothing is created yet: it is a factory that produces each value when asked. That is lazy evaluation.",
+          },
+        ],
+        code: "g = (x * x for x in range(3))\nprint(next(g))",
+        output: "0",
+        takeaway: {
+          es: "[...] = lista completa ya. (...) = valores bajo demanda.",
+          en: "[...] = complete list now. (...) = values on demand.",
+        },
+      },
+      {
+        suggestion: {
+          es: "¿Por qué la segunda lista sale vacía?",
+          en: "Why does the second list come out empty?",
+        },
+        title: {
+          es: "Un generador se consume una vez",
+          en: "A generator is consumed once",
+        },
+        paragraphs: [
+          {
+            es: "list(g) recorre el generador hasta el final y lo deja vacío. La segunda vez no queda nada por recorrer: un generador es de un solo uso, como una fila de tickets ya entregados.",
+            en: "list(g) goes through the generator to the end and leaves it empty. The second time nothing is left to go through: a generator is single-use, like a row of tickets already handed out.",
+          },
+        ],
+        code: "g = (x for x in range(3))\nprint(list(g))\nprint(list(g))",
+        output: "[0, 1, 2]\n[]",
+        steps: [
+          {
+            code: "list(g)",
+            description: {
+              es: "Primera vez: consume 0, 1 y 2; el generador queda vacío.",
+              en: "First time: consumes 0, 1 and 2; the generator is left empty.",
+            },
+          },
+          {
+            code: "list(g)",
+            description: {
+              es: "Segunda vez: no queda nada, la salida es [].",
+              en: "Second time: nothing remains, the output is [].",
+            },
+          },
+        ],
+        takeaway: {
+          es: "Si necesitas recorrerlo dos veces, crea uno nuevo o guárdalo en una lista.",
+          en: "If you need to go through it twice, create a new one or store it in a list.",
+        },
+      },
+      {
+        suggestion: {
+          es: "¿Cómo creo mi propio generador?",
+          en: "How do I create my own generator?",
+        },
+        title: {
+          es: "yield pausa la función y entrega un valor",
+          en: "yield pauses the function and hands out a value",
+        },
+        paragraphs: [
+          {
+            es: "Una función con yield es un generador: cada yield entrega un valor y pausa la función; la siguiente llamada con next() reanuda justo ahí. La función recuerda dónde quedó.",
+            en: "A function with yield is a generator: each yield hands out a value and pauses the function; the next next() call resumes right there. The function remembers where it stopped.",
+          },
+        ],
+        code: "def g():\n    yield 1\n    yield 2\n\nprint(list(g()))",
+        output: "[1, 2]",
+        takeaway: {
+          es: "yield = entregar un valor y pausar, no terminar.",
+          en: "yield = hand out a value and pause, not finish.",
+        },
+      },
+    ],
+  },
+  "3.2": {
+    intro: {
+      es: "Funciones que recuerdan variables de su entorno, incluso después de salir.",
+      en: "Functions that remember variables from their surroundings, even after leaving.",
+    },
+    goal: {
+      es: "Entender closures y captura tardía, y fijar un valor con el truco i=i.",
+      en: "Understand closures and late binding, and fix a value with the i=i trick.",
+    },
+    outcomes: [
+      {
+        es: "Explicar qué captura un closure",
+        en: "Explain what a closure captures",
+      },
+      {
+        es: "Predecir la captura tardía en bucles",
+        en: "Predict late binding in loops",
+      },
+      {
+        es: "Fijar el valor actual con i=i",
+        en: "Fix the current value with i=i",
+      },
+    ],
+    pages: [
+      {
+        suggestion: {
+          es: "¿Cómo recuerda inner el valor de x?",
+          en: "How does inner remember x's value?",
+        },
+        title: {
+          es: "Closure: la función recuerda su entorno",
+          en: "Closure: the function remembers its surroundings",
+        },
+        paragraphs: [
+          {
+            es: "Cuando una función interna usa una variable de la externa, esa variable queda «atrapada» en la interna. Aunque outer ya terminó, inner sigue pudiendo usar x: eso es un closure (cierre).",
+            en: 'When an inner function uses a variable from the outer one, that variable stays "trapped" in the inner one. Even after outer finished, inner can still use x: that is a closure.',
+          },
+        ],
+        code: "def outer(x):\n    def inner(y):\n        return x + y\n    return inner\n\nprint(outer(2)(3))",
+        output: "5",
+        steps: [
+          {
+            code: "outer(2)",
+            description: {
+              es: "Devuelve inner, que recuerda x = 2.",
+              en: "Returns inner, which remembers x = 2.",
+            },
+          },
+          {
+            code: "inner(3)",
+            description: {
+              es: "Suma lo recordado (2) con lo recibido (3): 5.",
+              en: "Adds the remembered (2) to the received (3): 5.",
+            },
+          },
+        ],
+        takeaway: {
+          es: "El closure captura el nombre del entorno, no una copia del valor: si x cambia, inner lo ve.",
+          en: "The closure captures the name from the surroundings, not a copy of the value: if x changes, inner sees it.",
+        },
+      },
+      {
+        suggestion: {
+          es: "¿Por qué fs[0]() vale 2 y no 0?",
+          en: "Why is fs[0]() worth 2 and not 0?",
+        },
+        title: {
+          es: "Captura tardía: todas ven el último valor",
+          en: "Late binding: they all see the last value",
+        },
+        paragraphs: [
+          {
+            es: "En un bucle, las tres lambdas capturan el mismo nombre i, no su valor de cada vuelta. Cuando se ejecutan, el bucle ya terminó e i vale 2 para todas.",
+            en: "In a loop, the three lambdas capture the same name i, not its value on each pass. When they run, the loop is over and i is 2 for all of them.",
+          },
+        ],
+        code: "fs = [lambda: i for i in range(3)]\nprint(fs[0]())",
+        output: "2",
+        takeaway: {
+          es: "Capturar un nombre ≠ capturar su valor de ese momento.",
+          en: "Capturing a name ≠ capturing its value at that moment.",
+        },
+      },
+      {
+        suggestion: {
+          es: "¿Cómo fijo el valor de cada vuelta?",
+          en: "How do I fix each pass's value?",
+        },
+        title: {
+          es: "El truco i=i fija el valor actual",
+          en: "The i=i trick fixes the current value",
+        },
+        paragraphs: [
+          {
+            es: "Si agregas un parámetro con defecto, lambda i=i: i, el defecto se evalúa en cada vuelta del bucle. Cada función guarda su propia copia del valor de ese momento.",
+            en: "If you add a parameter with a default, lambda i=i: i, the default is evaluated on each loop pass. Each function keeps its own copy of that moment's value.",
+          },
+        ],
+        code: "fs = [lambda i=i: i for i in range(3)]\nprint(fs[0](), fs[1](), fs[2]())",
+        output: "0 1 2",
+        takeaway: {
+          es: "lambda i=i: i convierte la captura tardía en valor fijado.",
+          en: "lambda i=i: i turns late binding into a fixed value.",
+        },
+      },
+    ],
+  },
+  "3.3": {
+    intro: {
+      es: "Funciones que envuelven funciones: decoradores sin magia.",
+      en: "Functions that wrap functions: decorators without magic.",
+    },
+    goal: {
+      es: "Entender @deco como deco(f) y preservar metadatos con wraps.",
+      en: "Understand @deco as deco(f) and preserve metadata with wraps.",
+    },
+    outcomes: [
+      { es: "Leer @deco como una llamada", en: "Read @deco as a call" },
+      { es: "Crear un decorador simple", en: "Create a simple decorator" },
+      {
+        es: "Preservar el nombre con wraps",
+        en: "Preserve the name with wraps",
+      },
+    ],
+    pages: [
+      {
+        suggestion: {
+          es: "¿Qué hace exactamente el @?",
+          en: "What exactly does the @ do?",
+        },
+        title: {
+          es: "@deco(f) es deco(f), nada más",
+          en: "@deco(f) is just deco(f)",
+        },
+        paragraphs: [
+          {
+            es: "Un decorador es una función que recibe otra función y devuelve una nueva (la envuelta). Escribir @deco antes de def f equivale a escribir f = deco(f) después. Sin sintaxis especial por debajo.",
+            en: "A decorator is a function that receives another function and returns a new one (the wrapped one). Writing @deco before def f is equivalent to writing f = deco(f) afterwards. No special syntax underneath.",
+          },
+        ],
+        code: "def deco(f):\n    return lambda: f() + 1\n\n@deco\ndef f():\n    return 2\n\nprint(f())",
+        output: "3",
+        steps: [
+          {
+            code: "@deco",
+            description: {
+              es: "Reemplaza f por deco(f): la versión que suma 1.",
+              en: "Replaces f with deco(f): the version that adds 1.",
+            },
+          },
+          {
+            code: "f()",
+            description: {
+              es: "La original da 2; la envuelta devuelve 2 + 1 = 3.",
+              en: "The original gives 2; the wrapped one returns 2 + 1 = 3.",
+            },
+          },
+        ],
+        takeaway: {
+          es: "def f… con @deco arriba = f = deco(f).",
+          en: "def f… with @deco above = f = deco(f).",
+        },
+      },
+      {
+        suggestion: {
+          es: "¿Por qué hello.__name__ ya no sería hello?",
+          en: "Why would hello.__name__ no longer be hello?",
+        },
+        title: {
+          es: "El envoltorio tiene otro nombre",
+          en: "The wrapper has a different name",
+        },
+        paragraphs: [
+          {
+            es: "Al envolver, el nombre público pasa a ser el de la función interna (w), no el de la original. Las herramientas que leen __name__ verían «w» y se confundirían con el nombre real de tu función.",
+            en: "When wrapping, the public name becomes the inner function's (w), not the original's. Tools reading __name__ would see \"w\" and be confused about your function's real name.",
+          },
+        ],
+        code: "def d(f):\n    def w():\n        return f()\n    return w\n\n@d\ndef hello():\n    return 1\n\nprint(hello.__name__)",
+        output: "w",
+        takeaway: {
+          es: "Sin ayuda, el decorador «pierde» el nombre de la función original.",
+          en: 'Without help, the decorator "loses" the original function\'s name.',
+        },
+      },
+      {
+        suggestion: {
+          es: "¿Cómo se conserva el nombre original?",
+          en: "How is the original name preserved?",
+        },
+        title: {
+          es: "@wraps copia los metadatos",
+          en: "@wraps copies the metadata",
+        },
+        paragraphs: [
+          {
+            es: "functools.wraps(f) copia nombre, documento y otros datos de f sobre el envoltorio w. Es el decorador que decora decoradores: se pone dentro del tuyo.",
+            en: "functools.wraps(f) copies name, docstring and other data from f onto the wrapper w. It is the decorator that decorates decorators: it goes inside yours.",
+          },
+        ],
+        code: "from functools import wraps\ndef d(f):\n    @wraps(f)\n    def w():\n        return f()\n    return w\n\n@d\ndef hello():\n    return 1\n\nprint(hello.__name__)",
+        output: "hello",
+        takeaway: {
+          es: "Envuelve siempre con @wraps(f) para conservar nombre y documento.",
+          en: "Always wrap with @wraps(f) to keep the name and docstring.",
+        },
+      },
+    ],
+  },
+  "3.4": {
+    intro: {
+      es: "Bloques que se abren y se cierran solos, pase lo que pase adentro.",
+      en: "Blocks that open and close by themselves, whatever happens inside.",
+    },
+    goal: {
+      es: "Entender el protocolo __enter__/__exit__ y cuándo suprimir un error.",
+      en: "Understand the __enter__/__exit__ protocol and when to suppress an error.",
+    },
+    outcomes: [
+      {
+        es: "Reconocer las dos mitades de with",
+        en: "Recognize with's two halves",
+      },
+      {
+        es: "Saber qué hace __exit__ con True/False",
+        en: "Know what __exit__ does with True/False",
+      },
+      {
+        es: "Usar nullcontext y suppress sin crear clases",
+        en: "Use nullcontext and suppress without writing classes",
+      },
+    ],
+    pages: [
+      {
+        suggestion: {
+          es: "¿Qué pasa al entrar y salir de un with?",
+          en: "What happens entering and leaving a with?",
+        },
+        title: {
+          es: "with llama a __enter__ y __exit__",
+          en: "with calls __enter__ and __exit__",
+        },
+        paragraphs: [
+          {
+            es: "Al entrar al bloque with, Python llama a __enter__ del objeto y guarda lo que devuelve (lo que va tras as). Al salir —bien o con error— llama a __exit__. Esa garantía es la que cierra archivos siempre.",
+            en: "On entering a with block, Python calls the object's __enter__ and stores what it returns (what goes after as). On exit —success or error—it calls __exit__. That guarantee is what always closes files.",
+          },
+        ],
+        code: 'class C:\n    def __enter__(self):\n        print("enter")\n        return self\n    def __exit__(self, *args):\n        print("exit")\n\nwith C():\n    print("inside")',
+        output: "enter\ninside\nexit",
+        steps: [
+          {
+            code: "__enter__",
+            description: {
+              es: "Al abrir el with: anuncia enter y entrega el objeto.",
+              en: "On opening the with: it announces enter and hands over the object.",
+            },
+          },
+          {
+            code: "__exit__",
+            description: {
+              es: "Al salir del bloque: anuncia exit, haya pasado lo que haya.",
+              en: "On leaving the block: it announces exit, whatever happened.",
+            },
+          },
+        ],
+        takeaway: {
+          es: "__enter__ abre y entrega; __exit__ limpia y cierra, siempre.",
+          en: "__enter__ opens and hands over; __exit__ cleans and closes, always.",
+        },
+      },
+      {
+        suggestion: {
+          es: "¿Qué significa que __exit__ devuelva True?",
+          en: "What does __exit__ returning True mean?",
+        },
+        title: {
+          es: "True suprime el error; False lo deja seguir",
+          en: "True suppresses the error; False lets it propagate",
+        },
+        paragraphs: [
+          {
+            es: "__exit__ recibe el error ocurrido (o None si no hubo). Si devuelve True, Python dice «ya lo manejé» y el programa sigue. Si devuelve False o None, el error continúa hacia afuera.",
+            en: '__exit__ receives the error that occurred (or None if there was none). If it returns True, Python says "already handled" and the program continues. If it returns False or None, the error propagates outward.',
+          },
+        ],
+        code: 'class C:\n    def __enter__(self):\n        return self\n    def __exit__(self, exc_type, exc, tb):\n        return True\n\nwith C():\n    raise ValueError("boom")\nprint("ok")',
+        output: "ok",
+        takeaway: {
+          es: "True = error resuelto en silencio. False/None = el error sigue subiendo.",
+          en: "True = error silently handled. False/None = the error keeps propagating.",
+        },
+      },
+      {
+        suggestion: {
+          es: "¿Y si no quiero crear una clase para esto?",
+          en: "What if I don't want to write a class for this?",
+        },
+        title: {
+          es: "Ayudas listas: nullcontext y suppress",
+          en: "Ready-made helpers: nullcontext and suppress",
+        },
+        paragraphs: [
+          {
+            es: "contextlib ya trae gestores útiles: nullcontext(x) entrega x en un with sin hacer nada más, y suppress(E) suprime errores del tipo E dentro del bloque. Son el atajo para casos simples.",
+            en: "contextlib already brings useful managers: nullcontext(x) hands over x in a with and does nothing else, and suppress(E) suppresses E-type errors inside the block. They are the shortcut for simple cases.",
+          },
+        ],
+        code: 'from contextlib import suppress\nwith suppress(ValueError):\n    int("x")\nprint("ok")',
+        output: "ok",
+        steps: [
+          {
+            code: "suppress(ValueError)",
+            description: {
+              es: "Si adentro surge ValueError, lo traga en silencio.",
+              en: "If a ValueError arises inside, it swallows it silently.",
+            },
+          },
+          {
+            code: 'print("ok")',
+            description: {
+              es: "El programa sigue: ok.",
+              en: "The program continues: ok.",
+            },
+          },
+        ],
+        takeaway: {
+          es: "nullcontext entrega un valor; suppress perdona un tipo de error.",
+          en: "nullcontext hands over a value; suppress forgives one error type.",
+        },
+      },
+    ],
+  },
+  "3.5": {
+    intro: {
+      es: "Objetos que juntan datos y comportamientos bajo un mismo molde.",
+      en: "Objects that bundle data and behavior under one mold.",
+    },
+    goal: {
+      es: "Crear una clase: __init__ recibe datos, self es la instancia, y la clase guarda lo común.",
+      en: "Create a class: __init__ receives data, self is the instance, and the class holds what is shared.",
+    },
+    outcomes: [
+      {
+        es: "Definir __init__ y guardar atributos",
+        en: "Define __init__ and store attributes",
+      },
+      {
+        es: "Entender self como la instancia actual",
+        en: "Understand self as the current instance",
+      },
+      {
+        es: "Distinguir atributo de clase y de instancia",
+        en: "Tell class and instance attributes apart",
+      },
+    ],
+    pages: [
+      {
+        suggestion: {
+          es: "¿Qué hace __init__ al crear el objeto?",
+          en: "What does __init__ do when creating the object?",
+        },
+        title: {
+          es: "__init__ guarda los datos iniciales",
+          en: "__init__ stores the initial data",
+        },
+        paragraphs: [
+          {
+            es: "Una clase es un molde. __init__ corre cada vez que creas un objeto con C(valor): guarda los datos recibidos en self, que es el objeto recién creado.",
+            en: "A class is a mold. __init__ runs each time you create an object with C(value): it stores the received data in self, which is the just-created object.",
+          },
+        ],
+        code: "class C:\n    def __init__(self, x):\n        self.x = x\n\nprint(C(4).x)",
+        output: "4",
+        steps: [
+          {
+            code: "C(4)",
+            description: {
+              es: "Crea el objeto y llama a __init__ con x = 4.",
+              en: "Creates the object and calls __init__ with x = 4.",
+            },
+          },
+          {
+            code: "self.x = x",
+            description: {
+              es: "Guarda el 4 en el atributo x de este objeto.",
+              en: "Stores 4 in this object's x attribute.",
+            },
+          },
+        ],
+        takeaway: {
+          es: "__init__(self, datos) prepara cada objeto nuevo con sus valores.",
+          en: "__init__(self, data) prepares each new object with its values.",
+        },
+      },
+      {
+        suggestion: {
+          es: "¿Por qué C.n sigue valiendo 2?",
+          en: "Why does C.n still equal 2?",
+        },
+        title: {
+          es: "self es cada objeto; la clase es el molde",
+          en: "self is each object; the class is the mold",
+        },
+        paragraphs: [
+          {
+            es: "self en un método es la instancia que recibe la llamada. Un atributo definido en la clase (n = 2) es compartido por todos; asignarlo en una instancia (a.n = 5) crea el suyo propio y no toca el de la clase.",
+            en: "self in a method is the instance receiving the call. An attribute defined on the class (n = 2) is shared by all; assigning it on an instance (a.n = 5) creates its own and does not touch the class's.",
+          },
+        ],
+        code: "class C:\n    n = 2\na = C()\na.n = 5\nprint(C.n)\nprint(a.n)",
+        output: "2\n5",
+        takeaway: {
+          es: "Lo de la clase se comparte; lo asignado en la instancia es solo de esa instancia.",
+          en: "Class attributes are shared; instance assignments belong only to that instance.",
+        },
+      },
+      {
+        suggestion: {
+          es: "¿Cómo agrego comportamiento al objeto?",
+          en: "How do I add behavior to the object?",
+        },
+        title: {
+          es: "Métodos: funciones pegadas a la clase",
+          en: "Methods: functions attached to the class",
+        },
+        paragraphs: [
+          {
+            es: "Un método es una función definida dentro de la clase. Recibe self automáticamente al llamarlo desde un objeto: obj.metodo() pasa obj como self sin escribirlo.",
+            en: "A method is a function defined inside the class. It receives self automatically when called from an object: obj.method() passes obj as self without writing it.",
+          },
+        ],
+        code: "class C:\n    def __init__(self, x):\n        self.x = x\n    def double(self):\n        return self.x * 2\n\nprint(C(4).double())",
+        output: "8",
+        takeaway: {
+          es: "obj.metodo() → self es obj, automáticamente.",
+          en: "obj.method() → self is obj, automatically.",
+        },
+      },
+    ],
+  },
+  "3.6": {
+    intro: {
+      es: "Dos formas de reutilizar: heredar de una clase o delegar en otra.",
+      en: "Two ways to reuse: inherit from a class or delegate to another.",
+    },
+    goal: {
+      es: "Usar herencia con super() y composición delegando trabajo a colaboradores.",
+      en: "Use inheritance with super() and composition by delegating work to collaborators.",
+    },
+    outcomes: [
+      {
+        es: "Heredar y llamar a la clase padre con super()",
+        en: "Inherit and call the parent with super()",
+      },
+      {
+        es: "Reconocer una subclase con isinstance",
+        en: "Recognize a subclass with isinstance",
+      },
+      {
+        es: "Componer delegando en un objeto colaborador",
+        en: "Compose by delegating to a helper object",
+      },
+    ],
+    pages: [
+      {
+        suggestion: {
+          es: "¿Qué significa class B(A)?",
+          en: "What does class B(A) mean?",
+        },
+        title: {
+          es: "Herencia: B es una A con extras",
+          en: "Inheritance: B is an A with extras",
+        },
+        paragraphs: [
+          {
+            es: "class B(A) dice que B hereda de A: recibe sus métodos y atributos. Un objeto de B también es una A, y por eso isinstance(B(), A) es True.",
+            en: "class B(A) says B inherits from A: it receives its methods and attributes. An object of B is also an A, which is why isinstance(B(), A) is True.",
+          },
+        ],
+        code: "class A:\n    pass\nclass B(A):\n    pass\n\nprint(isinstance(B(), A))",
+        output: "True",
+        takeaway: {
+          es: "B(A) hereda de A; todo B es también una A.",
+          en: "B(A) inherits from A; every B is also an A.",
+        },
+      },
+      {
+        suggestion: {
+          es: "¿Cómo reutilizo el método del padre y lo mejoro?",
+          en: "How do I reuse the parent's method and improve it?",
+        },
+        title: {
+          es: "super(): pedir al padre que haga su parte",
+          en: "super(): ask the parent to do its part",
+        },
+        paragraphs: [
+          {
+            es: "Si B redefine un método con el mismo nombre, su versión reemplaza a la de A. Con super() puedes llamar primero a la del padre y luego ajustar el resultado a tu manera.",
+            en: "If B redefines a method with the same name, its version replaces A's. With super() you can call the parent's first and then adjust the result your way.",
+          },
+        ],
+        code: "class A:\n    def f(self):\n        return 1\nclass B(A):\n    def f(self):\n        return super().f() + 1\n\nprint(B().f())",
+        output: "2",
+        steps: [
+          {
+            code: "super().f()",
+            description: {
+              es: "Llama al método f de A: devuelve 1.",
+              en: "Calls A's f method: it returns 1.",
+            },
+          },
+          {
+            code: "super().f() + 1",
+            description: {
+              es: "B suma su propio toque: 2.",
+              en: "B adds its own touch: 2.",
+            },
+          },
+        ],
+        takeaway: {
+          es: "super().metodo() reutiliza lo del padre sin reescribirlo.",
+          en: "super().method() reuses the parent's work without rewriting it.",
+        },
+      },
+      {
+        suggestion: {
+          es: "¿Cuándo conviene componer en vez de heredar?",
+          en: "When is composing better than inheriting?",
+        },
+        title: {
+          es: "Composición: delegar en un colaborador",
+          en: "Composition: delegate to a helper",
+        },
+        paragraphs: [
+          {
+            es: "Componer es guardar otro objeto adentro y usarlo: la clase no es ese objeto, lo tiene. Conviene cuando solo necesitas parte de su comportamiento, sin ser de ese tipo; heredar, cuando «es un» de verdad.",
+            en: 'Composing is storing another object inside and using it: the class is not that object, it has it. It suits when you only need part of its behavior, without being that type; inheriting, when it truly "is a".',
+          },
+        ],
+        code: 'class Motor:\n    def encender(self):\n        return "motor on"\nclass Auto:\n    def __init__(self):\n        self.motor = Motor()\n    def arrancar(self):\n        return self.motor.encender()\n\nprint(Auto().arrancar())',
+        output: "motor on",
+        takeaway: {
+          es: "Herencia = «es un». Composición = «tiene un» y le delega.",
+          en: 'Inheritance = "is a". Composition = "has a" and delegates to it.',
+        },
+      },
+    ],
+  },
+  "3.7": {
+    intro: {
+      es: "Métodos especiales: nombres que Python llama solo, con doble guion bajo.",
+      en: "Special methods: names Python calls by itself, with double underscores.",
+    },
+    goal: {
+      es: "Reconocer __len__, __str__ y __repr__ y qué debería devolver cada uno.",
+      en: "Recognize __len__, __str__ and __repr__ and what each should return.",
+    },
+    outcomes: [
+      {
+        es: "Hacer que len(obj) funcione con __len__",
+        en: "Make len(obj) work with __len__",
+      },
+      {
+        es: "Distinguir __str__ de __repr__",
+        en: "Tell __str__ and __repr__ apart",
+      },
+      {
+        es: "Saber que deben devolver texto (o entero)",
+        en: "Know they must return text (or an integer)",
+      },
+    ],
+    pages: [
+      {
+        suggestion: {
+          es: "¿Por qué len(C()) devuelve 4?",
+          en: "Why does len(C()) return 4?",
+        },
+        title: {
+          es: "__len__: tu clase sabe su tamaño",
+          en: "__len__: your class knows its size",
+        },
+        paragraphs: [
+          {
+            es: "Cuando escribes len(obj), Python busca y llama a __len__ del objeto. Si tu clase lo define devolviendo un entero, len() funciona con tus objetos como con una lista.",
+            en: "When you write len(obj), Python looks up and calls the object's __len__. If your class defines it returning an integer, len() works on your objects like on a list.",
+          },
+        ],
+        code: "class C:\n    def __len__(self):\n        return 4\n\nprint(len(C()))",
+        output: "4",
+        takeaway: {
+          es: "len(obj) llama obj.__len__(); debe devolver un entero.",
+          en: "len(obj) calls obj.__len__(); it must return an integer.",
+        },
+      },
+      {
+        suggestion: {
+          es: "¿Por qué print(C()) muestra hi?",
+          en: "Why does print(C()) show hi?",
+        },
+        title: {
+          es: "__str__: cómo se muestra a la persona",
+          en: "__str__: how it shows to the person",
+        },
+        paragraphs: [
+          {
+            es: "print() y str() usan __str__ para obtener el texto visible de un objeto. Si no lo defines, Python muestra una dirección fea como <object at 0x...>; con __str__ muestras algo con sentido.",
+            en: "print() and str() use __str__ to get an object's visible text. Without it, Python shows an ugly address like <object at 0x...>; with __str__ you show something meaningful.",
+          },
+        ],
+        code: 'class C:\n    def __str__(self):\n        return "hi"\n\nprint(C())',
+        output: "hi",
+        takeaway: {
+          es: "print(obj) usa __str__(obj): define la lectura humana.",
+          en: "print(obj) uses __str__(obj): it defines the human reading.",
+        },
+      },
+      {
+        suggestion: {
+          es: "¿Y __repr__ para qué sirve?",
+          en: "And what is __repr__ for?",
+        },
+        title: {
+          es: "__repr__: para depurar, sin adornos",
+          en: "__repr__: for debugging, no frills",
+        },
+        paragraphs: [
+          {
+            es: "__repr__ busca dar una representación útil para quien depura: precisa, idealmente reconstruible. La consola interactiva y las listas usan __repr__ de sus elementos; __str__ es para la persona usuaria final. Si falta __str__, Python usa __repr__ como respaldo.",
+            en: "__repr__ aims to give a representation useful for those debugging: precise, ideally reconstructible. The interactive console and lists use their elements' __repr__; __str__ is for the end user. If __str__ is missing, Python falls back to __repr__.",
+          },
+        ],
+        code: 'class C:\n    def __repr__(self):\n        return "C()"\n\nprint([C()])\nprint(C())',
+        output: "[C()]\nC()",
+        takeaway: {
+          es: "__str__ para leer; __repr__ para depurar con precisión.",
+          en: "__str__ for reading; __repr__ for precise debugging.",
+        },
+      },
+    ],
+  },
+  "3.8": {
+    intro: {
+      es: "El protocolo que permite recorrer cualquier cosa con for.",
+      en: "The protocol that lets any object be looped over with for.",
+    },
+    goal: {
+      es: "Entender __iter__/__next__ y la señal de fin StopIteration.",
+      en: "Understand __iter__/__next__ and the end signal StopIteration.",
+    },
+    outcomes: [
+      {
+        es: "Distinguir iterable de iterador",
+        en: "Tell iterable from iterator",
+      },
+      {
+        es: "Saber que __iter__ se devuelve a sí mismo si ya es iterador",
+        en: "Know __iter__ returns itself when already an iterator",
+      },
+      {
+        es: "Señalar el fin con StopIteration",
+        en: "Signal the end with StopIteration",
+      },
+    ],
+    pages: [
+      {
+        suggestion: {
+          es: "¿Cuál es la diferencia entre iterable e iterador?",
+          en: "What is the difference between iterable and iterator?",
+        },
+        title: {
+          es: "Iterable entrega; iterador recorre",
+          en: "Iterable hands over; iterator goes through",
+        },
+        paragraphs: [
+          {
+            es: "Un iterable (como una lista) puede entregar un iterador nuevo cada vez que se lo pides con iter(). El iterador es el que recuerda en qué posición va y entrega el siguiente valor con next().",
+            en: "An iterable (like a list) can hand over a fresh iterator each time you ask with iter(). The iterator is the one remembering the current position and handing out the next value with next().",
+          },
+        ],
+        code: "it = iter([4, 5])\nprint(next(it))\nprint(next(it))",
+        output: "4\n5",
+        takeaway: {
+          es: "iter(x) crea el recorrador; next(it) pide el siguiente.",
+          en: "iter(x) creates the walker; next(it) asks for the next.",
+        },
+      },
+      {
+        suggestion: {
+          es: "¿Cómo sabe for que ya terminó?",
+          en: "How does for know it finished?",
+        },
+        title: {
+          es: "StopIteration: la señal de fin",
+          en: "StopIteration: the end signal",
+        },
+        paragraphs: [
+          {
+            es: 'Cuando el iterador no tiene más valores, next() lanza StopIteration. El bucle for atrapa esa señal y termina en silencio. Con next(it, "end") puedes pedir un valor por defecto en su lugar.',
+            en: 'When the iterator has no values left, next() raises StopIteration. The for loop catches that signal and ends quietly. With next(it, "end") you can ask for a default value instead.',
+          },
+        ],
+        code: 'it = iter([])\nprint(next(it, "end"))',
+        output: "end",
+        takeaway: {
+          es: "Sin más valores → StopIteration; for lo entiende como «fin».",
+          en: 'No more values → StopIteration; for understands it as "end".',
+        },
+      },
+      {
+        suggestion: {
+          es: "¿Cómo escribo mi propio iterador?",
+          en: "How do I write my own iterator?",
+        },
+        title: {
+          es: "__iter__ y __next__: las dos piezas",
+          en: "__iter__ and __next__: the two pieces",
+        },
+        paragraphs: [
+          {
+            es: "Un iterador define __iter__ devolviéndose a sí mismo y __next__ entregando el siguiente valor o lanzando StopIteration al agotarse. Con esas dos piezas, for ya puede recorrer tu clase.",
+            en: "An iterator defines __iter__ returning itself and __next__ handing out the next value or raising StopIteration when exhausted. With those two pieces, for can already loop over your class.",
+          },
+        ],
+        code: "class I:\n    def __init__(self):\n        self.n = 0\n    def __iter__(self):\n        return self\n    def __next__(self):\n        if self.n >= 2:\n            raise StopIteration\n        self.n += 1\n        return self.n\n\nprint(list(I()))",
+        output: "[1, 2]",
+        takeaway: {
+          es: "__iter__ devuelve self; __next__ entrega o lanza StopIteration.",
+          en: "__iter__ returns self; __next__ hands out or raises StopIteration.",
+        },
+      },
+    ],
+  },
+  "3.9": {
+    intro: {
+      es: "Anotar tipos ayuda a leer y a las herramientas, no a ejecutar.",
+      en: "Annotating types helps reading and tooling, not execution.",
+    },
+    goal: {
+      es: "Escribir def f(x: int) -> int y saber que no valida nada al correr.",
+      en: "Write def f(x: int) -> int and know it validates nothing at runtime.",
+    },
+    outcomes: [
+      {
+        es: "Anotar parámetros y retorno con ->",
+        en: "Annotate parameters and return with ->",
+      },
+      {
+        es: "Saber que las anotaciones no validan en ejecución",
+        en: "Know annotations do not validate at runtime",
+      },
+      {
+        es: "Leer list[str] y inspeccionarlo con get_args",
+        en: "Read list[str] and inspect it with get_args",
+      },
+    ],
+    pages: [
+      {
+        suggestion: {
+          es: "¿Qué significa def f(x: int) -> int?",
+          en: "What does def f(x: int) -> int mean?",
+        },
+        title: {
+          es: "Anotar entrada y salida",
+          en: "Annotate input and output",
+        },
+        paragraphs: [
+          {
+            es: "La anotación x: int dice «se espera un entero»; la flecha -> int al final anuncia el tipo del retorno. Son documentación viva: editores y chequeos de tipos leen estas promesas.",
+            en: 'The annotation x: int says "an integer is expected"; the arrow -> int at the end announces the return type. They are living documentation: editors and type checkers read these promises.',
+          },
+        ],
+        code: "def f(x: int) -> int:\n    return x\n\nprint(f(3))",
+        output: "3",
+        takeaway: {
+          es: "x: int anota la entrada; -> int anota el retorno.",
+          en: "x: int annotates the input; -> int annotates the return.",
+        },
+      },
+      {
+        suggestion: {
+          es: '¿Por qué f("hi") no da error?',
+          en: 'Why doesn\'t f("hi") raise an error?',
+        },
+        title: {
+          es: "Las anotaciones no vigilan la ejecución",
+          en: "Annotations do not guard execution",
+        },
+        paragraphs: [
+          {
+            es: 'Python no comprueba las anotaciones al correr: si llamas f("hi") pese a anunciar int, la función devuelve "hi" sin quejarse. Quien vigila es una herramienta externa de chequeo de tipos, antes de ejecutar.',
+            en: 'Python does not check annotations at runtime: if you call f("hi") despite announcing int, the function returns "hi" without complaining. The guard is an external type-checking tool, before running.',
+          },
+        ],
+        code: 'def f(x: int) -> int:\n    return x\n\nprint(f("hi"))',
+        output: "hi",
+        takeaway: {
+          es: "Anotar no valida: un chequeo de tipos externo sí puede avisarte.",
+          en: "Annotating does not validate: an external type checker can warn you.",
+        },
+      },
+      {
+        suggestion: {
+          es: "¿Cómo leo list[str] por dentro?",
+          en: "How do I read list[str] from inside?",
+        },
+        title: { es: "list[str] y get_args", en: "list[str] and get_args" },
+        paragraphs: [
+          {
+            es: "list[str] significa «lista de textos». Con typing.get_args(list[str]) obtienes sus argumentos (str,), útiles para herramientas que inspeccionan tipos en tiempo de ejecución.",
+            en: 'list[str] means "list of texts". With typing.get_args(list[str]) you get its arguments (str,), useful for tools inspecting types at runtime.',
+          },
+        ],
+        code: "from typing import get_args\nprint(get_args(list[str])[0].__name__)",
+        output: "str",
+        takeaway: {
+          es: "get_args revela el interior de una anotación como list[str].",
+          en: "get_args reveals the inside of an annotation like list[str].",
+        },
+      },
+    ],
+  },
+  "3.10": {
+    intro: {
+      es: "Probar tu código con assert y preparar casos reutilizables en pytest.",
+      en: "Test your code with assert and reusable setups in pytest.",
+    },
+    goal: {
+      es: "Escribir asserts claros y usar fixtures para preparar datos de prueba.",
+      en: "Write clear asserts and use fixtures to prepare test data.",
+    },
+    outcomes: [
+      {
+        es: "Afirmar con assert y leer su error",
+        en: "Assert with assert and read its error",
+      },
+      {
+        es: "Preparar datos reutilizables con fixture",
+        en: "Prepare reusable data with fixture",
+      },
+      {
+        es: "Entender qué es un caso de prueba",
+        en: "Understand what a test case is",
+      },
+    ],
+    pages: [
+      {
+        suggestion: { es: "¿Qué hace assert?", en: "What does assert do?" },
+        title: {
+          es: "assert: «esto debe ser verdad»",
+          en: 'assert: "this must be true"',
+        },
+        paragraphs: [
+          {
+            es: "assert comprueba una condición: si es falsa, el programa se detiene con AssertionError señalando justo esa línea. En pruebas, cada assert es una expectativa concreta y localizable.",
+            en: "assert checks a condition: if false, the program stops with AssertionError pointing at that very line. In tests, each assert is a concrete, locatable expectation.",
+          },
+        ],
+        code: 'assert 2 + 2 == 4\nprint("ok")',
+        output: "ok",
+        takeaway: {
+          es: "assert falso → AssertionError con la línea exacta.",
+          en: "False assert → AssertionError with the exact line.",
+        },
+      },
+      {
+        suggestion: {
+          es: "¿Cómo atrapó el error mi prueba?",
+          en: "How did my test catch the error?",
+        },
+        title: {
+          es: "Un assert que falla es información",
+          en: "A failing assert is information",
+        },
+        paragraphs: [
+          {
+            es: "Cuando un assert falla no es un desastre: es el reporte de la prueba. Este ejemplo lo atrapa con try/except para mostrarlo como resultado «failed» en vez de romper el programa.",
+            en: 'When an assert fails it is not a disaster: it is the test report. This example catches it with try/except to show it as a "failed" result instead of breaking the program.',
+          },
+        ],
+        code: 'try:\n    assert 1 == 2\nexcept AssertionError:\n    print("failed")',
+        output: "failed",
+        takeaway: {
+          es: "AssertionError atrapado = la prueba informa, no rompe.",
+          en: "Caught AssertionError = the test reports, it does not break.",
+        },
+      },
+      {
+        suggestion: {
+          es: "¿Cómo preparo los mismos datos para varios tests?",
+          en: "How do I prepare the same data for several tests?",
+        },
+        title: {
+          es: "fixture: preparación reutilizable",
+          en: "fixture: reusable preparation",
+        },
+        paragraphs: [
+          {
+            es: "En pytest, @pytest.fixture marca una función que prepara datos (una lista de ejemplo, una conexión) y se la entrega a cada test que la pida como parámetro. Así ningún test repite la preparación.",
+            en: "In pytest, @pytest.fixture marks a function that prepares data (a sample list, a connection) and hands it to each test that asks for it as a parameter. So no test repeats the setup.",
+          },
+        ],
+        code: "import pytest\n@pytest.fixture\ndef sample():\n    return [1, 2]",
+        output: "",
+        takeaway: {
+          es: "@pytest.fixture prepara una vez; cada test recibe sus datos listos.",
+          en: "@pytest.fixture prepares once; each test receives ready data.",
+        },
+      },
+    ],
+  },
+  "3.11": {
+    intro: {
+      es: "Orden mínimo para que un proyecto se instale y se ejecute en otra máquina.",
+      en: "The minimal order so a project installs and runs on another machine.",
+    },
+    goal: {
+      es: "Usar entornos virtuales, rutas con pathlib/os.path y el bloque __main__.",
+      en: "Use virtual environments, pathlib/os.path paths and the __main__ block.",
+    },
+    outcomes: [
+      {
+        es: "Aislar dependencias en un entorno virtual",
+        en: "Isolate dependencies in a virtual environment",
+      },
+      {
+        es: "Manipular rutas sin escribir separadores a mano",
+        en: "Handle paths without hand-written separators",
+      },
+      {
+        es: "Entrar por el bloque __main__",
+        en: "Enter through the __main__ block",
+      },
+    ],
+    pages: [
+      {
+        suggestion: {
+          es: "¿Para qué sirve un entorno virtual?",
+          en: "What is a virtual environment for?",
+        },
+        title: {
+          es: "Cada proyecto, sus propias dependencias",
+          en: "Each project, its own dependencies",
+        },
+        paragraphs: [
+          {
+            es: "Un entorno virtual (python -m venv .venv) crea una carpeta aislada con su propio Python y paquetes. Así, las librerías de un proyecto no chocan con las de otro ni con las del sistema.",
+            en: "A virtual environment (python -m venv .venv) creates an isolated folder with its own Python and packages. So one project's libraries do not clash with another's or the system's.",
+          },
+        ],
+        code: 'from pathlib import PurePath\nprint(PurePath("pkg/mod.py").suffix)',
+        output: ".py",
+        takeaway: {
+          es: "venv aísla dependencias: cada proyecto, su entorno.",
+          en: "venv isolates dependencies: each project, its own environment.",
+        },
+      },
+      {
+        suggestion: {
+          es: "¿Cómo saco el nombre del archivo de una ruta?",
+          en: "How do I get the file name from a path?",
+        },
+        title: {
+          es: "Rutas con pathlib u os.path",
+          en: "Paths with pathlib or os.path",
+        },
+        paragraphs: [
+          {
+            es: 'Las rutas se manipulan con herramientas, no concatenando textos: separadores y detalles varían entre sistemas. PurePath("pkg/mod.py").suffix da la extensión; os.path.basename da el nombre final.',
+            en: 'Paths are handled with tools, not by joining strings: separators and details vary across systems. PurePath("pkg/mod.py").suffix gives the extension; os.path.basename gives the final name.',
+          },
+        ],
+        code: 'import os.path\nprint(os.path.basename("pkg/mod.py"))',
+        output: "mod.py",
+        takeaway: {
+          es: "Para rutas usa pathlib/os.path, nunca comas escritas a mano.",
+          en: "For paths use pathlib/os.path, never hand-written separators.",
+        },
+      },
+      {
+        suggestion: {
+          es: "¿Dónde pongo el punto de entrada?",
+          en: "Where do I put the entry point?",
+        },
+        title: {
+          es: "__main__: la puerta del programa",
+          en: "__main__: the program's door",
+        },
+        paragraphs: [
+          {
+            es: 'El bloque if __name__ == "__main__": corre solo cuando ejecutas el archivo directamente. Es el punto de entrada convencional: importar el módulo no ejecuta tu programa.',
+            en: 'The if __name__ == "__main__": block runs only when you execute the file directly. It is the conventional entry point: importing the module does not run your program.',
+          },
+        ],
+        code: 'if __name__ == "__main__":\n    print("entry")',
+        output: "entry",
+        takeaway: {
+          es: "Programa directo → bloque __main__; importado → no corre.",
+          en: "Run directly → __main__ block; imported → it does not run.",
+        },
+      },
+    ],
+  },
 };
