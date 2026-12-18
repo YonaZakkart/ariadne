@@ -25,14 +25,17 @@ function useNavigation() {
     { href: "/home", label: t("home"), icon: Home },
     { href: "/diagnostico", label: t("diagnostic"), icon: ListChecks },
     { href: "/mapa", label: t("map"), icon: MapIcon },
-    { href: "/progreso", label: t("progress"), icon: TrendingUp },
   ];
 }
 
 function isActive(pathname: string, href: string) {
   if (href === "/home") return pathname === "/home";
   if (href === "/mapa")
-    return pathname === "/mapa" || pathname.startsWith("/lecciones");
+    return (
+      pathname === "/mapa" ||
+      pathname.startsWith("/mapa/") ||
+      pathname.startsWith("/lecciones")
+    );
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 

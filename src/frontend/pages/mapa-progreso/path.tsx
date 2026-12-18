@@ -16,6 +16,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { LearningFrame, panel } from "@/frontend/components/learning/frame";
+import { LessonCard } from "@/frontend/components/learning/lesson-card";
 import styles from "@/frontend/components/learning/page-layout.module.css";
 import { Button, buttonVariants } from "@/frontend/components/ui/button";
 import { AccessibilityMenu } from "@/frontend/layout/accessibility-menu";
@@ -45,9 +46,11 @@ const icons = {
 export function LearningPath({
   progress = false,
   designPreview = false,
+  lessonId,
 }: {
   progress?: boolean;
   designPreview?: boolean;
+  lessonId?: string;
 }) {
   const reader = useTranslations("lessonReader");
   const t = useTranslations("learning"),
@@ -56,77 +59,41 @@ export function LearningPath({
     [showNext, setShowNext] = useState(false);
   const [previewError, setPreviewError] = useState(false);
   const states = learningMap(progression, data),
-    next = learningRoute(progression, data)[0],
+    next =
+      (lessonId ? progression.find((l) => l.id === lessonId) : undefined) ??
+      learningRoute(progression, data)[0],
     currentUnit = next?.unit ?? data.baseline?.unit ?? 1;
   const reading = next ? lessonPages[next.id] : undefined;
   function unitMap(unit: number) {
+    const unitLessons = progression.filter((l) => l.unit === unit);
+    const completedCount = unitLessons.filter(
+      (l) => states[l.id] === "handled" || states[l.id] === "suggested",
+    ).length;
+    const pad = (n: number) => String(n).padStart(2, "0");
+
     return (
-      <section key={unit} className={`${panel} space-y-8`}>
-        <header className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <p className="mb-2 font-mono text-xs uppercase tracking-widest text-primary">
-              {t("units")} / 0{unit}
-            </p>
-            <h2 className="font-display text-3xl sm:text-4xl">
-              {unitTitles[locale][unit - 1]}
-            </h2>
-          </div>
-          <span className="rounded-full border border-outline px-4 py-2 text-sm text-on-surface-variant">
-            {
-              progression.filter(
-                (l) => l.unit === unit && states[l.id] === "handled",
-              ).length
-            }{" "}
-            / {progression.filter((l) => l.unit === unit).length} {t("handled")}
+      <section key={unit} className="space-y-4">
+        <header className="flex items-baseline justify-between gap-4 border-b border-ink-800 pb-3">
+          <h2 className="font-label text-xl font-semibold text-txt-primary">
+            {unitTitles[locale][unit - 1]}
+          </h2>
+          <span className="font-mono text-sm tracking-wider text-amber-400">
+            {pad(completedCount)} / {pad(unitLessons.length)}
           </span>
         </header>
-        <ol className="relative grid gap-3">
-          {progression
-            .filter((l) => l.unit === unit)
-            .map((l) => {
-              const state = states[l.id] ?? "locked",
-                Icon = icons[state];
-              return (
-                <li key={l.id} className="relative flex items-start gap-4">
-                  <div
-                    className="absolute bottom-0 left-[23px] top-12 w-px bg-outline"
-                    aria-hidden="true"
-                  />
-                  <span
-                    className={`relative z-10 flex size-12 shrink-0 items-center justify-center rounded-full border ${treatments[state]}`}
-                  >
-                    <Icon aria-hidden="true" className="size-5" />
-                  </span>
-                  <div
-                    className={`min-w-0 flex-1 rounded-xl border p-4 sm:p-5 ${l.id === next?.id ? "border-primary bg-primary-container/20" : "border-outline bg-surface"}`}
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <p className="text-xs font-medium text-on-surface-variant">
-                        {l.id}
-                      </p>
-                      <span
-                        className={`rounded-full border px-3 py-1 text-xs ${treatments[state]}`}
-                      >
-                        {t(state)}
-                      </span>
-                    </div>
-                    <h3 className="mt-2 text-lg font-medium">
-                      {l.title[locale]}
-                    </h3>
-                    {l.id === next?.id && (
-                      <Link
-                        className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm text-primary underline-offset-4 hover:underline"
-                        href="/progreso"
-                      >
-                        {t("currentLesson")}
-                        <ArrowUpRight className="size-4" aria-hidden="true" />
-                      </Link>
-                    )}
-                  </div>
-                </li>
-              );
-            })}
-        </ol>
+        <div className="grid gap-3">
+          {unitLessons.map((l, idx) => (
+            <LessonCard
+              key={l.id}
+              lessonId={l.id}
+              title={l.title[locale]}
+              indexInUnit={idx + 1}
+              totalInUnit={unitLessons.length}
+              status={states[l.id] ?? "locked"}
+              ready={l.ready}
+            />
+          ))}
+        </div>
       </section>
     );
   }
@@ -295,21 +262,7 @@ export function LearningPath({
           </section>
         )
       ) : (
-        <>
-          <div className="flex flex-wrap gap-3">
-            {(["handled", "necessary", "suggested"] as const).map((state) => {
-              const Icon = icons[state];
-              return (
-                <span
-                  key={state}
-                  className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm ${treatments[state]}`}
-                >
-                  <Icon className="size-4" aria-hidden="true" />
-                  {t(state)}
-                </span>
-              );
-            })}
-          </div>
+        <div className="space-y-8">
           {unitMap(currentUnit)}
           {currentUnit < 4 && (
             <>
@@ -333,7 +286,7 @@ export function LearningPath({
               )}
             </>
           )}
-        </>
+        </div>
       )}
     </LearningFrame>
   );
