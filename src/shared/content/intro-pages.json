@@ -1,0 +1,320 @@
+{
+  "0.1": {
+    "intro": {
+      "es": "No necesitas experiencia: empieza con la idea de dar instrucciones.",
+      "en": "No experience needed: start with the idea of giving instructions."
+    },
+    "goal": {
+      "es": "Reconocer qué es Python y para qué sirve.",
+      "en": "Recognize what Python is and what it is used for."
+    },
+    "outcomes": [
+      {
+        "es": "Entender qué es programar",
+        "en": "Understand programming"
+      },
+      {
+        "es": "Reconocer Python como lenguaje",
+        "en": "Recognize Python as a language"
+      }
+    ],
+    "pages": [
+      {
+        "title": {
+          "es": "¿Qué es programar?",
+          "en": "What is programming?"
+        },
+        "paragraphs": [
+          {
+            "es": "Programar es escribir instrucciones para que una computadora haga una tarea. Una receta tiene pasos; un programa también.",
+            "en": "Programming means writing instructions for a computer to perform a task. A recipe has steps; so does a program."
+          },
+          {
+            "es": "La computadora sigue lo escrito. No adivina lo que querías decir. Por eso los pasos deben ser claros.",
+            "en": "The computer follows what is written. It does not guess what you meant, so the steps must be clear."
+          }
+        ],
+        "takeaway": {
+          "es": "Un programa es un conjunto de instrucciones.",
+          "en": "A program is a set of instructions."
+        },
+        "suggestion": {
+          "es": "¿Puedes explicarme ¿qué es programar??",
+          "en": "Can you explain what is programming??"
+        }
+      },
+      {
+        "title": {
+          "es": "¿Qué es Python?",
+          "en": "What is Python?"
+        },
+        "paragraphs": [
+          {
+            "es": "Python es un lenguaje de programación: una forma de escribir esas instrucciones con reglas propias.",
+            "en": "Python is a programming language: a way to write these instructions using its own rules."
+          },
+          {
+            "es": "Se usa para automatizar tareas, analizar datos y crear aplicaciones. Aquí aprenderás poco a poco, sin instalar nada para leer las lecciones.",
+            "en": "It is used to automate tasks, analyze data and build applications. Here you will learn gradually, without installing anything to read the lessons."
+          }
+        ],
+        "takeaway": {
+          "es": "Python es el lenguaje; el programa son las instrucciones que escribes con él.",
+          "en": "Python is the language; a program is the instructions you write in it."
+        },
+        "suggestion": {
+          "es": "¿Puedes explicarme ¿qué es python??",
+          "en": "Can you explain what is python??"
+        }
+      }
+    ]
+  },
+  "0.2": {
+    "intro": {
+      "es": "Descubre cómo unas instrucciones se convierten en un resultado.",
+      "en": "Discover how instructions become a result."
+    },
+    "goal": {
+      "es": "Distinguir código, ejecución y salida.",
+      "en": "Distinguish code, execution and output."
+    },
+    "outcomes": [
+      {
+        "es": "Leer en orden",
+        "en": "Read in order"
+      },
+      {
+        "es": "Separar instrucciones de resultados",
+        "en": "Separate instructions from results"
+      }
+    ],
+    "pages": [
+      {
+        "title": {
+          "es": "Código e intérprete",
+          "en": "Code and interpreter"
+        },
+        "paragraphs": [
+          {
+            "es": "El código es el texto de las instrucciones. El intérprete de Python es el programa que las lee y ejecuta.",
+            "en": "Code is the text of the instructions. The Python interpreter is the program that reads and executes them."
+          },
+          {
+            "es": "Ejecutar significa realizar esas instrucciones. En los ejemplos de Ariadne, el bloque Python contiene el código y Salida muestra el resultado esperado.",
+            "en": "Running means carrying out those instructions. In Ariadne examples, the Python block contains code and Output shows the expected result."
+          }
+        ],
+        "takeaway": {
+          "es": "Escribir código y ejecutarlo son dos acciones distintas.",
+          "en": "Writing code and running it are different actions."
+        },
+        "suggestion": {
+          "es": "¿Puedes explicarme código e intérprete?",
+          "en": "Can you explain code and interpreter?"
+        }
+      },
+      {
+        "title": {
+          "es": "De arriba hacia abajo",
+          "en": "From top to bottom"
+        },
+        "paragraphs": [
+          {
+            "es": "En un programa sencillo, Python sigue las instrucciones de arriba hacia abajo. Más adelante conocerás instrucciones que cambian ese recorrido.",
+            "en": "In a simple program, Python follows instructions from top to bottom. Later you will learn instructions that change this flow."
+          },
+          {
+            "es": "La salida es lo que el programa muestra, por ejemplo un saludo. No es una copia de todo el código: muchas instrucciones trabajan sin mostrar nada.",
+            "en": "Output is what the program displays, such as a greeting. It is not a copy of all the code: many instructions work without displaying anything."
+          }
+        ],
+        "takeaway": {
+          "es": "Lee primero la instrucción y después su resultado.",
+          "en": "Read the instruction first and then its result."
+        },
+        "suggestion": {
+          "es": "¿Puedes explicarme de arriba hacia abajo?",
+          "en": "Can you explain from top to bottom?"
+        }
+      }
+    ]
+  },
+  "0.3": {
+    "intro": {
+      "es": "Tu primer mensaje en pantalla, sin saltarnos ningún símbolo.",
+      "en": "Your first message on the screen, explaining every symbol."
+    },
+    "goal": {
+      "es": "Entender print() y predecir salidas sencillas.",
+      "en": "Understand print() and predict simple output."
+    },
+    "outcomes": [
+      {
+        "es": "Reconocer print()",
+        "en": "Recognize print()"
+      },
+      {
+        "es": "Leer comillas y paréntesis",
+        "en": "Read quotes and parentheses"
+      },
+      {
+        "es": "Seguir varias líneas",
+        "en": "Follow several lines"
+      }
+    ],
+    "pages": [
+      {
+        "title": {
+          "es": "Mostrar con print()",
+          "en": "Display with print()"
+        },
+        "paragraphs": [
+          {
+            "es": "print es una función que muestra información en pantalla. Una función es una herramienta con un nombre; los paréntesis indican que la usamos.",
+            "en": "print is a function that displays information on the screen. A function is a named tool; parentheses indicate that we use it."
+          },
+          {
+            "es": "En print(\"Hola\"), print es el nombre, los paréntesis rodean lo que queremos mostrar y las comillas indican que Hola es texto.",
+            "en": "In print(\"Hola\"), print is the name, the parentheses surround what we want to display, and quotes indicate that Hola is text."
+          }
+        ],
+        "takeaway": {
+          "es": "print() muestra información; no imprime en una impresora.",
+          "en": "print() displays information; it does not use a physical printer."
+        },
+        "suggestion": {
+          "es": "¿Puedes explicarme mostrar con print()?",
+          "en": "Can you explain display with print()?"
+        },
+        "code": "print(\"Hola\")",
+        "output": "Hola"
+      },
+      {
+        "title": {
+          "es": "Código y salida no son iguales",
+          "en": "Code and output are different"
+        },
+        "paragraphs": [
+          {
+            "es": "Las comillas delimitan el texto en el código. No forman parte del saludo, así que no aparecen en la salida.",
+            "en": "Quotes mark text in code. They are not part of the greeting, so they do not appear in the output."
+          },
+          {
+            "es": "Un número se escribe sin comillas. print(7) muestra 7. La salida no incluye la palabra print ni los paréntesis.",
+            "en": "A number is written without quotes. print(7) displays 7. Output does not include the word print or the parentheses."
+          }
+        ],
+        "takeaway": {
+          "es": "Si una pregunta dice «¿qué imprime?», escribe solo lo que aparece en Salida.",
+          "en": "When a question asks “what does this print?”, write only what appears in Output."
+        },
+        "suggestion": {
+          "es": "¿Puedes explicarme código y salida no son iguales?",
+          "en": "Can you explain code and output are different?"
+        },
+        "code": "print(7)",
+        "output": "7"
+      },
+      {
+        "title": {
+          "es": "Una línea por mensaje",
+          "en": "One line per message"
+        },
+        "paragraphs": [
+          {
+            "es": "Cada llamada a print() termina normalmente con un salto de línea. Dos llamadas muestran dos líneas, en el mismo orden.",
+            "en": "Each print() call normally ends with a line break. Two calls display two lines, in the same order."
+          },
+          {
+            "es": "Los espacios dentro de las comillas sí aparecen. \"Hola Ana\" incluye un espacio entre las dos palabras.",
+            "en": "Spaces inside quotes do appear. \"Hola Ana\" includes a space between the two words."
+          }
+        ],
+        "takeaway": {
+          "es": "Conserva el orden y los saltos de línea al predecir una salida.",
+          "en": "Keep the order and line breaks when predicting output."
+        },
+        "suggestion": {
+          "es": "¿Puedes explicarme una línea por mensaje?",
+          "en": "Can you explain one line per message?"
+        },
+        "code": "print(\"Hola Ana\")\nprint(\"Bienvenida\")",
+        "output": "Hola Ana\nBienvenida"
+      }
+    ]
+  },
+  "0.4": {
+    "intro": {
+      "es": "Aprender también consiste en reconocer y corregir errores.",
+      "en": "Learning also means recognizing and fixing mistakes."
+    },
+    "goal": {
+      "es": "Leer símbolos básicos y revisar un error sin miedo.",
+      "en": "Read basic symbols and review an error without fear."
+    },
+    "outcomes": [
+      {
+        "es": "Reconocer comentarios",
+        "en": "Recognize comments"
+      },
+      {
+        "es": "Cerrar comillas y paréntesis",
+        "en": "Close quotes and parentheses"
+      }
+    ],
+    "pages": [
+      {
+        "title": {
+          "es": "Comentarios para las personas",
+          "en": "Comments for people"
+        },
+        "paragraphs": [
+          {
+            "es": "Una línea que empieza con # es un comentario. Sirve para explicar el código y Python no la ejecuta.",
+            "en": "A line starting with # is a comment. It explains code and Python does not execute it."
+          },
+          {
+            "es": "El comentario no produce salida. Solo el print de este ejemplo muestra un mensaje.",
+            "en": "The comment produces no output. Only print in this example displays a message."
+          }
+        ],
+        "takeaway": {
+          "es": "Los comentarios ayudan a leer; no son instrucciones ejecutables.",
+          "en": "Comments help readers; they are not executable instructions."
+        },
+        "suggestion": {
+          "es": "¿Puedes explicarme comentarios para las personas?",
+          "en": "Can you explain comments for people?"
+        },
+        "code": "# Un saludo / A greeting\nprint(\"Hola\")",
+        "output": "Hola"
+      },
+      {
+        "title": {
+          "es": "Los errores se pueden corregir",
+          "en": "Mistakes can be fixed"
+        },
+        "paragraphs": [
+          {
+            "es": "Las reglas para escribir código se llaman sintaxis. Cada paréntesis abierto necesita uno de cierre y cada comilla necesita su pareja.",
+            "en": "The rules for writing code are called syntax. Each opening parenthesis needs a closing one, and quotes come in pairs."
+          },
+          {
+            "es": "Por ejemplo, print(\"Hola\" está incompleto: falta el último ). La versión de abajo sí está completa. Equivocarte no borra lo que has aprendido.",
+            "en": "For example, print(\"Hola\" is incomplete: the final ) is missing. The version below is complete. Making a mistake does not erase what you have learned."
+          }
+        ],
+        "takeaway": {
+          "es": "Revisa los símbolos y prueba de nuevo. Puedes consultar el glosario cuando lo necesites.",
+          "en": "Check the symbols and try again. You can consult the glossary whenever you need it."
+        },
+        "suggestion": {
+          "es": "¿Puedes explicarme los errores se pueden corregir?",
+          "en": "Can you explain mistakes can be fixed?"
+        },
+        "code": "print(\"Hola\")",
+        "output": "Hola"
+      }
+    ]
+  }
+}

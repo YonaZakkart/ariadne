@@ -67,7 +67,7 @@ it("rejects cross-origin requests and oversized chunked bodies", async () => {
 });
 it("validates lesson, page, history, and keys before spending quota", async () => {
   for (const body of [
-    { ...chatInput, page: 3 },
+    { ...chatInput, page: 99 },
     { ...chatInput, lessonId: "9.9" },
     { ...chatInput, history: Array(7).fill({ role: "user", content: "x" }) },
     { ...chatInput, secret: "x" },
@@ -127,15 +127,22 @@ it.each([
 it.each([
   "greeting",
   "product",
-] as const)("uses curated facts for %s instead of invented model details", async (topic) => {
+] as const)("answers %s dynamically using trusted knowledge", async (topic) => {
+  const reply =
+    topic === "product"
+      ? "Yoro fue creado por Yonathan Sánchez."
+      : "¡Hola! ¿Te ayudo con algo?";
   mocks.generate.mockResolvedValue({
     ok: true,
     provider: "groq",
-    value: { topic, reply: "INVENTED FACTS" },
+    value: { topic, reply },
   });
   const data = await (await chat(req(chatInput))).json();
-  expect(data.reply).toBe(yoroCopy.es[topic]);
-  expect(data.reply).not.toContain("INVENTED");
+  expect(data.reply).toBe(reply);
+  expect(data.source).toBe("groq");
+  expect(mocks.generate.mock.calls[0]?.[0].system).toContain(
+    "Yonathan Sánchez",
+  );
 });
 it("degrades safely on quota, database, provider and malformed model output", async () => {
   mocks.reserve.mockResolvedValue({ allowed: false });
@@ -275,5 +282,28 @@ it("accepts output exercises from the diagnostic bank and refuses multiple choic
     req({ lessonId: "1.1", questionId: "1.1-T", locale: "es", code: "wrong" }),
   );
   expect(choice.status).toBe(400);
+  expect(mocks.reserve).not.toHaveBeenCalled();
+});
+
+it("accepts real pages beyond three and rejects an index outside that lesson", async () => {
+  expect((await chat(req({ ...chatInput, page: 4 }))).status).toBe(200);
+  expect(
+    (await chat(req({ ...chatInput, lessonId: "0.1", page: 2 }))).status,
+  ).toBe(400);
+});
+it("explains a previous off-topic refusal without spending another AI call", async () => {
+  const response = await chat(
+    req({
+      ...chatInput,
+      message: "¿Por qué?",
+      history: [{ role: "assistant", content: yoroCopy.es.offTopic }],
+    }),
+  );
+  expect(await response.json()).toMatchObject({
+    reply: yoroCopy.es.reason,
+    status: "off_topic",
+    source: "static",
+  });
+  expect(mocks.generate).not.toHaveBeenCalled();
   expect(mocks.reserve).not.toHaveBeenCalled();
 });

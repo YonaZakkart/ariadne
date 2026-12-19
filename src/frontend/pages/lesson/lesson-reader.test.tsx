@@ -55,7 +55,10 @@ it("reveals one page at a time and marks reading only when starting the test", (
   expect(
     screen.queryByText("puntos = 5", { exact: true }),
   ).not.toBeInTheDocument();
-  expect(screen.getByRole("button", { name: /02.*Ejemplo/ })).toBeDisabled();
+  expect(
+    screen.getByRole("button", { name: /2: Leer print sin adivinar/ }),
+  ).toBeDisabled();
+  fireEvent.click(screen.getByRole("button", { name: "Siguiente" }));
   fireEvent.click(screen.getByRole("button", { name: "Siguiente" }));
   expect(
     screen.getByRole("heading", { name: "Tu primera variable" }),
@@ -73,6 +76,7 @@ it("reveals one page at a time and marks reading only when starting the test", (
     screen.getByRole("heading", { name: "Tu primera variable" }),
   ).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Siguiente" }));
+  fireEvent.click(screen.getByRole("button", { name: "Siguiente" }));
   fireEvent.click(screen.getByRole("button", { name: "Realizar prueba" }));
   expect(navigate).toHaveBeenCalledWith("/lecciones/1.1/quiz");
   expect(
@@ -82,6 +86,8 @@ it("reveals one page at a time and marks reading only when starting the test", (
 
 it("keeps the final page and reports a storage failure instead of pretending reading was saved", () => {
   reader();
+  fireEvent.click(screen.getByRole("button", { name: "Siguiente" }));
+  fireEvent.click(screen.getByRole("button", { name: "Siguiente" }));
   fireEvent.click(screen.getByRole("button", { name: "Siguiente" }));
   fireEvent.click(screen.getByRole("button", { name: "Siguiente" }));
   vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
@@ -105,6 +111,7 @@ it("renders the lesson sequence in English", () => {
   expect(
     screen.getByRole("heading", { name: "A name for storing a value" }),
   ).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Next" }));
   fireEvent.click(screen.getByRole("button", { name: "Next" }));
   expect(
     screen.getByRole("heading", { name: "Your first variable" }),
@@ -136,7 +143,7 @@ it("opens the contextual chat and restores focus when closing it", () => {
     target: { value: "¿Qué es un valor?" },
   });
   fireEvent.click(screen.getByRole("button", { name: "Siguiente" }));
-  expect(panel).toHaveTextContent("Tu primera variable");
+  expect(panel).toHaveTextContent("Leer print sin adivinar");
   expect(screen.getByRole("textbox")).toHaveValue("¿Qué es un valor?");
   fireEvent.click(screen.getByRole("button", { name: "Cerrar Yoro" }));
   expect(
@@ -175,10 +182,34 @@ it("fills the contextual suggestion without sending and hides it while typing", 
   await screen.findByText("Una variable guarda un valor.");
   fireEvent.click(screen.getByRole("button", { name: "Siguiente" }));
   expect(
-    screen.getByRole("button", { name: "¿Por qué print(puntos) muestra 5?" }),
+    screen.getByRole("button", {
+      name: "¿Puedes explicarme leer print sin adivinar?",
+    }),
   ).toBeInTheDocument();
   fireEvent.change(input, { target: { value: "Mi duda" } });
   expect(
-    screen.queryByRole("button", { name: "¿Por qué print(puntos) muestra 5?" }),
+    screen.queryByRole("button", {
+      name: "¿Puedes explicarme leer print sin adivinar?",
+    }),
   ).not.toBeInTheDocument();
+});
+
+it("resumes the last reading page and preserves access to all previously reached pages", () => {
+  const { unmount } = reader();
+  for (let i = 0; i < 3; i++)
+    fireEvent.click(screen.getByRole("button", { name: "Siguiente" }));
+  unmount();
+  reader();
+  expect(
+    screen.getByRole("heading", { name: "Sigue el valor, paso a paso" }),
+  ).toBeInTheDocument();
+  fireEvent.click(
+    screen.getByRole("button", { name: "1: Un nombre para guardar un valor" }),
+  );
+  expect(
+    screen.getByRole("button", { name: "4: Sigue el valor, paso a paso" }),
+  ).toBeEnabled();
+  expect(
+    screen.getByRole("button", { name: "5: Antes y después del cambio" }),
+  ).toBeDisabled();
 });

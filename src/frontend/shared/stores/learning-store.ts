@@ -1,8 +1,9 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { z } from "zod";
 import { progression } from "@/shared/content/progression";
+import { recordAchievements } from "@/shared/domain/achievements";
 import {
   type Confidence,
   canTakeFinal,
@@ -17,6 +18,8 @@ import {
   routeComplete,
   unlockedTitles,
 } from "@/shared/domain/learning";
+import { announceAchievementAwards } from "./achievement-events";
+import { clearAllStudy } from "./study-storage";
 
 const evidence = z.object({
   questionId: z.string(),
@@ -27,7 +30,7 @@ const evidence = z.object({
 const evaluation = z.object({
   id: z.string(),
   date: z.string(),
-  unit: z.number().int().min(1).max(4),
+  unit: z.number().int().min(0).max(4),
   mode: z.enum(["diagnostic", "practice", "lesson", "final"]),
   lessonId: z.string().optional(),
   answers: z.array(evidence),
@@ -48,6 +51,23 @@ const schema = z.object({
   history: z.array(evaluation),
   completed: z.array(z.string()),
   viewed: z.array(z.string()),
+  achievements: z.record(z.string(), z.iso.datetime()).optional(),
+  engagement: z
+    .object({
+      invites: z.number().int().min(0).max(5),
+      yoroQuestions: z.number().int().min(0),
+      checklist: z.boolean(),
+    })
+    .optional(),
+  reading: z
+    .record(
+      z.string(),
+      z.object({
+        index: z.number().int().min(0),
+        furthest: z.number().int().min(0),
+      }),
+    )
+    .optional(),
 });
 export const LEARNING_KEY = "ariadne.learning.v2";
 let rawCache: string | null | undefined;
@@ -76,14 +96,42 @@ function subscribe(listener: () => void) {
   };
 }
 export function useLearning() {
-  return useSyncExternalStore(subscribe, snapshot, () => EMPTY_LEARNING);
+  const data = useSyncExternalStore(subscribe, snapshot, () => EMPTY_LEARNING);
+  useEffect(() => {
+    const current = snapshot();
+    if (current !== data) return;
+    const updated = recordAchievements(progression, current);
+    if (
+      JSON.stringify(updated.achievements) !==
+      JSON.stringify(current.achievements ?? {})
+    )
+      saveLearning(updated, { notify: false });
+  }, [data]);
+  return data;
 }
-export function saveLearning(data: LearningData): boolean {
+export function saveLearning(
+  data: LearningData,
+  { notify = true }: { notify?: boolean } = {},
+): boolean {
   try {
-    const valid = schema.parse(data);
+    const previous = snapshot().achievements ?? {};
+    const awarded = recordAchievements(progression, data);
+    const valid = schema.parse({
+      ...awarded,
+      earnedTitles: [
+        ...new Set([
+          ...(data.earnedTitles ?? []),
+          ...unlockedTitles(progression, awarded),
+        ]),
+      ],
+    });
     localStorage.setItem(LEARNING_KEY, JSON.stringify(valid));
     rawCache = undefined;
     for (const listener of listeners) listener();
+    if (notify)
+      announceAchievementAwards(
+        Object.keys(valid.achievements ?? {}).filter((id) => !previous[id]),
+      );
     return true;
   } catch {
     return false;
@@ -118,7 +166,7 @@ export function updateProfile(
 
 export function startFromZero() {
   const data = snapshot();
-  return saveLearning({
+  const saved = saveLearning({
     ...data,
     activity: lessonActivity(data),
     started: true,
@@ -129,7 +177,10 @@ export function startFromZero() {
     title: "",
     completed: [],
     viewed: [],
+    reading: {},
   });
+  if (saved) clearAllStudy();
+  return saved;
 }
 export function markViewed(id: string) {
   const data = snapshot();
@@ -189,11 +240,36 @@ export function submitEvaluation(
 
 export function resetLearningProgress() {
   const data = snapshot();
-  return saveLearning({
+  const saved = saveLearning({
     ...EMPTY_LEARNING,
     name: data.name,
     photo: data.photo,
     cover: data.cover,
     activity: lessonActivity(data),
   });
+  if (saved) clearAllStudy();
+  return saved;
+}
+
+export function saveReading(id: string, index: number, furthest: number) {
+  const data = snapshot();
+  return saveLearning({
+    ...data,
+    reading: { ...data.reading, [id]: { index, furthest } },
+  });
+}
+
+export function recordEngagement(event: "invite" | "yoro" | "checklist") {
+  const data = snapshot();
+  const engagement = {
+    invites: 0,
+    yoroQuestions: 0,
+    checklist: false,
+    ...data.engagement,
+  };
+  if (event === "invite")
+    engagement.invites = Math.min(5, engagement.invites + 1);
+  if (event === "yoro") engagement.yoroQuestions++;
+  if (event === "checklist") engagement.checklist = true;
+  return saveLearning({ ...data, engagement });
 }

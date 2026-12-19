@@ -6,6 +6,7 @@ import {
   JetBrains_Mono,
 } from "next/font/google";
 import { cookies } from "next/headers";
+import { AchievementNotifications } from "@/frontend/components/learning/achievement-notifications";
 import { ToastProvider } from "@/frontend/components/ui/toast";
 import { DegradationBoot } from "@/frontend/layout/degradation-status";
 import { PreferencesBoot } from "@/frontend/layout/preferences-boot";
@@ -143,6 +144,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           <PreferencesBoot initialLocale={locale} />
           <DegradationBoot />
           <ToastProvider />
+          <AchievementNotifications />
           {children}
         </I18nProvider>
       </body>

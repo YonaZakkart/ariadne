@@ -4,7 +4,6 @@ import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
-  Check,
   Lightbulb,
   Terminal,
 } from "lucide-react";
@@ -14,7 +13,11 @@ import { useEffect, useId, useRef, useState } from "react";
 import { SpeakButton } from "@/frontend/components/a11y/speak-button";
 import { Button } from "@/frontend/components/ui/button";
 import { highlightPython } from "@/frontend/components/ui/code-block";
-import { markViewed } from "@/frontend/shared/stores/learning-store";
+import {
+  markViewed,
+  saveReading,
+  useLearning,
+} from "@/frontend/shared/stores/learning-store";
 import { usePreferences } from "@/frontend/shared/stores/preferences";
 import { lessonPages } from "@/shared/content/lesson-pages";
 import type { Lesson } from "@/shared/domain/learning";
@@ -26,6 +29,7 @@ export function LessonReader({ lesson }: { lesson: Lesson }) {
   const t = useTranslations("lessonReader");
   const { locale, readingMode } = usePreferences();
   const router = useRouter();
+  const data = useLearning();
   const [index, setIndex] = useState(0);
   const [furthest, setFurthest] = useState(0);
   const [error, setError] = useState(false);
@@ -36,6 +40,21 @@ export function LessonReader({ lesson }: { lesson: Lesson }) {
   const mounted = useRef(false);
   const reading = lessonPages[lesson.id];
   const page = reading?.pages[index];
+  const restored = useRef(false);
+  useEffect(() => {
+    if (restored.current || !reading) return;
+    restored.current = true;
+    const saved = data.reading?.[lesson.id];
+    if (saved) {
+      setIndex(Math.min(saved.index, reading.pages.length - 1));
+      setFurthest(
+        Math.min(
+          Math.max(saved.index, saved.furthest),
+          reading.pages.length - 1,
+        ),
+      );
+    }
+  }, [data.reading, lesson.id, reading]);
 
   useEffect(() => {
     if (mounted.current || index > 0) heading.current?.focus();
@@ -47,10 +66,12 @@ export function LessonReader({ lesson }: { lesson: Lesson }) {
   }, [index]);
 
   if (!reading || !page) return <p>{t("comingSoon")}</p>;
-  const labels = [t("definition"), t("example"), t("walkthrough")];
+
   function go(next: number) {
     setIndex(next);
-    setFurthest((current) => Math.max(current, next));
+    const reached = Math.max(furthest, next);
+    setFurthest(reached);
+    setError(!saveReading(lesson.id, next, reached));
   }
   function startTest() {
     if (!markViewed(lesson.id)) {
@@ -63,30 +84,34 @@ export function LessonReader({ lesson }: { lesson: Lesson }) {
     <div className="space-y-7">
       <nav
         aria-label={t("steps")}
-        className="grid grid-cols-[repeat(3,minmax(0,1fr))_3.5rem] gap-2 sm:gap-4"
+        className="grid grid-cols-[minmax(0,1fr)_3.5rem] items-center gap-4"
       >
-        {labels.map((label, step) => (
-          <button
-            key={label}
-            type="button"
-            aria-label={`${String(step + 1).padStart(2, "0")} ${label}`}
-            aria-current={step === index ? "step" : undefined}
-            disabled={step > furthest}
-            onClick={() => go(step)}
-            className={`flex min-h-12 flex-col items-center justify-center gap-2 rounded-xl border px-2 py-3 text-center text-xs transition-colors sm:flex-row sm:justify-start sm:gap-3 sm:px-4 sm:text-left sm:text-sm disabled:cursor-not-allowed disabled:opacity-50 ${step === index ? "border-accent/60 bg-accent/10 text-txt-primary" : "border-ink-800 bg-bg-secondary text-txt-tertiary hover:border-ink-600"}`}
-          >
-            <span
-              className={`flex size-7 shrink-0 items-center justify-center rounded-full font-mono text-xs ${step === index ? "bg-accent text-on-accent" : "bg-ink-800 text-txt-secondary"}`}
+        <div className="flex min-w-0 flex-1 items-center">
+          {reading.pages.map((part, step) => (
+            <div
+              key={part.title.en}
+              className="flex min-w-0 flex-1 items-center last:flex-none"
             >
-              {step < index ? (
-                <Check aria-hidden="true" className="size-3.5" />
-              ) : (
-                String(step + 1).padStart(2, "0")
+              <button
+                type="button"
+                aria-label={`${step + 1}: ${part.title[locale]}`}
+                title={part.title[locale]}
+                aria-current={step === index ? "step" : undefined}
+                disabled={step > furthest}
+                onClick={() => go(step)}
+                className={`flex size-10 shrink-0 items-center justify-center rounded-full border font-mono text-sm disabled:cursor-not-allowed disabled:opacity-40 ${step === index ? "border-accent bg-accent text-on-accent" : "border-ink-700 bg-bg-secondary text-txt-secondary"}`}
+              >
+                {step + 1}
+              </button>
+              {step < reading.pages.length - 1 && (
+                <span
+                  aria-hidden="true"
+                  className="h-px min-w-1 flex-1 bg-ink-700"
+                />
               )}
-            </span>
-            <span>{label}</span>
-          </button>
-        ))}
+            </div>
+          ))}
+        </div>
         <button
           ref={chatToggle}
           type="button"
@@ -95,7 +120,7 @@ export function LessonReader({ lesson }: { lesson: Lesson }) {
           aria-expanded={chatOpen}
           aria-controls={chatOpen ? chatId : undefined}
           onClick={() => setChatOpen((open) => !open)}
-          className={`flex min-h-12 items-center justify-center rounded-xl border transition-colors hover:bg-blue-300/10 ${chatOpen ? "border-blue-300/60 bg-blue-300/10 text-blue-300" : "border-ink-800 bg-bg-secondary text-accent"}`}
+          className={`flex min-h-14 w-14 shrink-0 items-center justify-center rounded-xl border transition-colors hover:bg-blue-300/10 ${chatOpen ? "border-blue-300/60 bg-blue-300/10 text-blue-300" : "border-ink-800 bg-bg-secondary text-accent"}`}
         >
           <Yoro className="size-9" />
         </button>

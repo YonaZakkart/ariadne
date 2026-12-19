@@ -1,0 +1,78 @@
+[
+  {
+    "id": "0.1",
+    "unit": 0,
+    "title": {
+      "es": "Qué es Python",
+      "en": "What is Python"
+    },
+    "description": {
+      "es": "No necesitas experiencia: empieza con la idea de dar instrucciones.",
+      "en": "No experience needed: start with the idea of giving instructions."
+    },
+    "mix": {
+      "T": 2,
+      "R": 0,
+      "C": 0
+    },
+    "prerequisites": [],
+    "ready": true
+  },
+  {
+    "id": "0.2",
+    "unit": 0,
+    "title": {
+      "es": "Cómo funciona un programa",
+      "en": "How a program works"
+    },
+    "description": {
+      "es": "Descubre cómo unas instrucciones se convierten en un resultado.",
+      "en": "Discover how instructions become a result."
+    },
+    "mix": {
+      "T": 2,
+      "R": 0,
+      "C": 0
+    },
+    "prerequisites": ["0.1"],
+    "ready": true
+  },
+  {
+    "id": "0.3",
+    "unit": 0,
+    "title": {
+      "es": "Tu primera salida con print()",
+      "en": "Your first output with print()"
+    },
+    "description": {
+      "es": "Tu primer mensaje en pantalla, sin saltarnos ningún símbolo.",
+      "en": "Your first message on the screen, explaining every symbol."
+    },
+    "mix": {
+      "T": 2,
+      "R": 1,
+      "C": 0
+    },
+    "prerequisites": ["0.2"],
+    "ready": true
+  },
+  {
+    "id": "0.4",
+    "unit": 0,
+    "title": {
+      "es": "Leer código y aprender de los errores",
+      "en": "Reading code and learning from mistakes"
+    },
+    "description": {
+      "es": "Aprender también consiste en reconocer y corregir errores.",
+      "en": "Learning also means recognizing and fixing mistakes."
+    },
+    "mix": {
+      "T": 2,
+      "R": 0,
+      "C": 0
+    },
+    "prerequisites": ["0.3"],
+    "ready": true
+  }
+]

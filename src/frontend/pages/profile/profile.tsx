@@ -4,8 +4,10 @@ import {
   Camera,
   Check,
   CircleCheck,
+  Lightbulb,
   LockKeyhole,
   Pencil,
+  Trophy,
 } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
@@ -29,10 +31,15 @@ import {
 import { usePreferences } from "@/frontend/shared/stores/preferences";
 import { progression } from "@/shared/content/progression";
 import {
+  achievements,
+  earnedAchievementIds,
+  titleRequirement,
+} from "@/shared/domain/achievements";
+import {
   activityStats,
-  learningMap,
   learningStats,
   learningTitles,
+  simpleTitles,
   unlockedTitles,
 } from "@/shared/domain/learning";
 export function LearningProfile() {
@@ -54,10 +61,8 @@ export function LearningProfile() {
     ...unlockedTitles(progression, data),
   ]);
   const activity = activityStats(data);
-  const states = learningMap(progression, data);
-  const completeCount = progression.filter(
-    (l) => states[l.id] === "handled",
-  ).length;
+  const completeCount = stats.completed;
+  const achievementCount = earnedAchievementIds(progression, data).length;
   const imageReader = useRef<FileReader | null>(null);
   useEffect(() => () => imageReader.current?.abort(), []);
   const file = useRef<HTMLInputElement>(null);
@@ -81,6 +86,7 @@ export function LearningProfile() {
       <h1 className="sr-only">{t("profile")}</h1>
       <header className="flex flex-wrap items-center justify-between gap-3">
         <Link
+          prefetch={true}
           href="/home"
           className="inline-flex min-h-11 items-center text-sm text-txt-secondary"
         >
@@ -207,22 +213,11 @@ export function LearningProfile() {
                   )}
                 </p>
                 <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
-                  {learningTitles.map((item) => {
+                  {[...simpleTitles, ...learningTitles].map((item) => {
                     const itemRank = titleRank(item.id);
-                    if (!itemRank) return null;
-                    const { Icon } = itemRank;
+                    const Icon = itemRank?.Icon ?? Lightbulb;
                     const unlocked = earned.has(item.id);
                     const active = selectedTitle === item.id;
-                    const requirement =
-                      item.requirement <= 4
-                        ? text(
-                            `Completar unidad ${item.requirement} y su prueba final`,
-                            `Complete unit ${item.requirement} and its final test`,
-                          )
-                        : text(
-                            `Completar la ruta y promediar al menos ${item.requirement}% en pruebas aprobadas`,
-                            `Complete the route and average at least ${item.requirement}% on passed tests`,
-                          );
                     return (
                       <button
                         key={item.id}
@@ -230,7 +225,7 @@ export function LearningProfile() {
                         disabled={!unlocked}
                         aria-pressed={active}
                         onClick={() => setTitle(active ? "" : item.id)}
-                        className={`${itemRank.theme} ${rankStyles.option}`}
+                        className={`${itemRank?.theme ?? rankStyles.simple} ${rankStyles.option}`}
                       >
                         <span
                           aria-hidden="true"
@@ -238,7 +233,7 @@ export function LearningProfile() {
                         >
                           <Icon className="size-5" />
                           <span className="flex items-center gap-1 font-mono text-[10px] tracking-widest">
-                            {itemRank.numeral}
+                            {itemRank?.numeral}
                             {active ? (
                               <Check className="size-3.5" />
                             ) : !unlocked ? (
@@ -247,7 +242,9 @@ export function LearningProfile() {
                           </span>
                         </span>
                         <span className="text-sm font-semibold leading-5">
-                          {unlocked ? item[locale] : requirement}
+                          {unlocked
+                            ? item[locale]
+                            : titleRequirement(item.id, locale)}
                         </span>
                       </button>
                     );
@@ -334,28 +331,34 @@ export function LearningProfile() {
                 { key: "average", icon: CircleCheck },
               ] as const
             ).map(({ key, icon: Icon }) => (
-              <article
-                className={`${panel} min-h-48 sm:p-7 ${key === "average" ? "sm:col-span-2" : ""}`}
-                key={key}
-              >
+              <article className={`${panel} min-h-48 sm:p-7`} key={key}>
                 <Icon
                   className="mb-5 size-8 text-gold-300"
                   aria-hidden="true"
                 />
                 <p className="font-display text-4xl text-gold-300">
                   {key === "completed" ? completeCount : stats[key]}
-                  {key === "completed" ? (
-                    <span className="text-xl text-on-surface-muted">
-                      {" "}
-                      / {progression.length}
-                    </span>
-                  ) : (
-                    "%"
-                  )}
+                  {key !== "completed" && "%"}
                 </p>
                 <p className="mt-2 text-sm text-on-surface-variant">{t(key)}</p>
               </article>
             ))}
+            <Link
+              prefetch={true}
+              href="/logros"
+              className={`${panel} min-h-48 transition-colors hover:border-accent/60 sm:p-7`}
+            >
+              <Trophy
+                aria-hidden="true"
+                className="mb-5 size-8 text-gold-300"
+              />
+              <p className="font-display text-4xl text-gold-300">
+                {achievementCount} / {achievements.length}
+              </p>
+              <p className="mt-2 text-sm text-txt-secondary">
+                {text("Logros", "Achievements")}
+              </p>
+            </Link>
           </div>
         </section>
         <section

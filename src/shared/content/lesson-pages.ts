@@ -1,4 +1,6 @@
 import type { Localized } from "@/shared/domain/learning";
+import introduction from "./intro-pages.json";
+import supplements from "./lesson-supplements.json";
 
 export interface ReadingPage {
   suggestion: Localized;
@@ -13,10 +15,11 @@ export interface LessonReading {
   intro: Localized;
   goal: Localized;
   outcomes: Localized[];
-  pages: [ReadingPage, ReadingPage, ReadingPage];
+  pages: ReadingPage[];
 }
 
 export const lessonPages: Record<string, LessonReading> = {
+  ...introduction,
   "1.1": {
     intro: {
       es: "Empieza con algo pequeño: guarda un valor y muéstralo en pantalla.",
@@ -1041,7 +1044,7 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "En la Unidad 1 aprendiste que b = a no crea una copia: los dos nombres apuntan a la misma lista. Por eso, si b agrega un elemento, a también lo muestra.",
+            es: "Al trabajar con listas, b = a no crea una copia: los dos nombres apuntan a la misma lista. Por eso, si b agrega un elemento, a también lo muestra.",
             en: "In Unit 1 you learned that b = a does not copy: both names point to the same list. So if b adds an item, a shows it too.",
           },
         ],
@@ -1448,13 +1451,13 @@ export const lessonPages: Record<string, LessonReading> = {
           en: "How does a function receive many numbers?",
         },
         title: {
-          es: "*args: una lista de valores",
-          en: "*args: a list of values",
+          es: "*args: una tupla de valores",
+          en: "*args: a tuple of values",
         },
         paragraphs: [
           {
-            es: "Con *args, todos los valores extra llegan juntos como una lista llamada args. La función no necesita saber cuántos serán.",
-            en: "With *args, all extra values arrive together as a list called args. The function does not need to know how many there will be.",
+            es: "Con *args, todos los argumentos posicionales extra llegan juntos como una tupla llamada args. La función no necesita saber cuántos serán.",
+            en: "With *args, all extra positional arguments arrive together as a tuple called args. The function does not need to know how many there will be.",
           },
         ],
         code: "def f(*args):\n    return len(args)\n\nprint(f(1, 2, 3))",
@@ -1463,8 +1466,8 @@ export const lessonPages: Record<string, LessonReading> = {
           {
             code: "def f(*args):",
             description: {
-              es: "args guarda (1, 2, 3) como una lista de valores.",
-              en: "args stores (1, 2, 3) as a list of values.",
+              es: "args guarda (1, 2, 3) como una tupla de valores.",
+              en: "args stores (1, 2, 3) as a tuple of values.",
             },
           },
           {
@@ -2082,8 +2085,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "Con corchetes [x for x in ...] nace la lista completa, ya. Con paréntesis (x for x in ...) no nace nada todavía. Es una fábrica: produce cada valor cuando alguien lo pide.",
-            en: "With brackets [x for x in ...] the full list is born at once. With parentheses (x for x in ...) nothing exists yet. It is a factory: it produces each value on request.",
+            es: "Con corchetes [x for x in ...] nace la lista completa, ya. Con paréntesis (x for x in ...) se crea un generador sin calcular todavía todos los valores. Es una fábrica: produce cada valor cuando alguien lo pide.",
+            en: "With brackets [x for x in ...] the full list is born at once. With parentheses (x for x in ...) a generator is created without computing all the values yet. It is a factory: it produces each value on request.",
           },
         ],
         code: "g = (x * x for x in range(3))\nprint(next(g))",
@@ -2287,7 +2290,7 @@ export const lessonPages: Record<string, LessonReading> = {
           en: "What exactly does the @ do?",
         },
         title: {
-          es: "@deco(f) es deco(f), nada más",
+          es: "@deco equivale a f = deco(f)",
           en: "@deco(f) is just deco(f)",
         },
         paragraphs: [
@@ -2367,125 +2370,105 @@ export const lessonPages: Record<string, LessonReading> = {
   },
   "3.4": {
     intro: {
-      es: "Bloques que se abren y se cierran solos, pase lo que pase adentro.",
-      en: "Blocks that open and close by themselves, whatever happens inside.",
+      es: "Aprende cómo with prepara y libera recursos.",
+      en: "Learn how with prepares and releases resources.",
     },
     goal: {
-      es: "Entender el protocolo __enter__/__exit__ y cuándo suprimir un error.",
-      en: "Understand the __enter__/__exit__ protocol and when to suppress an error.",
+      es: "Entender los gestores de contexto y usar las ayudas de contextlib.",
+      en: "Understand context managers and use contextlib helpers.",
     },
     outcomes: [
       {
-        es: "Reconocer las dos mitades de with",
-        en: "Recognize with's two halves",
+        es: "Reconocer entrada y salida",
+        en: "Recognize entry and exit",
       },
       {
-        es: "Saber qué hace __exit__ con True/False",
-        en: "Know what __exit__ does with True/False",
+        es: "Usar nullcontext",
+        en: "Use nullcontext",
       },
       {
-        es: "Usar nullcontext y suppress sin crear clases",
-        en: "Use nullcontext and suppress without writing classes",
+        es: "Manejar un error concreto con suppress",
+        en: "Handle a specific error with suppress",
       },
     ],
     pages: [
       {
-        suggestion: {
-          es: "¿Qué pasa al entrar y salir de un with?",
-          en: "What happens entering and leaving a with?",
-        },
         title: {
-          es: "with llama a __enter__ y __exit__",
-          en: "with calls __enter__ and __exit__",
+          es: "Entrar, trabajar y salir",
+          en: "Enter, work and leave",
         },
         paragraphs: [
           {
-            es: "Al entrar al with, Python llama a __enter__. Lo que devuelve va tras el as. Al salir llama a __exit__. Siempre. Por eso with cierra archivos sin fallar.",
-            en: "On entering the with, Python calls __enter__. What it returns goes after as. On exit it calls __exit__. Always. That is why with closes files without fail.",
-          },
-        ],
-        code: 'class C:\n    def __enter__(self):\n        print("enter")\n        return self\n    def __exit__(self, *args):\n        print("exit")\n\nwith C():\n    print("inside")',
-        output: "enter\ninside\nexit",
-        steps: [
-          {
-            code: "__enter__",
-            description: {
-              es: "Al abrir el with: anuncia enter y entrega el objeto.",
-              en: "On opening the with: it announces enter and hands over the object.",
-            },
+            es: "Un gestor de contexto organiza el trabajo con un recurso: prepara al entrar y limpia al salir. Ya lo usaste con archivos en la Unidad 2.",
+            en: "A context manager organizes work with a resource: it sets up on entry and cleans up on exit. You already used it with files in Unit 2.",
           },
           {
-            code: "__exit__",
-            description: {
-              es: "Al salir del bloque: anuncia exit, haya pasado lo que haya.",
-              en: "On leaving the block: it announces exit, whatever happened.",
-            },
+            es: "with llama internamente a __enter__ al entrar y a __exit__ al salir si la entrada tuvo éxito. El valor entregado al entrar se guarda en el nombre que sigue a as. En la siguiente lección conocerás cómo definir estos métodos en una clase.",
+            en: "with internally calls __enter__ on entry and __exit__ on exit if entry succeeded. The value returned on entry is stored in the name after as. The next lesson introduces defining methods in a class.",
           },
         ],
         takeaway: {
-          es: "__enter__ abre y entrega; __exit__ limpia y cierra, siempre.",
-          en: "__enter__ opens and hands over; __exit__ cleans and closes, always.",
+          es: "El bloque indentado es el trabajo que queda dentro del contexto.",
+          en: "The indented block is the work inside the context.",
         },
+        suggestion: {
+          es: "¿Puedes explicarme entrar, trabajar y salir?",
+          en: "Can you explain enter, work and leave?",
+        },
+        code: "from contextlib import nullcontext\nwith nullcontext(3) as valor:\n    print(valor)",
+        output: "3",
       },
       {
-        suggestion: {
-          es: "¿Qué significa que __exit__ devuelva True?",
-          en: "What does __exit__ returning True mean?",
-        },
         title: {
-          es: "True suprime el error; False lo deja seguir",
-          en: "True suppresses the error; False lets it propagate",
+          es: "Qué ocurre si el bloque falla",
+          en: "What happens if the block fails",
         },
         paragraphs: [
           {
-            es: "__exit__ recibe el error, o None si no hubo. Si devuelve True, Python sigue como si nada. Si devuelve False, el error continúa hacia afuera.",
-            en: "__exit__ receives the error, or None if there was none. If it returns True, Python continues as if nothing happened. If it returns False, the error travels on.",
+            es: "Al salir por un error, __exit__ recibe la información del error. Un resultado verdadero indica que se ha manejado; False o None deja que continúe hacia afuera.",
+            en: "When exiting because of an error, __exit__ receives the error information. A true result indicates it was handled; False or None lets it continue outward.",
+          },
+          {
+            es: "contextlib.suppress(ValueError) es un gestor ya preparado que maneja solo ese tipo de error. No hace falta crear clases para usarlo. Evita ocultar errores que no esperabas.",
+            en: "contextlib.suppress(ValueError) is a ready-made manager that handles only that error type. You do not need to create a class to use it. Avoid hiding unexpected errors.",
           },
         ],
-        code: 'class C:\n    def __enter__(self):\n        return self\n    def __exit__(self, exc_type, exc, tb):\n        return True\n\nwith C():\n    raise ValueError("boom")\nprint("ok")',
-        output: "ok",
         takeaway: {
-          es: "True = error resuelto en silencio. False/None = el error sigue subiendo.",
-          en: "True = error silently handled. False/None = the error keeps propagating.",
+          es: "suppress no corrige el dato: permite continuar tras ese error específico.",
+          en: "suppress does not fix the data: it lets execution continue after that specific error.",
         },
-      },
-      {
         suggestion: {
-          es: "¿Y si no quiero crear una clase para esto?",
-          en: "What if I don't want to write a class for this?",
+          es: "¿Puedes explicarme qué ocurre si el bloque falla?",
+          en: "Can you explain what happens if the block fails?",
         },
-        title: {
-          es: "Ayudas listas: nullcontext y suppress",
-          en: "Ready-made helpers: nullcontext and suppress",
-        },
-        paragraphs: [
-          {
-            es: "contextlib ya trae ayudas listas. nullcontext(x) entrega x dentro de un with. suppress(E) traga los errores de tipo E dentro del bloque.",
-            en: "contextlib already brings ready helpers. nullcontext(x) hands over x inside a with. suppress(E) swallows E-type errors inside the block.",
-          },
-        ],
         code: 'from contextlib import suppress\nwith suppress(ValueError):\n    int("x")\nprint("ok")',
         output: "ok",
-        steps: [
+      },
+      {
+        title: {
+          es: "nullcontext no transforma el valor",
+          en: "nullcontext does not transform the value",
+        },
+        paragraphs: [
           {
-            code: "suppress(ValueError)",
-            description: {
-              es: "Si adentro surge ValueError, lo traga en silencio.",
-              en: "If a ValueError arises inside, it swallows it silently.",
-            },
+            es: "nullcontext(x) entrega x al nombre de as y no necesita limpiar ningún recurso. Es útil cuando una ruta del programa debe usar la misma forma with sin abrir nada.",
+            en: "nullcontext(x) passes x to the as name and does not need to clean up a resource. It is useful when one code path needs the same with structure without opening anything.",
           },
           {
-            code: 'print("ok")',
-            description: {
-              es: "El programa sigue: ok.",
-              en: "The program continues: ok.",
-            },
+            es: "Al salir de nullcontext no se ocultan los errores. Cada gestor decide su comportamiento; no todos manejan errores como suppress.",
+            en: "Exiting nullcontext does not hide errors. Each manager decides its behavior; not all handle errors like suppress.",
           },
         ],
         takeaway: {
-          es: "nullcontext entrega un valor; suppress perdona un tipo de error.",
-          en: "nullcontext hands over a value; suppress forgives one error type.",
+          es: "nullcontext entrega un valor; suppress maneja el tipo de error indicado.",
+          en: "nullcontext passes a value; suppress handles the specified error type.",
         },
+        suggestion: {
+          es: "¿Puedes explicarme nullcontext no transforma el valor?",
+          en: "Can you explain nullcontext does not transform the value?",
+        },
+        code: 'from contextlib import nullcontext\nwith nullcontext("Hola") as mensaje:\n    print(mensaje)',
+        output: "Hola",
       },
     ],
   },
@@ -3061,8 +3044,8 @@ export const lessonPages: Record<string, LessonReading> = {
         code: "import pytest\n@pytest.fixture\ndef sample():\n    return [1, 2]",
         output: "",
         takeaway: {
-          es: "@pytest.fixture prepara una vez; cada test recibe sus datos listos.",
-          en: "@pytest.fixture prepares once; each test receives ready data.",
+          es: "@pytest.fixture reutiliza la preparación; por defecto se ejecuta para cada test que la pide.",
+          en: "@pytest.fixture reuses setup; by default it runs for each test that requests it.",
         },
       },
     ],
@@ -3194,7 +3177,7 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "En la Unidad 2 viste copy() superficial. Copia el primer nivel y comparte lo de adentro. Aquí el mapa completo: asignar comparte todo. copy() comparte adentro. deepcopy no comparte nada.",
+            es: "En la Unidad 2 viste copy() superficial. Copia el primer nivel y comparte lo de adentro. Aquí el mapa completo: asignar comparte todo. copy() comparte elementos internos. deepcopy copia recursivamente las partes mutables.",
             en: "In Unit 2 you saw shallow copy(). It copies the first level and shares the inside. Here is the full map: assigning shares everything. copy() shares the inside. deepcopy shares nothing.",
           },
         ],
@@ -3216,8 +3199,8 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "deepcopy(a) crea objetos nuevos en cada nivel. Después cambias la copia por dentro. El original no se entera.",
-            en: "deepcopy(a) creates new objects at every level. Afterwards you change the copy inside. The original never notices.",
+            es: "deepcopy(a) copia recursivamente las listas anidadas; ciertos objetos inmutables pueden compartirse sin riesgo. Después cambias la copia por dentro. El original no se entera.",
+            en: "deepcopy(a) recursively copies nested lists; some immutable objects can safely be shared. Afterwards you change the copy inside. The original never notices.",
           },
         ],
         code: "import copy\na = [[1]]\nb = copy.deepcopy(a)\nb[0].append(2)\nprint(a)\nprint(b)",
@@ -3261,7 +3244,7 @@ export const lessonPages: Record<string, LessonReading> = {
         code: "import copy\na = [[1]]\nb = copy.copy(a)\nb.append([2])\nprint(a)\nprint(b)",
         output: "[[1]]\n[[1], [2]]",
         takeaway: {
-          es: "Asignar comparte; copy() comparte adentro; deepcopy no comparte nada.",
+          es: "Asignar comparte; copy() comparte elementos internos; deepcopy separa las listas anidadas.",
           en: "Assigning shares; copy() shares inside; deepcopy shares nothing.",
         },
       },
@@ -4001,7 +3984,7 @@ export const lessonPages: Record<string, LessonReading> = {
         },
         paragraphs: [
           {
-            es: "lru_cache guarda cada resultado según sus argumentos. La segunda llamada igual devuelve la copia, sin ejecutar la función. En Fibonacci eso ahorra un trabajo enorme.",
+            es: "lru_cache guarda cada resultado según sus argumentos. Una llamada con argumentos ya guardados devuelve el resultado almacenado, sin ejecutar la función. En Fibonacci eso ahorra un trabajo enorme.",
             en: "lru_cache stores each result by its arguments. A second equal call returns the copy, without running the function. In Fibonacci that saves enormous work.",
           },
         ],
@@ -4260,3 +4243,11 @@ export const lessonPages: Record<string, LessonReading> = {
     ],
   },
 };
+
+// Keep the authored order while allowing each topic the space it needs.
+for (const [id, additions] of Object.entries(supplements)) {
+  const reading = lessonPages[id];
+  if (!reading) continue;
+  for (const addition of additions)
+    reading.pages.splice(addition.at ?? reading.pages.length, 0, addition.page);
+}

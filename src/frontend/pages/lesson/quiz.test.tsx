@@ -3,10 +3,10 @@ import { NextIntlClientProvider } from "next-intl";
 import { expect, it, vi } from "vitest";
 import {
   LEARNING_KEY,
-  startFromZero,
   updateProfile,
 } from "@/frontend/shared/stores/learning-store";
 import es from "@/i18n/es.json";
+import { startAtFundamentals } from "../../../../tests/learning-fixtures";
 import { LearningQuiz } from "./quiz";
 
 it("requires confidence, then saves and displays a completed evaluation", () => {
@@ -58,7 +58,7 @@ it("requires confidence, then saves and displays a completed evaluation", () => 
 it("keeps advanced diagnostic blanks symbolic instead of executing code", () => {
   localStorage.clear();
   updateProfile("Ana");
-  startFromZero();
+  startAtFundamentals();
   const done = vi.fn();
   render(
     <NextIntlClientProvider locale="es" messages={es} timeZone="UTC">
@@ -107,7 +107,7 @@ it("keeps advanced diagnostic blanks symbolic instead of executing code", () => 
 it("treats a diagnostic run as practice once the map is defined", () => {
   localStorage.clear();
   updateProfile("Ana");
-  startFromZero();
+  startAtFundamentals();
   const done = vi.fn();
   render(
     <NextIntlClientProvider locale="es" messages={es} timeZone="UTC">

@@ -99,6 +99,7 @@ export function LessonCard({
                 className="absolute right-0 top-9 z-20 w-48 rounded-xl border border-ink-700 bg-ink-800 p-1.5 shadow-xl"
               >
                 <Link
+                  prefetch={true}
                   role="menuitem"
                   href={`/lecciones/${lessonId}`}
                   onClick={() => setMenuOpen(false)}
@@ -111,6 +112,7 @@ export function LessonCard({
                   {t("cardStartLesson")}
                 </Link>
                 <Link
+                  prefetch={true}
                   role="menuitem"
                   href={`/lecciones/${lessonId}/quiz`}
                   onClick={() => setMenuOpen(false)}
@@ -138,6 +140,7 @@ export function LessonCard({
           </span>
         ) : (
           <Link
+            prefetch={true}
             href={startHref ?? `/mapa/${lessonId}`}
             className={`inline-flex items-center gap-2 font-label text-label-md font-semibold tracking-wide transition-opacity hover:opacity-80 ${color}`}
           >

@@ -30,14 +30,17 @@ Education tracks). The interface implements the Stitch designs in
 | `/mapa` | Learning map with modules, completed lessons, review and locked states |
 | `/lecciones/[slug]` | Lesson theory with reading mode and read-aloud |
 | `/lecciones/[slug]/quiz` | Check quiz with immediate feedback |
-| `/progreso` | Progress summary by module |
+| `/progreso` | Next lesson, goal and learning outcomes |
+| `/glosario` | Searchable bilingual reference, always available without a test |
+| `/perfil` | Profile, optional titles, manual completions and test statistics |
 | `/privacidad`, `/cookies`, `/terminos`, `/accesibilidad` | Privacy policy, cookie policy, terms of use and accessibility statement (ES/EN) |
 
 The landing page stores the language in `localStorage` and in the
-`ariadne.locale` cookie; the document `lang` is rendered on the server and
-updated live. Diagnostic answers are stored in `sessionStorage` and feed the
-report; if there are no saved answers, the example report from the designs is
-shown.
+`ariadne.locale` cookie; the document language is rendered on the server and
+updated live. The active learning flow stores profile, progress and reading
+position under `ariadne.learning.v2`. Unfinished lesson tests and diagnostics
+use `ariadne.study.v1.*`; reloads preserve question order, answers, confidence
+and feedback. Confirming Leave discards the active attempt.
 
 ## API
 
@@ -91,22 +94,34 @@ contrast and respects `prefers-reduced-motion`.
 
 ## Progress
 
-Progress is real and starts at `0 / 9`. Each finished quiz marks its lesson as
-completed, unlocks the next one and updates the map, `/progreso` and the report
-recommendations. Once a diagnostic is complete, the lessons it recommends open
-on the map as suggested review, even ahead of the sequential order. The state is stored in `localStorage` under
-`ariadne.progress.v1`, so it survives reloads and tabs in the same browser. The
-curriculum has nine lessons in three modules:
+Starting from zero begins at **0.1** in Introduction and Concepts. Its four
+lessons explain programming, execution, `print()` and reading errors, with two
+or three questions each and no unit final. The glossary is a reference rather
+than a lesson. An initial diagnostic recognizes Unit 0 without assessing it;
+its question pool and the existing diagnostic route are unchanged.
 
-- `01.1` Primitive types and the object model
-- `01.2` Mutability and memory references
-- `01.3` Native structures, tuples and hashable contracts
-- `02.1` Comprehensions and lazy evaluation
-- `02.2` LEGB scopes and lexical closures
-- `02.3` Decorators and the context protocol
-- `03.1` Descriptors, `__slots__` and metaclasses
-- `03.2` Concurrency with asyncio and the GIL
-- `03.3` Static typing with Protocol and TypeVar
+The curriculum contains **45 lessons**: four introductory lessons and the
+existing 41 lessons across Fundamentals, Essential, Intermediate and Advanced
+Python. Reading pages vary by lesson and use connected numbered circles.
+Completed tests unlock the next lesson; units 1–4 also require their final
+assessment and assigned reviews before advancing. Profile completion counts
+include only lessons passed manually, without a fixed denominator.
+
+Yoro answers concise contextual questions in Spanish or English and respects
+the plain language preference. Its product knowledge is reviewed in
+`src/shared/content/yoro-knowledge.ts`, with separate capabilities and origin
+sections. Chat supports safe Markdown and verified links, without raw HTML.
+The three basic titles display plain text; ranked titles retain their visual
+themes and require achievement milestones. `/logros` lists 22 permanent local
+achievements with award dates. The profile links to this view and displays four
+statistics. After the home checklist, learners can share a personalized
+invitation up to five times. These are share actions, not verified referrals.
+
+Yoro keeps one local conversation for the last accessible lesson. Closing the
+panel, reloading or visiting Home preserves it; entering another lesson clears
+it. The light theme uses warm paper surfaces and adapts status, title and action
+colors for contrast. The animated banner and static social previews share the
+same artwork.
 
 ## Development
 
@@ -133,11 +148,16 @@ credentials. The current interface does not need those variables to render.
 
 ## Content
 
-- `src/content/diagnostic.ts`: diagnostic question bank.
-- `src/content/curriculum.ts`: modules, lessons and map states.
-- `src/content/lessons.ts`: theory and quizzes for the nine lessons.
-- `src/domain/diagnostic.ts`: metric, level and recommendation calculation.
-- `src/lib/progress-storage.ts`: progress persistence in `localStorage`.
+- `src/shared/content/progression.ts`: the ordered 45-lesson curriculum.
+- `src/shared/content/lesson-pages.ts`: bilingual reading pages; introduction
+  and supplemental pages are maintained in adjacent JSON files.
+- `src/shared/content/learning-bank.ts`: lesson assessments, including the short
+  introductory tests. Diagnostic exercises remain a separate pool.
+- `src/shared/content/glossary.ts`: bilingual concepts, without assessments.
+- `src/shared/domain/learning.ts`: progression, scoring, statistics and titles.
+- `src/frontend/shared/stores/learning-store.ts`: persisted learning state.
+- `src/frontend/shared/stores/study-storage.ts`: validated active test drafts.
+- `src/shared/content/yoro-knowledge.ts`: reviewed product and character facts.
 
 ## Documentation
 

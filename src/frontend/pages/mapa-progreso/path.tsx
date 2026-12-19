@@ -21,7 +21,7 @@ import {
 } from "@/frontend/shared/stores/learning-store";
 import { usePreferences } from "@/frontend/shared/stores/preferences";
 import { lessonPages } from "@/shared/content/lesson-pages";
-import { progression, unitTitles } from "@/shared/content/progression";
+import { progression, unitTitle } from "@/shared/content/progression";
 import {
   canTakeFinal,
   currentLearningUnit,
@@ -102,7 +102,7 @@ export function LearningPath({
             className="flex min-h-14 w-full items-center justify-between gap-3 border-b border-ink-800 py-3 text-left"
           >
             <span className="font-label text-lg font-semibold text-txt-primary sm:text-xl">
-              {unitTitles[locale][unit - 1]}
+              {unitTitle(locale, unit)}
             </span>
             <span className="flex shrink-0 items-center gap-3">
               <span className="font-mono text-sm tracking-wider text-amber-400">
@@ -124,6 +124,29 @@ export function LearningPath({
             </p>
           )}
           <div className="grid gap-3">
+            {unit === 0 && (
+              <div
+                className={`${panel} flex flex-wrap items-center justify-between gap-4`}
+              >
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <span className="font-semibold text-amber-400">
+                    {locale === "es" ? "Glosario" : "Glossary"}
+                  </span>
+                  <span className="text-xs text-txt-secondary">
+                    {locale === "es"
+                      ? "Consulta cuando lo necesites"
+                      : "Available whenever you need it"}
+                  </span>
+                </div>
+                <Link
+                  prefetch={true}
+                  href="/glosario"
+                  className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-accent px-4 text-sm font-semibold text-on-accent"
+                >
+                  {locale === "es" ? "Ver glosario" : "View glossary"}
+                </Link>
+              </div>
+            )}
             {sorted.filter((l) => states[l.id] !== "handled").map(card)}
             {sorted.some((l) => states[l.id] === "handled") && (
               <details className="rounded-xl border border-ink-800 p-4">
@@ -137,37 +160,40 @@ export function LearningPath({
                 </div>
               </details>
             )}
-            <div
-              className={`${panel} space-y-3 ${unitPassed(data, unit) && completedCount === unitLessons.length ? "border-green-500/50" : ""}`}
-            >
-              <h3
-                className={`text-lg font-semibold ${unitPassed(data, unit) && completedCount === unitLessons.length ? "text-green-400" : ""}`}
+            {unit > 0 && (
+              <div
+                className={`${panel} space-y-3 ${unitPassed(data, unit) && completedCount === unitLessons.length ? "border-green-500/50" : ""}`}
               >
-                {locale === "es"
-                  ? "Prueba Final — Unidad"
-                  : "Final Test — Unit"}{" "}
-                {unit} {unitPassed(data, unit) ? "✓" : ""}
-              </h3>
-              <p className="text-sm text-txt-secondary">
-                {locale === "es"
-                  ? "20 preguntas · Aprueba con 70%. Completa las lecciones sugeridas antes de avanzar."
-                  : "20 questions · Pass with 70%. Complete suggested lessons before advancing."}
-              </p>
-              {canTakeFinal(progression, data, unit) ? (
-                <Link
-                  className={buttonVariants()}
-                  href={`/diagnostico?prueba=${unit}`}
+                <h3
+                  className={`text-lg font-semibold ${unitPassed(data, unit) && completedCount === unitLessons.length ? "text-green-400" : ""}`}
                 >
-                  {locale === "es" ? "Hacer prueba final" : "Take final test"}
-                </Link>
-              ) : (
-                <p className="text-sm text-orange-400">
                   {locale === "es"
-                    ? "Completa las Lecciones sugeridas antes de avanzar"
-                    : "Complete suggested lessons before advancing"}
+                    ? "Prueba Final — Unidad"
+                    : "Final Test — Unit"}{" "}
+                  {unit} {unitPassed(data, unit) ? "✓" : ""}
+                </h3>
+                <p className="text-sm text-txt-secondary">
+                  {locale === "es"
+                    ? "20 preguntas · Aprueba con 70%. Completa las lecciones sugeridas antes de avanzar."
+                    : "20 questions · Pass with 70%. Complete suggested lessons before advancing."}
                 </p>
-              )}
-            </div>
+                {canTakeFinal(progression, data, unit) ? (
+                  <Link
+                    prefetch={true}
+                    className={buttonVariants()}
+                    href={`/diagnostico?prueba=${unit}`}
+                  >
+                    {locale === "es" ? "Hacer prueba final" : "Take final test"}
+                  </Link>
+                ) : (
+                  <p className="text-sm text-orange-400">
+                    {locale === "es"
+                      ? "Completa las Lecciones sugeridas antes de avanzar"
+                      : "Complete suggested lessons before advancing"}
+                  </p>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -178,6 +204,7 @@ export function LearningPath({
       {
         <div className="flex items-center justify-between gap-3">
           <Link
+            prefetch={true}
             href="/home"
             className="inline-flex min-h-11 items-center gap-2 text-sm text-txt-tertiary"
           >
@@ -213,7 +240,7 @@ export function LearningPath({
                     ...data,
                     name: data.name || "Preview",
                     started: true,
-                    completed: ["1.1"],
+                    completed: ["0.1", "0.2", "0.3", "0.4", "1.1"],
                   }),
                 )
               }
@@ -228,7 +255,7 @@ export function LearningPath({
             )}
           </section>
         ) : (
-          <Link className={buttonVariants()} href="/">
+          <Link prefetch={true} className={buttonVariants()} href="/">
             {t("zero")}
           </Link>
         )
@@ -240,7 +267,7 @@ export function LearningPath({
                 <div className="min-w-0 space-y-4">
                   <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary-container px-3 py-2 text-sm text-on-primary-container">
                     <BookOpen className="size-4" aria-hidden="true" />
-                    {unitTitles[locale][next.unit - 1]}
+                    {unitTitle(locale, next.unit)}
                   </span>
                   <h2 className="font-display text-3xl sm:text-5xl">
                     {next.title[locale]}
@@ -298,6 +325,7 @@ export function LearningPath({
               {next.ready ? (
                 <div className="flex flex-wrap justify-end gap-3 sm:pr-6">
                   <Link
+                    prefetch={true}
                     className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-accent px-6 font-semibold text-on-accent transition-colors hover:bg-gold-400"
                     href={`/lecciones/${next.id}`}
                   >
@@ -305,6 +333,7 @@ export function LearningPath({
                     {t("read")}
                   </Link>
                   <Link
+                    prefetch={true}
                     className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-ink-700 px-6 text-txt-primary transition-colors hover:border-accent/60 hover:bg-accent/5"
                     href={`/lecciones/${next.id}/quiz`}
                   >
@@ -327,7 +356,7 @@ export function LearningPath({
           </section>
         )
       ) : (
-        <div className="space-y-8">{[1, 2, 3, 4].map(unitMap)}</div>
+        <div className="space-y-8">{[0, 1, 2, 3, 4].map(unitMap)}</div>
       )}
     </LearningFrame>
   );

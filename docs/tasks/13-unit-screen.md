@@ -1,6 +1,6 @@
 # Task 13 — Unit screen
 
-**Status**: In progress
+**Status**: Completed — delivered scope verified; see final verification below
 **Version**: 1.0.0
 **Milestone**: R02
 **Suggested owner**: Carlos, Aristides or Evelin
@@ -49,3 +49,9 @@ formats, confidence declaration and feedback with the misconception label.
 
 - `docs/arquitectura/03-mastery-domain.md`
 - `docs/adr/10-declared-confidence.md`
+
+## Final verification — 2026-12-18
+
+The user-approved `/lecciones/[id]` flow supersedes the original streaming-screen brief: curated pages, contextual Yoro, confidence-gated quizzes, feedback, saved reading/test state and next-lesson navigation. The original four-format streaming implementation remains available under `/unidad/[conceptId]`; the primary curriculum does not claim to implement every legacy criterion above. Current mobile/desktop lesson flows pass in T21. This task is closed for the delivered lesson experience; interactive prerequisite tracing remains T14.
+
+See [T21](21-release-verification.md) for release checks and remaining delivery gates.

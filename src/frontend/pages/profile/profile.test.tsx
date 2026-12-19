@@ -39,15 +39,17 @@ function edit() {
   );
   return within(screen.getByRole("group", { name: "Seleccionar título" }));
 }
-it("shows six rank buttons and explains locked ranks without a dropdown", () => {
+it("shows nine title buttons and explains locked ranks without a dropdown", () => {
   const ranks = edit();
   expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
-  expect(ranks.getAllByRole("button")).toHaveLength(6);
+  expect(ranks.getAllByRole("button")).toHaveLength(9);
   expect(
     ranks.getByRole("button", { name: "Principiante en Python" }),
   ).toBeEnabled();
   expect(
-    ranks.getByRole("button", { name: "Completar unidad 3 y su prueba final" }),
+    ranks.getByRole("button", {
+      name: "Completa unidad 3 y consigue 12 logros",
+    }),
   ).toBeDisabled();
   expect(ranks.getByRole("button", { name: /al menos 90%/ })).toBeDisabled();
 });
@@ -93,4 +95,33 @@ it("cancels a rank preview without changing the saved profile", () => {
   );
   expect(screen.queryByText("Maestro de Python")).not.toBeInTheDocument();
   expect(screen.getByText("Principiante en Python")).toBeInTheDocument();
+});
+
+it("displays earned introductory titles without applying a rank theme or counting diagnosed topics as manual completions", () => {
+  saveLearning({
+    ...EMPTY_LEARNING,
+    name: "Ana",
+    started: true,
+    baseline: {
+      id: "diagnostic",
+      date: "2026-12-18",
+      unit: 2,
+      mode: "diagnostic",
+      score: 100,
+      answers: [],
+    },
+    completed: ["1.1"],
+  });
+  const ranks = edit();
+  const plain = ranks.getByRole("button", { name: "Nuevo en Python" });
+  expect(plain).toBeEnabled();
+  const form = screen.getByRole("button", { name: "Guardar" }).closest("form");
+  const originalClass = form?.className;
+  fireEvent.click(plain);
+  expect(form?.className).toBe(originalClass);
+  fireEvent.click(screen.getByRole("button", { name: "Guardar" }));
+  expect(screen.getByText("Nuevo en Python")).toBeInTheDocument();
+  expect(
+    screen.getByText("Lecciones completadas").previousElementSibling,
+  ).toHaveTextContent(/^1$/);
 });

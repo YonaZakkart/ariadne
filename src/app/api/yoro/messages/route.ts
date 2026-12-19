@@ -22,13 +22,25 @@ export async function POST(request: Request) {
     !progression.some(
       (lesson) => lesson.id === input.lessonId && lesson.ready,
     ) ||
-    !lessonPages[input.lessonId]
+    !lessonPages[input.lessonId]?.pages[input.page]
   )
     return invalidBody("Lesson is not available.");
-  const blocked = rejectsYoroRequest(input.message);
-  const access = await authorizeYoro(request, !blocked);
-  if (access.response) return access.response;
   const copy = yoroCopy[input.locale];
+  const why =
+    /^(?:¿?por qu[eé]|why)[?¿.! ]*$/i.test(input.message.trim()) &&
+    input.history.at(-1)?.role === "assistant" &&
+    input.history.at(-1)?.content === copy.offTopic;
+  const blocked = rejectsYoroRequest(input.message);
+  const access = await authorizeYoro(request, !blocked && !why);
+  if (access.response) return access.response;
+  if (why)
+    return yoroJson(
+      yoroChatResponseSchema.parse({
+        reply: copy.reason,
+        source: "static",
+        status: "off_topic",
+      }),
+    );
   if (blocked)
     return yoroJson(
       yoroChatResponseSchema.parse({
@@ -51,21 +63,14 @@ export async function POST(request: Request) {
       ...buildYoroChatPrompt(input),
       schema: yoroAnswerSchema,
       groqApiKey: access.groqApiKey,
-      maxOutputTokens: 1800,
+      maxOutputTokens: 1000,
       timeoutMs: 6000,
     });
     if (result.ok) {
       const answer = yoroAnswerSchema.safeParse(result.value);
       if (answer.success) {
         const { topic } = answer.data;
-        const fixed =
-          topic === "off_topic"
-            ? copy.offTopic
-            : topic === "greeting"
-              ? copy.greeting
-              : topic === "product"
-                ? copy.product
-                : undefined;
+        const fixed = topic === "off_topic" ? copy.offTopic : undefined;
         return yoroJson(
           yoroChatResponseSchema.parse({
             reply: fixed ?? answer.data.reply,

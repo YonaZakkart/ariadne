@@ -15,7 +15,7 @@ import {
   useLearning,
 } from "@/frontend/shared/stores/learning-store";
 import { usePreferences } from "@/frontend/shared/stores/preferences";
-import { progression, unitTitles } from "@/shared/content/progression";
+import { progression, unitTitle } from "@/shared/content/progression";
 
 const stepIcons = [Compass, BookOpen, Sparkles];
 
@@ -210,9 +210,10 @@ export function HomeLanding({ initialLocale }: { initialLocale: Locale }) {
             {home.progressDescription}
           </p>
           <div className="mt-7 grid gap-4 sm:grid-cols-2">
-            {unitTitles[locale].map((title, index) => {
+            {[0, 1, 2, 3, 4].map((unit) => {
+              const title = unitTitle(locale, unit);
               const lessons = progression.filter(
-                (lesson) => lesson.unit === index + 1,
+                (lesson) => lesson.unit === unit,
               );
               return (
                 <article

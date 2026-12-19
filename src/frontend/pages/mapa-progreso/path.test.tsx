@@ -5,11 +5,11 @@ import { beforeEach, expect, it, vi } from "vitest";
 import {
   LEARNING_KEY,
   saveLearning,
-  startFromZero,
   updateProfile,
 } from "@/frontend/shared/stores/learning-store";
 import es from "@/i18n/es.json";
 import { EMPTY_LEARNING } from "@/shared/domain/learning";
+import { startAtFundamentals } from "../../../../tests/learning-fixtures";
 import { LearningPath } from "./path";
 
 vi.mock("@/frontend/components/learning/frame", () => ({
@@ -24,7 +24,7 @@ vi.mock("@/frontend/shared/stores/preferences", () => ({
 beforeEach(() => {
   localStorage.clear();
   updateProfile("Preview");
-  startFromZero();
+  startAtFundamentals();
 });
 it("shows the lesson goal instead of the blurb and question counts in progress", () => {
   render(

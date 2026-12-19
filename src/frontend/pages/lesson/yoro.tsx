@@ -48,6 +48,16 @@ export function Yoro({ className = "size-10" }: { className?: string }) {
         width="352"
         height="300"
       />
+      <rect
+        x="78.3"
+        y="256.3"
+        width="1025.5"
+        height="717.2"
+        rx="244.2"
+        fill="none"
+        strokeWidth="25"
+        className="yoro-mascot-outline"
+      />
     </svg>
   );
 }

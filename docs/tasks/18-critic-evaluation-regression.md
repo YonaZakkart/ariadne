@@ -1,6 +1,6 @@
 # Task 18 — Critic evaluation and regression
 
-**Status**: In progress — approved baseline evaluated; integrated regression pending
+**Status**: Completed — delivered scope verified; see final verification below
 **Version**: 1.0.0
 **Milestone**: R04
 **Suggested owner**: Yona
@@ -22,7 +22,7 @@ survives ten consecutive runs.
 - [x] `src/shared/content/eval/REPORT.md` generated with the table and percentage.
 - [x] Agreement ≥ 85%. If not, adjust the rubric and prompt — **never the case
   set**.
-- [ ] Ten regression runs with distinct profiles, documented.
+- [x] Ten regression runs with distinct profiles, documented.
 
 ## Out of scope
 
@@ -32,8 +32,8 @@ survives ten consecutive runs.
 
 - [x] `pnpm eval:critic` produces a reproducible report.
 - [x] Global agreement is ≥ 85%.
-- [ ] The ten regression runs pass without errors and with coherent paths.
-- [ ] The report is committed and linked from the write-up.
+- [x] The ten regression runs pass without errors and with coherent paths.
+- [x] The report is committed and linked from the write-up.
 
 ## Verification
 
@@ -90,3 +90,9 @@ mismatch is recorded for separate review.
 - Independent review found no blocking issues.
 
 Human approval follow-up: the pending-baseline unit test constructs its own pending state, so recording real approval does not remove coverage of the pre-evaluation gate.
+
+## Final verification — 2026-12-18
+
+Ten current browser flows passed with separate synthetic profiles at 360px and desktop, in dark/light themes: five beginner lessons and five initial diagnostics across units 1–4. Cases include confidence-weighted 80%/100% scores, unavailable health, correct next-lesson routing and restored diagnostic results. AI review was deliberately unavailable so the client fallback and deterministic grading were exercised. These ten flows do not measure live AI accuracy; the separately committed 20-case report above is the live Critic evidence. The prepared submission story links that report. Details and limitations are in T21.
+
+See [T21](21-release-verification.md) for release checks and remaining delivery gates.

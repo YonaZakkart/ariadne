@@ -3,6 +3,7 @@
 import { ArrowRight, Check, Play, RotateCcw, Square } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { z } from "zod";
 import { SpeakButton } from "@/frontend/components/a11y/speak-button";
 import { highlightPython } from "@/frontend/components/ui/code-block";
 import {
@@ -12,6 +13,12 @@ import {
 import { reviewCode } from "@/frontend/services/yoro";
 import { submitEvaluation } from "@/frontend/shared/stores/learning-store";
 import { usePreferences } from "@/frontend/shared/stores/preferences";
+import {
+  answersSchema,
+  clearStudy,
+  readStudy,
+  writeStudy,
+} from "@/frontend/shared/stores/study-storage";
 import {
   lessonCodeOutput,
   optionFeedback,
@@ -24,9 +31,31 @@ import type {
 } from "@/shared/domain/learning";
 import { Ariadne } from "./ariadne";
 import styles from "./lesson-reader.module.css";
+import { TestGuard } from "./test-guard";
 import { Yoro } from "./yoro";
 
 type Answer = { value: string; confidence: Confidence };
+const quizDraftSchema = z.object({
+  signature: z.string(),
+  answers: answersSchema,
+});
+const cardDraftSchema = z.object({
+  value: z.string(),
+  confidence: z.enum(["sure", "somewhat", "guessing"]).optional(),
+  correct: z.boolean().optional(),
+  aiFeedback: z.string().optional(),
+  execution: z
+    .object({
+      source: z.string(),
+      stdout: z.string(),
+      stderr: z.string(),
+      expected: z.string(),
+      failed: z.boolean(),
+      meetsTask: z.boolean().optional(),
+    })
+    .optional(),
+  runtimeError: z.string().optional(),
+});
 const levels: Confidence[] = ["guessing", "somewhat", "sure"];
 const action =
   "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40";
@@ -48,29 +77,58 @@ export function LessonQuiz({
   const t = useTranslations("learning");
   const [answers, setAnswers] = useState<Answer[]>([]);
   const [error, setError] = useState(false);
+  const [ready, setReady] = useState(false);
+  const draftKey = `quiz.${mode}.${unit}.${lessonId ?? "unit"}`;
+  const signature = JSON.stringify(questions);
+  useEffect(() => {
+    const draft = readStudy(draftKey, quizDraftSchema);
+    if (
+      draft?.signature === signature &&
+      draft.answers.length < questions.length
+    )
+      setAnswers(draft.answers);
+    else {
+      clearStudy(draftKey);
+      writeStudy(draftKey, { signature, answers: [] });
+    }
+    setReady(true);
+  }, [draftKey, signature, questions.length]);
   const q = questions[answers.length];
-  if (!q) return null;
+  if (!q || !ready) return null;
   function next(answer: Answer) {
     const all = [...answers, answer];
     if (all.length === questions.length) {
       const result = submitEvaluation(questions, all, unit, mode, lessonId);
-      if (result) onDone(result);
-      else setError(true);
+      if (result) {
+        clearStudy(draftKey);
+        if (mode !== "lesson") clearStudy("diagnostic");
+        onDone(result);
+      } else setError(true);
     } else {
+      setError(!writeStudy(draftKey, { signature, answers: all }));
+      clearStudy(`${draftKey}.card.${q?.id}`);
       setAnswers(all);
-      setError(false);
     }
   }
   return (
-    <QuestionCard
-      key={q.id}
-      q={q}
-      mode={mode}
-      position={answers.length}
-      total={questions.length}
-      onNext={next}
-      error={error ? t("storageError") : undefined}
-    />
+    <>
+      <TestGuard
+        onAbandon={() => {
+          clearStudy(draftKey);
+          if (mode !== "lesson") clearStudy("diagnostic");
+        }}
+      />
+      <QuestionCard
+        key={q.id}
+        draftKey={`${draftKey}.card.${q.id}`}
+        q={q}
+        mode={mode}
+        position={answers.length}
+        total={questions.length}
+        onNext={next}
+        error={error ? t("storageError") : undefined}
+      />
+    </>
   );
 }
 
@@ -130,6 +188,7 @@ function Feedback({
 }
 
 function QuestionCard({
+  draftKey,
   q,
   mode,
   position,
@@ -137,6 +196,7 @@ function QuestionCard({
   onNext,
   error,
 }: {
+  draftKey: string;
   q: Question;
   mode: Evaluation["mode"];
   position: number;
@@ -164,11 +224,48 @@ function QuestionCard({
   const [reviewing, setReviewing] = useState(false);
   const [aiFeedback, setAiFeedback] = useState<string>();
   const [running, setRunning] = useState(false);
+  const [draftReady, setDraftReady] = useState(false);
+  const [draftSaved, setDraftSaved] = useState(true);
+  useEffect(() => {
+    const draft = readStudy(draftKey, cardDraftSchema);
+    if (draft) {
+      setValue(draft.value);
+      setConfidence(draft.confidence);
+      setCorrect(draft.correct);
+      setAiFeedback(draft.aiFeedback);
+      setExecution(draft.execution);
+      setRuntimeError(draft.runtimeError ?? "");
+    }
+    setDraftReady(true);
+  }, [draftKey]);
+  useEffect(() => {
+    if (draftReady)
+      setDraftSaved(
+        writeStudy(draftKey, {
+          value,
+          confidence,
+          correct,
+          aiFeedback,
+          execution,
+          runtimeError,
+        }),
+      );
+  }, [
+    draftKey,
+    draftReady,
+    value,
+    confidence,
+    correct,
+    aiFeedback,
+    execution,
+    runtimeError,
+  ]);
   const controller = useRef<AbortController | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const mounted = useRef(true);
   const verified = correct !== undefined;
-  const hasAnswer = codeExercise ? execution?.source === value : !!value.trim();
+  const hasAnswer =
+    verified || (codeExercise ? execution?.source === value : !!value.trim());
   const needsConfidence = hasAnswer && !confidence && !verified && !running;
   const expectedOutput =
     lessonCodeOutput[q.id] ?? execution?.expected.trimEnd();
@@ -199,12 +296,12 @@ function QuestionCard({
 
   useEffect(() => {
     mounted.current = true;
-    heading.current?.focus();
+    if (draftReady) heading.current?.focus();
     return () => {
       mounted.current = false;
       controller.current?.abort();
     };
-  }, []);
+  }, [draftReady]);
   const feedback =
     aiFeedback ??
     (correct === false
@@ -317,8 +414,14 @@ function QuestionCard({
       confidence,
     });
   }
+  if (!draftReady) return null;
   return (
     <section className="mx-auto max-w-3xl overflow-hidden rounded-2xl border border-ink-800 bg-bg-secondary text-txt-primary">
+      {!draftSaved && !error && (
+        <p role="alert" className="p-4 text-orange-300">
+          {learning("storageError")}
+        </p>
+      )}
       <header className="space-y-4 border-b border-ink-800 px-6 py-6 sm:px-8">
         <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-txt-tertiary">
           <span>{t(q.kind)}</span>

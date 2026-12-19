@@ -137,6 +137,13 @@ it("uses the selected unit and difficulty count, and can leave a test without sa
   ).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Volver" }));
   expect(
+    screen.getByRole("dialog", { name: "¿Abandonar prueba?" }),
+  ).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Continuar prueba" }));
+  expect(screen.getByText("Pregunta 1 de 20")).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Volver" }));
+  fireEvent.click(screen.getByRole("button", { name: "Salir" }));
+  expect(
     screen.getByRole("heading", { name: "Diagnóstico" }),
   ).toBeInTheDocument();
   expect(screen.getByRole("combobox")).toHaveValue("3");

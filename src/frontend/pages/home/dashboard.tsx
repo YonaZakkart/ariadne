@@ -13,6 +13,7 @@ import { Ariadne } from "@/frontend/pages/lesson/ariadne";
 import { Yoro } from "@/frontend/pages/lesson/yoro";
 import { cn } from "@/frontend/shared/lib/utils";
 import {
+  recordEngagement,
   startFromZero,
   useLearning,
 } from "@/frontend/shared/stores/learning-store";
@@ -27,6 +28,7 @@ import {
   learningRoute,
   routeComplete,
 } from "@/shared/domain/learning";
+import { InviteFriends } from "./invite-friends";
 
 const accentButton = "bg-accent text-on-accent font-semibold hover:bg-gold-400";
 // Once any setting is changed this stays set, even if it is changed back.
@@ -92,6 +94,9 @@ export function HomeDashboard() {
     { label: t("setupSettings"), complete: exploredSettings },
   ];
   const setupDone = setupItems.every((item) => item.complete);
+  useEffect(() => {
+    if (setupDone && !data.engagement?.checklist) recordEngagement("checklist");
+  }, [setupDone, data.engagement?.checklist]);
   const subtitle = data.started
     ? t("subStarted")
     : hasRealName
@@ -153,6 +158,7 @@ export function HomeDashboard() {
                   {t("diagnosticText")}
                 </p>
                 <Link
+                  prefetch={true}
                   href="/diagnostico"
                   className={cn(
                     buttonVariants({ size: "lg" }),
@@ -202,6 +208,13 @@ export function HomeDashboard() {
                 </section>
               )}
 
+              {setupDone && (data.engagement?.invites ?? 0) < 5 && (
+                <InviteFriends
+                  name={data.name}
+                  count={data.engagement?.invites ?? 0}
+                />
+              )}
+
               {next && (
                 <section className="mt-8">
                   <h2 className="font-label text-title-lg font-semibold text-txt-primary">
@@ -235,6 +248,7 @@ export function HomeDashboard() {
                       : "Continue on your map to complete the unit and advance."}
                   </p>
                   <Link
+                    prefetch={true}
                     href="/mapa"
                     className={cn(buttonVariants(), accentButton)}
                   >
@@ -260,6 +274,7 @@ export function HomeDashboard() {
                       : "You completed your route. Create a new one with another diagnostic."}
                   </p>
                   <Link
+                    prefetch={true}
                     href="/diagnostico?nuevo=1"
                     className={cn(
                       buttonVariants({ size: "lg" }),

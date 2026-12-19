@@ -111,9 +111,9 @@ describe("design tokens", () => {
   it("keeps a white canvas and distinct light-theme surfaces", () => {
     const block = lightThemeBlock();
     expect(readToken(block, "color-ink-50")).toBe("#0e1020");
-    expect(readToken(block, "color-ink-950")).toBe("#ffffff");
-    expect(readToken(block, "color-ink-900")).toBe("#f0f1f7");
-    expect(readToken(block, "color-ink-800")).toBe("#e3e5ee");
+    expect(readToken(block, "color-ink-950")).toBe("#eae7df");
+    expect(readToken(block, "color-ink-900")).toBe("#f3f0e8");
+    expect(readToken(block, "color-ink-800")).toBe("#dcd9d1");
     expect(readToken(block, "color-green-950")).toBe("#052e16");
     expect(readToken(block, "color-accent")).toBe("var(--color-gold-400)");
     expect(readToken(block, "color-on-accent")).toBe("#ffffff");
@@ -164,6 +164,35 @@ describe("design tokens", () => {
         readToken(themeBlock(), "color-red-500"),
       ),
     ).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("keeps new achievement and action colors readable on warm light surfaces", () => {
+    const light = lightThemeBlock();
+    for (const surface of ["color-ink-950", "color-ink-900"]) {
+      for (const foreground of [
+        "color-txt-primary",
+        "color-txt-secondary",
+        "color-txt-tertiary",
+      ]) {
+        const variable = readToken(themeBlock(), foreground).match(
+          /var\(--([^)]*)\)/,
+        )?.[1];
+        if (!variable) throw new Error("Expected semantic text token");
+        expect(
+          contrast(readToken(light, variable), readToken(light, surface)),
+        ).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+    for (const fill of [
+      "color-green-400",
+      "color-green-500",
+      "color-green-600",
+      "color-gold-400",
+      "color-orange-400",
+    ])
+      expect(
+        contrast("#ffffff", readToken(light, fill)),
+      ).toBeGreaterThanOrEqual(4.5);
   });
 
   it("keeps font tokens", () => {

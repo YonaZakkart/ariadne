@@ -11,13 +11,13 @@ import { runPython } from "@/frontend/services/python-runner";
 import { reviewCode } from "@/frontend/services/yoro";
 import {
   LEARNING_KEY,
-  startFromZero,
   updateProfile,
 } from "@/frontend/shared/stores/learning-store";
 import en from "@/i18n/en.json";
 import es from "@/i18n/es.json";
 import { lessonQuestions } from "@/shared/content/learning-bank";
 import type { Question } from "@/shared/domain/learning";
+import { startAtFundamentals } from "../../../../tests/learning-fixtures";
 import { LessonQuiz } from "./lesson-quiz";
 
 vi.mock("@/frontend/services/yoro", () => ({ reviewCode: vi.fn() }));
@@ -29,7 +29,7 @@ vi.mock("@/frontend/shared/stores/preferences", () => ({
 beforeEach(() => {
   localStorage.clear();
   updateProfile("Preview");
-  startFromZero();
+  startAtFundamentals();
   preferences.locale = "es";
   vi.mocked(runPython).mockReset();
   vi.mocked(reviewCode).mockReset().mockResolvedValue({
@@ -380,4 +380,31 @@ it("does not spend an AI call on multiple choice", () => {
   fireEvent.click(screen.getByRole("button", { name: "Verificar" }));
   expect(screen.getByRole("status")).toHaveTextContent("Correcto");
   expect(reviewCode).not.toHaveBeenCalled();
+});
+
+it("resumes selected answers, confidence, feedback and the question index across remounts", () => {
+  const questions = lessonQuestions("1.1")
+    .filter((q) => q.options)
+    .slice(0, 2);
+  const done = vi.fn();
+  const first = questions[0];
+  if (!first) throw new Error("Missing question");
+  const original = view(questions, done);
+  fireEvent.click(screen.getByRole("radio", { name: first.answer }));
+  confidence();
+  original.unmount();
+  const restored = view(questions, done);
+  expect(screen.getByRole("radio", { name: first.answer })).toBeChecked();
+  expect(screen.getByRole("slider")).toHaveValue("2");
+  fireEvent.click(screen.getByRole("button", { name: "Verificar" }));
+  restored.unmount();
+  const verified = view(questions, done);
+  expect(
+    screen.getByRole("region", { name: "Feedback de Yoro" }),
+  ).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Continuar" }));
+  verified.unmount();
+  view(questions, done);
+  expect(screen.getByText("Pregunta 2 de 2")).toBeInTheDocument();
+  expect(screen.getByRole("slider")).toBeDisabled();
 });

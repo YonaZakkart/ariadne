@@ -1,9 +1,10 @@
-import { beforeEach, expect, it } from "vitest";
+import { beforeEach, expect, it, vi } from "vitest";
 import { learningBank, lessonQuestions } from "@/shared/content/learning-bank";
+import { startAtFundamentals } from "../../../../tests/learning-fixtures";
 import {
   LEARNING_KEY,
   markViewed,
-  startFromZero,
+  resetLearningProgress,
   submitEvaluation,
   updateProfile,
 } from "./learning-store";
@@ -25,7 +26,7 @@ it("persists a local profile and complete diagnostic across reloads", () => {
 });
 it("blocks failed unread tests, unlocks after reading and permits passed-test review", () => {
   updateProfile("Ana");
-  startFromZero();
+  startAtFundamentals();
   const qs = lessonQuestions("1.1");
   expect(
     submitEvaluation(
@@ -96,7 +97,7 @@ it("keeps profile, preferences and manual activity while resetting progression a
     history: [],
   });
   expect(saved.title).toBeUndefined();
-  expect(saved.earnedTitles).toBeUndefined();
+  expect(saved.earnedTitles).toEqual([]);
   expect(localStorage.getItem("ariadne.theme")).toBe("light");
 });
 it("rejects a locked title and stores an earned title with both photos", async () => {
@@ -124,7 +125,7 @@ it("guards direct final submissions and keeps free practice from changing the ma
     "@/shared/content/diagnostic-exercises"
   );
   const { progression } = await import("@/shared/content/progression");
-  startFromZero();
+  startAtFundamentals();
   const qs = sampleQuestions(
     diagnosticPool.filter((q) => q.unit === 1),
     1,
@@ -139,7 +140,7 @@ it("guards direct final submissions and keeps free practice from changing the ma
     ...EMPTY_LEARNING,
     name: "Ana",
     started: true,
-    completed: progression.filter((l) => l.unit === 1).map((l) => l.id),
+    completed: progression.filter((l) => l.unit <= 1).map((l) => l.id),
   });
   expect(submitEvaluation(qs, answers, 1, "final")?.score).toBe(100);
   const before = JSON.parse(localStorage.getItem(LEARNING_KEY) ?? "{}");
@@ -153,4 +154,55 @@ it("guards direct final submissions and keeps free practice from changing the ma
   const after = JSON.parse(localStorage.getItem(LEARNING_KEY) ?? "{}");
   expect(after.review).toEqual(before.review);
   expect(after.completed).toEqual(before.completed);
+});
+
+it("keeps active test drafts if resetting progress fails to save", () => {
+  localStorage.setItem("ariadne.study.v1.quiz.lesson.0.0.1", "draft");
+  const blocked = vi
+    .spyOn(Storage.prototype, "setItem")
+    .mockImplementation(() => {
+      throw new Error("Storage blocked");
+    });
+  try {
+    expect(resetLearningProgress()).toBe(false);
+    expect(localStorage.getItem("ariadne.study.v1.quiz.lesson.0.0.1")).toBe(
+      "draft",
+    );
+  } finally {
+    blocked.mockRestore();
+  }
+});
+
+it("does not announce historical hydration or an award that failed to persist", async () => {
+  const { subscribeAchievementAwards } = await import("./achievement-events");
+  const { saveLearning } = await import("./learning-store");
+  const { EMPTY_LEARNING } = await import("@/shared/domain/learning");
+  const notify = vi.fn();
+  const unsubscribe = subscribeAchievementAwards(notify);
+  try {
+    saveLearning(
+      { ...EMPTY_LEARNING, name: "Ana", completed: ["0.1"] },
+      { notify: false },
+    );
+    expect(notify).not.toHaveBeenCalled();
+    const blocked = vi
+      .spyOn(Storage.prototype, "setItem")
+      .mockImplementation(() => {
+        throw new Error("blocked");
+      });
+    try {
+      expect(
+        saveLearning({
+          ...EMPTY_LEARNING,
+          name: "Ana",
+          completed: ["0.1", "0.2", "0.3", "0.4"],
+        }),
+      ).toBe(false);
+    } finally {
+      blocked.mockRestore();
+    }
+    expect(notify).not.toHaveBeenCalled();
+  } finally {
+    unsubscribe();
+  }
 });

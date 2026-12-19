@@ -1,6 +1,6 @@
 # Task 17 — Degradation and usage limits
 
-**Status**: In progress — implementation and HTTP verification done; visual release checks pending
+**Status**: Completed — delivered scope verified; see final verification below
 **Version**: 1.0.0
 **Milestone**: R04
 **Suggested owner**: Yona / Evelin
@@ -159,3 +159,9 @@ retry it against the healthy server with a different session cookie; POST
 `/api/path` for that later session must still give `409 GOAL_REQUIRED`, not
 `401 SESSION_REQUIRED`. Finally delete all synthetic sessions by their tokens.
 Never alter production environment variables or print returned capabilities.
+
+## Final verification — 2026-12-18
+
+The previously recorded provider/database/quota HTTP rehearsals remain the backend evidence. T21 adds current responsive browser flows, including an unavailable-health scenario with successful local learning, plus the complete passing regression suite. These checks use controlled failures; they do not constitute a live production outage or an assistive-technology audit. No additional degradation implementation remains in this task.
+
+See [T21](21-release-verification.md) for release checks and remaining delivery gates.

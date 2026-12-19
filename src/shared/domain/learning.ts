@@ -1,3 +1,4 @@
+import { achievements, earnedAchievementIds } from "./achievements";
 export type Language = "es" | "en";
 export type Localized = Record<Language, string>;
 export type Confidence = "sure" | "somewhat" | "guessing";
@@ -55,6 +56,9 @@ export interface LearningData {
   history: Evaluation[];
   completed: string[];
   viewed: string[];
+  achievements?: Record<string, string>;
+  engagement?: { invites: number; yoroQuestions: number; checklist: boolean };
+  reading?: Record<string, { index: number; furthest: number }>;
 }
 export const EMPTY_LEARNING: LearningData = {
   name: "",
@@ -83,7 +87,7 @@ export function sampleQuestions(
   count: number,
   random = Math.random,
 ): Question[] {
-  const pool = bank.filter((q) => q.unit <= unit);
+  const pool = bank.filter((q) => q.unit > 0 && q.unit <= unit);
   // Reserve most questions for the selected unit and revisit prerequisite units.
   const primary = pool.filter((q) => q.unit === unit);
   const secondary = pool.filter((q) => q.unit !== unit);
@@ -155,10 +159,10 @@ export function learningMap(
   for (const [id, status] of Object.entries(data.review ?? {}))
     states[id] = status;
   const activeUnit =
-    [1, 2, 3, 4].find(
+    [0, 1, 2, 3, 4].find(
       (number) =>
         lessons.some((l) => l.unit === number && states[l.id] !== "handled") ||
-        !unitPassed(data, number),
+        (number > 0 && !unitPassed(data, number)),
     ) ?? 5;
   const pending = lessons.filter(
     (l) => l.unit === activeUnit && states[l.id] !== "handled",
@@ -301,10 +305,10 @@ export function currentLearningUnit(
 ): number {
   const states = learningMap(lessons, data);
   return (
-    [1, 2, 3, 4].find(
+    [0, 1, 2, 3, 4].find(
       (unit) =>
         lessons.some((l) => l.unit === unit && states[l.id] !== "handled") ||
-        !unitPassed(data, unit),
+        (unit > 0 && !unitPassed(data, unit)),
     ) ?? 5
   );
 }
@@ -332,6 +336,11 @@ export function routeComplete(
 ): boolean {
   return data.started && currentLearningUnit(lessons, data) === 5;
 }
+export const simpleTitles = [
+  { id: "new-python", es: "Nuevo en Python", en: "New to Python" },
+  { id: "enthusiast", es: "Entusiasta de Python", en: "Python Enthusiast" },
+  { id: "companion", es: "Compañero de ruta", en: "Learning Companion" },
+];
 export const learningTitles = [
   {
     id: "unit-1",
@@ -381,16 +390,38 @@ export function unlockedTitles(
   const average = finals.length
     ? finals.reduce((sum, e) => sum + e.score, 0) / finals.length
     : 0;
-  return learningTitles
-    .filter((title) =>
-      title.requirement <= 4
-        ? unitPassed(data, title.requirement) &&
-          lessons
-            .filter((l) => l.unit === title.requirement)
-            .every((l) => states[l.id] === "handled")
-        : routeComplete(lessons, data) && average >= title.requirement,
-    )
-    .map((t) => t.id);
+  const earned = new Set(earnedAchievementIds(lessons, data));
+  const simple = [
+    ["introduction", "new-python"],
+    ["three-perfect", "enthusiast"],
+    ["invite-two", "companion"],
+  ]
+    .filter(([achievement]) => earned.has(achievement ?? ""))
+    .map(([, title]) => title as string);
+  const unitRequirements: Record<number, boolean> = {
+    1: earned.has("first-perfect"),
+    2: earned.has("lessons-10") && earned.has("three-perfect"),
+    3: earned.size >= 12,
+    4: earned.has("steady-eighty") && earned.has("lessons-20"),
+  };
+  return [
+    ...simple,
+    ...learningTitles
+      .filter((title) => {
+        if (title.requirement <= 4)
+          return (
+            unitPassed(data, title.requirement) &&
+            unitRequirements[title.requirement] &&
+            lessons
+              .filter((l) => l.unit === title.requirement)
+              .every((l) => states[l.id] === "handled")
+          );
+        if (title.id === "master")
+          return average >= 90 && earned.size === achievements.length;
+        return routeComplete(lessons, data) && average >= 70;
+      })
+      .map((title) => title.id),
+  ];
 }
 export function localDay(date: Date): string {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;

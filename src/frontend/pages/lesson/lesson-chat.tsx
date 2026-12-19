@@ -1,7 +1,13 @@
 import { Send, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
+import { ChatMarkdown } from "@/frontend/components/ui/chat-markdown";
 import { askYoro } from "@/frontend/services/yoro";
+import { recordEngagement } from "@/frontend/shared/stores/learning-store";
+import {
+  enterLessonChat,
+  saveLessonChat,
+} from "@/frontend/shared/stores/lesson-chat-storage";
 import { usePreferences } from "@/frontend/shared/stores/preferences";
 import { yoroCopy } from "@/shared/content/yoro-copy";
 import type { YoroMessage } from "@/shared/contracts/yoro";
@@ -28,6 +34,16 @@ export function LessonChat({
   const [pending, setPending] = useState(false);
   const [limited, setLimited] = useState(false);
   const { locale, plainLanguage } = usePreferences();
+  const [restored, setRestored] = useState(false);
+  useEffect(() => {
+    const saved = enterLessonChat(lessonId);
+    setMessages(saved.messages);
+    setDraft(saved.draft);
+    setRestored(true);
+  }, [lessonId]);
+  useEffect(() => {
+    if (restored) saveLessonChat({ lessonId, messages, draft });
+  }, [restored, lessonId, messages, draft]);
   const active = useRef<AbortController | null>(null);
   const transcript = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -39,6 +55,7 @@ export function LessonChat({
   async function send() {
     if (!draft.trim() || pending || limited) return;
     const message = draft.trim();
+    recordEngagement("yoro");
     const history = messages.slice(-6).map((message) => ({
       ...message,
       content: message.content.slice(0, 800),
@@ -67,14 +84,14 @@ export function LessonChat({
       if (!controller.signal.aborted) {
         if (result.status === "limit") setLimited(true);
         setMessages((current) => [
-          ...current,
+          ...current.slice(-19),
           { role: "assistant", content: result.reply },
         ]);
       }
     } catch {
       if (active.current === controller)
         setMessages((current) => [
-          ...current,
+          ...current.slice(-19),
           { role: "assistant", content: yoroCopy[locale].unavailable },
         ]);
     } finally {
@@ -94,7 +111,7 @@ export function LessonChat({
     <section
       id={id}
       aria-label={t("chatLabel")}
-      className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-blue-300/25 bg-bg-secondary"
+      className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-yoro-outline/40 bg-bg-secondary"
     >
       <header className="flex items-center justify-between gap-3 border-b border-ink-800 px-5 py-4">
         <div className="min-w-0 space-y-1">
@@ -133,12 +150,16 @@ export function LessonChat({
             </div>
           ) : (
             messages.map((message, index) => (
-              <p
+              <div
                 key={`${index}-${message.role}`}
-                className={`whitespace-pre-wrap break-words rounded-2xl px-4 py-3 ${message.role === "user" ? "ml-7 rounded-br-sm bg-ink-800 text-txt-primary" : "mr-7 rounded-bl-sm border border-blue-300/25 bg-bg-secondary text-txt-secondary"}`}
+                className={`whitespace-pre-wrap break-words rounded-2xl px-4 py-3 ${message.role === "user" ? "ml-7 rounded-br-sm bg-ink-800 text-txt-primary" : "mr-7 rounded-bl-sm border border-yoro-outline/40 bg-bg-secondary text-txt-secondary"}`}
               >
-                {message.content}
-              </p>
+                {message.role === "assistant" ? (
+                  <ChatMarkdown>{message.content}</ChatMarkdown>
+                ) : (
+                  message.content
+                )}
+              </div>
             ))
           )}
           {pending && (
@@ -148,7 +169,7 @@ export function LessonChat({
             >
               <p
                 aria-hidden="true"
-                className="flex items-center gap-1.5 rounded-2xl rounded-bl-sm border border-blue-300/25 bg-bg-secondary px-4 py-3"
+                className="flex items-center gap-1.5 rounded-2xl rounded-bl-sm border border-yoro-outline/40 bg-bg-secondary px-4 py-3"
               >
                 {[0, 150, 300].map((delay) => (
                   <span
@@ -210,7 +231,7 @@ export function LessonChat({
             <button
               type="submit"
               disabled={!draft.trim() || pending || limited}
-              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-blue-400 px-4 text-sm font-semibold text-ink-950 transition-colors hover:bg-blue-300 disabled:bg-ink-800 disabled:text-txt-tertiary"
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-blue-400 px-4 text-sm font-semibold text-on-accent transition-colors hover:bg-blue-300 disabled:bg-ink-800 disabled:text-txt-tertiary"
             >
               <Send aria-hidden="true" className="size-4" />
               {t("chatSend")}

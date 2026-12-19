@@ -26,6 +26,8 @@ import { cn } from "@/frontend/shared/lib/utils";
 import { useLearning } from "@/frontend/shared/stores/learning-store";
 import { usePreferences } from "@/frontend/shared/stores/preferences";
 
+// Full prefetch reuses these client-owned learning pages in the browser router cache.
+// API responses and anonymous server sessions keep their existing cache boundaries.
 function useNavigation() {
   const t = useTranslations("ui.nav");
   return [
@@ -70,7 +72,9 @@ export function Sidebar({ children }: { children: ReactNode }) {
         pathname.startsWith("/mapa") ||
         pathname.startsWith("/lecciones") ||
         pathname.startsWith("/diagnostico") ||
-        pathname.startsWith("/unidad");
+        pathname.startsWith("/unidad") ||
+        pathname.startsWith("/glosario") ||
+        pathname.startsWith("/logros");
       let preferred = true;
       try {
         preferred = sessionStorage.getItem("ariadne.sidebar") !== "false";
@@ -203,6 +207,7 @@ export function Sidebar({ children }: { children: ReactNode }) {
                 );
               return (
                 <Link
+                  prefetch={true}
                   key={href}
                   href={href}
                   onClick={() => {
@@ -233,6 +238,7 @@ export function Sidebar({ children }: { children: ReactNode }) {
           </p>
 
           <Link
+            prefetch={true}
             href="/perfil"
             onClick={() => {
               if (window.matchMedia("(max-width: 1023px)").matches)

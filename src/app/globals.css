@@ -99,6 +99,7 @@
   --color-on-accent: var(--color-ink-950);
   --color-on-success: #052e16;
   --color-on-danger: #2a0a0a;
+  --color-yoro-outline: #12b6ba;
   --color-success: var(--color-green-500);
   --color-danger: var(--color-red-500);
   --color-bg-secondary: var(
@@ -133,7 +134,7 @@
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
-/* Keep a white canvas with distinct surfaces and saturated, readable accents. */
+/* Warm paper surfaces reduce glare while preserving AA text contrast. */
 [data-theme="light"] {
   color-scheme: light;
 
@@ -143,11 +144,11 @@
   --color-ink-300: #3a3f5e;
   --color-ink-400: #4d5470;
   --color-ink-500: #676e85;
-  --color-ink-600: #8c93a8;
-  --color-ink-700: #b9becb;
-  --color-ink-800: #e3e5ee;
-  --color-ink-900: #f0f1f7;
-  --color-ink-950: #ffffff;
+  --color-ink-600: #767d90;
+  --color-ink-700: #a5a7af;
+  --color-ink-800: #dcd9d1;
+  --color-ink-900: #f3f0e8;
+  --color-ink-950: #eae7df;
 
   --color-gold-50: #1c1305;
   --color-gold-100: #3a2508;
@@ -167,9 +168,9 @@
   --color-green-50: #f0fdf6;
   --color-green-100: #dcfce9;
   --color-green-200: #bbf7d4;
-  --color-green-300: #15803d;
-  --color-green-400: #16a34a;
-  --color-green-600: #4ade80;
+  --color-green-300: #166534;
+  --color-green-400: #15803d;
+  --color-green-600: #14532d;
   --color-green-700: #86efac;
   --color-green-800: #166534;
   --color-green-900: #14532d;
@@ -211,22 +212,20 @@
   --color-on-accent: #ffffff;
   --color-on-success: #ffffff;
   --color-on-danger: #ffffff;
+  --color-green-500: #166534;
+  --color-amber-400: #8a5608;
+  --color-orange-300: #9a3412;
+  --color-orange-400: #9a3412;
+  --color-yoro-outline: #087f83;
 }
 
-/* Keep the mascots warm and friendly instead of inheriting reversed neutrals. */
-[data-theme="light"] .ariadne-mascot-shell {
-  fill: #fffaf0;
-  stroke: #c9962f;
-}
-[data-theme="light"] .ariadne-mascot-face {
-  fill: #ffffff;
-  stroke: #d8dce8;
-}
-[data-theme="light"] .ariadne-mascot-eye {
-  fill: #c9962f;
-}
-[data-theme="light"] .ariadne-mascot-smile {
-  stroke: #c9962f;
+/* Ariadne is artwork: keep its dark brand palette in either UI theme. */
+.ariadne-mascot {
+  --color-ink-800: #2a2e47;
+  --color-ink-950: #0e1020;
+  --color-ink-700: #3a3f5e;
+  --color-ink-100: #eceef5;
+  --color-gold-300: #f0c978;
 }
 
 /* The dark green callout is softened in light mode while keeping clear text. */
@@ -319,6 +318,43 @@
 @media (prefers-reduced-motion: reduce) {
   .mascot-bob,
   .mascot-sway {
+    animation: none;
+  }
+}
+
+.yoro-mascot-outline {
+  stroke: var(--color-yoro-outline);
+}
+
+@keyframes achievement-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-1rem) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes achievement-exit {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-0.75rem) scale(0.98);
+  }
+}
+.achievement-notification {
+  animation: achievement-enter 220ms ease-out both;
+}
+.achievement-notification[data-leaving="true"] {
+  animation: achievement-exit 250ms ease-in both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .achievement-notification,
+  .achievement-notification[data-leaving="true"] {
     animation: none;
   }
 }
