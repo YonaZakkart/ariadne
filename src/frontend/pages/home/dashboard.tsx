@@ -158,6 +158,7 @@ export function HomeDashboard() {
                   {t("diagnosticText")}
                 </p>
                 <Link
+                  prefetch={true}
                   href="/diagnostico"
                   className={cn(
                     buttonVariants({ size: "lg" }),
@@ -247,6 +248,7 @@ export function HomeDashboard() {
                       : "Continue on your map to complete the unit and advance."}
                   </p>
                   <Link
+                    prefetch={true}
                     href="/mapa"
                     className={cn(buttonVariants(), accentButton)}
                   >
@@ -272,6 +274,7 @@ export function HomeDashboard() {
                       : "You completed your route. Create a new one with another diagnostic."}
                   </p>
                   <Link
+                    prefetch={true}
                     href="/diagnostico?nuevo=1"
                     className={cn(
                       buttonVariants({ size: "lg" }),

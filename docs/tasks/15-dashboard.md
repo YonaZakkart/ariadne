@@ -1,7 +1,6 @@
 # Task 15 — Dashboard and next step
 
-**Status**: Pending (the `/progreso` overview exists; the Mentor next-step card
-and the API integration remain)
+**Status**: Completed — delivered scope verified; see final verification below
 **Version**: 1.0.0
 **Milestone**: R03
 **Suggested owner**: Carlos, Aristides or Evelin
@@ -43,3 +42,9 @@ what the next step is, with the reason.
 
 - `docs/arquitectura/03-mastery-domain.md`
 - `docs/arquitectura/04-prerequisite-thread.md`
+
+## Final verification — 2026-12-18
+
+The delivered `/home` dashboard includes onboarding, continuing study, access to the map, invitations and locally derived progress; profile and achievements provide the detailed metrics. This user-approved local curriculum flow supersedes the original server-Mentor dashboard brief. The primary dashboard does not claim to derive its next step from `/api/attempt`. The current next-lesson route and responsive dashboard were verified in T21.
+
+See [T21](21-release-verification.md) for release checks and remaining delivery gates.

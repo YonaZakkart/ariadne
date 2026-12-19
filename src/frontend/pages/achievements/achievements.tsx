@@ -19,6 +19,7 @@ export function Achievements() {
   return (
     <LearningFrame>
       <Link
+        prefetch={true}
         href="/perfil"
         className="inline-flex min-h-11 items-center text-sm text-blue-300"
       >

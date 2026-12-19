@@ -139,6 +139,7 @@ export function LearningPath({
                   </span>
                 </div>
                 <Link
+                  prefetch={true}
                   href="/glosario"
                   className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-accent px-4 text-sm font-semibold text-on-accent"
                 >
@@ -178,6 +179,7 @@ export function LearningPath({
                 </p>
                 {canTakeFinal(progression, data, unit) ? (
                   <Link
+                    prefetch={true}
                     className={buttonVariants()}
                     href={`/diagnostico?prueba=${unit}`}
                   >
@@ -202,6 +204,7 @@ export function LearningPath({
       {
         <div className="flex items-center justify-between gap-3">
           <Link
+            prefetch={true}
             href="/home"
             className="inline-flex min-h-11 items-center gap-2 text-sm text-txt-tertiary"
           >
@@ -252,7 +255,7 @@ export function LearningPath({
             )}
           </section>
         ) : (
-          <Link className={buttonVariants()} href="/">
+          <Link prefetch={true} className={buttonVariants()} href="/">
             {t("zero")}
           </Link>
         )
@@ -322,6 +325,7 @@ export function LearningPath({
               {next.ready ? (
                 <div className="flex flex-wrap justify-end gap-3 sm:pr-6">
                   <Link
+                    prefetch={true}
                     className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-accent px-6 font-semibold text-on-accent transition-colors hover:bg-gold-400"
                     href={`/lecciones/${next.id}`}
                   >
@@ -329,6 +333,7 @@ export function LearningPath({
                     {t("read")}
                   </Link>
                   <Link
+                    prefetch={true}
                     className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-ink-700 px-6 text-txt-primary transition-colors hover:border-accent/60 hover:bg-accent/5"
                     href={`/lecciones/${next.id}/quiz`}
                   >

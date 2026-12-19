@@ -23,6 +23,7 @@ export function Glossary() {
   return (
     <LearningFrame>
       <Link
+        prefetch={true}
         href="/mapa"
         className="inline-flex min-h-11 items-center text-blue-300"
       >

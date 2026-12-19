@@ -86,6 +86,7 @@ export function LearningProfile() {
       <h1 className="sr-only">{t("profile")}</h1>
       <header className="flex flex-wrap items-center justify-between gap-3">
         <Link
+          prefetch={true}
           href="/home"
           className="inline-flex min-h-11 items-center text-sm text-txt-secondary"
         >
@@ -343,6 +344,7 @@ export function LearningProfile() {
               </article>
             ))}
             <Link
+              prefetch={true}
               href="/logros"
               className={`${panel} min-h-48 transition-colors hover:border-accent/60 sm:p-7`}
             >

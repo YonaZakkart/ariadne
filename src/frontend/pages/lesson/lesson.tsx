@@ -60,6 +60,7 @@ export function LearningLesson({
         <div className="space-y-7 text-txt-primary">
           <div className="flex items-center justify-between gap-3">
             <Link
+              prefetch={true}
               href="/mapa"
               className="inline-flex min-h-11 items-center gap-2 text-sm text-txt-tertiary transition-colors hover:text-txt-primary"
             >
@@ -71,6 +72,7 @@ export function LearningLesson({
             </div>
           </div>
           <Link
+            prefetch={true}
             href="/glosario"
             className="inline-flex min-h-11 items-center text-sm text-blue-300"
           >
@@ -108,6 +110,7 @@ export function LearningLesson({
               <h2 className="font-display text-3xl">{reader("lockedTitle")}</h2>
               <p className="text-txt-secondary">{t("gate")}</p>
               <Link
+                prefetch={true}
                 href="/mapa"
                 className="inline-flex min-h-11 items-center gap-2 text-blue-300"
               >
@@ -130,6 +133,7 @@ export function LearningLesson({
               <section className={`${section} space-y-4`}>
                 <p>{t("gate")}</p>
                 <Link
+                  prefetch={true}
                   className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-accent px-5 text-on-accent"
                   href={`/lecciones/${id}`}
                 >

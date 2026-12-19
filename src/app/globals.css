@@ -219,20 +219,13 @@
   --color-yoro-outline: #087f83;
 }
 
-/* Keep the mascots warm and friendly instead of inheriting reversed neutrals. */
-[data-theme="light"] .ariadne-mascot-shell {
-  fill: #fffaf0;
-  stroke: #c9962f;
-}
-[data-theme="light"] .ariadne-mascot-face {
-  fill: #ffffff;
-  stroke: #d8dce8;
-}
-[data-theme="light"] .ariadne-mascot-eye {
-  fill: #c9962f;
-}
-[data-theme="light"] .ariadne-mascot-smile {
-  stroke: #c9962f;
+/* Ariadne is artwork: keep its dark brand palette in either UI theme. */
+.ariadne-mascot {
+  --color-ink-800: #2a2e47;
+  --color-ink-950: #0e1020;
+  --color-ink-700: #3a3f5e;
+  --color-ink-100: #eceef5;
+  --color-gold-300: #f0c978;
 }
 
 /* The dark green callout is softened in light mode while keeping clear text. */
@@ -331,4 +324,37 @@
 
 .yoro-mascot-outline {
   stroke: var(--color-yoro-outline);
+}
+
+@keyframes achievement-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-1rem) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes achievement-exit {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-0.75rem) scale(0.98);
+  }
+}
+.achievement-notification {
+  animation: achievement-enter 220ms ease-out both;
+}
+.achievement-notification[data-leaving="true"] {
+  animation: achievement-exit 250ms ease-in both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .achievement-notification,
+  .achievement-notification[data-leaving="true"] {
+    animation: none;
+  }
 }

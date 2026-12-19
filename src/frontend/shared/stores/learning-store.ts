@@ -18,6 +18,7 @@ import {
   routeComplete,
   unlockedTitles,
 } from "@/shared/domain/learning";
+import { announceAchievementAwards } from "./achievement-events";
 import { clearAllStudy } from "./study-storage";
 
 const evidence = z.object({
@@ -104,12 +105,16 @@ export function useLearning() {
       JSON.stringify(updated.achievements) !==
       JSON.stringify(current.achievements ?? {})
     )
-      saveLearning(updated);
+      saveLearning(updated, { notify: false });
   }, [data]);
   return data;
 }
-export function saveLearning(data: LearningData): boolean {
+export function saveLearning(
+  data: LearningData,
+  { notify = true }: { notify?: boolean } = {},
+): boolean {
   try {
+    const previous = snapshot().achievements ?? {};
     const awarded = recordAchievements(progression, data);
     const valid = schema.parse({
       ...awarded,
@@ -123,6 +128,10 @@ export function saveLearning(data: LearningData): boolean {
     localStorage.setItem(LEARNING_KEY, JSON.stringify(valid));
     rawCache = undefined;
     for (const listener of listeners) listener();
+    if (notify)
+      announceAchievementAwards(
+        Object.keys(valid.achievements ?? {}).filter((id) => !previous[id]),
+      );
     return true;
   } catch {
     return false;

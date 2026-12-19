@@ -172,3 +172,37 @@ it("keeps active test drafts if resetting progress fails to save", () => {
     blocked.mockRestore();
   }
 });
+
+it("does not announce historical hydration or an award that failed to persist", async () => {
+  const { subscribeAchievementAwards } = await import("./achievement-events");
+  const { saveLearning } = await import("./learning-store");
+  const { EMPTY_LEARNING } = await import("@/shared/domain/learning");
+  const notify = vi.fn();
+  const unsubscribe = subscribeAchievementAwards(notify);
+  try {
+    saveLearning(
+      { ...EMPTY_LEARNING, name: "Ana", completed: ["0.1"] },
+      { notify: false },
+    );
+    expect(notify).not.toHaveBeenCalled();
+    const blocked = vi
+      .spyOn(Storage.prototype, "setItem")
+      .mockImplementation(() => {
+        throw new Error("blocked");
+      });
+    try {
+      expect(
+        saveLearning({
+          ...EMPTY_LEARNING,
+          name: "Ana",
+          completed: ["0.1", "0.2", "0.3", "0.4"],
+        }),
+      ).toBe(false);
+    } finally {
+      blocked.mockRestore();
+    }
+    expect(notify).not.toHaveBeenCalled();
+  } finally {
+    unsubscribe();
+  }
+});
