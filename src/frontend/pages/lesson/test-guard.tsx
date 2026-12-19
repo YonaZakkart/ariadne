@@ -99,7 +99,7 @@ export function TestGuard({ onAbandon }: { onAbandon: () => void }) {
         <button
           type="button"
           ref={continueButton}
-          className="min-h-11 rounded-xl bg-orange-400 px-4 font-semibold text-ink-950"
+          className="min-h-11 rounded-xl bg-orange-400 px-4 font-semibold text-on-accent"
           onClick={() => setPending(null)}
         >
           {es ? "Continuar prueba" : "Continue test"}

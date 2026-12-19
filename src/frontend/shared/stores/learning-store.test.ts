@@ -97,7 +97,7 @@ it("keeps profile, preferences and manual activity while resetting progression a
     history: [],
   });
   expect(saved.title).toBeUndefined();
-  expect(saved.earnedTitles).toBeUndefined();
+  expect(saved.earnedTitles).toEqual([]);
   expect(localStorage.getItem("ariadne.theme")).toBe("light");
 });
 it("rejects a locked title and stores an earned title with both photos", async () => {

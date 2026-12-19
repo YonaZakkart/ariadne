@@ -48,8 +48,12 @@ const privacy: LegalPage = {
           en: "**Preferences** (`localStorage`): language, theme, reading mode, plain language and read aloud.",
         },
         {
-          es: "**Perfil y progreso** (`localStorage`): nombre, foto de perfil, portada, título elegido, títulos obtenidos, diagnósticos, intentos de pruebas, repasos pendientes y lecciones completadas. El registro de lecciones hechas y sus fechas permite mostrar la actividad semanal y la racha.",
-          en: "**Profile and progress** (`localStorage`): name, profile photo, cover, selected and earned titles, diagnostics, test attempts, pending reviews and completed lessons. Lesson activity dates support the weekly chart and streak.",
+          es: "**Perfil y progreso** (`localStorage`): nombre, foto de perfil, portada, título elegido, títulos obtenidos, diagnósticos, intentos de pruebas, repasos pendientes y lecciones completadas. El registro de lecciones hechas y sus fechas permite mostrar la actividad semanal y la racha. También se guardan los logros con sus fechas y la cantidad de invitaciones compartidas.",
+          en: "**Profile and progress** (`localStorage`): name, profile photo, cover, selected and earned titles, diagnostics, test attempts, pending reviews and completed lessons. Lesson activity dates support the weekly chart and streak. Achievement award dates and the number of shared invitations are also stored.",
+        },
+        {
+          es: "**Conversación con Yoro** (`localStorage`): mensajes y borrador de la última lección abierta. Cerrar el panel, recargar o ir a Inicio conserva la conversación; abrir otra lección la elimina. Al preguntar, se envían tu pregunta y un contexto breve al proveedor de IA para responder. Borrar mis datos elimina también esta copia local.",
+          en: "**Yoro conversation** (`localStorage`): messages and draft for the last opened lesson. Closing the panel, reloading or visiting Home keeps the conversation; opening another lesson clears it. Asking sends your question and brief context to the AI provider for a reply. Delete my data also removes this local copy.",
         },
         {
           es: "**Datos de la pestaña** (`sessionStorage`): clave personal de Groq, si la agregas, y datos temporales de sesión. Se borran al cerrar la pestaña. Reiniciar progreso conserva el perfil, las preferencias, el registro de lecciones hechas y la racha; borra el progreso y los títulos.",

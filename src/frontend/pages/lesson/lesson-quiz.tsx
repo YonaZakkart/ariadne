@@ -417,7 +417,7 @@ function QuestionCard({
   if (!draftReady) return null;
   return (
     <section className="mx-auto max-w-3xl overflow-hidden rounded-2xl border border-ink-800 bg-bg-secondary text-txt-primary">
-      {!draftSaved && (
+      {!draftSaved && !error && (
         <p role="alert" className="p-4 text-orange-300">
           {learning("storageError")}
         </p>

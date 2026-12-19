@@ -39,15 +39,17 @@ function edit() {
   );
   return within(screen.getByRole("group", { name: "Seleccionar título" }));
 }
-it("shows six rank buttons and explains locked ranks without a dropdown", () => {
+it("shows nine title buttons and explains locked ranks without a dropdown", () => {
   const ranks = edit();
   expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
-  expect(ranks.getAllByRole("button")).toHaveLength(8);
+  expect(ranks.getAllByRole("button")).toHaveLength(9);
   expect(
     ranks.getByRole("button", { name: "Principiante en Python" }),
   ).toBeEnabled();
   expect(
-    ranks.getByRole("button", { name: "Completar unidad 3 y su prueba final" }),
+    ranks.getByRole("button", {
+      name: "Completa unidad 3 y consigue 12 logros",
+    }),
   ).toBeDisabled();
   expect(ranks.getByRole("button", { name: /al menos 90%/ })).toBeDisabled();
 });

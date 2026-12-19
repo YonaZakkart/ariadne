@@ -99,6 +99,7 @@
   --color-on-accent: var(--color-ink-950);
   --color-on-success: #052e16;
   --color-on-danger: #2a0a0a;
+  --color-yoro-outline: #12b6ba;
   --color-success: var(--color-green-500);
   --color-danger: var(--color-red-500);
   --color-bg-secondary: var(
@@ -133,7 +134,7 @@
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
-/* Keep a white canvas with distinct surfaces and saturated, readable accents. */
+/* Warm paper surfaces reduce glare while preserving AA text contrast. */
 [data-theme="light"] {
   color-scheme: light;
 
@@ -143,11 +144,11 @@
   --color-ink-300: #3a3f5e;
   --color-ink-400: #4d5470;
   --color-ink-500: #676e85;
-  --color-ink-600: #8c93a8;
-  --color-ink-700: #b9becb;
-  --color-ink-800: #e3e5ee;
-  --color-ink-900: #f0f1f7;
-  --color-ink-950: #ffffff;
+  --color-ink-600: #767d90;
+  --color-ink-700: #a5a7af;
+  --color-ink-800: #dcd9d1;
+  --color-ink-900: #f3f0e8;
+  --color-ink-950: #eae7df;
 
   --color-gold-50: #1c1305;
   --color-gold-100: #3a2508;
@@ -167,9 +168,9 @@
   --color-green-50: #f0fdf6;
   --color-green-100: #dcfce9;
   --color-green-200: #bbf7d4;
-  --color-green-300: #15803d;
-  --color-green-400: #16a34a;
-  --color-green-600: #4ade80;
+  --color-green-300: #166534;
+  --color-green-400: #15803d;
+  --color-green-600: #14532d;
   --color-green-700: #86efac;
   --color-green-800: #166534;
   --color-green-900: #14532d;
@@ -211,6 +212,11 @@
   --color-on-accent: #ffffff;
   --color-on-success: #ffffff;
   --color-on-danger: #ffffff;
+  --color-green-500: #166534;
+  --color-amber-400: #8a5608;
+  --color-orange-300: #9a3412;
+  --color-orange-400: #9a3412;
+  --color-yoro-outline: #087f83;
 }
 
 /* Keep the mascots warm and friendly instead of inheriting reversed neutrals. */
@@ -321,4 +327,8 @@
   .mascot-sway {
     animation: none;
   }
+}
+
+.yoro-mascot-outline {
+  stroke: var(--color-yoro-outline);
 }

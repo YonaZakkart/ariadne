@@ -185,7 +185,7 @@ it("does not count diagnostic greens as manual activity and preserves streak on 
   expect(activityStats(data, new Date("2026-12-18T12:00:00")).streak).toBe(1);
   expect(finishEvaluation(data, baseline).activity).toEqual(data.activity);
 });
-it("requires all four unit finals and lessons for the two graduation titles", () => {
+it("requires the route for graduation and all achievements for master", () => {
   const all = [...lessons, { ...(lessons[0] as Lesson), id: "4.1", unit: 4 }];
   const data = {
     ...EMPTY_LEARNING,
@@ -194,13 +194,14 @@ it("requires all four unit finals and lessons for the two graduation titles", ()
     history: [1, 2, 3, 4].map((unit) => final(unit, 90)),
   };
   expect(routeComplete(all, data)).toBe(true);
-  expect(unlockedTitles(all, data)).toHaveLength(6);
+  expect(unlockedTitles(all, data)).toContain("graduate");
+  expect(unlockedTitles(all, data)).not.toContain("master");
   expect(
     unlockedTitles(all, {
       ...data,
       history: data.history.map((e) => ({ ...e, score: 70 })),
     }),
-  ).toHaveLength(5);
+  ).toContain("graduate");
   expect(
     unlockedTitles(all, { ...data, review: { "1.1": "suggested" } }),
   ).not.toContain("graduate");

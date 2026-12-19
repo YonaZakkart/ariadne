@@ -13,6 +13,7 @@ import { Ariadne } from "@/frontend/pages/lesson/ariadne";
 import { Yoro } from "@/frontend/pages/lesson/yoro";
 import { cn } from "@/frontend/shared/lib/utils";
 import {
+  recordEngagement,
   startFromZero,
   useLearning,
 } from "@/frontend/shared/stores/learning-store";
@@ -27,6 +28,7 @@ import {
   learningRoute,
   routeComplete,
 } from "@/shared/domain/learning";
+import { InviteFriends } from "./invite-friends";
 
 const accentButton = "bg-accent text-on-accent font-semibold hover:bg-gold-400";
 // Once any setting is changed this stays set, even if it is changed back.
@@ -92,6 +94,9 @@ export function HomeDashboard() {
     { label: t("setupSettings"), complete: exploredSettings },
   ];
   const setupDone = setupItems.every((item) => item.complete);
+  useEffect(() => {
+    if (setupDone && !data.engagement?.checklist) recordEngagement("checklist");
+  }, [setupDone, data.engagement?.checklist]);
   const subtitle = data.started
     ? t("subStarted")
     : hasRealName
@@ -200,6 +205,13 @@ export function HomeDashboard() {
                     </div>
                   </div>
                 </section>
+              )}
+
+              {setupDone && (data.engagement?.invites ?? 0) < 5 && (
+                <InviteFriends
+                  name={data.name}
+                  count={data.engagement?.invites ?? 0}
+                />
               )}
 
               {next && (

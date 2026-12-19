@@ -1,3 +1,4 @@
+import { achievements, titleRequirements } from "@/shared/domain/achievements";
 import { glossary } from "./glossary";
 import { progression, unitTitle } from "./progression";
 
@@ -20,15 +21,23 @@ export const yoroKnowledge = {
         "/diagnostico: choose a unit and 10, 15 or 20 questions. The initial diagnostic defines a learning route; Unit 0 is treated as already known and is never assessed. Later practice tests preserve the route; a new diagnostic is available after completing the route.",
       progress: "/progreso: next lesson, goal and outcomes.",
       profile:
-        "/perfil: name, photo, cover, optional titles, manual lesson completion count, test statistics and weekly activity. Topics recognized by diagnosis do not count as manually completed lessons. New to Python is earned through Unit 0 or the initial diagnostic; Python Enthusiast through three tests scoring 100%. These two titles only display text. Ranked titles have visual themes.",
+        "/perfil: name, photo, cover, optional titles, manual lesson completion count, test statistics and weekly activity. Topics recognized by diagnosis do not count as manually completed lessons. The three basic titles are earned through their specific achievements: New to Python through the introduction or initial diagnostic; Python Enthusiast through three 100% tests; Learning Companion through two invitations. These basic titles display text without a profile theme. Ranked titles have visual themes and additional achievement requirements. /logros lists all achievements and dates; open it from the profile Achievements card.",
       settings:
         "Settings and the accessibility menu let learners select Spanish/English, dark/light/system theme, reading mode, plain language and read aloud. Settings also offer a personal Groq API key, AI quota information and data deletion.",
     },
     storage:
-      "Profile, preferences, progress, reading position and active test drafts are stored in this browser. Reloading resumes an unfinished test. Confirming Leave discards that test; Continue keeps it. Data is not automatically synchronized across devices. An anonymous server session supports AI requests. Chat questions and code are sent to AI for replies/review; the application does not save their transcripts on the server. Shared AI calls are limited; lessons remain available if AI is unavailable. A personal Groq key can be supplied in Settings; never ask the learner to paste a key in chat.",
+      "Profile, preferences, progress, reading position, achievements with dates, invitations and active test drafts are stored in this browser. The Yoro conversation is stored locally while the learner stays with the same lesson, including closing the panel or visiting Home. Entering another lesson clears that conversation; returning to an older lesson starts a new one. Reloading resumes an unfinished test. Confirming Leave discards that test; Continue keeps it. Data is not automatically synchronized across devices. An anonymous server session supports AI requests. Chat questions and code are sent to AI for replies/review; the application does not save their transcripts on the server. Shared AI calls are limited; lessons remain available if AI is unavailable. A personal Groq key can be supplied in Settings; never ask the learner to paste a key in chat.",
     limits:
       "Only Python lessons currently exist. Do not promise certificates, other-language courses, accounts, cloud progress sync or future release dates. Unknown product facts are unknown.",
   },
+  achievements: achievements.map(({ id, name, description }) => ({
+    id,
+    name,
+    description,
+  })),
+  titleRequirements,
+  invitations:
+    "After completing the Home checklist (name, photo, settings), a card invites friends with a personalized message. Native sharing or a chosen WhatsApp/Telegram/copy option counts one invitation; canceling does not count. The card disappears at five invitations. Counts represent share actions, not verified distinct people or registrations.",
   yoroCapabilities: {
     can: "Explain Python from previous, current or future lessons; clarify code and predicted output; offer one short coherent example; discuss other programming languages; answer questions about Ariadne using these facts; provide feedback on supported lesson code/output exercises.",
     cannot:

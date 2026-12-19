@@ -82,7 +82,10 @@ export function LessonReader({ lesson }: { lesson: Lesson }) {
   }
   return (
     <div className="space-y-7">
-      <nav aria-label={t("steps")} className="flex items-center gap-3">
+      <nav
+        aria-label={t("steps")}
+        className="grid grid-cols-[minmax(0,1fr)_3.5rem] items-center gap-4"
+      >
         <div className="flex min-w-0 flex-1 items-center">
           {reading.pages.map((part, step) => (
             <div
@@ -117,7 +120,7 @@ export function LessonReader({ lesson }: { lesson: Lesson }) {
           aria-expanded={chatOpen}
           aria-controls={chatOpen ? chatId : undefined}
           onClick={() => setChatOpen((open) => !open)}
-          className={`flex min-h-12 items-center justify-center rounded-xl border transition-colors hover:bg-blue-300/10 ${chatOpen ? "border-blue-300/60 bg-blue-300/10 text-blue-300" : "border-ink-800 bg-bg-secondary text-accent"}`}
+          className={`flex min-h-14 w-14 shrink-0 items-center justify-center rounded-xl border transition-colors hover:bg-blue-300/10 ${chatOpen ? "border-blue-300/60 bg-blue-300/10 text-blue-300" : "border-ink-800 bg-bg-secondary text-accent"}`}
         >
           <Yoro className="size-9" />
         </button>

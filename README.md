@@ -111,8 +111,17 @@ Yoro answers concise contextual questions in Spanish or English and respects
 the plain language preference. Its product knowledge is reviewed in
 `src/shared/content/yoro-knowledge.ts`, with separate capabilities and origin
 sections. Chat supports safe Markdown and verified links, without raw HTML.
-The introductory title and three-perfect-tests title display plain text;
-ranked titles retain their visual themes.
+The three basic titles display plain text; ranked titles retain their visual
+themes and require achievement milestones. `/logros` lists 22 permanent local
+achievements with award dates. The profile links to this view and displays four
+statistics. After the home checklist, learners can share a personalized
+invitation up to five times. These are share actions, not verified referrals.
+
+Yoro keeps one local conversation for the last accessible lesson. Closing the
+panel, reloading or visiting Home preserves it; entering another lesson clears
+it. The light theme uses warm paper surfaces and adapts status, title and action
+colors for contrast. The animated banner and static social previews share the
+same artwork.
 
 ## Development
 

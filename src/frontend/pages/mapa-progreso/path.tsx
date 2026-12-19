@@ -125,11 +125,26 @@ export function LearningPath({
           )}
           <div className="grid gap-3">
             {unit === 0 && (
-              <Link href="/glosario" className={`${panel} text-blue-300`}>
-                {locale === "es"
-                  ? "Glosario · Consulta cuando lo necesites"
-                  : "Glossary · Available whenever you need it"}
-              </Link>
+              <div
+                className={`${panel} flex flex-wrap items-center justify-between gap-4`}
+              >
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <span className="font-semibold text-amber-400">
+                    {locale === "es" ? "Glosario" : "Glossary"}
+                  </span>
+                  <span className="text-xs text-txt-secondary">
+                    {locale === "es"
+                      ? "Consulta cuando lo necesites"
+                      : "Available whenever you need it"}
+                  </span>
+                </div>
+                <Link
+                  href="/glosario"
+                  className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-accent px-4 text-sm font-semibold text-on-accent"
+                >
+                  {locale === "es" ? "Ver glosario" : "View glossary"}
+                </Link>
+              </div>
             )}
             {sorted.filter((l) => states[l.id] !== "handled").map(card)}
             {sorted.some((l) => states[l.id] === "handled") && (
@@ -196,12 +211,6 @@ export function LearningPath({
           <AccessibilityMenu variant="compact" />
         </div>
       }
-      <Link
-        href="/glosario"
-        className="inline-flex min-h-11 items-center text-blue-300"
-      >
-        {locale === "es" ? "Glosario" : "Glossary"}
-      </Link>
       <header className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
         <h1 className="font-display text-4xl sm:text-5xl">
           {t(progress ? "progress" : "map")}

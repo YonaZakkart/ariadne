@@ -1,8 +1,9 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { z } from "zod";
 import { progression } from "@/shared/content/progression";
+import { recordAchievements } from "@/shared/domain/achievements";
 import {
   type Confidence,
   canTakeFinal,
@@ -49,6 +50,14 @@ const schema = z.object({
   history: z.array(evaluation),
   completed: z.array(z.string()),
   viewed: z.array(z.string()),
+  achievements: z.record(z.string(), z.iso.datetime()).optional(),
+  engagement: z
+    .object({
+      invites: z.number().int().min(0).max(5),
+      yoroQuestions: z.number().int().min(0),
+      checklist: z.boolean(),
+    })
+    .optional(),
   reading: z
     .record(
       z.string(),
@@ -86,11 +95,31 @@ function subscribe(listener: () => void) {
   };
 }
 export function useLearning() {
-  return useSyncExternalStore(subscribe, snapshot, () => EMPTY_LEARNING);
+  const data = useSyncExternalStore(subscribe, snapshot, () => EMPTY_LEARNING);
+  useEffect(() => {
+    const current = snapshot();
+    if (current !== data) return;
+    const updated = recordAchievements(progression, current);
+    if (
+      JSON.stringify(updated.achievements) !==
+      JSON.stringify(current.achievements ?? {})
+    )
+      saveLearning(updated);
+  }, [data]);
+  return data;
 }
 export function saveLearning(data: LearningData): boolean {
   try {
-    const valid = schema.parse(data);
+    const awarded = recordAchievements(progression, data);
+    const valid = schema.parse({
+      ...awarded,
+      earnedTitles: [
+        ...new Set([
+          ...(data.earnedTitles ?? []),
+          ...unlockedTitles(progression, awarded),
+        ]),
+      ],
+    });
     localStorage.setItem(LEARNING_KEY, JSON.stringify(valid));
     rawCache = undefined;
     for (const listener of listeners) listener();
@@ -219,4 +248,19 @@ export function saveReading(id: string, index: number, furthest: number) {
     ...data,
     reading: { ...data.reading, [id]: { index, furthest } },
   });
+}
+
+export function recordEngagement(event: "invite" | "yoro" | "checklist") {
+  const data = snapshot();
+  const engagement = {
+    invites: 0,
+    yoroQuestions: 0,
+    checklist: false,
+    ...data.engagement,
+  };
+  if (event === "invite")
+    engagement.invites = Math.min(5, engagement.invites + 1);
+  if (event === "yoro") engagement.yoroQuestions++;
+  if (event === "checklist") engagement.checklist = true;
+  return saveLearning({ ...data, engagement });
 }

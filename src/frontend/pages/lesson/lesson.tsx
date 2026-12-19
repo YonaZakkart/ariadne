@@ -3,10 +3,11 @@
 import { ArrowLeft, BookOpen } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { LearningFrame } from "@/frontend/components/learning/frame";
 import { AccessibilityMenu } from "@/frontend/layout/accessibility-menu";
 import { useLearning } from "@/frontend/shared/stores/learning-store";
+import { enterLessonChat } from "@/frontend/shared/stores/lesson-chat-storage";
 import { usePreferences } from "@/frontend/shared/stores/preferences";
 import { lessonQuestions } from "@/shared/content/learning-bank";
 import { lessonPages } from "@/shared/content/lesson-pages";
@@ -36,12 +37,16 @@ export function LearningLesson({
   const data = useLearning();
   const [result, setResult] = useState<Evaluation>();
   const lesson = progression.find((item) => item.id === id);
-  if (!lesson) return null;
   const accessible =
+    !!lesson &&
     data.started &&
     (learningMap(progression, data)[id] === "handled" ||
       (lesson.unit === currentLearningUnit(progression, data) &&
         learningRoute(progression, data)[0]?.id === id));
+  useEffect(() => {
+    if (accessible) enterLessonChat(id);
+  }, [id, accessible]);
+  if (!lesson) return null;
   const pending = learningRoute(progression, data)[0];
   const nextHref =
     pending?.ready && pending.unit === currentLearningUnit(progression, data)

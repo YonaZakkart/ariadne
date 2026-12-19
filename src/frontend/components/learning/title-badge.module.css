@@ -102,3 +102,33 @@
   font-size: 0.75rem;
   font-weight: 400;
 }
+
+.simple {
+  --rank-color: var(--color-ink-300);
+  --rank-text: var(--color-txt-secondary);
+}
+
+[data-theme="light"] .brown {
+  --rank-text: #6f4624;
+  --rank-color: #8b5e36;
+}
+[data-theme="light"] .gray {
+  --rank-text: #475569;
+  --rank-color: #64748b;
+}
+[data-theme="light"] .green {
+  --rank-text: #166534;
+  --rank-color: #15803d;
+}
+[data-theme="light"] .blue {
+  --rank-text: #1e40af;
+  --rank-color: #2563eb;
+}
+[data-theme="light"] .purple {
+  --rank-text: #6b21a8;
+  --rank-color: #9333ea;
+}
+[data-theme="light"] .gold {
+  --rank-text: #7c4a06;
+  --rank-color: #a16207;
+}

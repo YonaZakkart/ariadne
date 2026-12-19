@@ -1,3 +1,4 @@
+import { achievements, earnedAchievementIds } from "./achievements";
 export type Language = "es" | "en";
 export type Localized = Record<Language, string>;
 export type Confidence = "sure" | "somewhat" | "guessing";
@@ -55,6 +56,8 @@ export interface LearningData {
   history: Evaluation[];
   completed: string[];
   viewed: string[];
+  achievements?: Record<string, string>;
+  engagement?: { invites: number; yoroQuestions: number; checklist: boolean };
   reading?: Record<string, { index: number; furthest: number }>;
 }
 export const EMPTY_LEARNING: LearningData = {
@@ -336,6 +339,7 @@ export function routeComplete(
 export const simpleTitles = [
   { id: "new-python", es: "Nuevo en Python", en: "New to Python" },
   { id: "enthusiast", es: "Entusiasta de Python", en: "Python Enthusiast" },
+  { id: "companion", es: "Compañero de ruta", en: "Learning Companion" },
 ];
 export const learningTitles = [
   {
@@ -386,27 +390,37 @@ export function unlockedTitles(
   const average = finals.length
     ? finals.reduce((sum, e) => sum + e.score, 0) / finals.length
     : 0;
-  const simple = [];
-  const intro = lessons.filter((l) => l.unit === 0);
-  if (
-    data.baseline ||
-    (intro.length > 0 && intro.every((l) => states[l.id] === "handled"))
-  )
-    simple.push("new-python");
-  if (data.history.filter((e) => e.score === 100).length >= 3)
-    simple.push("enthusiast");
+  const earned = new Set(earnedAchievementIds(lessons, data));
+  const simple = [
+    ["introduction", "new-python"],
+    ["three-perfect", "enthusiast"],
+    ["invite-two", "companion"],
+  ]
+    .filter(([achievement]) => earned.has(achievement ?? ""))
+    .map(([, title]) => title as string);
+  const unitRequirements: Record<number, boolean> = {
+    1: earned.has("first-perfect"),
+    2: earned.has("lessons-10") && earned.has("three-perfect"),
+    3: earned.size >= 12,
+    4: earned.has("steady-eighty") && earned.has("lessons-20"),
+  };
   return [
     ...simple,
     ...learningTitles
-      .filter((title) =>
-        title.requirement <= 4
-          ? unitPassed(data, title.requirement) &&
+      .filter((title) => {
+        if (title.requirement <= 4)
+          return (
+            unitPassed(data, title.requirement) &&
+            unitRequirements[title.requirement] &&
             lessons
               .filter((l) => l.unit === title.requirement)
               .every((l) => states[l.id] === "handled")
-          : routeComplete(lessons, data) && average >= title.requirement,
-      )
-      .map((t) => t.id),
+          );
+        if (title.id === "master")
+          return average >= 90 && earned.size === achievements.length;
+        return routeComplete(lessons, data) && average >= 70;
+      })
+      .map((title) => title.id),
   ];
 }
 export function localDay(date: Date): string {

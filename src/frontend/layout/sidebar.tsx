@@ -70,7 +70,9 @@ export function Sidebar({ children }: { children: ReactNode }) {
         pathname.startsWith("/mapa") ||
         pathname.startsWith("/lecciones") ||
         pathname.startsWith("/diagnostico") ||
-        pathname.startsWith("/unidad");
+        pathname.startsWith("/unidad") ||
+        pathname.startsWith("/glosario") ||
+        pathname.startsWith("/logros");
       let preferred = true;
       try {
         preferred = sessionStorage.getItem("ariadne.sidebar") !== "false";
