@@ -76,7 +76,7 @@ export function LessonReader({ lesson }: { lesson: Lesson }) {
             className={`flex min-h-12 flex-col items-center justify-center gap-2 rounded-xl border px-2 py-3 text-center text-xs transition-colors sm:flex-row sm:justify-start sm:gap-3 sm:px-4 sm:text-left sm:text-sm disabled:cursor-not-allowed disabled:opacity-50 ${step === index ? "border-accent/60 bg-accent/10 text-txt-primary" : "border-ink-800 bg-bg-secondary text-txt-tertiary hover:border-ink-600"}`}
           >
             <span
-              className={`flex size-7 shrink-0 items-center justify-center rounded-full font-mono text-xs ${step === index ? "bg-accent text-ink-950" : "bg-ink-800 text-txt-secondary"}`}
+              className={`flex size-7 shrink-0 items-center justify-center rounded-full font-mono text-xs ${step === index ? "bg-accent text-on-accent" : "bg-ink-800 text-txt-secondary"}`}
             >
               {step < index ? (
                 <Check aria-hidden="true" className="size-3.5" />
@@ -204,7 +204,7 @@ export function LessonReader({ lesson }: { lesson: Lesson }) {
               onClick={() =>
                 index === reading.pages.length - 1 ? startTest() : go(index + 1)
               }
-              className="min-h-12 rounded-xl bg-accent px-5 font-semibold text-ink-950 hover:bg-gold-400"
+              className="min-h-12 rounded-xl bg-accent px-5 font-semibold text-on-accent hover:bg-gold-400"
             >
               {index === reading.pages.length - 1 ? t("takeTest") : t("next")}
               {index === reading.pages.length - 1 ? (

@@ -217,7 +217,7 @@ export function LearningPath({
                   }),
                 )
               }
-              className="min-h-12 rounded-xl bg-accent px-6 font-semibold text-ink-950 hover:bg-gold-400"
+              className="min-h-12 rounded-xl bg-accent px-6 font-semibold text-on-accent hover:bg-gold-400"
             >
               {reader("loadPreview")}
             </Button>
@@ -298,7 +298,7 @@ export function LearningPath({
               {next.ready ? (
                 <div className="flex flex-wrap justify-end gap-3 sm:pr-6">
                   <Link
-                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-accent px-6 font-semibold text-ink-950 transition-colors hover:bg-gold-400"
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-accent px-6 font-semibold text-on-accent transition-colors hover:bg-gold-400"
                     href={`/lecciones/${next.id}`}
                   >
                     <BookOpen className="size-4" aria-hidden="true" />

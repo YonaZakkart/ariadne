@@ -258,7 +258,7 @@ export function LearningProfile() {
                 <Button
                   type="submit"
                   disabled={status === "reading" || !draftName.trim()}
-                  className="border-green-500 bg-green-600 text-white hover:bg-green-500"
+                  className="border-green-500 bg-green-600 text-on-success hover:bg-green-500"
                 >
                   {status === "saved" ? (
                     <Check className="size-4" aria-hidden="true" />

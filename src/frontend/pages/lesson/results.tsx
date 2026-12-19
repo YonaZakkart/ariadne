@@ -227,7 +227,7 @@ export function LearningResults({
         {nextHref && (
           <Link
             href={nextHref}
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-accent px-5 text-sm font-semibold text-ink-950 transition-colors hover:bg-gold-400"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-accent px-5 text-sm font-semibold text-on-accent transition-colors hover:bg-gold-400"
           >
             {t("next")}
             <ArrowRight aria-hidden="true" className="size-4" />
@@ -238,7 +238,7 @@ export function LearningResults({
           className={
             nextHref
               ? mapButton
-              : "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-accent px-5 text-sm font-semibold text-ink-950 transition-colors hover:bg-gold-400"
+              : "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-accent px-5 text-sm font-semibold text-on-accent transition-colors hover:bg-gold-400"
           }
         >
           {copy(result.mode === "lesson" ? "backToMap" : "goToMap")}

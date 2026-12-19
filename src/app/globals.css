@@ -96,9 +96,29 @@
   --color-txt-tertiary: var(--color-ink-300);
   --color-bg-sidebar: var(--color-ink-950);
   --color-accent: var(--color-gold-500);
+  --color-on-accent: var(--color-ink-950);
+  --color-on-success: #052e16;
+  --color-on-danger: #2a0a0a;
+  --color-success: var(--color-green-500);
+  --color-danger: var(--color-red-500);
   --color-bg-secondary: var(
     --color-ink-900
   ); /* fondos secundarios (sidebar/cards/etc.) */
+
+  /* Semantic aliases used by the existing component library. */
+  --color-primary: var(--color-accent);
+  --color-on-primary: var(--color-on-accent);
+  --color-primary-hover: var(--color-gold-400);
+  --color-primary-container: var(--color-bg-secondary);
+  --color-on-primary-container: var(--color-txt-primary);
+  --color-surface: var(--color-bg);
+  --color-surface-card: var(--color-bg-secondary);
+  --color-surface-elevated: var(--color-ink-800);
+  --color-on-surface: var(--color-txt-primary);
+  --color-on-surface-variant: var(--color-txt-secondary);
+  --color-on-surface-muted: var(--color-txt-tertiary);
+  --color-outline: var(--color-ink-800);
+  --color-outline-strong: var(--color-ink-600);
 
   /* =========================
    * FONTS (kept)
@@ -111,6 +131,114 @@
   --font-label: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-reading: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+/* Keep a white canvas with distinct surfaces and saturated, readable accents. */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --color-ink-50: #0e1020;
+  --color-ink-100: #171a2e;
+  --color-ink-200: #2a2e47;
+  --color-ink-300: #3a3f5e;
+  --color-ink-400: #4d5470;
+  --color-ink-500: #676e85;
+  --color-ink-600: #8c93a8;
+  --color-ink-700: #b9becb;
+  --color-ink-800: #e3e5ee;
+  --color-ink-900: #f0f1f7;
+  --color-ink-950: #ffffff;
+
+  --color-gold-50: #1c1305;
+  --color-gold-100: #3a2508;
+  --color-gold-200: #5c3a05;
+  --color-gold-300: #7c4a06;
+  --color-gold-400: #a16207;
+  --color-gold-600: #e0b45c;
+  --color-gold-700: #f0c978;
+  --color-gold-800: #f3dca3;
+  --color-gold-900: #f9eece;
+  --color-gold-950: #fdf8ed;
+  --color-accent: var(--color-gold-400);
+  --color-primary-hover: var(--color-gold-300);
+  --color-success: var(--color-green-300);
+  --color-danger: var(--color-red-400);
+
+  --color-green-50: #f0fdf6;
+  --color-green-100: #dcfce9;
+  --color-green-200: #bbf7d4;
+  --color-green-300: #15803d;
+  --color-green-400: #16a34a;
+  --color-green-600: #4ade80;
+  --color-green-700: #86efac;
+  --color-green-800: #166534;
+  --color-green-900: #14532d;
+  --color-green-950: #052e16;
+
+  --color-red-50: #2a0a0a;
+  --color-red-100: #7f1d1d;
+  --color-red-200: #991b1b;
+  --color-red-300: #991b1b;
+  --color-red-400: #b91c1c;
+  --color-red-600: #f87171;
+  --color-red-700: #fca5a5;
+  --color-red-800: #fecaca;
+  --color-red-900: #fee2e2;
+  --color-red-950: #2a0a0a;
+
+  --color-blue-50: #0b1630;
+  --color-blue-100: #1e3a8a;
+  --color-blue-200: #1e40af;
+  --color-blue-300: #1d4ed8;
+  --color-blue-400: #2563eb;
+  --color-blue-600: #7fb4e8;
+  --color-blue-700: #a9d4f5;
+  --color-blue-800: #bfdbfe;
+  --color-blue-900: #dbeafe;
+  --color-blue-950: #0b1630;
+
+  --color-rose-50: #2a0a12;
+  --color-rose-100: #4c0519;
+  --color-rose-200: #881337;
+  --color-rose-300: #9f1239;
+  --color-rose-400: #be123c;
+  --color-rose-600: #e0a0a0;
+  --color-rose-700: #f7c4c4;
+  --color-rose-800: #fecdd8;
+  --color-rose-900: #ffe4e8;
+  --color-rose-950: #2a0a12;
+
+  --color-on-accent: #ffffff;
+  --color-on-success: #ffffff;
+  --color-on-danger: #ffffff;
+}
+
+/* Keep the mascots warm and friendly instead of inheriting reversed neutrals. */
+[data-theme="light"] .ariadne-mascot-shell {
+  fill: #fffaf0;
+  stroke: #c9962f;
+}
+[data-theme="light"] .ariadne-mascot-face {
+  fill: #ffffff;
+  stroke: #d8dce8;
+}
+[data-theme="light"] .ariadne-mascot-eye {
+  fill: #c9962f;
+}
+[data-theme="light"] .ariadne-mascot-smile {
+  stroke: #c9962f;
+}
+
+/* The dark green callout is softened in light mode while keeping clear text. */
+[data-theme="light"] .home-theme-callout h2 {
+  color: #14532d;
+}
+[data-theme="light"] .home-theme-callout p {
+  color: #3a3f5e;
+}
+[data-theme="light"] .home-theme-callout {
+  background-color: #e8f5ec;
+  color: #14532d;
 }
 
 @layer base {

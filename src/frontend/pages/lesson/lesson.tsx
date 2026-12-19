@@ -119,7 +119,7 @@ export function LearningLesson({
               <section className={`${section} space-y-4`}>
                 <p>{t("gate")}</p>
                 <Link
-                  className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-accent px-5 text-ink-950"
+                  className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-accent px-5 text-on-accent"
                   href={`/lecciones/${id}`}
                 >
                   {reader("reviewLesson")}

@@ -20,6 +20,21 @@ function themeBlock(): string {
   throw new Error("Unclosed @theme block");
 }
 
+function lightThemeBlock(): string {
+  const start = css.indexOf('[data-theme="light"]');
+  if (start < 0) throw new Error('Missing [data-theme="light"] block');
+  const open = css.indexOf("{", start);
+  let depth = 0;
+  for (let i = open; i < css.length; i += 1) {
+    if (css[i] === "{") depth += 1;
+    if (css[i] === "}") {
+      depth -= 1;
+      if (depth === 0) return css.slice(open + 1, i);
+    }
+  }
+  throw new Error("Unclosed light theme block");
+}
+
 function readToken(block: string, name: string): string {
   const match = block.match(new RegExp(`--${name}:\\s*([^;]+);`));
   const value = match?.[1]
@@ -29,6 +44,27 @@ function readToken(block: string, name: string): string {
     .trim();
   if (!value) throw new Error(`Missing token --${name}`);
   return value;
+}
+
+function luminance(hex: string): number {
+  const channels = hex.slice(1).match(/.{2}/g);
+  if (!channels || channels.length !== 3) {
+    throw new Error(`Invalid color ${hex}`);
+  }
+  const linear = channels.map((channel) => {
+    const value = Number.parseInt(channel, 16) / 255;
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  });
+  const [red = 0, green = 0, blue = 0] = linear;
+  return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+}
+
+function contrast(foreground: string, background: string): number {
+  const [lighter = 0, darker = 0] = [
+    luminance(foreground),
+    luminance(background),
+  ].sort((a, b) => b - a);
+  return (lighter + 0.05) / (darker + 0.05);
 }
 
 function collectSourceFiles(directory: string): string[] {
@@ -67,6 +103,67 @@ describe("design tokens", () => {
     expect(readToken(block, "color-bg-sidebar")).toBe("var(--color-ink-950)");
     expect(readToken(block, "color-accent")).toBe("var(--color-gold-500)");
     expect(readToken(block, "color-bg-secondary")).toBe("var(--color-ink-900)");
+    expect(readToken(block, "color-on-accent")).toBe("var(--color-ink-950)");
+    expect(readToken(block, "color-primary")).toBe("var(--color-accent)");
+    expect(readToken(block, "color-surface")).toBe("var(--color-bg)");
+  });
+
+  it("keeps a white canvas and distinct light-theme surfaces", () => {
+    const block = lightThemeBlock();
+    expect(readToken(block, "color-ink-50")).toBe("#0e1020");
+    expect(readToken(block, "color-ink-950")).toBe("#ffffff");
+    expect(readToken(block, "color-ink-900")).toBe("#f0f1f7");
+    expect(readToken(block, "color-ink-800")).toBe("#e3e5ee");
+    expect(readToken(block, "color-green-950")).toBe("#052e16");
+    expect(readToken(block, "color-accent")).toBe("var(--color-gold-400)");
+    expect(readToken(block, "color-on-accent")).toBe("#ffffff");
+  });
+
+  it("keeps primary and accent text readable in the light theme", () => {
+    const block = lightThemeBlock();
+    const background = readToken(block, "color-ink-950");
+    for (const foreground of [
+      readToken(block, "color-ink-100"),
+      readToken(block, "color-ink-200"),
+      readToken(block, "color-ink-300"),
+      readToken(block, "color-gold-300"),
+      readToken(block, "color-blue-300"),
+      readToken(block, "color-green-300"),
+      readToken(block, "color-red-400"),
+    ]) {
+      expect(contrast(foreground, background)).toBeGreaterThanOrEqual(4.5);
+    }
+
+    expect(
+      contrast(
+        readToken(themeBlock(), "color-on-success"),
+        readToken(themeBlock(), "color-green-500"),
+      ),
+    ).toBeGreaterThanOrEqual(4.5);
+    expect(
+      contrast(
+        readToken(block, "color-on-accent"),
+        readToken(block, "color-gold-400"),
+      ),
+    ).toBeGreaterThanOrEqual(4.5);
+    expect(
+      contrast(
+        readToken(block, "color-on-success"),
+        readToken(block, "color-green-950"),
+      ),
+    ).toBeGreaterThanOrEqual(4.5);
+    expect(
+      contrast(
+        readToken(themeBlock(), "color-on-danger"),
+        readToken(block, "color-red-600"),
+      ),
+    ).toBeGreaterThanOrEqual(4.5);
+    expect(
+      contrast(
+        readToken(themeBlock(), "color-on-danger"),
+        readToken(themeBlock(), "color-red-500"),
+      ),
+    ).toBeGreaterThanOrEqual(4.5);
   });
 
   it("keeps font tokens", () => {

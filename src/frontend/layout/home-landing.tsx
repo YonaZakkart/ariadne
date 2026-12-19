@@ -1,11 +1,11 @@
 "use client";
 
 import { BookOpen, Compass, Sparkles } from "lucide-react";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import type { FormEvent } from "react";
 import { useEffect, useRef, useState } from "react";
 import { buttonVariants } from "@/frontend/components/ui/button";
+import { AriadneLogo } from "@/frontend/layout/brand";
 import { SiteFooter, SiteHeader } from "@/frontend/layout/site-chrome";
 import type { Locale } from "@/frontend/shared/lib/locale";
 import { getUiCopy } from "@/frontend/shared/lib/ui-copy";
@@ -105,15 +105,7 @@ export function HomeLanding({ initialLocale }: { initialLocale: Locale }) {
           </div>
 
           <div className="hidden lg:flex lg:justify-end">
-            <Image
-              src="/brand/logo.svg"
-              alt=""
-              width={320}
-              height={320}
-              priority
-              className="h-auto w-52 sm:w-64 lg:w-full lg:max-w-[320px]"
-              aria-hidden="true"
-            />
+            <AriadneLogo className="h-auto w-52 sm:w-64 lg:w-full lg:max-w-[320px]" />
           </div>
 
           {showName ? (
@@ -249,7 +241,7 @@ export function HomeLanding({ initialLocale }: { initialLocale: Locale }) {
           </div>
         </section>
 
-        <section className="my-8 rounded-xl bg-green-950 px-5 py-10 text-center text-green-50 sm:my-10 sm:px-8 sm:py-12">
+        <section className="home-theme-callout my-8 rounded-xl bg-green-950 px-5 py-10 text-center text-on-success sm:my-10 sm:px-8 sm:py-12">
           <h2 className="text-balance font-display text-3xl font-semibold text-txt-primary sm:text-4xl">
             {home.nextTitle}
           </h2>

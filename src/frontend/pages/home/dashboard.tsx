@@ -1,13 +1,13 @@
 "use client";
 
 import { CheckCircle2, Circle, ListChecks, Rocket, Trophy } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useEffect, useState } from "react";
 import { LessonCard } from "@/frontend/components/learning/lesson-card";
 import { buttonVariants } from "@/frontend/components/ui/button";
+import { AriadneLogo } from "@/frontend/layout/brand";
 import { Sidebar } from "@/frontend/layout/sidebar";
 import { Ariadne } from "@/frontend/pages/lesson/ariadne";
 import { Yoro } from "@/frontend/pages/lesson/yoro";
@@ -28,7 +28,7 @@ import {
   routeComplete,
 } from "@/shared/domain/learning";
 
-const accentButton = "bg-accent text-ink-950 font-semibold hover:bg-gold-400";
+const accentButton = "bg-accent text-on-accent font-semibold hover:bg-gold-400";
 // Once any setting is changed this stays set, even if it is changed back.
 const EXPLORED_SETTINGS_KEY = "ariadne.explored-settings";
 const cardClass = "rounded-2xl border border-ink-800 bg-ink-900 p-5 sm:p-6";
@@ -284,14 +284,7 @@ export function HomeDashboard() {
               <Yoro className="size-20" />
             </span>
           </div>
-          <Image
-            src="/brand/logo.svg"
-            alt=""
-            width={268}
-            height={268}
-            className="h-auto w-full max-w-[268px]"
-            aria-hidden="true"
-          />
+          <AriadneLogo className="h-auto w-full max-w-[268px]" />
         </div>
       </main>
     </Sidebar>

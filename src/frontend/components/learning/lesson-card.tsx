@@ -27,8 +27,8 @@ interface LessonCardProps {
 const statusConfig = {
   available: { color: "text-blue-400", Icon: ArrowRight },
   suggested: { color: "text-orange-400", Icon: Redo2 },
-  handled: { color: "text-green-500", Icon: Redo2 },
-  necessary: { color: "text-red-500", Icon: CircleAlert },
+  handled: { color: "text-success", Icon: Redo2 },
+  necessary: { color: "text-danger", Icon: CircleAlert },
   locked: { color: "text-txt-tertiary", Icon: LockKeyhole },
 } as const;
 

@@ -4,7 +4,7 @@ export function Ariadne({ className = "size-10" }: { className?: string }) {
     <svg
       aria-hidden="true"
       viewBox="0 0 64 48"
-      className={`shrink-0 ${className}`}
+      className={`ariadne-mascot shrink-0 ${className}`}
       fill="none"
     >
       <rect
@@ -13,7 +13,7 @@ export function Ariadne({ className = "size-10" }: { className?: string }) {
         width="61"
         height="45"
         rx="13"
-        className="fill-ink-800 stroke-gold-300"
+        className="ariadne-mascot-shell fill-ink-800 stroke-gold-300"
         strokeWidth="1.5"
       />
       <rect
@@ -22,7 +22,7 @@ export function Ariadne({ className = "size-10" }: { className?: string }) {
         width="52"
         height="32"
         rx="9"
-        className="fill-ink-950 stroke-ink-700"
+        className="ariadne-mascot-face fill-ink-950 stroke-ink-700"
       />
       <rect
         x="15"
@@ -30,7 +30,7 @@ export function Ariadne({ className = "size-10" }: { className?: string }) {
         width="12"
         height="7"
         rx="3.5"
-        className="fill-gold-300"
+        className="ariadne-mascot-eye fill-gold-300"
       />
       <rect
         x="37"
@@ -38,7 +38,7 @@ export function Ariadne({ className = "size-10" }: { className?: string }) {
         width="12"
         height="7"
         rx="3.5"
-        className="fill-gold-300"
+        className="ariadne-mascot-eye fill-gold-300"
       />
       <circle cx="19" cy="21" r="1.5" className="fill-ink-100" />
       <circle cx="41" cy="21" r="1.5" className="fill-ink-100" />
@@ -50,7 +50,7 @@ export function Ariadne({ className = "size-10" }: { className?: string }) {
       />
       <path
         d="M28 31q4 3 8 0"
-        className="stroke-gold-300"
+        className="ariadne-mascot-smile stroke-gold-300"
         strokeWidth="1.5"
         strokeLinecap="round"
       />

@@ -116,7 +116,7 @@ export const viewport: Viewport = {
     { media: "(prefers-color-scheme: dark)", color: DESIGN_TOKENS.bg },
     {
       media: "(prefers-color-scheme: light)",
-      color: DESIGN_TOKENS.bgSecondary,
+      color: DESIGN_TOKENS.bgLight,
     },
   ],
 };

@@ -34,9 +34,9 @@ const difficultyColors = [
   "accent-red-500",
 ] as const;
 const descriptionColors = [
-  "text-green-500",
+  "text-success",
   "text-accent",
-  "text-red-500",
+  "text-danger",
 ] as const;
 
 export function LearningDiagnostic() {
@@ -272,7 +272,7 @@ export function LearningDiagnostic() {
                   <button
                     type="button"
                     onClick={start}
-                    className="inline-flex min-h-11 items-center justify-center gap-3 rounded-2xl bg-green-500 px-5 text-sm font-semibold text-ink-950 transition-colors hover:bg-green-400"
+                    className="inline-flex min-h-11 items-center justify-center gap-3 rounded-2xl bg-green-500 px-5 text-sm font-semibold text-on-success transition-colors hover:bg-green-400"
                   >
                     {copy("start")}
                     <ArrowRight aria-hidden="true" className="size-5" />

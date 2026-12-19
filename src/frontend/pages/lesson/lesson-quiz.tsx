@@ -120,7 +120,7 @@ function Feedback({
       <button
         type="button"
         onClick={onNext}
-        className="col-start-3 row-start-1 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-accent px-3 text-sm font-semibold text-ink-950 transition-colors hover:bg-gold-400 sm:px-4"
+        className="col-start-3 row-start-1 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-accent px-3 text-sm font-semibold text-on-accent transition-colors hover:bg-gold-400 sm:px-4"
       >
         {label}
         <ArrowRight aria-hidden="true" className="size-4" />
@@ -431,7 +431,7 @@ function QuestionCard({
                 />
                 <span
                   aria-hidden="true"
-                  className={`flex size-9 shrink-0 items-center justify-center rounded-lg border font-mono text-sm ${value === option ? "border-accent bg-accent text-ink-950" : "border-ink-700 text-txt-tertiary"}`}
+                  className={`flex size-9 shrink-0 items-center justify-center rounded-lg border font-mono text-sm ${value === option ? "border-accent bg-accent text-on-accent" : "border-ink-700 text-txt-tertiary"}`}
                 >
                   {String.fromCharCode(65 + index)}
                 </span>

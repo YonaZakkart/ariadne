@@ -21,7 +21,6 @@ import {
 import { AiQuota } from "./ai-quota";
 import { OwnKeySettings } from "./own-key-settings";
 
-// Light/system preferences are stored now; the light palette lands later.
 const THEMES: {
   value: ThemePreference;
   icon: typeof Sun;
@@ -177,7 +176,7 @@ export function AccessibilityMenu({
         onCancel={(event) => {
           if (busy) event.preventDefault();
         }}
-        className="m-auto w-[min(94vw,780px)] rounded-lg border border-ink-700 bg-ink-900 p-0 text-txt-primary shadow-2xl backdrop:bg-ink-950/75"
+        className="m-auto w-[min(94vw,780px)] rounded-lg border border-ink-700 bg-ink-900 p-0 text-txt-primary shadow-2xl backdrop:bg-black/60"
       >
         <div className="flex items-start justify-between gap-4 border-b border-ink-700 p-5">
           <div className="flex flex-col gap-1">
@@ -351,7 +350,7 @@ export function AccessibilityMenu({
                 <Button
                   variant="subtle"
                   onClick={() => setConfirmation("delete")}
-                  className="border-red-500 text-red-500 hover:bg-red-500 hover:text-ink-950"
+                  className="border-red-500 text-danger hover:bg-red-500 hover:text-on-danger"
                 >
                   <Trash2 className="size-4" aria-hidden="true" />
                   {copy.settings.reset}
@@ -402,7 +401,7 @@ export function AccessibilityMenu({
                 <Button
                   disabled={busy}
                   onClick={() => void reset()}
-                  className="bg-red-600 text-white hover:bg-red-500"
+                  className="bg-red-600 text-on-danger hover:bg-red-500"
                 >
                   {confirmation === "delete"
                     ? text("Sí, borrar mis datos", "Yes, delete my data")

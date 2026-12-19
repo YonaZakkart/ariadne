@@ -43,7 +43,7 @@ export function Dialog({
       aria-describedby={descriptionId}
       onClose={() => onOpenChange(false)}
       className={cn(
-        "m-auto w-[min(94vw,520px)] rounded-lg border border-ink-700 bg-ink-900 p-0 text-txt-primary shadow-2xl backdrop:bg-ink-950/75",
+        "m-auto w-[min(94vw,520px)] rounded-lg border border-ink-700 bg-ink-900 p-0 text-txt-primary shadow-2xl backdrop:bg-black/60",
         className,
       )}
     >
