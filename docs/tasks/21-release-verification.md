@@ -1,6 +1,6 @@
 # Task 21 — Final UI, navigation and release verification
 
-**Status**: Completed; v1.0 release held for delivery confirmation
+**Status**: Completed; v1.0.0 authorized after delivery confirmation
 **Date**: 2026-12-18
 **Pull request**: #55
 
@@ -55,15 +55,21 @@ implemented in the current primary list-based map. The submission must describe
 the delivered map honestly. This is deferred product scope rather than a hidden
 claim in the prepared story.
 
-T19 remains open. A public video, completed submission and submission ID/team
-fields have not been verified. No repository LICENSE exists in the reviewed tree;
-license and attribution choices need confirmation before publishing a stable
-release. Public event requirements currently allow a video up to three minutes,
-whereas the original task specifies two. Confirm current deadlines and category
-eligibility in the actual submission form.
+The user confirmed that the video exists and explicitly requested treating the
+Devpost delivery items as complete, with submission following the release.
+Those items are accepted on the user's confirmation, not an independent review
+of a video URL or submission receipt. T19 is closed for the authorized delivery.
 
-Do not create v1.0 or bump the package version until those delivery gates are
-resolved. Passing software checks alone do not establish a completed submission.
+Repository license and asset attribution confirmation are tracked separately in
+[#56](https://github.com/YonaZakkart/ariadne/issues/56). No new license grant is
+claimed by this release. The user-approved current curriculum is releasable;
+the richer graph in T14 remains deferred scope. Prepare v1.0.0 from the tested
+main commit after successful deployment verification.
+
+Rollback: revert the release squash commit through a new PR and redeploy the
+previous main revision. This UI release adds no database migration. Local study
+records remain backward-readable by the previous branch version. Existing
+Vercel deployment history also retains the previous deployment for restoration.
 
 References: [current event requirements](https://ryzehacks.devpost.com/),
 [event calendar](https://ryzehacks.devpost.com/details/dates),

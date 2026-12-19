@@ -2,7 +2,7 @@
 
 **Version**: `1.0.0`
 **Range**: T01–T21
-**Status**: See the task table below. T14 and T19 remain open; final verification is recorded in T21.
+**Status**: See the task table below. T14 and license/attribution follow-up #56 remain open; final verification is recorded in T21.
 
 > "Suggested owner" is not ownership. Anyone in the vertical can take the task;
 > the name indicates who has the most context today.
@@ -51,9 +51,9 @@
 | --- | --- | --- | --- |
 | T17 | `17-degradation-limits.md` | Yona / Evelin | Completed |
 | T18 | `18-critic-evaluation-regression.md` | Yona | Completed |
-| T19 | `19-video-writeup-delivery.md` | Anyone | Pending |
+| T19 | `19-video-writeup-delivery.md` | Anyone | Completed (user-confirmed delivery) |
 | T20 | `20-contextual-yoro.md` | Yona | Completed (review pending) |
-| T21 | `21-release-verification.md` | Yona | Completed; release held for T19 |
+| T21 | `21-release-verification.md` | Yona | Completed; v1.0.0 authorized |
 
 ## Task states
 
